@@ -22,6 +22,26 @@ def _letter_sequence(word):
     ]
 
 
+def _has_text_value(value):
+    if pd.isna(value):
+        return False
+    return str(value).strip().lower() not in {"", "nan", "none", "null"}
+
+
+def _occurrence_output_reconciles(unified, occurrences, label_column):
+    expected = unified.loc[
+        unified[label_column].map(_has_text_value), WORD_KEY + [label_column]
+    ]
+    actual = occurrences[WORD_KEY + [label_column]]
+    if expected.duplicated(WORD_KEY).any() or actual.duplicated(WORD_KEY).any():
+        return False
+    expected = expected.set_index(WORD_KEY).sort_index()
+    actual = actual.set_index(WORD_KEY).sort_index()
+    return len(expected) == len(actual) and expected[label_column].equals(
+        actual[label_column]
+    )
+
+
 def run_checks():
     ayahs = pd.read_csv(PROCESSED / "master_ayah_dataset.csv")
     advanced_ayahs = pd.read_csv(PROCESSED / "advanced_ayah_features.csv")
@@ -29,6 +49,15 @@ def run_checks():
     words = pd.read_csv(PROCESSED / "master_word_dataset.csv")
     letters = pd.read_csv(PROCESSED / "master_letter_dataset.csv")
     morphology = pd.read_csv(PROCESSED / "morphology_word_dataset.csv")
+    unified_morphology = pd.read_csv(
+        PROCESSED / "unified_morphology_word_dataset.csv"
+    )
+    unified_root_occurrences = pd.read_csv(
+        PROCESSED / "unified_root_occurrences.csv"
+    )
+    unified_lemma_occurrences = pd.read_csv(
+        PROCESSED / "unified_lemma_occurrences.csv"
+    )
     ayah_morphology = pd.read_csv(VALIDATED / "ayah_morphology_features.csv")
     ayah_composition = pd.read_csv(
         VALIDATED / "ayah_morphology_composition_features.csv"
@@ -55,6 +84,18 @@ def run_checks():
     word_ayah_keys = set(map(tuple, words[AYAH_KEY].drop_duplicates().itertuples(index=False, name=None)))
     letter_ayah_keys = set(map(tuple, letters[AYAH_KEY].drop_duplicates().itertuples(index=False, name=None)))
     morphology_keys = set(map(tuple, morphology[WORD_KEY].itertuples(index=False, name=None)))
+    unified_morphology_keys = set(
+        map(
+            tuple,
+            unified_morphology[WORD_KEY].itertuples(index=False, name=None),
+        )
+    )
+    morphology_flags = morphology.set_index(WORD_KEY)[
+        "has_morphology_annotation"
+    ].sort_index()
+    unified_morphology_flags = unified_morphology.set_index(WORD_KEY)[
+        "has_morphology_annotation"
+    ].sort_index()
     word_keys = set(map(tuple, words[WORD_KEY].itertuples(index=False, name=None)))
     letter_word_keys = set(map(tuple, letters[WORD_KEY].drop_duplicates().itertuples(index=False, name=None)))
 
@@ -168,6 +209,22 @@ def run_checks():
             len(morphology) == len(words)
             and not morphology.duplicated(WORD_KEY).any()
             and morphology_keys == word_keys
+        ),
+        "Unified morphology keys and annotation flags match strict alignment": (
+            len(unified_morphology) == len(words)
+            and not unified_morphology.duplicated(WORD_KEY).any()
+            and unified_morphology_keys == word_keys
+            and morphology_flags.equals(unified_morphology_flags)
+        ),
+        "Unified root occurrences reconcile to annotated word labels": (
+            _occurrence_output_reconciles(
+                unified_morphology, unified_root_occurrences, "root"
+            )
+        ),
+        "Unified lemma occurrences reconcile to annotated word labels": (
+            _occurrence_output_reconciles(
+                unified_morphology, unified_lemma_occurrences, "lemma"
+            )
         ),
         "327,514 unique canonical letter-occurrence keys": len(letters) == 327514
         and not letters.duplicated(LETTER_KEY).any(),

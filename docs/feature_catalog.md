@@ -221,10 +221,10 @@ this catalog is not a clean-release lockfile.
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `lemma`
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Validation:** processed and audited
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
-- **Audit(s):** Not mapped
+- **Audit(s):** `src/audit/audit_feature_integration.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
 - **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
@@ -925,10 +925,10 @@ this catalog is not a clean-release lockfile.
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `root`
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Validation:** processed and audited
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
-- **Audit(s):** Not mapped
+- **Audit(s):** `src/audit/audit_feature_integration.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
 - **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
@@ -1382,10 +1382,10 @@ this catalog is not a clean-release lockfile.
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Validation:** processed and audited
 - **Builder(s):** `src/build_unified_morphology_features.py`
 - **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
-- **Audit(s):** Not mapped
+- **Audit(s):** `src/audit/audit_feature_integration.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
@@ -1414,7 +1414,7 @@ this catalog is not a clean-release lockfile.
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_unified_morphology_features.py`
 - **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
-- **Audit(s):** `src/audit_unified_morphology_quality.py`
+- **Audit(s):** `src/audit/audit_feature_integration.py`, `src/audit_unified_morphology_quality.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
@@ -1581,10 +1581,10 @@ this catalog is not a clean-release lockfile.
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Validation:** processed and audited
 - **Builder(s):** `src/build_unified_morphology_features.py`
 - **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
-- **Audit(s):** Not mapped
+- **Audit(s):** `src/audit/audit_feature_integration.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`

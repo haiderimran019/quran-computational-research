@@ -786,7 +786,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         }
       ],
       "test_coverage": [
@@ -795,7 +795,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "processed and audited",
@@ -918,8 +918,15 @@
           "sha256": "f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89"
         }
       ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
+      "audit_scripts": [
+        "src/audit/audit_feature_integration.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_feature_integration.py",
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+        }
+      ],
       "test_coverage": [
         "tests/test_feature_catalog.py",
         "tests/test_feature_integration.py"
@@ -927,14 +934,14 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
           "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
         }
       ],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "validation_status": "processed and audited",
       "provenance": {
         "manifest": null,
         "metadata_file": "data/processed/morphology_source_metadata.json",
@@ -1156,7 +1163,7 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         }
       ],
       "test_coverage": [
@@ -1165,7 +1172,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "processed and audited",
@@ -1295,7 +1302,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         }
       ],
       "test_coverage": [
@@ -1304,7 +1311,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "processed and audited",
@@ -1649,7 +1656,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         }
       ],
       "test_coverage": [
@@ -1658,7 +1665,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "processed and audited",
@@ -1823,7 +1830,7 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         },
         {
           "file_path": "src/audit_morphology_text_alignment.py",
@@ -1837,7 +1844,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -2176,7 +2183,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -2375,7 +2382,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -3207,7 +3214,7 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         },
         {
           "file_path": "src/audit/audit_surah_morphology.py",
@@ -3240,7 +3247,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -3556,8 +3563,15 @@
           "sha256": "f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89"
         }
       ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
+      "audit_scripts": [
+        "src/audit/audit_feature_integration.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_feature_integration.py",
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+        }
+      ],
       "test_coverage": [
         "tests/test_feature_catalog.py",
         "tests/test_feature_integration.py"
@@ -3565,14 +3579,14 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
           "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
         }
       ],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "validation_status": "processed and audited",
       "provenance": {
         "manifest": null,
         "metadata_file": "data/processed/morphology_source_metadata.json",
@@ -5128,7 +5142,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         },
         {
           "file_path": "src/audit/audit_surah_morphology.py",
@@ -5143,7 +5157,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -5510,8 +5524,15 @@
           "sha256": "00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b"
         }
       ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
+      "audit_scripts": [
+        "src/audit/audit_feature_integration.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_feature_integration.py",
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+        }
+      ],
       "test_coverage": [
         "tests/test_feature_catalog.py",
         "tests/test_feature_integration.py"
@@ -5519,14 +5540,14 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
           "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
         }
       ],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "validation_status": "processed and audited",
       "provenance": {
         "manifest": null,
         "metadata_file": null,
@@ -5783,9 +5804,14 @@
         }
       ],
       "audit_scripts": [
+        "src/audit/audit_feature_integration.py",
         "src/audit_unified_morphology_quality.py"
       ],
       "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_feature_integration.py",
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+        },
         {
           "file_path": "src/audit_unified_morphology_quality.py",
           "sha256": "09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c"
@@ -5798,7 +5824,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -6150,8 +6176,15 @@
           "sha256": "00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b"
         }
       ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
+      "audit_scripts": [
+        "src/audit/audit_feature_integration.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_feature_integration.py",
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+        }
+      ],
       "test_coverage": [
         "tests/test_feature_catalog.py",
         "tests/test_feature_integration.py"
@@ -6159,14 +6192,14 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
           "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
         }
       ],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "validation_status": "processed and audited",
       "provenance": {
         "manifest": null,
         "metadata_file": null,
@@ -6329,7 +6362,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -8348,7 +8381,7 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         }
       ],
       "test_coverage": [
@@ -8363,7 +8396,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -8541,7 +8574,7 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "0e646faf44a2a1399bfcfe5f6a1ddffc60c39bf9542814813ffbe25b8880338f"
+          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
         },
         {
           "file_path": "src/audit/audit_surah_morphology.py",
@@ -8566,7 +8599,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10370,7 +10403,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -16873,7 +16906,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19918,7 +19951,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20124,7 +20157,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "f81185d14b2412aa79f4ed1347608c02ff00b756d9f3877db39a888906cb15ee"
+          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

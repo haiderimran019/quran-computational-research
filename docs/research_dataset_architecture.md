@@ -80,9 +80,11 @@ pipe-delimited POS combinations.
 The integration audit found the previous unified outputs stale: 668 annotation
 flags disagreed with the rebuilt strict morphology table, and missing values
 had caused the unified root and lemma occurrence exports to include all 77,881
-words. The builder now handles null and blank labels explicitly, preserves
-boolean flags, and checks root/lemma occurrence reconciliation. Rebuilding
-resolved the flag disagreements and produced the coverage counts above.
+words. The builder now handles null and blank labels explicitly and preserves
+boolean flags. The independent integration audit and tests verify flag
+equality, unique canonical keys, and root/lemma label reconciliation.
+Rebuilding resolved the flag disagreements and produced the coverage counts
+above.
 
 ## Established convention mismatch
 
@@ -114,16 +116,17 @@ Original values are preserved and no dataset is deleted or consolidated.
 
 Run `./.venv/bin/python src/build_research_features.py` from the repository
 root. The entry point runs project scripts as modules and rebuilds the master
-letter table from raw text, the
-master ayah table from raw text plus canonical word and letter tables, then
+letter table from raw text, the master ayah table from raw text plus canonical
+word and letter tables, then
 the surah and advanced ayah tables; rebuilds morphology-derived tables from
-the preserved morphology source and aligned unified morphology view; rebuilds the validated ayah and surah
-morphology families; runs morphology, raw-checksum, ayah-coordinate, feature,
-and integration audits; regenerates the dataset catalog and analysis registry;
-and runs the test suite. It does not rebuild the canonical master word dataset.
-That table must already be present. The master ayah builder no longer depends
-on the exploratory `results/ayah_length_statistics.csv` output; its raw token
-count is recomputed directly from the preserved text.
+the preserved morphology source and aligned unified morphology view; rebuilds
+the validated ayah and surah morphology families; runs morphology,
+raw-checksum, ayah-coordinate, feature, and integration audits; regenerates
+the dataset catalog and analysis registry; and runs the test suite. It does
+not rebuild the canonical master word dataset. That table must already be
+present. The master ayah builder no longer depends on the exploratory
+`results/ayah_length_statistics.csv` output; its raw token count is recomputed
+directly from the preserved text.
 
 Validated morphology tables have per-family JSON manifests containing input
 hashes and data dictionaries. The catalog records hashes for datasets and

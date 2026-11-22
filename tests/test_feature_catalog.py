@@ -203,6 +203,18 @@ class FeatureCatalogTests(unittest.TestCase):
                 self.assertIn("morphology", definition.lower())
                 self.assertIn("canonical", definition.lower())
 
+        for path in [
+            "data/processed/unified_root_occurrences.csv",
+            "data/processed/unified_lemma_occurrences.csv",
+        ]:
+            with self.subTest(path=path):
+                entry = self.datasets[path]
+                self.assertIn(
+                    "src/audit/audit_feature_integration.py",
+                    entry["audit_scripts"],
+                )
+                self.assertEqual(entry["validation_status"], "processed and audited")
+
         self.assertEqual(
             self.datasets["data/processed/unified_root_occurrences.csv"]["row_count"],
             49964,
