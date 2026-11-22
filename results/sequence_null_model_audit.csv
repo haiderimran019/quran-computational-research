@@ -1,0 +1,91 @@
+test,feature,method,statistic,p_value,adjusted_p,positive,negative,significant_raw,significant_adjusted
+order,ayah_count,Order permutation,-0.8446176534383554,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,total_letters,Order permutation,-0.9325381476971799,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,total_words,Order permutation,-0.9313160444874098,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,mean_letters,Order permutation,-0.6846939891598979,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,mean_words,Order permutation,-0.6720226184731473,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,median_letters,Order permutation,-0.6849238347470685,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,median_words,Order permutation,-0.6465299262448709,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,std_letters,Order permutation,-0.6792450537656185,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,std_words,Order permutation,-0.7061055871691542,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,max_letters,Order permutation,-0.762616920519291,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,max_words,Order permutation,-0.7604930488372075,9.999000099990002e-05,0.00011817000118170003,False,True,True,True
+order,min_letters,Order permutation,-0.37722607742064296,0.00019998000199980003,0.00021664500216645005,False,True,True,True
+order,min_words,Order permutation,-0.3116464095251884,0.0010998900109989002,0.0010998900109989002,False,True,True,True
+raw_continuity,mean_letters,Raw lag-1 continuity,0.7224761107414363,9.999000099990002e-05,9.999000099990002e-05,True,False,True,True
+raw_continuity,mean_words,Raw lag-1 continuity,0.7207801260574402,9.999000099990002e-05,9.999000099990002e-05,True,False,True,True
+raw_continuity,median_letters,Raw lag-1 continuity,0.7414174713038338,9.999000099990002e-05,9.999000099990002e-05,True,False,True,True
+raw_continuity,median_words,Raw lag-1 continuity,0.7265174235942231,9.999000099990002e-05,9.999000099990002e-05,True,False,True,True
+raw_continuity,mean_letters_per_word,Raw lag-1 continuity,0.3797225058946376,9.999000099990002e-05,9.999000099990002e-05,True,False,True,True
+raw_continuity,std_letters,Raw lag-1 continuity,0.5313946679712055,9.999000099990002e-05,9.999000099990002e-05,True,False,True,True
+raw_continuity,std_words,Raw lag-1 continuity,0.5429620301226142,9.999000099990002e-05,9.999000099990002e-05,True,False,True,True
+detrended,mean_letters,Cubic detrended continuity,0.5251804649613011,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrended,mean_words,Cubic detrended continuity,0.5119122842165658,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrended,median_letters,Cubic detrended continuity,0.5479852861971531,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrended,median_words,Cubic detrended continuity,0.5347013739450447,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrended,mean_letters_per_word,Cubic detrended continuity,0.241896456048429,0.006999300069993001,0.006999300069993002,True,False,True,True
+detrended,std_letters,Cubic detrended continuity,0.29262787634749693,0.0010998900109989002,0.0015398460153984602,True,False,True,True
+detrended,std_words,Cubic detrended continuity,0.26231532350291337,0.0034996500349965005,0.004082925040829251,True,False,True,True
+detrending_robustness,mean_letters,Degree 1,0.5266012182824632,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_letters,Degree 2,0.5250180787855814,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_letters,Degree 3,0.5251804649613011,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_letters,Degree 4,0.4719945955933755,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_words,Degree 1,0.5133246327445261,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_words,Degree 2,0.5123912544064332,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_words,Degree 3,0.5119122842165658,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_words,Degree 4,0.4581097429456985,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_letters,Degree 1,0.5535742515573085,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_letters,Degree 2,0.5497699221292995,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_letters,Degree 3,0.5479852861971531,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_letters,Degree 4,0.5041098503091853,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_words,Degree 1,0.5400612985058311,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_words,Degree 2,0.5380187104351367,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_words,Degree 3,0.5347013739450447,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,median_words,Degree 4,0.492869685006785,9.999000099990002e-05,0.00017498250174982502,True,False,True,True
+detrending_robustness,mean_letters_per_word,Degree 1,0.3132568934089524,0.00039996000399960006,0.0006587576536464001,True,False,True,True
+detrending_robustness,mean_letters_per_word,Degree 2,0.3103633772800197,0.0007999200079992001,0.0012443200124432003,True,False,True,True
+detrending_robustness,mean_letters_per_word,Degree 3,0.241896456048429,0.0086991300869913,0.009743025697430257,True,False,True,True
+detrending_robustness,mean_letters_per_word,Degree 4,0.22266690284066537,0.016998300169983,0.017627866842945334,True,False,True,True
+detrending_robustness,std_letters,Degree 1,0.29582960214330706,0.001999800019998,0.002666400026664,True,False,True,True
+detrending_robustness,std_letters,Degree 2,0.2955478838626834,0.0011998800119988001,0.001768244228208758,True,False,True,True
+detrending_robustness,std_letters,Degree 3,0.29262787634749693,0.0015998400159984002,0.0022397760223977605,True,False,True,True
+detrending_robustness,std_letters,Degree 4,0.2270562497128285,0.014098590140985901,0.015183097074907894,True,False,True,True
+detrending_robustness,std_words,Degree 1,0.26505878291606827,0.0037996200379962005,0.004625624394082331,True,False,True,True
+detrending_robustness,std_words,Degree 2,0.2644678448733344,0.0034996500349965005,0.004454100044541001,True,False,True,True
+detrending_robustness,std_words,Degree 3,0.26231532350291337,0.0051994800519948,0.0060660600606606,True,False,True,True
+detrending_robustness,std_words,Degree 4,0.19685169122911825,0.032396760323967606,0.032396760323967606,True,False,True,True
+block_permutation,mean_letters,Block size 2,0.5251804649613011,0.00029997000299970003,0.0009332400093324001,True,False,True,True
+block_permutation,mean_letters,Block size 3,0.5251804649613011,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,mean_letters,Block size 4,0.5251804649613011,0.0066993300669933005,0.010658025106580251,True,False,True,True
+block_permutation,mean_letters,Block size 5,0.5251804649613011,0.00039996000399960006,0.0009332400093324001,True,False,True,True
+block_permutation,mean_letters,Block size 6,0.5251804649613011,0.0020997900209979003,0.0038680342492066586,True,False,True,True
+block_permutation,mean_words,Block size 2,0.5119122842165658,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,mean_words,Block size 3,0.5119122842165658,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,mean_words,Block size 4,0.5119122842165658,0.008899110088991101,0.01297786887977869,True,False,True,True
+block_permutation,mean_words,Block size 5,0.5119122842165658,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,mean_words,Block size 6,0.5119122842165658,0.0018998100189981002,0.00369407503694075,True,False,True,True
+block_permutation,median_letters,Block size 2,0.5479852861971531,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,median_letters,Block size 3,0.5479852861971531,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,median_letters,Block size 4,0.5479852861971531,0.0018998100189981002,0.00369407503694075,True,False,True,True
+block_permutation,median_letters,Block size 5,0.5479852861971531,0.00039996000399960006,0.0009332400093324001,True,False,True,True
+block_permutation,median_letters,Block size 6,0.5479852861971531,0.00039996000399960006,0.0009332400093324001,True,False,True,True
+block_permutation,median_words,Block size 2,0.5347013739450447,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,median_words,Block size 3,0.5347013739450447,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,median_words,Block size 4,0.5347013739450447,0.0052994700529947,0.0088324500883245,True,False,True,True
+block_permutation,median_words,Block size 5,0.5347013739450447,9.999000099990002e-05,0.00038885000388850003,True,False,True,True
+block_permutation,median_words,Block size 6,0.5347013739450447,0.0006999300069993001,0.001531096890310969,True,False,True,True
+block_permutation,mean_letters_per_word,Block size 2,0.241896456048429,0.0023997600239976003,0.004199580041995801,True,False,True,True
+block_permutation,mean_letters_per_word,Block size 3,0.241896456048429,0.0081991800819918,0.012477013168248391,True,False,True,True
+block_permutation,mean_letters_per_word,Block size 4,0.241896456048429,0.0103989601039896,0.014558544145585441,True,False,True,True
+block_permutation,mean_letters_per_word,Block size 5,0.241896456048429,0.22187781221877811,0.2353249523532495,True,False,False,False
+block_permutation,mean_letters_per_word,Block size 6,0.241896456048429,0.0370962903709629,0.049937313960911604,True,False,True,True
+block_permutation,std_letters,Block size 2,0.29262787634749693,0.06269373062693731,0.07974202579742026,True,False,False,False
+block_permutation,std_letters,Block size 3,0.29262787634749693,0.06379362063793621,0.07974202579742026,True,False,False,False
+block_permutation,std_letters,Block size 4,0.29262787634749693,0.15408459154084592,0.17396647432030993,True,False,False,False
+block_permutation,std_letters,Block size 5,0.29262787634749693,0.00029997000299970003,0.0009332400093324001,True,False,True,True
+block_permutation,std_letters,Block size 6,0.29262787634749693,0.25837416258374163,0.26597340265973407,True,False,False,False
+block_permutation,std_words,Block size 2,0.26231532350291337,0.07439256074392561,0.0897841250357723,True,False,False,False
+block_permutation,std_words,Block size 3,0.26231532350291337,0.0781921807819218,0.0912242109122421,True,False,False,False
+block_permutation,std_words,Block size 4,0.26231532350291337,0.17998200179982002,0.19685531446855314,True,False,False,False
+block_permutation,std_words,Block size 5,0.26231532350291337,0.00039996000399960006,0.0009332400093324001,True,False,True,True
+block_permutation,std_words,Block size 6,0.26231532350291337,0.2703729627037296,0.2703729627037296,True,False,False,False

@@ -1,0 +1,13 @@
+metric,value
+total_words,77881.0
+root_coverage_percent,64.15813869878404
+lemma_coverage_percent,95.17340558030843
+pos_coverage_percent,99.41962738023395
+feature_coverage_percent,84.93085604961415
+unique_roots,1643.0
+unique_lemmas,4854.0
+unique_pos_labels,53.0
+multiple_root_flags,1.0
+multiple_lemma_flags,486.0
+multiple_pos_flags,485.0
+composite_pos_records,485.0

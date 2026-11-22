@@ -1,0 +1,2 @@
+aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf  data/raw/quran-uthmani.txt
+a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46  data/raw/quranic-corpus-morphology-0.4.txt

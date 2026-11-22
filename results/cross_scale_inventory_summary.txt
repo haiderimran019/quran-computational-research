@@ -1,0 +1,75 @@
+CROSS-SCALE FEATURE INVENTORY
+===========================================================================
+
+Total datasets: 37
+Successful inspections: 37
+Failed inspections: 0
+
+CATEGORY SUMMARY
+---------------------------------------------------------------------------
+source_type            category  dataset_count  total_rows
+  processed                ayah              3       16046
+  processed feature_engineering              3      186891
+  processed              letter              2      327550
+  processed          morphology              9      415107
+  processed               other              1          34
+  processed               surah              6      634704
+  processed                word             13      795595
+
+RESEARCH LAYER COVERAGE
+---------------------------------------------------------------------------
+ayah: 3 datasets
+surah: 6 datasets
+letter: 2 datasets
+word: 13 datasets
+morphology: 9 datasets
+relationship: 0 datasets
+sequence: 0 datasets
+feature_engineering: 3 datasets
+external_science: 0 datasets
+hadith: 0 datasets
+tafsir: 0 datasets
+historical: 0 datasets
+geography: 0 datasets
+other: 1 datasets
+
+
+DATASET LIST
+---------------------------------------------------------------------------
+advanced_ayah_features.csv | processed | ayah | rows=6236
+grammatical_feature_frequencies.csv | processed | feature_engineering | rows=95
+lemma_occurrences.csv | processed | morphology | rows=74608
+master_ayah_dataset.csv | processed | ayah | rows=6236
+master_letter_dataset.csv | processed | letter | rows=327514
+master_letter_frequencies.csv | processed | letter | rows=36
+master_surah_dataset.csv | processed | surah | rows=114
+master_word_dataset.csv | processed | word | rows=77881
+master_word_frequencies.csv | processed | word | rows=14810
+morphology_by_word.csv | processed | word | rows=77429
+morphology_malformed_lines.csv | processed | morphology | rows=208
+morphology_segments.csv | processed | morphology | rows=128011
+morphology_unmatched_master_words.csv | processed | word | rows=452
+morphology_unmatched_source_words.csv | processed | word | rows=0
+morphology_word_dataset.csv | processed | word | rows=77881
+part_of_speech_frequencies.csv | processed | other | rows=34
+repeated_word_position_distances.csv | processed | word | rows=5236
+repeated_words_within_ayah.csv | processed | ayah | rows=3574
+root_occurrences.csv | processed | morphology | rows=49968
+unified_grammatical_feature_frequencies.csv | processed | feature_engineering | rows=95
+unified_grammatical_feature_occurrences.csv | processed | feature_engineering | rows=186701
+unified_lemma_by_surah.csv | processed | surah | rows=26855
+unified_lemma_frequencies.csv | processed | morphology | rows=4854
+unified_lemma_occurrences.csv | processed | morphology | rows=77881
+unified_morphology_word_dataset.csv | processed | word | rows=77881
+unified_pos_by_surah.csv | processed | surah | rows=2233
+unified_pos_frequencies.csv | processed | morphology | rows=53
+unified_root_by_surah.csv | processed | surah | rows=17497
+unified_root_frequencies.csv | processed | morphology | rows=1643
+unified_root_occurrences.csv | processed | morphology | rows=77881
+word_adjacency_pairs.csv | processed | word | rows=43973
+word_cooccurrence_pairs.csv | processed | word | rows=398768
+word_lemmas.csv | processed | word | rows=4832
+word_pair_surah_distribution.csv | processed | surah | rows=545511
+word_position_profiles.csv | processed | word | rows=14810
+word_roots.csv | processed | word | rows=1642
+word_surah_distribution.csv | processed | surah | rows=42494

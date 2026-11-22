@@ -1,0 +1,5 @@
+field,annotated_words,missing_words,coverage_percent
+root,49967,27914,64.15813869878404
+lemma,74122,3759,95.17340558030843
+part_of_speech,77429,452,99.41962738023395
+grammatical_features,66145,11736,84.93085604961415

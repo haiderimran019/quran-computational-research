@@ -1,0 +1,18 @@
+{
+    "source_name": "Quranic Arabic Corpus",
+    "source_version": "0.4",
+    "source_url": "http://corpus.quran.com",
+    "source_file": "quranic-corpus-morphology-0.4.txt",
+    "source_copyright": "Copyright (C) 2011 Kais Dukes",
+    "source_license": "GNU General Public License",
+    "source_file_modified": false,
+    "download_or_import_date": "2026-11-22",
+    "annotation_unit": "Morphological segment",
+    "location_format": "(surah:ayah:word:segment)",
+    "parsed_segment_count": 128011,
+    "master_word_occurrences": 77881,
+    "matched_word_occurrences": 77429,
+    "morphology_coverage_percent": 99.419627,
+    "alignment_method": "Exact alignment using surah, ayah and word position within ayah",
+    "notes": "Derived datasets preserve source attribution. The original downloaded source must remain unchanged. Check the source license before redistributing derived or combined datasets."
+}

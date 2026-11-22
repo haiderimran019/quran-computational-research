@@ -1,0 +1,4 @@
+test,statistic,p_value
+word_length_mann_whitney,1173791029.0,0.0
+surah_coverage_chi_square,214.43481647840008,2.8010073905172624e-08
+pos_coverage_chi_square,71425.39778768954,0.0

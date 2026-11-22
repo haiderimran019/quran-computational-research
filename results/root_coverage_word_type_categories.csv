@@ -1,0 +1,4 @@
+coverage_category,unique_word_types,total_occurrences,annotated_occurrences,missing_occurrences
+fully_annotated,13846,40521,40521,0
+never_annotated,698,11090,0,11090
+partially_annotated,266,26270,9446,16824
