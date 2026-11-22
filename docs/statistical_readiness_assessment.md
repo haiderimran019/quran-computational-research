@@ -63,9 +63,6 @@ statistical finding is asserted here.
 - Keep any future confirmatory analysis separate from exploratory results and
   lock its feature family and selection rules before examining new test
   results.
-- Keep any future confirmatory analysis separate from exploratory results and
-  lock its feature family and selection rules before examining new test
-  results.
 - Require dependence-aware resampling rationale and sensitivity reporting;
   document finite-sample and Monte Carlo uncertainty.
 - Report effect sizes and uncertainty intervals alongside adjusted p-values,
