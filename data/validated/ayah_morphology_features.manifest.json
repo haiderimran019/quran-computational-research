@@ -1,0 +1,107 @@
+{
+  "dataset_name": "ayah_morphology_features.csv",
+  "dataset_layer": "validated",
+  "builder": "build_validated_ayah_morphology_features.py",
+  "source_file": "data/processed/morphology_word_dataset.csv",
+  "source_sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Only strict one-to-one morphology annotations are aggregated. Source-omitted basmalah words and many-to-one tokenization cases are reported separately and never imputed.",
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Canonical surah number."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Canonical ayah number within the surah."
+    },
+    "master_word_count": {
+      "dtype": "int64",
+      "description": "Orthographic master-word tokens in the ayah."
+    },
+    "morphology_annotated_word_count": {
+      "dtype": "int64",
+      "description": "Master tokens with strict one-to-one source morphology."
+    },
+    "morphology_unannotated_master_word_count": {
+      "dtype": "int64",
+      "description": "Tokens deliberately excluded from morphology aggregation."
+    },
+    "morphology_basmala_source_omission_count": {
+      "dtype": "int64",
+      "description": "Tokens omitted by the source's surah-initial basmalah convention."
+    },
+    "morphology_tokenization_difference_count": {
+      "dtype": "int64",
+      "description": "Master tokens in known many-to-one source tokenization cases."
+    },
+    "morphology_annotation_coverage": {
+      "dtype": "float64",
+      "description": "Strict annotated tokens divided by master-word tokens."
+    },
+    "morphology_segment_count": {
+      "dtype": "int64",
+      "description": "Source morphological segments on strictly aligned tokens."
+    },
+    "morphology_surface_segment_count": {
+      "dtype": "int64",
+      "description": "Source segments with non-empty surface forms."
+    },
+    "morphology_empty_form_segment_count": {
+      "dtype": "int64",
+      "description": "Preserved zero-surface-form source annotations."
+    },
+    "morphology_root_annotated_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned tokens with a root annotation."
+    },
+    "morphology_lemma_annotated_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned tokens with a lemma annotation."
+    },
+    "morphology_pos_annotated_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned tokens with a part-of-speech annotation."
+    },
+    "morphology_prefix_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned tokens with source prefix segments."
+    },
+    "morphology_stem_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned tokens with source stem segments."
+    },
+    "morphology_suffix_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned tokens with source suffix segments."
+    },
+    "morphology_multiple_root_word_count": {
+      "dtype": "int64",
+      "description": "Aligned tokens carrying multiple distinct roots."
+    },
+    "morphology_multiple_lemma_word_count": {
+      "dtype": "int64",
+      "description": "Aligned tokens carrying multiple distinct lemmas."
+    },
+    "morphology_multiple_pos_word_count": {
+      "dtype": "int64",
+      "description": "Aligned tokens carrying multiple distinct POS tags."
+    },
+    "morphology_distinct_root_count": {
+      "dtype": "int64",
+      "description": "Distinct source roots among strictly aligned tokens."
+    },
+    "morphology_distinct_lemma_count": {
+      "dtype": "int64",
+      "description": "Distinct source lemmas among strictly aligned tokens."
+    },
+    "morphology_distinct_pos_count": {
+      "dtype": "int64",
+      "description": "Distinct source POS tags among strictly aligned tokens."
+    }
+  }
+}
