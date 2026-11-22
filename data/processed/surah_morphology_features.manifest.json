@@ -1,0 +1,1230 @@
+{
+  "dataset_name": "surah_morphology_features.csv",
+  "dataset_layer": "processed_with_validated_inputs",
+  "builder": "build_surah_morphology_features.py",
+  "row_unit": "One canonical surah.",
+  "key_columns": [
+    "surah"
+  ],
+  "input_files": [
+    {
+      "path": "data/validated/ayah_morphology_features.csv",
+      "sha256": "094e518a6d637ee07b2d89efa69e48b8bad95614cd6bd39fc121fbed84c418e5"
+    },
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    }
+  ],
+  "provenance_policy": "Only strict one-to-one morphology annotations contribute linguistic and morphology totals. Non-one-to-one cases are retained as explicit coverage counts and are not imputed.",
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Canonical surah number."
+    },
+    "ayah_count": {
+      "dtype": "int64",
+      "description": "Number of canonical ayahs, summed from the validated ayah layer."
+    },
+    "master_word_count": {
+      "dtype": "int64",
+      "description": "Orthographic master-word tokens, summed from the validated ayah layer."
+    },
+    "morphology_annotated_word_count": {
+      "dtype": "int64",
+      "description": "Strict one-to-one morphology annotations, summed from the validated ayah layer."
+    },
+    "morphology_unannotated_master_word_count": {
+      "dtype": "int64",
+      "description": "Master tokens deliberately excluded from morphology aggregation because source alignment is not one-to-one."
+    },
+    "morphology_basmala_source_omission_count": {
+      "dtype": "int64",
+      "description": "Master basmalah tokens omitted under the source convention."
+    },
+    "morphology_tokenization_difference_count": {
+      "dtype": "int64",
+      "description": "Master tokens in known many-to-one source tokenization cases."
+    },
+    "morphology_empty_form_segment_count": {
+      "dtype": "int64",
+      "description": "Zero-surface-form source segments, including preserved PRON suffix annotations."
+    },
+    "morphology_segment_count": {
+      "dtype": "int64",
+      "description": "Morphological source segments on strictly aligned words."
+    },
+    "morphology_surface_segment_count": {
+      "dtype": "int64",
+      "description": "Morphological source segments with non-empty surface forms."
+    },
+    "morphology_prefix_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned words with a source prefix segment."
+    },
+    "morphology_stem_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned words with a source stem segment."
+    },
+    "morphology_suffix_word_count": {
+      "dtype": "int64",
+      "description": "Strictly aligned words with a source suffix segment."
+    },
+    "morphology_annotation_coverage": {
+      "dtype": "float64",
+      "description": "Strict morphology annotations divided by master-word tokens."
+    },
+    "average_words_per_ayah": {
+      "dtype": "float64",
+      "description": "Master-word tokens divided by ayah count."
+    },
+    "average_annotated_words_per_ayah": {
+      "dtype": "float64",
+      "description": "Strict annotations divided by ayah count."
+    },
+    "morphology_segments_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Morphology segments divided by strict annotations."
+    },
+    "morphology_surface_segments_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Surface-form morphology segments divided by strict annotations."
+    },
+    "morphology_empty_form_segments_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Empty-form morphology segments divided by strict annotations."
+    },
+    "morphology_prefix_word_rate": {
+      "dtype": "float64",
+      "description": "Prefix-bearing aligned words divided by strict annotations."
+    },
+    "morphology_stem_word_rate": {
+      "dtype": "float64",
+      "description": "Stem-bearing aligned words divided by strict annotations."
+    },
+    "morphology_suffix_word_rate": {
+      "dtype": "float64",
+      "description": "Suffix-bearing aligned words divided by strict annotations."
+    },
+    "root_occurrence_count": {
+      "dtype": "int64",
+      "description": "Occurrences of source root values; multiple values on one word are counted once per distinct value."
+    },
+    "root_unique_count": {
+      "dtype": "int64",
+      "description": "Number of distinct source root values."
+    },
+    "root_hapax_count": {
+      "dtype": "int64",
+      "description": "Number of source root values occurring exactly once."
+    },
+    "root_max_frequency": {
+      "dtype": "int64",
+      "description": "Largest within-surah frequency of one source root value."
+    },
+    "root_entropy": {
+      "dtype": "float64",
+      "description": "Shannon entropy (base 2) of the source root frequency distribution."
+    },
+    "root_gini_simpson": {
+      "dtype": "float64",
+      "description": "Gini-Simpson diversity of the source root frequency distribution."
+    },
+    "lemma_occurrence_count": {
+      "dtype": "int64",
+      "description": "Occurrences of source lemma values; multiple values on one word are counted once per distinct value."
+    },
+    "lemma_unique_count": {
+      "dtype": "int64",
+      "description": "Number of distinct source lemma values."
+    },
+    "lemma_hapax_count": {
+      "dtype": "int64",
+      "description": "Number of source lemma values occurring exactly once."
+    },
+    "lemma_max_frequency": {
+      "dtype": "int64",
+      "description": "Largest within-surah frequency of one source lemma value."
+    },
+    "lemma_entropy": {
+      "dtype": "float64",
+      "description": "Shannon entropy (base 2) of the source lemma frequency distribution."
+    },
+    "lemma_gini_simpson": {
+      "dtype": "float64",
+      "description": "Gini-Simpson diversity of the source lemma frequency distribution."
+    },
+    "pos_occurrence_count": {
+      "dtype": "int64",
+      "description": "Occurrences of source part-of-speech tag values; multiple values on one word are counted once per distinct value."
+    },
+    "pos_unique_count": {
+      "dtype": "int64",
+      "description": "Number of distinct source part-of-speech tag values."
+    },
+    "pos_hapax_count": {
+      "dtype": "int64",
+      "description": "Number of source part-of-speech tag values occurring exactly once."
+    },
+    "pos_max_frequency": {
+      "dtype": "int64",
+      "description": "Largest within-surah frequency of one source part-of-speech tag value."
+    },
+    "pos_entropy": {
+      "dtype": "float64",
+      "description": "Shannon entropy (base 2) of the source part-of-speech tag frequency distribution."
+    },
+    "pos_gini_simpson": {
+      "dtype": "float64",
+      "description": "Gini-Simpson diversity of the source part-of-speech tag frequency distribution."
+    },
+    "grammatical_feature_occurrence_count": {
+      "dtype": "int64",
+      "description": "Occurrences of source grammatical feature values; multiple values on one word are counted once per distinct value."
+    },
+    "grammatical_feature_unique_count": {
+      "dtype": "int64",
+      "description": "Number of distinct source grammatical feature values."
+    },
+    "grammatical_feature_hapax_count": {
+      "dtype": "int64",
+      "description": "Number of source grammatical feature values occurring exactly once."
+    },
+    "grammatical_feature_max_frequency": {
+      "dtype": "int64",
+      "description": "Largest within-surah frequency of one source grammatical feature value."
+    },
+    "grammatical_feature_entropy": {
+      "dtype": "float64",
+      "description": "Shannon entropy (base 2) of the source grammatical feature frequency distribution."
+    },
+    "grammatical_feature_gini_simpson": {
+      "dtype": "float64",
+      "description": "Gini-Simpson diversity of the source grammatical feature frequency distribution."
+    },
+    "pos_acc_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'ACC' among strict source annotations."
+    },
+    "pos_acc_proportion": {
+      "dtype": "float64",
+      "description": "POS 'ACC' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_adj_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'ADJ' among strict source annotations."
+    },
+    "pos_adj_proportion": {
+      "dtype": "float64",
+      "description": "POS 'ADJ' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_amd_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'AMD' among strict source annotations."
+    },
+    "pos_amd_proportion": {
+      "dtype": "float64",
+      "description": "POS 'AMD' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_ans_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'ANS' among strict source annotations."
+    },
+    "pos_ans_proportion": {
+      "dtype": "float64",
+      "description": "POS 'ANS' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_avr_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'AVR' among strict source annotations."
+    },
+    "pos_avr_proportion": {
+      "dtype": "float64",
+      "description": "POS 'AVR' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_cert_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'CERT' among strict source annotations."
+    },
+    "pos_cert_proportion": {
+      "dtype": "float64",
+      "description": "POS 'CERT' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_cond_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'COND' among strict source annotations."
+    },
+    "pos_cond_proportion": {
+      "dtype": "float64",
+      "description": "POS 'COND' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_conj_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'CONJ' among strict source annotations."
+    },
+    "pos_conj_proportion": {
+      "dtype": "float64",
+      "description": "POS 'CONJ' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_dem_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'DEM' among strict source annotations."
+    },
+    "pos_dem_proportion": {
+      "dtype": "float64",
+      "description": "POS 'DEM' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_exh_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'EXH' among strict source annotations."
+    },
+    "pos_exh_proportion": {
+      "dtype": "float64",
+      "description": "POS 'EXH' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_exl_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'EXL' among strict source annotations."
+    },
+    "pos_exl_proportion": {
+      "dtype": "float64",
+      "description": "POS 'EXL' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_exp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'EXP' among strict source annotations."
+    },
+    "pos_exp_proportion": {
+      "dtype": "float64",
+      "description": "POS 'EXP' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_fut_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'FUT' among strict source annotations."
+    },
+    "pos_fut_proportion": {
+      "dtype": "float64",
+      "description": "POS 'FUT' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_impn_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'IMPN' among strict source annotations."
+    },
+    "pos_impn_proportion": {
+      "dtype": "float64",
+      "description": "POS 'IMPN' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_inc_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'INC' among strict source annotations."
+    },
+    "pos_inc_proportion": {
+      "dtype": "float64",
+      "description": "POS 'INC' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_inl_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'INL' among strict source annotations."
+    },
+    "pos_inl_proportion": {
+      "dtype": "float64",
+      "description": "POS 'INL' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_int_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'INT' among strict source annotations."
+    },
+    "pos_int_proportion": {
+      "dtype": "float64",
+      "description": "POS 'INT' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_intg_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'INTG' among strict source annotations."
+    },
+    "pos_intg_proportion": {
+      "dtype": "float64",
+      "description": "POS 'INTG' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_loc_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'LOC' among strict source annotations."
+    },
+    "pos_loc_proportion": {
+      "dtype": "float64",
+      "description": "POS 'LOC' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_n_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'N' among strict source annotations."
+    },
+    "pos_n_proportion": {
+      "dtype": "float64",
+      "description": "POS 'N' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_neg_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'NEG' among strict source annotations."
+    },
+    "pos_neg_proportion": {
+      "dtype": "float64",
+      "description": "POS 'NEG' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_p_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'P' among strict source annotations."
+    },
+    "pos_p_proportion": {
+      "dtype": "float64",
+      "description": "POS 'P' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_pn_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'PN' among strict source annotations."
+    },
+    "pos_pn_proportion": {
+      "dtype": "float64",
+      "description": "POS 'PN' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_prev_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'PREV' among strict source annotations."
+    },
+    "pos_prev_proportion": {
+      "dtype": "float64",
+      "description": "POS 'PREV' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_pro_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'PRO' among strict source annotations."
+    },
+    "pos_pro_proportion": {
+      "dtype": "float64",
+      "description": "POS 'PRO' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_pron_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'PRON' among strict source annotations."
+    },
+    "pos_pron_proportion": {
+      "dtype": "float64",
+      "description": "POS 'PRON' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_rel_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'REL' among strict source annotations."
+    },
+    "pos_rel_proportion": {
+      "dtype": "float64",
+      "description": "POS 'REL' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_res_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'RES' among strict source annotations."
+    },
+    "pos_res_proportion": {
+      "dtype": "float64",
+      "description": "POS 'RES' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_ret_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'RET' among strict source annotations."
+    },
+    "pos_ret_proportion": {
+      "dtype": "float64",
+      "description": "POS 'RET' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_sub_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'SUB' among strict source annotations."
+    },
+    "pos_sub_proportion": {
+      "dtype": "float64",
+      "description": "POS 'SUB' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_sup_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'SUP' among strict source annotations."
+    },
+    "pos_sup_proportion": {
+      "dtype": "float64",
+      "description": "POS 'SUP' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_sur_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'SUR' among strict source annotations."
+    },
+    "pos_sur_proportion": {
+      "dtype": "float64",
+      "description": "POS 'SUR' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_t_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'T' among strict source annotations."
+    },
+    "pos_t_proportion": {
+      "dtype": "float64",
+      "description": "POS 'T' occurrences divided by all POS occurrences in the surah."
+    },
+    "pos_v_count": {
+      "dtype": "int64",
+      "description": "Occurrences of POS 'V' among strict source annotations."
+    },
+    "pos_v_proportion": {
+      "dtype": "float64",
+      "description": "POS 'V' occurrences divided by all POS occurrences in the surah."
+    },
+    "grammatical_feature_ii_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(II)' among strict source annotations."
+    },
+    "grammatical_feature_ii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(II)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_iii_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(III)' among strict source annotations."
+    },
+    "grammatical_feature_iii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(III)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_iv_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(IV)' among strict source annotations."
+    },
+    "grammatical_feature_iv_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(IV)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_ix_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(IX)' among strict source annotations."
+    },
+    "grammatical_feature_ix_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(IX)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_v_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(V)' among strict source annotations."
+    },
+    "grammatical_feature_v_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(V)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_vi_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(VI)' among strict source annotations."
+    },
+    "grammatical_feature_vi_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(VI)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_vii_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(VII)' among strict source annotations."
+    },
+    "grammatical_feature_vii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(VII)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_viii_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(VIII)' among strict source annotations."
+    },
+    "grammatical_feature_viii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(VIII)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_x_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(X)' among strict source annotations."
+    },
+    "grammatical_feature_x_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(X)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_xi_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(XI)' among strict source annotations."
+    },
+    "grammatical_feature_xi_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(XI)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_xii_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '(XII)' among strict source annotations."
+    },
+    "grammatical_feature_xii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '(XII)' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_voc_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '+VOC' among strict source annotations."
+    },
+    "grammatical_feature_voc_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '+VOC' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_n_emph_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '+n:EMPH' among strict source annotations."
+    },
+    "grammatical_feature_n_emph_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '+n:EMPH' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_1p_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '1P' among strict source annotations."
+    },
+    "grammatical_feature_1p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '1P' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_1s_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '1S' among strict source annotations."
+    },
+    "grammatical_feature_1s_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '1S' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_2d_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '2D' among strict source annotations."
+    },
+    "grammatical_feature_2d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '2D' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_2fd_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '2FD' among strict source annotations."
+    },
+    "grammatical_feature_2fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '2FD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_2fp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '2FP' among strict source annotations."
+    },
+    "grammatical_feature_2fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '2FP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_2fs_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '2FS' among strict source annotations."
+    },
+    "grammatical_feature_2fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '2FS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_2md_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '2MD' among strict source annotations."
+    },
+    "grammatical_feature_2md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '2MD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_2mp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '2MP' among strict source annotations."
+    },
+    "grammatical_feature_2mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '2MP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_2ms_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '2MS' among strict source annotations."
+    },
+    "grammatical_feature_2ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '2MS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_3d_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '3D' among strict source annotations."
+    },
+    "grammatical_feature_3d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '3D' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_3fd_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '3FD' among strict source annotations."
+    },
+    "grammatical_feature_3fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '3FD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_3fp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '3FP' among strict source annotations."
+    },
+    "grammatical_feature_3fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '3FP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_3fs_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '3FS' among strict source annotations."
+    },
+    "grammatical_feature_3fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '3FS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_3md_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '3MD' among strict source annotations."
+    },
+    "grammatical_feature_3md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '3MD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_3mp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '3MP' among strict source annotations."
+    },
+    "grammatical_feature_3mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '3MP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_3ms_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature '3MS' among strict source annotations."
+    },
+    "grammatical_feature_3ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature '3MS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_a_eq_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'A:EQ+' among strict source annotations."
+    },
+    "grammatical_feature_a_eq_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'A:EQ+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_a_intg_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'A:INTG+' among strict source annotations."
+    },
+    "grammatical_feature_a_intg_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'A:INTG+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_acc_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'ACC' among strict source annotations."
+    },
+    "grammatical_feature_acc_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'ACC' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_act_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'ACT' among strict source annotations."
+    },
+    "grammatical_feature_act_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'ACT' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_al_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'Al+' among strict source annotations."
+    },
+    "grammatical_feature_al_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'Al+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_f_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'F' among strict source annotations."
+    },
+    "grammatical_feature_f_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'F' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_fd_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'FD' among strict source annotations."
+    },
+    "grammatical_feature_fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'FD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_fp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'FP' among strict source annotations."
+    },
+    "grammatical_feature_fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'FP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_fs_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'FS' among strict source annotations."
+    },
+    "grammatical_feature_fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'FS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_gen_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'GEN' among strict source annotations."
+    },
+    "grammatical_feature_gen_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'GEN' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_impf_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'IMPF' among strict source annotations."
+    },
+    "grammatical_feature_impf_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'IMPF' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_impv_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'IMPV' among strict source annotations."
+    },
+    "grammatical_feature_impv_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'IMPV' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_indef_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'INDEF' among strict source annotations."
+    },
+    "grammatical_feature_indef_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'INDEF' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_m_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'M' among strict source annotations."
+    },
+    "grammatical_feature_m_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'M' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_md_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'MD' among strict source annotations."
+    },
+    "grammatical_feature_md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'MD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_mood_jus_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'MOOD:JUS' among strict source annotations."
+    },
+    "grammatical_feature_mood_jus_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'MOOD:JUS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_mood_subj_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'MOOD:SUBJ' among strict source annotations."
+    },
+    "grammatical_feature_mood_subj_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'MOOD:SUBJ' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_mp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'MP' among strict source annotations."
+    },
+    "grammatical_feature_mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'MP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_ms_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'MS' among strict source annotations."
+    },
+    "grammatical_feature_ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'MS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_nom_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'NOM' among strict source annotations."
+    },
+    "grammatical_feature_nom_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'NOM' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_p_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'P' among strict source annotations."
+    },
+    "grammatical_feature_p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'P' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pass_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PASS' among strict source annotations."
+    },
+    "grammatical_feature_pass_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PASS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pcpl_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PCPL' among strict source annotations."
+    },
+    "grammatical_feature_pcpl_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PCPL' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_perf_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PERF' among strict source annotations."
+    },
+    "grammatical_feature_perf_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PERF' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_1p_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:1P' among strict source annotations."
+    },
+    "grammatical_feature_pron_1p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:1P' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_1s_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:1S' among strict source annotations."
+    },
+    "grammatical_feature_pron_1s_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:1S' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_2d_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:2D' among strict source annotations."
+    },
+    "grammatical_feature_pron_2d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:2D' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_2fd_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:2FD' among strict source annotations."
+    },
+    "grammatical_feature_pron_2fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:2FD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_2fp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:2FP' among strict source annotations."
+    },
+    "grammatical_feature_pron_2fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:2FP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_2fs_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:2FS' among strict source annotations."
+    },
+    "grammatical_feature_pron_2fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:2FS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_2md_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:2MD' among strict source annotations."
+    },
+    "grammatical_feature_pron_2md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:2MD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_2mp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:2MP' among strict source annotations."
+    },
+    "grammatical_feature_pron_2mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:2MP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_2ms_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:2MS' among strict source annotations."
+    },
+    "grammatical_feature_pron_2ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:2MS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_3d_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:3D' among strict source annotations."
+    },
+    "grammatical_feature_pron_3d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:3D' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_3fd_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:3FD' among strict source annotations."
+    },
+    "grammatical_feature_pron_3fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:3FD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_3fp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:3FP' among strict source annotations."
+    },
+    "grammatical_feature_pron_3fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:3FP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_3fs_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:3FS' among strict source annotations."
+    },
+    "grammatical_feature_pron_3fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:3FS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_3md_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:3MD' among strict source annotations."
+    },
+    "grammatical_feature_pron_3md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:3MD' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_3mp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:3MP' among strict source annotations."
+    },
+    "grammatical_feature_pron_3mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:3MP' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_pron_3ms_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'PRON:3MS' among strict source annotations."
+    },
+    "grammatical_feature_pron_3ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'PRON:3MS' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_sp_in_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'SP:<in~' among strict source annotations."
+    },
+    "grammatical_feature_sp_in_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'SP:<in~' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_sp_kaad_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'SP:kaAd' among strict source annotations."
+    },
+    "grammatical_feature_sp_kaad_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'SP:kaAd' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_sp_kaan_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'SP:kaAn' among strict source annotations."
+    },
+    "grammatical_feature_sp_kaan_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'SP:kaAn' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_vn_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'VN' among strict source annotations."
+    },
+    "grammatical_feature_vn_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'VN' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_bi_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'bi+' among strict source annotations."
+    },
+    "grammatical_feature_bi_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'bi+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_f_caus_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'f:CAUS+' among strict source annotations."
+    },
+    "grammatical_feature_f_caus_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'f:CAUS+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_f_conj_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'f:CONJ+' among strict source annotations."
+    },
+    "grammatical_feature_f_conj_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'f:CONJ+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_f_rem_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'f:REM+' among strict source annotations."
+    },
+    "grammatical_feature_f_rem_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'f:REM+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_f_rslt_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'f:RSLT+' among strict source annotations."
+    },
+    "grammatical_feature_f_rslt_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'f:RSLT+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_f_sup_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'f:SUP+' among strict source annotations."
+    },
+    "grammatical_feature_f_sup_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'f:SUP+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_ha_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'ha+' among strict source annotations."
+    },
+    "grammatical_feature_ha_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'ha+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_ka_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'ka+' among strict source annotations."
+    },
+    "grammatical_feature_ka_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'ka+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_l_emph_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'l:EMPH+' among strict source annotations."
+    },
+    "grammatical_feature_l_emph_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'l:EMPH+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_l_impv_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'l:IMPV+' among strict source annotations."
+    },
+    "grammatical_feature_l_impv_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'l:IMPV+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_l_p_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'l:P+' among strict source annotations."
+    },
+    "grammatical_feature_l_p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'l:P+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_l_prp_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'l:PRP+' among strict source annotations."
+    },
+    "grammatical_feature_l_prp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'l:PRP+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_sa_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'sa+' among strict source annotations."
+    },
+    "grammatical_feature_sa_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'sa+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_ta_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'ta+' among strict source annotations."
+    },
+    "grammatical_feature_ta_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'ta+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_w_circ_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'w:CIRC+' among strict source annotations."
+    },
+    "grammatical_feature_w_circ_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'w:CIRC+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_w_com_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'w:COM+' among strict source annotations."
+    },
+    "grammatical_feature_w_com_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'w:COM+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_w_conj_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'w:CONJ+' among strict source annotations."
+    },
+    "grammatical_feature_w_conj_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'w:CONJ+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_w_p_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'w:P+' among strict source annotations."
+    },
+    "grammatical_feature_w_p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'w:P+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_w_rem_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'w:REM+' among strict source annotations."
+    },
+    "grammatical_feature_w_rem_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'w:REM+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_w_sup_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'w:SUP+' among strict source annotations."
+    },
+    "grammatical_feature_w_sup_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'w:SUP+' occurrences divided by strict annotated words."
+    },
+    "grammatical_feature_ya_count": {
+      "dtype": "int64",
+      "description": "Occurrences of grammatical feature 'ya+' among strict source annotations."
+    },
+    "grammatical_feature_ya_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "Grammatical feature 'ya+' occurrences divided by strict annotated words."
+    }
+  }
+}
