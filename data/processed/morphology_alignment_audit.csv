@@ -1,0 +1,4 @@
+morphology_alignment_status,master_word_count,matched_master_word_count,unmatched_master_word_count
+basmala_not_annotated_by_source,448,0,448
+exact_1_to_1,77425,77425,0
+source_token_combines_master_tokens,8,0,8

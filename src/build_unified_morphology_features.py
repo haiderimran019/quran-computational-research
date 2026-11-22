@@ -111,9 +111,26 @@ def clean_value(value):
     return value
 
 
+TEXT_FIELDS = {
+    "lemma",
+    "root",
+    "segment_tags",
+    "morphology_segment_forms",
+    "prefix_forms",
+    "stem_forms",
+    "suffix_forms",
+    "part_of_speech",
+    "grammatical_features",
+    "raw_morphology_analysis",
+}
+
 for col in morph_fields:
-    if unified[col].dtype == object:
+    if col in TEXT_FIELDS:
         unified[col] = unified[col].apply(clean_value)
+
+
+def has_text_value(values):
+    return values.apply(clean_value).ne("")
 
 # --------------------------------------------------
 # DETECT FIELDS
@@ -135,7 +152,7 @@ for col in [ROOT_COL, LEMMA_COL, POS_COL]:
 
 def unique_ayah_counts(df, group_col):
 
-    valid = df[df[group_col].astype(str).str.strip() != ""]
+    valid = df[has_text_value(df[group_col])]
 
     result = (
         valid.groupby(group_col)
@@ -153,7 +170,7 @@ def unique_ayah_counts(df, group_col):
 # ROOT FREQUENCIES
 # --------------------------------------------------
 
-root_valid = unified[unified[ROOT_COL].astype(str).str.strip() != ""].copy()
+root_valid = unified[has_text_value(unified[ROOT_COL])].copy()
 
 root_frequency = (
     root_valid.groupby(ROOT_COL)
@@ -183,7 +200,7 @@ root_occurrences.to_csv(DATA / "unified_root_occurrences.csv", index=False)
 # LEMMA FREQUENCIES
 # --------------------------------------------------
 
-lemma_valid = unified[unified[LEMMA_COL].astype(str).str.strip() != ""].copy()
+lemma_valid = unified[has_text_value(unified[LEMMA_COL])].copy()
 
 lemma_frequency = (
     lemma_valid.groupby(LEMMA_COL)
@@ -213,7 +230,7 @@ lemma_occurrences.to_csv(DATA / "unified_lemma_occurrences.csv", index=False)
 # POS FREQUENCIES
 # --------------------------------------------------
 
-pos_valid = unified[unified[POS_COL].astype(str).str.strip() != ""].copy()
+pos_valid = unified[has_text_value(unified[POS_COL])].copy()
 
 pos_frequency = (
     pos_valid.groupby(POS_COL)
@@ -351,6 +368,10 @@ checks = {
     "Root field available": ROOT_COL in unified.columns,
     "Lemma field available": LEMMA_COL in unified.columns,
     "POS field available": POS_COL in unified.columns,
+    "Root occurrence count reconciles": len(root_occurrences)
+    == int(has_text_value(unified[ROOT_COL]).sum()),
+    "Lemma occurrence count reconciles": len(lemma_occurrences)
+    == int(has_text_value(unified[LEMMA_COL]).sum()),
 }
 
 for name, passed in checks.items():
