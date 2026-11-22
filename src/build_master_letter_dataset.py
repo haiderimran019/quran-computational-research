@@ -49,11 +49,15 @@ def main():
 
             ayah_letters = []
             ayah_letter_position = 0
+            word_position_in_ayah = 0
 
             for word_position, word in enumerate(arabic_text.split(), start=1):
                 word_letters = [
                     character for character in word if is_arabic_letter(character)
                 ]
+                if not word_letters:
+                    continue
+                word_position_in_ayah += 1
 
                 for word_letter_position, letter in enumerate(word_letters, start=1):
                     ayah_letter_position += 1
@@ -68,6 +72,9 @@ def main():
                         {
                             "surah": surah,
                             "ayah": ayah,
+                            "word_position_in_ayah": word_position_in_ayah,
+                            "raw_whitespace_word_position": word_position,
+                            # Retained as a compatibility alias for existing analyses.
                             "word_position": word_position,
                             "letter": letter,
                             "unicode_codepoint": f"U+{ord(letter):04X}",
@@ -174,6 +181,11 @@ def main():
 
     if df.duplicated(["surah", "ayah", "ayah_letter_position"]).any():
         raise ValueError("Duplicate letter occurrence positions found.")
+
+    if df.duplicated(
+        ["surah", "ayah", "word_position_in_ayah", "word_letter_position"]
+    ).any():
+        raise ValueError("Duplicate canonical letter occurrence positions found.")
 
     print("\nMaster letter dataset created successfully.")
 

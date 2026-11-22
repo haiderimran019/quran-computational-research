@@ -79,7 +79,10 @@ def load_data():
     letter_df = pd.read_csv(LETTER_FILE)
 
     # Preserve the original whitespace-token count separately.
-    if "word_count" in ayah_df.columns:
+    if (
+        "raw_whitespace_token_count" not in ayah_df.columns
+        and "word_count" in ayah_df.columns
+    ):
         ayah_df = ayah_df.rename(columns={"word_count": "raw_whitespace_token_count"})
 
     print("Ayah rows:", len(ayah_df))
@@ -100,7 +103,7 @@ def load_data():
         subset=[
             "surah",
             "ayah",
-            "word_position",
+            "word_position_in_ayah",
             "word_letter_position",
         ]
     ).any()

@@ -14,18 +14,18 @@
 1. **Complete ayah morphology integration** — completed in `a50983d`.
    Adds source-backed coverage, segment, root/lemma/POS, and alignment-status
    aggregates for every ayah without imputing the 456 non-one-to-one cases.
-2. **Validated surah morphology aggregates** — derive coverage-aware summaries
-   from the validated ayah layer; audit sums against the word-level table.
-3. **Cross-dimensional ayah integration** — join existing structural,
-   positional, letter, word, and validated morphology features on canonical
-   ayah keys. Keep source-derived features and analytical transforms distinct.
-4. **Feature registry and release manifest** — record schema, source hashes,
-   builder version, deterministic rebuild commands, and dependencies for every
-   validated table.
-5. **Numerical/positional research safeguards** — add a pre-registration-like
-   analysis specification, family definitions, null models, effect sizes, and
-   multiple-testing correction outputs. Do not write inference results into
-   feature tables.
+2. **Validated surah morphology aggregates** — completed in `17b6cc7`;
+   coverage-aware summaries are audited against the word-level table.
+3. **Ayah morphology composition** — completed in `3679aad`; adds
+   source-backed POS, grammar, root/lemma, and segment composition with an
+   independent audit.
+4. **Cross-scale integration and catalog** — current work documents canonical
+   joins, labels raw versus letter-bearing token counts and positions, and
+   provides `src/audit/audit_feature_integration.py`,
+   `src/build_feature_catalog.py`, and `src/build_research_features.py`.
+5. **Research-readiness safeguards** — see
+   `docs/statistical_readiness_assessment.md`; no statistical result is
+   promoted to confirmatory status by this infrastructure.
 6. **Cross-source expansion** — add any new linguistic or translation source
    only through a raw-source import, checksum, alignment audit, and explicit
    source license record.

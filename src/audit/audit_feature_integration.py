@@ -1,0 +1,274 @@
+"""Audit canonical identifiers and cross-scale feature joins."""
+
+import unicodedata
+from pathlib import Path
+
+import pandas as pd
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PROCESSED = ROOT / "data" / "processed"
+VALIDATED = ROOT / "data" / "validated"
+AYAH_KEY = ["surah", "ayah"]
+WORD_KEY = [*AYAH_KEY, "word_position_in_ayah"]
+LETTER_KEY = [*WORD_KEY, "word_letter_position"]
+
+
+def _letter_sequence(word):
+    return [
+        character
+        for character in str(word)
+        if unicodedata.category(character) == "Lo"
+    ]
+
+
+def run_checks():
+    ayahs = pd.read_csv(PROCESSED / "master_ayah_dataset.csv")
+    advanced_ayahs = pd.read_csv(PROCESSED / "advanced_ayah_features.csv")
+    master_surahs = pd.read_csv(PROCESSED / "master_surah_dataset.csv")
+    words = pd.read_csv(PROCESSED / "master_word_dataset.csv")
+    letters = pd.read_csv(PROCESSED / "master_letter_dataset.csv")
+    morphology = pd.read_csv(PROCESSED / "morphology_word_dataset.csv")
+    ayah_morphology = pd.read_csv(VALIDATED / "ayah_morphology_features.csv")
+    ayah_composition = pd.read_csv(
+        VALIDATED / "ayah_morphology_composition_features.csv"
+    )
+    surah_morphology = pd.read_csv(PROCESSED / "surah_morphology_features.csv")
+
+    ayah_word_counts = words.groupby(AYAH_KEY, sort=True).size().rename("word_count")
+    ayah_letter_counts = letters.groupby(AYAH_KEY, sort=True).size().rename("letter_count")
+    word_letter_lists = (
+        letters.sort_values(LETTER_KEY)
+        .groupby(WORD_KEY, sort=True)["letter"]
+        .agg(list)
+        .rename("letters")
+    )
+    word_letter_counts = letters.groupby(WORD_KEY, sort=True).size().rename("letter_count")
+    word_counts_join = words.set_index(WORD_KEY).join(
+        word_letter_counts, how="outer", validate="one_to_one"
+    )
+    word_sequences = words.set_index(WORD_KEY)[["original_word", "word_letter_count"]].join(
+        word_letter_lists, how="outer", validate="one_to_one"
+    )
+
+    ayah_keys = set(map(tuple, ayahs[AYAH_KEY].itertuples(index=False, name=None)))
+    word_ayah_keys = set(map(tuple, words[AYAH_KEY].drop_duplicates().itertuples(index=False, name=None)))
+    letter_ayah_keys = set(map(tuple, letters[AYAH_KEY].drop_duplicates().itertuples(index=False, name=None)))
+    morphology_keys = set(map(tuple, morphology[WORD_KEY].itertuples(index=False, name=None)))
+    word_keys = set(map(tuple, words[WORD_KEY].itertuples(index=False, name=None)))
+    letter_word_keys = set(map(tuple, letters[WORD_KEY].drop_duplicates().itertuples(index=False, name=None)))
+
+    ayah_indexed = ayahs.set_index(AYAH_KEY)
+    advanced_indexed = advanced_ayahs.set_index(AYAH_KEY)
+    master_surah_indexed = master_surahs.set_index("surah")
+    expected_surah_totals = ayahs.groupby("surah", sort=True).agg(
+        ayah_count=("ayah", "size"),
+        total_letters=("letter_count", "sum"),
+        total_words=("raw_whitespace_token_count", "sum"),
+    )
+    ayah_word_counts_match = ayah_indexed["letter_bearing_word_count"].equals(
+        ayah_word_counts
+    )
+    ayah_letter_counts_match = ayah_indexed["letter_count"].equals(ayah_letter_counts)
+    sequence_matches = all(
+        row.letters == _letter_sequence(row.original_word)
+        and len(row.letters) == row.word_letter_count
+        for row in word_sequences.itertuples(index=False)
+    )
+    complete_letter_positions = all(
+        group["word_letter_position"].tolist()
+        == list(range(1, len(group) + 1))
+        for _, group in letters.sort_values(LETTER_KEY).groupby(WORD_KEY, sort=False)
+    )
+
+    morphology_ayah_keys = set(
+        map(
+            tuple,
+            ayah_morphology[AYAH_KEY].itertuples(index=False, name=None),
+        )
+    )
+    composition_ayah_keys = set(
+        map(
+            tuple,
+            ayah_composition[AYAH_KEY].itertuples(index=False, name=None),
+        )
+    )
+    expected_surah_boundary_missing = 114
+    expected_ayah_boundary_missing = 6236
+    ayah_boundary_columns = [
+        "previous_letter_count",
+        "next_letter_count",
+        "previous_word_count",
+        "next_word_count",
+        "letter_count_difference_previous",
+        "letter_count_difference_next",
+        "word_count_difference_previous",
+        "word_count_difference_next",
+    ]
+    word_boundary_columns = [
+        "previous_word_letter_count",
+        "next_word_letter_count",
+        "word_length_difference_previous",
+        "word_length_difference_next",
+    ]
+
+    checks = {
+        "6,236 unique canonical ayah keys": len(ayahs) == 6236
+        and not ayahs.duplicated(AYAH_KEY).any(),
+        "Advanced ayah keys match master ayahs": (
+            len(advanced_ayahs) == len(ayahs)
+            and not advanced_ayahs.duplicated(AYAH_KEY).any()
+            and set(
+                map(
+                    tuple,
+                    advanced_ayahs[AYAH_KEY].itertuples(index=False, name=None),
+                )
+            )
+            == ayah_keys
+        ),
+        "Advanced ayah counts reconcile to canonical denominators": (
+            advanced_indexed["raw_whitespace_token_count"].equals(
+                ayah_indexed["raw_whitespace_token_count"]
+            )
+            and advanced_indexed["letter_bearing_word_count"].equals(
+                ayah_indexed["letter_bearing_word_count"]
+            )
+            and advanced_indexed["cleaned_word_count"].equals(
+                ayah_indexed["letter_bearing_word_count"]
+            )
+            and advanced_indexed["word_count"].equals(
+                ayah_indexed["letter_bearing_word_count"]
+            )
+        ),
+        "Master surah totals reconcile to master ayahs": (
+            len(master_surahs) == 114
+            and not master_surahs["surah"].duplicated().any()
+            and set(master_surahs["surah"]) == set(range(1, 115))
+            and (
+                master_surah_indexed["ayah_count"].to_numpy()
+                == expected_surah_totals["ayah_count"].to_numpy()
+            ).all()
+            and (
+                master_surah_indexed["total_letters"].to_numpy()
+                == expected_surah_totals["total_letters"].to_numpy()
+            ).all()
+            and (
+                master_surah_indexed["total_words"].to_numpy()
+                == expected_surah_totals["total_words"].to_numpy()
+            ).all()
+        ),
+        "Surah identifiers are within 1..114": ayahs["surah"].between(1, 114).all()
+        and ayahs["surah"].nunique() == 114,
+        "Ayah key sets agree across master, word, and letter tables": (
+            ayah_keys == word_ayah_keys == letter_ayah_keys
+        ),
+        "77,881 unique canonical word-occurrence keys": len(words) == 77881
+        and not words.duplicated(WORD_KEY).any(),
+        "Morphology word keys exactly cover master word coordinates": (
+            len(morphology) == len(words)
+            and not morphology.duplicated(WORD_KEY).any()
+            and morphology_keys == word_keys
+        ),
+        "327,514 unique canonical letter-occurrence keys": len(letters) == 327514
+        and not letters.duplicated(LETTER_KEY).any(),
+        "Every canonical word key has letter occurrences": word_keys == letter_word_keys,
+        "Per-ayah word counts reconcile to canonical word rows": ayah_word_counts_match,
+        "Per-ayah letter counts reconcile to canonical letter rows": ayah_letter_counts_match,
+        "Per-word letter counts reconcile": (
+            word_counts_join["word_letter_count"]
+            == word_counts_join["letter_count"]
+        ).all(),
+        "Letter sequence matches master word surface form": sequence_matches,
+        "Word-letter positions are contiguous from one": complete_letter_positions,
+        "Raw whitespace and letter-bearing token counts stay distinct": (
+            ayahs["word_count"].equals(ayahs["raw_whitespace_token_count"])
+            and int(ayahs["raw_whitespace_token_count"].sum()) == 82459
+            and int(ayahs["letter_bearing_word_count"].sum()) == 77881
+            and int(
+                (
+                    ayahs["raw_whitespace_token_count"]
+                    != ayahs["letter_bearing_word_count"]
+                ).sum()
+            )
+            == 2719
+        ),
+        "Legacy letter position is labeled and preserved": (
+            letters["word_position"].equals(
+                letters["raw_whitespace_word_position"]
+            )
+        ),
+        "Validated ayah morphology keys match master ayahs": (
+            len(ayah_morphology) == 6236
+            and not ayah_morphology.duplicated(AYAH_KEY).any()
+            and morphology_ayah_keys == ayah_keys
+        ),
+        "Validated ayah composition keys match master ayahs": (
+            len(ayah_composition) == 6236
+            and not ayah_composition.duplicated(AYAH_KEY).any()
+            and composition_ayah_keys == ayah_keys
+        ),
+        "Surah morphology has one row for each surah": (
+            len(surah_morphology) == 114
+            and surah_morphology["surah"].nunique() == 114
+            and set(surah_morphology["surah"]) == set(range(1, 115))
+        ),
+        "Morphology rates use explicit word denominators": (
+            ayah_morphology["morphology_annotation_coverage"]
+            == ayah_morphology["morphology_annotated_word_count"]
+            / ayah_morphology["master_word_count"]
+        ).all(),
+        "Required join identifiers are non-null and integer typed": all(
+            dataframe[key].notna().all()
+            and pd.api.types.is_integer_dtype(dataframe[key])
+            for dataframe, keys in [
+                (ayahs, AYAH_KEY),
+                (words, WORD_KEY),
+                (letters, LETTER_KEY),
+                (morphology, WORD_KEY),
+            ]
+            for key in keys
+        ),
+        "Core count and position columns have numeric types": all(
+            pd.api.types.is_numeric_dtype(dataframe[column])
+            for dataframe, column in [
+                (ayahs, "letter_count"),
+                (ayahs, "raw_whitespace_token_count"),
+                (ayahs, "letter_bearing_word_count"),
+                (words, "word_letter_count"),
+                (letters, "word_letter_position"),
+            ]
+        ),
+        "Ayah boundary nulls are structurally expected": all(
+            int(ayahs[column].isna().sum()) == expected_surah_boundary_missing
+            for column in ayah_boundary_columns
+        ),
+        "Word boundary nulls are structurally expected": all(
+            int(words[column].isna().sum()) == expected_ayah_boundary_missing
+            for column in word_boundary_columns
+        ),
+        "Letter occurrence rows have no missing values": not letters.isna().any().any(),
+        "Morphology alignment and ayah feature rows have no missing keys": all(
+            dataframe[AYAH_KEY].notna().all().all()
+            for dataframe in [ayah_morphology, ayah_composition]
+        ),
+        "Morphology word annotation states are classified": (
+            morphology["has_morphology_annotation"].notna().all()
+            and morphology["morphology_alignment_status"].notna().all()
+        ),
+    }
+
+    return checks
+
+
+def main():
+    checks = run_checks()
+    print("FEATURE INTEGRATION AUDIT")
+    print("=" * 72)
+    for label, passed in checks.items():
+        print(f"{'PASS' if passed else 'FAIL'}: {label}")
+    if not all(checks.values()):
+        raise SystemExit("Feature integration audit failed.")
+
+
+if __name__ == "__main__":
+    main()

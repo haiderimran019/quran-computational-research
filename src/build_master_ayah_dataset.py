@@ -5,19 +5,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 
-INPUT_FILE = ROOT / "results" / "ayah_length_statistics.csv"
+INPUT_FILE = ROOT / "data" / "raw" / "quran-uthmani.txt"
+WORD_FILE = ROOT / "data" / "processed" / "master_word_dataset.csv"
+LETTER_FILE = ROOT / "data" / "processed" / "master_letter_dataset.csv"
 OUTPUT_DIR = ROOT / "data" / "processed"
 OUTPUT_FILE = OUTPUT_DIR / "master_ayah_dataset.csv"
-
-
-def find_column(df, candidates):
-    for column in candidates:
-        if column in df.columns:
-            return column
-    raise ValueError(
-        f"Could not find any of these columns: {candidates}\n"
-        f"Available columns: {list(df.columns)}"
-    )
 
 
 def main():
@@ -26,24 +18,68 @@ def main():
 
     if not INPUT_FILE.exists():
         raise FileNotFoundError(f"Missing input file: {INPUT_FILE}")
+    if not WORD_FILE.exists():
+        raise FileNotFoundError(f"Missing canonical word dataset: {WORD_FILE}")
+    if not LETTER_FILE.exists():
+        raise FileNotFoundError(f"Missing canonical letter dataset: {LETTER_FILE}")
 
-    df = pd.read_csv(INPUT_FILE)
+    raw_counts = []
+    with INPUT_FILE.open("r", encoding="utf-8") as source:
+        for line_number, line in enumerate(source, start=1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("|", 2)
+            if len(parts) != 3:
+                raise ValueError(f"Malformed raw text record at line {line_number}.")
+            surah, ayah = map(int, parts[:2])
+            raw_counts.append(
+                {
+                    "surah": surah,
+                    "ayah": ayah,
+                    "raw_whitespace_token_count": len(parts[2].split()),
+                }
+            )
+    df = pd.DataFrame(raw_counts)
+    if df.empty or df.duplicated(["surah", "ayah"]).any():
+        raise ValueError("Raw text must have non-empty, unique ayah coordinates.")
 
-    surah_col = find_column(df, ["surah", "surah_number", "surah_id"])
-    ayah_col = find_column(df, ["ayah", "ayah_number", "ayah_id"])
-    letters_col = find_column(df, ["letter_count", "letters", "total_letters"])
-    words_col = find_column(df, ["word_count", "words", "total_words"])
-
-    df = df.rename(
-        columns={
-            surah_col: "surah",
-            ayah_col: "ayah",
-            letters_col: "letter_count",
-            words_col: "word_count",
-        }
+    letter_bearing_counts = (
+        pd.read_csv(WORD_FILE)
+        .groupby(["surah", "ayah"], sort=False)
+        .size()
+        .rename("letter_bearing_word_count")
+        .reset_index()
     )
-
-    df = df[["surah", "ayah", "letter_count", "word_count"]].copy()
+    letter_counts = (
+        pd.read_csv(LETTER_FILE)
+        .groupby(["surah", "ayah"], sort=False)
+        .size()
+        .rename("letter_count")
+        .reset_index()
+    )
+    df = df.merge(
+        letter_bearing_counts,
+        on=["surah", "ayah"],
+        how="outer",
+        validate="one_to_one",
+        indicator=True,
+    )
+    if not df["_merge"].eq("both").all():
+        raise ValueError("Raw text and master word ayah coordinates do not match.")
+    df = df.drop(columns="_merge")
+    df = df.merge(
+        letter_counts,
+        on=["surah", "ayah"],
+        how="outer",
+        validate="one_to_one",
+        indicator=True,
+    )
+    if not df["_merge"].eq("both").all():
+        raise ValueError("Raw text and master letter ayah coordinates do not match.")
+    df = df.drop(columns="_merge")
+    df["word_count"] = df["raw_whitespace_token_count"]
+    df["letter_bearing_word_count"] = df["letter_bearing_word_count"].astype(int)
 
     df = df.sort_values(["surah", "ayah"]).reset_index(drop=True)
 
@@ -66,6 +102,9 @@ def main():
     df["average_letters_per_word"] = df["letter_count"] / df["word_count"].replace(
         0, np.nan
     )
+    df["average_letters_per_letter_bearing_word"] = df["letter_count"] / df[
+        "letter_bearing_word_count"
+    ].replace(0, np.nan)
 
     # Previous and next ayah measurements
     for column in ["letter_count", "word_count"]:
@@ -165,6 +204,12 @@ def main():
 
     if df.duplicated(["surah", "ayah"]).any():
         raise ValueError("Dataset validation failed.")
+    if not df["word_count"].equals(df["raw_whitespace_token_count"]):
+        raise ValueError("Legacy word_count must remain an alias of raw whitespace tokens.")
+    if int(df["raw_whitespace_token_count"].sum()) != 82459:
+        raise ValueError("Unexpected raw whitespace token total.")
+    if int(df["letter_bearing_word_count"].sum()) != 77881:
+        raise ValueError("Unexpected letter-bearing word occurrence total.")
 
     print("\nMaster ayah dataset created successfully.")
 
