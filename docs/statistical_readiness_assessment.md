@@ -30,9 +30,9 @@ statistical finding is asserted here.
    feature-by-block rows in that output only.
 3. Multiple scripts and result files examine overlapping features, subsets,
    detrending degrees, length thresholds, and analysis choices. Per-script
-   FDR does not account for the overall exploratory search. There is no
-   repository-wide analysis-family registry or pre-specified confirmatory
-   analysis record.
+   FDR does not account for the overall exploratory search. A repository-wide
+   output registry now exists, but it does not establish a pre-specified
+   confirmatory analysis record or account for the full exploratory search.
 4. Results do not consistently record effect-size intervals, null-model
    rationale, assumptions, exact input hashes, selection criteria, and
    correction family. Some outputs report p-values with limited uncertainty
@@ -45,12 +45,24 @@ statistical finding is asserted here.
    occurrences must be respected; models that use an unlabeled legacy
    `word_count` risk denominator misinterpretation.
 
+## Registry checkpoint
+
+- `docs/analysis_registry.json` and `docs/analysis_registry.md` register every
+  result CSV and group outputs by their mapped producer. They include input
+  and producer hashes, output hashes, result-schema indicators, and explicit
+  unresolved producer records.
+- Static method metadata was added for continuity/detrending and sequential
+  trend scripts, including tested variants, nulls, dependence assumptions,
+  effect summaries, interval availability, selection, and multiplicity scope.
+- The registry does not run or reinterpret tests. Results remain exploratory;
+  unmapped or unreviewed families are not presented as having known methods.
+
 ## Next statistical infrastructure
 
-- Add an analysis registry recording question, status (exploratory or
-  confirmatory), tested family, input hashes, selection rules, null model,
-  dependence assumptions, effect size, interval method, correction method,
-  and complete output paths.
+- Resolve unmapped producers and manually review remaining analysis families.
+- Keep any future confirmatory analysis separate from exploratory results and
+  lock its feature family and selection rules before examining new test
+  results.
 - Keep any future confirmatory analysis separate from exploratory results and
   lock its feature family and selection rules before examining new test
   results.

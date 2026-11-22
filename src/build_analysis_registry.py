@@ -1,0 +1,651 @@
+"""Build a provenance-first registry for result datasets and analysis scripts."""
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG_JSON = ROOT / "docs" / "feature_catalog.json"
+REGISTRY_JSON = ROOT / "docs" / "analysis_registry.json"
+REGISTRY_MARKDOWN = ROOT / "docs" / "analysis_registry.md"
+
+CONTINUITY_FEATURES = [
+    "mean_letters",
+    "mean_words",
+    "median_letters",
+    "median_words",
+    "mean_letters_per_word",
+    "std_letters",
+    "std_words",
+]
+
+FAMILY_DESIGNS = {
+    "src/test_continuity_detrending_robustness.py": {
+        "analysis_question": "Assess lag-1 correlation in surah-level feature residuals across polynomial detrending degrees.",
+        "tested_variants": {
+            "features": CONTINUITY_FEATURES,
+            "polynomial_degrees": [1, 2, 3, 4],
+            "surahs": 114,
+            "permutations_per_test": 10000,
+            "seed": 42,
+        },
+        "null_model": (
+            "For each feature and degree, randomly permute the fitted residuals "
+            "over the 114 sorted surah positions and compare the absolute lag-1 "
+            "correlation; the Monte Carlo p-value uses (extreme + 1)/(N + 1)."
+        ),
+        "dependence_assumption": (
+            "Residual values are treated as exchangeable. Permuting individual "
+            "residuals does not preserve serial dependence, and the script gives "
+            "no justification for exchangeability."
+        ),
+        "effect_estimates": [
+            "Pearson lag-1 correlation of detrended residuals",
+            "Permutation-null mean and standard deviation",
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment across all feature-by-degree rows in "
+            "this output (7 x 4 = 28 tests); no project-wide adjustment."
+        ),
+        "selection_and_normalization": (
+            "Seven named surah summaries and four polynomial degrees are fixed in "
+            "the script. No preregistered selection rule or additional length "
+            "normalization is recorded."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/est_block_permutation_continuity.py": {
+        "analysis_question": "Assess cubic-detrended lag-1 continuity under block-permuted surah residuals.",
+        "tested_variants": {
+            "features": CONTINUITY_FEATURES,
+            "polynomial_degree": 3,
+            "block_sizes": [2, 3, 4, 5, 6],
+            "surahs": 114,
+            "permutations_per_test": 10000,
+            "seed": 42,
+        },
+        "null_model": (
+            "Cubic-detrended residuals are split into consecutive blocks, including "
+            "a potentially shorter final block; blocks are permuted and lag-1 "
+            "correlation is recomputed with a plus-one Monte Carlo p-value."
+        ),
+        "dependence_assumption": (
+            "Assumes exchangeable blocks of each selected size. Reordering creates "
+            "new block-boundary adjacencies, and the final partial block is "
+            "permuted as if comparable; neither issue is resolved by the script."
+        ),
+        "effect_estimates": [
+            "Observed Pearson lag-1 correlation of cubic-detrended residuals",
+            "Permutation-null mean and standard deviation",
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment across all feature-by-block-size rows "
+            "in this output (7 x 5 = 35 tests); no project-wide adjustment."
+        ),
+        "selection_and_normalization": (
+            "Seven named surah summaries and block sizes 2 through 6 are fixed in "
+            "the script. No preregistration or further length normalization is recorded."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/test_detrended_surah_continuity.py": {
+        "analysis_question": "Assess lag-1 correlation in cubic-detrended surah-level feature residuals.",
+        "tested_variants": {
+            "features": CONTINUITY_FEATURES,
+            "polynomial_degree": 3,
+            "surahs": 114,
+            "permutations_per_test": 10000,
+            "seed": 42,
+        },
+        "null_model": (
+            "For each feature, randomly permute the fitted cubic residuals across "
+            "sorted surah positions and compare absolute lag-1 correlation using "
+            "a plus-one Monte Carlo p-value."
+        ),
+        "dependence_assumption": (
+            "Treats individual residuals as exchangeable; serial dependence is "
+            "not preserved and no exchangeability justification is supplied."
+        ),
+        "effect_estimates": [
+            "Raw and detrended Pearson lag-1 correlations",
+            "Permutation-null mean and standard deviation",
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment across the seven feature p-values in "
+            "this output; no project-wide adjustment."
+        ),
+        "selection_and_normalization": (
+            "Seven named surah summaries are fixed in the script. No "
+            "preregistration or additional length normalization is recorded."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/test_surah_sequence_continuity.py": {
+        "analysis_question": "Assess lag-1 correlation in seven un-detrended surah-level summaries.",
+        "tested_variants": {
+            "features": CONTINUITY_FEATURES,
+            "surahs": 114,
+            "permutations_per_test": 10000,
+            "seed": 42,
+        },
+        "null_model": (
+            "Independently permute the 114 feature values across sorted surah "
+            "positions; compare absolute lag-1 correlation using a plus-one "
+            "Monte Carlo p-value."
+        ),
+        "dependence_assumption": (
+            "Treats surah values as exchangeable under the null; permutation "
+            "does not preserve sequence dependence."
+        ),
+        "effect_estimates": [
+            "Observed Pearson lag-1 correlation",
+            "Permutation-null mean and standard deviation",
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment across the seven feature p-values in "
+            "this output; no project-wide adjustment."
+        ),
+        "selection_and_normalization": (
+            "Seven named summaries are fixed in the script. Mean and median "
+            "features are not length-normalized by the script; no preregistration "
+            "is recorded."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/analyze_sequential_ayah_trends.py": {
+        "analysis_question": "Estimate within-surah monotonic associations between ayah order and letter/word counts.",
+        "tested_variants": {
+            "measurements": ["letter_count", "word_count"],
+            "minimum_ayahs_per_surah": 5,
+            "method": "Spearman rank correlation",
+        },
+        "null_model": "Default SciPy Spearman test for zero rank association.",
+        "dependence_assumption": (
+            "The per-surah rank test does not model serial dependence among "
+            "adjacent ayahs; no dependence adjustment is specified."
+        ),
+        "effect_estimates": ["Per-surah Spearman correlation"],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment separately across analyzed surahs for "
+            "letter and word correlations; no correction across both measures or "
+            "other related analyses."
+        ),
+        "selection_and_normalization": (
+            "Surahs with at least five ayahs are included. The script analyzes "
+            "the stored word_count field without re-deriving its denominator."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/validate_sequential_trends.py": {
+        "analysis_question": "Compare per-surah Spearman and Kendall associations between ayah order and letter/word counts.",
+        "tested_variants": {
+            "measurements": ["letter_count", "word_count"],
+            "methods": ["Spearman", "Kendall"],
+            "minimum_ayahs_per_surah": [5, 20],
+        },
+        "null_model": "Default SciPy rank-correlation tests for zero association.",
+        "dependence_assumption": (
+            "The per-surah tests do not model serial dependence among adjacent "
+            "ayahs; no dependence adjustment is specified."
+        ),
+        "effect_estimates": [
+            "Per-surah Spearman and Kendall correlation statistics",
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment separately for each measurement and "
+            "method across eligible surahs; no correction across the four "
+            "measurement-by-method families or related scripts."
+        ),
+        "selection_and_normalization": (
+            "Outputs use minimum-ayah thresholds of 5 and 20. The word_count "
+            "denominator is inherited from the input table."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/analyze_all_surah_trend_robustness.py": {
+        "analysis_question": "Compare per-surah rank correlations and linear/robust slopes for ayah-order trends.",
+        "tested_variants": {
+            "measurements": ["letter_count", "word_count"],
+            "correlations": ["Spearman", "Kendall"],
+            "slopes": ["ordinary least squares", "Theil-Sen"],
+            "minimum_ayahs_per_surah": 5,
+            "sensitivity_subset": "surahs with at least 20 ayahs",
+        },
+        "null_model": "Default SciPy Spearman and Kendall tests for zero association.",
+        "dependence_assumption": (
+            "No serial-dependence model is used for ayah-level tests within a "
+            "surah. The script does not justify independent ayah observations."
+        ),
+        "effect_estimates": [
+            "Spearman and Kendall correlations",
+            "OLS and Theil-Sen slopes",
+        ],
+        "confidence_intervals": (
+            "Theil-Sen lower/upper bounds are available from the library call but "
+            "are not saved by this script; no other intervals are reported."
+        ),
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment separately across surahs for each of "
+            "four measurement-by-correlation columns. No correction spans the "
+            "four families or related scripts."
+        ),
+        "selection_and_normalization": (
+            "Surahs with fewer than five ayahs are excluded; the 20-ayah output "
+            "is a post hoc subset of the full results. Word-count normalization "
+            "is inherited from the input."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/test_global_sequential_trends.py": {
+        "analysis_question": "Summarize signs of per-surah trend correlations across all eligible and longer-surah subsets.",
+        "tested_variants": {
+            "measurements": ["letter", "word"],
+            "samples": ["all eligible surahs", "surahs with at least 20 ayahs"],
+            "tests": ["Wilcoxon signed-rank", "binomial sign test"],
+        },
+        "null_model": (
+            "Wilcoxon signed-rank on nonzero correlations and a two-sided binomial "
+            "sign test with probability 0.5."
+        ),
+        "dependence_assumption": (
+            "Treats the selected per-surah correlations as independent for the "
+            "aggregate tests; no adjustment for neighboring-surah dependence is "
+            "specified."
+        ),
+        "effect_estimates": [
+            "Mean and median per-surah correlation",
+            "Wilcoxon rank-biserial effect size",
+            "Positive/negative sign counts",
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Benjamini-Hochberg adjustment across four Wilcoxon tests and "
+            "separately across four sign tests (2 measures x 2 samples); no "
+            "project-wide family."
+        ),
+        "selection_and_normalization": (
+            "The second sample uses surahs with at least 20 ayahs. Inputs are "
+            "previously computed per-surah correlations, not raw observations."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/test_sequential_trend_outlier_robustness.py": {
+        "analysis_question": "Compare OLS, Theil-Sen, and leave-one-out slope directions for a fixed subset of surahs.",
+        "tested_variants": {
+            "measurements": ["letter_count", "word_count"],
+            "methods": ["OLS slope", "Theil-Sen slope", "leave-one-out OLS slopes"],
+            "surahs": [2, 6, 14, 15, 20, 26, 31, 37, 38, 51, 52, 56, 68, 70, 73, 77],
+        },
+        "null_model": "No hypothesis test or permutation null is computed.",
+        "dependence_assumption": (
+            "No serial-dependence adjustment; the analysis uses ordered ayah "
+            "observations within each selected surah."
+        ),
+        "effect_estimates": [
+            "OLS and Theil-Sen slopes",
+            "Leave-one-out slope range and same-direction percentage",
+        ],
+        "confidence_intervals": (
+            "Theil-Sen interval bounds are not saved; leave-one-out slope ranges "
+            "are sensitivity ranges, not confidence intervals."
+        ),
+        "multiplicity_scope": "No p-values or multiplicity correction are computed.",
+        "selection_and_normalization": (
+            "Sixteen surahs are hard-coded; the selection rule is not stated in "
+            "this script. Word-count denominator is inherited from the input."
+        ),
+        "review_status": "static-method-review",
+    },
+    "src/investigate_recurring_sequential_patterns.py": {
+        "analysis_question": "Describe within-surah trends and first/second-half differences for a previously selected subset.",
+        "tested_variants": {
+            "measurements": ["letter_count", "word_count"],
+            "methods": ["OLS slope", "first-half/second-half mean difference", "moving average"],
+            "minimum_ayahs_per_surah": 5,
+            "moving_average_window": "max(3, floor(ayah_count/5))",
+        },
+        "null_model": "No permutation or resampling null is computed.",
+        "dependence_assumption": (
+            "No serial-dependence model is applied to within-surah observations."
+        ),
+        "effect_estimates": [
+            "OLS slopes and R-squared values",
+            "First-half minus second-half differences",
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": (
+            "Regression p-values are emitted for a selected subset without "
+            "multiplicity correction."
+        ),
+        "selection_and_normalization": (
+            "The script hard-codes letter and word surah sets described as "
+            "repeatedly identified by prior Spearman and Kendall results, then "
+            "analyzes their union. This is outcome-based selection, not an "
+            "independent replication. Word-count denominator is inherited from "
+            "the input."
+        ),
+        "review_status": "static-method-review",
+    },
+}
+
+OUTPUT_SCRIPT_RULES = [
+    (
+        re.compile(r"results/surah_\d+_sequential_detail\.csv"),
+        "src/investigate_recurring_sequential_patterns.py",
+    ),
+]
+
+INPUT_DATASETS_BY_SCRIPT = {
+    "src/test_continuity_detrending_robustness.py": [
+        "data/processed/master_surah_dataset.csv"
+    ],
+    "src/est_block_permutation_continuity.py": [
+        "data/processed/master_surah_dataset.csv"
+    ],
+    "src/test_detrended_surah_continuity.py": [
+        "data/processed/master_surah_dataset.csv"
+    ],
+    "src/test_surah_sequence_continuity.py": [
+        "data/processed/master_surah_dataset.csv"
+    ],
+    "src/analyze_sequential_ayah_trends.py": [
+        "results/ayah_length_statistics.csv"
+    ],
+    "src/validate_sequential_trends.py": [
+        "results/ayah_length_statistics.csv"
+    ],
+    "src/analyze_all_surah_trend_robustness.py": [
+        "results/ayah_length_statistics.csv"
+    ],
+    "src/test_global_sequential_trends.py": [
+        "results/all_surah_trend_robustness.csv"
+    ],
+    "src/test_sequential_trend_outlier_robustness.py": [
+        "results/ayah_length_statistics.csv"
+    ],
+    "src/investigate_recurring_sequential_patterns.py": [
+        "results/ayah_length_statistics.csv"
+    ],
+}
+
+
+def sha256(path):
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    return digest
+
+
+def _family_id(scripts, dataset_path):
+    if not scripts:
+        return f"unmapped::{dataset_path}"
+    names = sorted(script.removesuffix(".py") for script in scripts)
+    return "+".join(names)
+
+
+def _producer_scripts(dataset, dataset_path):
+    scripts = list(dataset.get("builder_scripts", []))
+    for pattern, script in OUTPUT_SCRIPT_RULES:
+        if pattern.fullmatch(dataset_path):
+            scripts = sorted(set([*scripts, script]))
+    return scripts
+
+
+def _column_groups(dataset):
+    columns = dataset["column_definitions"]
+    return {
+        "p_value_columns": sorted(
+            name
+            for name in columns
+            if "p_value" in name.lower()
+            or "permutation_p" in name.lower()
+            or name.lower().endswith("_p")
+        ),
+        "adjustment_columns": sorted(
+            name
+            for name in columns
+            if "adjust" in name.lower() or "fdr" in name.lower()
+        ),
+        "possible_effect_summary_columns": sorted(
+            name
+            for name in columns
+            if re.search(
+                r"(correlation|spearman|kendall|rho|tau|slope|effect|rank_biserial|r_squared)",
+                name,
+                flags=re.IGNORECASE,
+            )
+        ),
+        "interval_columns": sorted(
+            name
+            for name in columns
+            if re.search(
+                r"(^|_)(ci|lower|upper|interval|confidence)(_|$)",
+                name,
+                flags=re.IGNORECASE,
+            )
+        ),
+    }
+
+
+def build_registry():
+    catalog = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
+    catalog_by_path = {
+        dataset["file_path"]: dataset for dataset in catalog["datasets"]
+    }
+    results = [
+        dataset
+        for dataset in catalog["datasets"]
+        if dataset["dataset_layer"] == "results"
+    ]
+
+    grouped = {}
+    dataset_records = []
+    for dataset in results:
+        path = dataset["file_path"]
+        scripts = _producer_scripts(dataset, path)
+        family_id = _family_id(scripts, path)
+        grouped.setdefault(family_id, {"scripts": scripts, "datasets": []})
+        grouped[family_id]["datasets"].append(dataset)
+
+        inputs = []
+        input_paths = set(dataset["source_datasets"])
+        for script in scripts:
+            input_paths.update(INPUT_DATASETS_BY_SCRIPT.get(script, []))
+        for input_path in sorted(input_paths):
+            input_record = catalog_by_path.get(input_path)
+            inputs.append(
+                {
+                    "file_path": input_path,
+                    "sha256": input_record["sha256"] if input_record else None,
+                }
+            )
+        dataset_records.append(
+            {
+                "dataset_name": dataset["dataset_name"],
+                "file_path": path,
+                "sha256": dataset["sha256"],
+                "row_count": dataset["row_count"],
+                "column_count": dataset["column_count"],
+                "primary_key": dataset["primary_key"],
+                "primary_key_unique": dataset["primary_key_unique"],
+                "research_class": dataset["research_class"],
+                "validation_status": dataset["validation_status"],
+                "builder_scripts": scripts,
+                "source_datasets": inputs,
+                "analysis_family_id": family_id,
+                **_column_groups(dataset),
+            }
+        )
+
+    families = []
+    records_by_path = dataset_records_by_path(dataset_records)
+    for family_id, group in sorted(grouped.items()):
+        scripts = group["scripts"]
+        curated = FAMILY_DESIGNS.get(scripts[0]) if len(scripts) == 1 else None
+        inputs = sorted(
+            {
+                source["file_path"]
+                for dataset in group["datasets"]
+                for source in records_by_path[dataset["file_path"]][
+                    "source_datasets"
+                ]
+            }
+        )
+        input_records = [
+            {
+                "file_path": path,
+                "sha256": (
+                    catalog_by_path[path]["sha256"] if path in catalog_by_path else None
+                ),
+            }
+            for path in inputs
+        ]
+        script_records = [
+            {
+                "file_path": script,
+                "sha256": sha256(ROOT / script) if (ROOT / script).exists() else None,
+            }
+            for script in scripts
+        ]
+        output_paths = sorted(
+            dataset["file_path"] for dataset in group["datasets"]
+        )
+        families.append(
+            {
+                "analysis_family_id": family_id,
+                "producer_scripts": script_records,
+                "output_datasets": output_paths,
+                "input_datasets": input_records,
+                "registration_status": (
+                    "No prespecified confirmatory analysis registration is recorded; "
+                    "treat result files as exploratory."
+                ),
+                "metadata_review_status": (
+                    curated["review_status"] if curated else "catalog-only; method review needed"
+                ),
+                "design": curated
+                or {
+                    "analysis_question": "Not registered in the curated analysis metadata.",
+                    "tested_variants": "Not reviewed; inspect the producer before use.",
+                    "null_model": "Not reviewed; not inferred from output column names.",
+                    "dependence_assumption": "Not reviewed.",
+                    "effect_estimates": "Not reviewed.",
+                    "confidence_intervals": "Not reviewed.",
+                    "multiplicity_scope": "Not reviewed.",
+                    "selection_and_normalization": "Not reviewed.",
+                    "review_status": "catalog-only; method review needed",
+                },
+            }
+        )
+
+    return {
+        "registry_version": 1,
+        "generated_by": "src/build_analysis_registry.py",
+        "snapshot_scope": catalog["snapshot_scope"],
+        "dataset_count": len(dataset_records),
+        "analysis_family_count": len(families),
+        "unmapped_dataset_count": sum(
+            not dataset["builder_scripts"] for dataset in dataset_records
+        ),
+        "analysis_families": families,
+        "datasets": sorted(dataset_records, key=lambda row: row["file_path"]),
+    }
+
+
+def dataset_records_by_path(records):
+    return {record["file_path"]: record for record in records}
+
+
+def render_markdown(registry):
+    lines = [
+        "# Analysis and Results Registry",
+        "",
+        "Generated from `docs/feature_catalog.json` by "
+        "`src/build_analysis_registry.py`.",
+        "This registry inventories result CSVs and records reviewed methods; it "
+        "does not endorse their inferential validity or assert findings.",
+        "",
+        f"- Result datasets: {registry['dataset_count']}",
+        f"- Producer families: {registry['analysis_family_count']}",
+        f"- Datasets without a mapped producer: {registry['unmapped_dataset_count']}",
+        "- Confirmatory preregistration: none recorded in the reviewed project documentation.",
+        "",
+        "## Families",
+        "",
+    ]
+    for family in registry["analysis_families"]:
+        producer_names = ", ".join(
+            f"`{row['file_path']}`" for row in family["producer_scripts"]
+        ) or "Unmapped"
+        input_names = ", ".join(
+            f"`{row['file_path']}`" for row in family["input_datasets"]
+        ) or "Not mapped"
+        lines.extend(
+            [
+                f"### `{family['analysis_family_id']}`",
+                "",
+                f"- **Producer(s):** {producer_names}",
+                f"- **Review:** {family['metadata_review_status']}",
+                f"- **Registration:** {family['registration_status']}",
+                f"- **Inputs:** {input_names}",
+                "- **Outputs:**",
+            ]
+        )
+        lines.extend(f"  - `{path}`" for path in family["output_datasets"])
+        design = family["design"]
+        for label, key in [
+            ("Question", "analysis_question"),
+            ("Tested variants", "tested_variants"),
+            ("Null model", "null_model"),
+            ("Dependence assumptions", "dependence_assumption"),
+            ("Effect estimates", "effect_estimates"),
+            ("Confidence intervals", "confidence_intervals"),
+            ("Multiplicity scope", "multiplicity_scope"),
+            ("Selection / normalization", "selection_and_normalization"),
+        ]:
+            lines.append(f"- **{label}:** {design[key]}")
+        lines.append("")
+
+    lines.extend(["## Result dataset details", ""])
+    for dataset in registry["datasets"]:
+        lines.extend(
+            [
+                f"### `{dataset['file_path']}`",
+                "",
+                f"- **Family:** `{dataset['analysis_family_id']}`",
+                f"- **Shape:** {dataset['row_count']} rows x {dataset['column_count']} columns",
+                f"- **Primary key candidate:** {dataset['primary_key']} (unique: {dataset['primary_key_unique']})",
+                f"- **Research class / validation:** {dataset['research_class']} / {dataset['validation_status']}",
+                f"- **Source SHA-256:** `{dataset['sha256']}`",
+                f"- **p-value columns:** {dataset['p_value_columns'] or 'None detected by name'}",
+                f"- **Adjustment columns:** {dataset['adjustment_columns'] or 'None detected by name'}",
+                f"- **Possible effect-summary columns:** {dataset['possible_effect_summary_columns'] or 'None detected by name'}",
+                f"- **Interval columns:** {dataset['interval_columns'] or 'None detected by name'}",
+                "",
+            ]
+        )
+    return "\n".join(lines)
+
+
+def main():
+    registry = build_registry()
+    REGISTRY_JSON.write_text(
+        json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    REGISTRY_MARKDOWN.write_text(render_markdown(registry), encoding="utf-8")
+    print(
+        f"Analysis registry generated: {registry['dataset_count']} datasets, "
+        f"{registry['analysis_family_count']} families, "
+        f"{registry['unmapped_dataset_count']} unmapped producers."
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,4403 @@
+{
+  "registry_version": 1,
+  "generated_by": "src/build_analysis_registry.py",
+  "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
+  "dataset_count": 98,
+  "analysis_family_count": 37,
+  "unmapped_dataset_count": 5,
+  "analysis_families": [
+    {
+      "analysis_family_id": "src/analyze_all_surah_trend_robustness",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_all_surah_trend_robustness.py",
+          "sha256": "faf06effe339eab9f6efb13d745d6ddfded4f4a5e7baca7dd614b8096858435b"
+        }
+      ],
+      "output_datasets": [
+        "results/all_surah_trend_robustness.csv",
+        "results/all_surah_trend_robustness_20plus.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Compare per-surah rank correlations and linear/robust slopes for ayah-order trends.",
+        "tested_variants": {
+          "measurements": [
+            "letter_count",
+            "word_count"
+          ],
+          "correlations": [
+            "Spearman",
+            "Kendall"
+          ],
+          "slopes": [
+            "ordinary least squares",
+            "Theil-Sen"
+          ],
+          "minimum_ayahs_per_surah": 5,
+          "sensitivity_subset": "surahs with at least 20 ayahs"
+        },
+        "null_model": "Default SciPy Spearman and Kendall tests for zero association.",
+        "dependence_assumption": "No serial-dependence model is used for ayah-level tests within a surah. The script does not justify independent ayah observations.",
+        "effect_estimates": [
+          "Spearman and Kendall correlations",
+          "OLS and Theil-Sen slopes"
+        ],
+        "confidence_intervals": "Theil-Sen lower/upper bounds are available from the library call but are not saved by this script; no other intervals are reported.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment separately across surahs for each of four measurement-by-correlation columns. No correction spans the four families or related scripts.",
+        "selection_and_normalization": "Surahs with fewer than five ayahs are excluded; the 20-ayah output is a post hoc subset of the full results. Word-count normalization is inherited from the input.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_ayah_length_patterns",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_ayah_length_patterns.py",
+          "sha256": "c617222e42ed4ed0f0abd14b48a1df6f51f2a20ea4e1f7b9025daf5a215adc69"
+        }
+      ],
+      "output_datasets": [
+        "results/ayah_length_statistics.csv",
+        "results/surah_length_statistics.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_ayah_length_sequences",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_ayah_length_sequences.py",
+          "sha256": "36c11782bd06a87e0b7a2d3b0e6b8f4fcc369b7b176767223ee7ed18093eab35"
+        }
+      ],
+      "output_datasets": [
+        "results/ayah_direction_sequences.csv",
+        "results/ayah_sequence_statistics_by_surah.csv",
+        "results/ayah_three_length_sequences.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_ayah_position_patterns",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_ayah_position_patterns.py",
+          "sha256": "fcbab5ee4a00f253fbf6c2bf8aefbba1700093217954d0de85a738d0b563eabd"
+        }
+      ],
+      "output_datasets": [
+        "results/ayah_position_pairwise_tests.csv",
+        "results/ayah_position_summary.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_global_numerical_architecture.py",
+          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
+        }
+      ],
+      "output_datasets": [
+        "results/ayah_feature_arithmetic.csv",
+        "results/global_numerical_totals.csv",
+        "results/surah_digit_analysis.csv",
+        "results/surah_feature_arithmetic.csv",
+        "results/surah_feature_prime_summary.csv",
+        "results/surah_number_properties.csv",
+        "results/surah_number_relationships.csv",
+        "results/surah_numeric_correlation_pairs.csv",
+        "results/surah_numeric_feature_distributions.csv",
+        "results/surah_numeric_spearman_matrix.csv",
+        "results/surah_remainder_distributions.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_long_cluster_features",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_long_cluster_features.py",
+          "sha256": "ab64986793f1d26923d09d3a8e1a0ed9af37b459beff5ec54d0daa070198c33f"
+        }
+      ],
+      "output_datasets": [
+        "results/long_cluster_letter_differences.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_morphology_coverage_bias.py",
+          "sha256": "cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411"
+        }
+      ],
+      "output_datasets": [
+        "results/root_coverage_bias_tests.csv",
+        "results/root_coverage_by_frequency_group.csv",
+        "results/root_coverage_by_pos.csv",
+        "results/root_coverage_by_surah.csv",
+        "results/root_coverage_by_word_length.csv",
+        "results/root_coverage_by_word_type.csv",
+        "results/root_coverage_word_type_categories.csv",
+        "results/root_missing_word_records.csv",
+        "results/root_never_annotated_word_types.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_sequential_ayah_trends",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_sequential_ayah_trends.py",
+          "sha256": "6fe651b7792ba6c73da7d4824f19962cd042ad559df2556f54361d64aa0f07b8"
+        }
+      ],
+      "output_datasets": [
+        "results/sequential_ayah_trends.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Estimate within-surah monotonic associations between ayah order and letter/word counts.",
+        "tested_variants": {
+          "measurements": [
+            "letter_count",
+            "word_count"
+          ],
+          "minimum_ayahs_per_surah": 5,
+          "method": "Spearman rank correlation"
+        },
+        "null_model": "Default SciPy Spearman test for zero rank association.",
+        "dependence_assumption": "The per-surah rank test does not model serial dependence among adjacent ayahs; no dependence adjustment is specified.",
+        "effect_estimates": [
+          "Per-surah Spearman correlation"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment separately across analyzed surahs for letter and word correlations; no correction across both measures or other related analyses.",
+        "selection_and_normalization": "Surahs with at least five ayahs are included. The script analyzes the stored word_count field without re-deriving its denominator.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_surah_length_relationships",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_surah_length_relationships.py",
+          "sha256": "b4afd4383d5e7dcd8f1fae2e8061493fc84d897564e4af80a75d79b8831f376b"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_length_relationships.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/analyze_surah_length_residuals",
+      "producer_scripts": [
+        {
+          "file_path": "src/analyze_surah_length_residuals.py",
+          "sha256": "91d0abea1523238b0699a946e3d6ce342711213aebed335409ee4e904ec4fd15"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_length_residual_analysis.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/surah_length_relationships.csv",
+          "sha256": "ba3c5e8ecb793d3fff3e81f3cb9bc3486680b2fb98b2d76e2c90b9378938760d"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/audit_morphology_text_alignment",
+      "producer_scripts": [
+        {
+          "file_path": "src/audit_morphology_text_alignment.py",
+          "sha256": "db730e8ee265f2b9368affd497174bacbc10e6d73b7a3257b0cd07eb19fc71fe"
+        }
+      ],
+      "output_datasets": [
+        "results/morphology_ayah_count_discrepancies.csv",
+        "results/morphology_ayah_word_count_comparison.csv",
+        "results/morphology_first_ayah_comparison.csv",
+        "results/morphology_master_only_positions.csv",
+        "results/morphology_positional_matches.csv",
+        "results/morphology_source_only_positions.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/audit_quran",
+      "producer_scripts": [
+        {
+          "file_path": "src/audit_quran.py",
+          "sha256": "d3e9c152c7f5fd1604ea8d7ee369f2f95994928c70a471d78fa58a5f92fced6a"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_letter_relative_frequencies.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/surah_letter_matrix.csv",
+          "sha256": "5558f647a19520c8a1979ed710d431fc5cf1a6df4c001ca583b1e6c755ed90c5"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/audit_sequence_null_models",
+      "producer_scripts": [
+        {
+          "file_path": "src/audit_sequence_null_models.py",
+          "sha256": "c7cd308248c93cf0fd82faa2709b36af2a63347d555f98bf36882dd65f2767b3"
+        }
+      ],
+      "output_datasets": [
+        "results/sequence_null_model_audit.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/block_permutation_continuity.csv",
+          "sha256": "b47870193058e4dba7d30cfc57b9be39123b8c12e1e0483a0fda834bf260d91f"
+        },
+        {
+          "file_path": "results/continuity_detrending_robustness.csv",
+          "sha256": "a40fa3d1b6a16ae7cd0e0111bff1f89fd5c9d07194ccb4f99b89723a0766c6ee"
+        },
+        {
+          "file_path": "results/detrended_surah_continuity.csv",
+          "sha256": "c4654516d5b13bdc8af2b98a07e3afce15b581df2d3010ab4e9f55adaa8ee597"
+        },
+        {
+          "file_path": "results/surah_order_permutation_tests.csv",
+          "sha256": "644435f57f95cad2bf03907a1b2489d42a41fc7bbd7207b2f97402f8af9a2fc6"
+        },
+        {
+          "file_path": "results/surah_sequence_continuity.csv",
+          "sha256": "750fdca29e2c8ae6d978ec0115c1302c094279098a2f660906506229e8c600a6"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "producer_scripts": [
+        {
+          "file_path": "src/audit_unified_morphology_quality.py",
+          "sha256": "09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c"
+        }
+      ],
+      "output_datasets": [
+        "results/morphology_composite_pos_records.csv",
+        "results/morphology_coverage_by_surah.csv",
+        "results/morphology_grammatical_feature_audit.csv",
+        "results/morphology_grammatical_feature_quality.csv",
+        "results/morphology_lemma_quality_statistics.csv",
+        "results/morphology_missing_grammatical_features.csv",
+        "results/morphology_missing_lemmas.csv",
+        "results/morphology_missing_pos.csv",
+        "results/morphology_missing_roots.csv",
+        "results/morphology_multiple_lemmas.csv",
+        "results/morphology_multiple_pos.csv",
+        "results/morphology_multiple_roots.csv",
+        "results/morphology_pos_quality_statistics.csv",
+        "results/morphology_quality_coverage.csv",
+        "results/morphology_quality_summary.csv",
+        "results/morphology_root_quality_statistics.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/build_cross_scale_feature_inventory",
+      "producer_scripts": [
+        {
+          "file_path": "src/build_cross_scale_feature_inventory.py",
+          "sha256": "34d9617230c5d90e7c0047d0486f5c1cca7afbf4eedc955b6bb281d4e27c3cd6"
+        }
+      ],
+      "output_datasets": [
+        "results/cross_scale_feature_inventory.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/cluster_raw_proportions",
+      "producer_scripts": [
+        {
+          "file_path": "src/cluster_raw_proportions.py",
+          "sha256": "0bafce23cd7c87df02785d5ee4ef119275197ff8e8a8272527a1e7b3517977ba"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_clusters_raw_k2.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/cluster_surahs",
+      "producer_scripts": [
+        {
+          "file_path": "src/cluster_surahs.py",
+          "sha256": "37cbb431ef1f3f7dd8d037ea3b1bead01bbe4b2b5529f2aca7636ce0813de242"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_clusters.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/compare_surah_ayah_distributions",
+      "producer_scripts": [
+        {
+          "file_path": "src/compare_surah_ayah_distributions.py",
+          "sha256": "1d757f406e6929a1b145c4348b5ea7ff3dfce6b4444220c089a50403613dcac2"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_ayah_distribution_comparison.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/est_block_permutation_continuity",
+      "producer_scripts": [
+        {
+          "file_path": "src/est_block_permutation_continuity.py",
+          "sha256": "32f97ef5e799a001f3de04f979d72efc0ae1cb04be8662464b7233a101c2f01f"
+        }
+      ],
+      "output_datasets": [
+        "results/block_permutation_continuity.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Assess cubic-detrended lag-1 continuity under block-permuted surah residuals.",
+        "tested_variants": {
+          "features": [
+            "mean_letters",
+            "mean_words",
+            "median_letters",
+            "median_words",
+            "mean_letters_per_word",
+            "std_letters",
+            "std_words"
+          ],
+          "polynomial_degree": 3,
+          "block_sizes": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "surahs": 114,
+          "permutations_per_test": 10000,
+          "seed": 42
+        },
+        "null_model": "Cubic-detrended residuals are split into consecutive blocks, including a potentially shorter final block; blocks are permuted and lag-1 correlation is recomputed with a plus-one Monte Carlo p-value.",
+        "dependence_assumption": "Assumes exchangeable blocks of each selected size. Reordering creates new block-boundary adjacencies, and the final partial block is permuted as if comparable; neither issue is resolved by the script.",
+        "effect_estimates": [
+          "Observed Pearson lag-1 correlation of cubic-detrended residuals",
+          "Permutation-null mean and standard deviation"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment across all feature-by-block-size rows in this output (7 x 5 = 35 tests); no project-wide adjustment.",
+        "selection_and_normalization": "Seven named surah summaries and block sizes 2 through 6 are fixed in the script. No preregistration or further length normalization is recorded.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/examine_two_clusters",
+      "producer_scripts": [
+        {
+          "file_path": "src/examine_two_clusters.py",
+          "sha256": "afd27e5fd521dcf193232ce0840841d8d989a48189547a4650ad9b2963ca0c4a"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_clusters_k2.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "producer_scripts": [
+        {
+          "file_path": "src/investigate_recurring_sequential_patterns.py",
+          "sha256": "f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07"
+        }
+      ],
+      "output_datasets": [
+        "results/recurring_sequential_patterns.csv",
+        "results/surah_14_sequential_detail.csv",
+        "results/surah_15_sequential_detail.csv",
+        "results/surah_20_sequential_detail.csv",
+        "results/surah_26_sequential_detail.csv",
+        "results/surah_2_sequential_detail.csv",
+        "results/surah_31_sequential_detail.csv",
+        "results/surah_37_sequential_detail.csv",
+        "results/surah_38_sequential_detail.csv",
+        "results/surah_51_sequential_detail.csv",
+        "results/surah_52_sequential_detail.csv",
+        "results/surah_56_sequential_detail.csv",
+        "results/surah_68_sequential_detail.csv",
+        "results/surah_6_sequential_detail.csv",
+        "results/surah_70_sequential_detail.csv",
+        "results/surah_73_sequential_detail.csv",
+        "results/surah_77_sequential_detail.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Describe within-surah trends and first/second-half differences for a previously selected subset.",
+        "tested_variants": {
+          "measurements": [
+            "letter_count",
+            "word_count"
+          ],
+          "methods": [
+            "OLS slope",
+            "first-half/second-half mean difference",
+            "moving average"
+          ],
+          "minimum_ayahs_per_surah": 5,
+          "moving_average_window": "max(3, floor(ayah_count/5))"
+        },
+        "null_model": "No permutation or resampling null is computed.",
+        "dependence_assumption": "No serial-dependence model is applied to within-surah observations.",
+        "effect_estimates": [
+          "OLS slopes and R-squared values",
+          "First-half minus second-half differences"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Regression p-values are emitted for a selected subset without multiplicity correction.",
+        "selection_and_normalization": "The script hard-codes letter and word surah sets described as repeatedly identified by prior Spearman and Kendall results, then analyzes their union. This is outcome-based selection, not an independent replication. Word-count denominator is inherited from the input.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/repeated_pattern_validation",
+      "producer_scripts": [
+        {
+          "file_path": "src/repeated_pattern_validation.py",
+          "sha256": "32777536f048baceb9391b02d6fd10e38f7d039d69c056434cea55257416f112"
+        }
+      ],
+      "output_datasets": [
+        "results/repeated_validation_details.csv",
+        "results/repeated_validation_summary.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_continuity_detrending_robustness",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_continuity_detrending_robustness.py",
+          "sha256": "54d745827bc8a3793fb796d757e17260516799506dba6a60c1a7be1317a3413c"
+        }
+      ],
+      "output_datasets": [
+        "results/continuity_detrending_robustness.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Assess lag-1 correlation in surah-level feature residuals across polynomial detrending degrees.",
+        "tested_variants": {
+          "features": [
+            "mean_letters",
+            "mean_words",
+            "median_letters",
+            "median_words",
+            "mean_letters_per_word",
+            "std_letters",
+            "std_words"
+          ],
+          "polynomial_degrees": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "surahs": 114,
+          "permutations_per_test": 10000,
+          "seed": 42
+        },
+        "null_model": "For each feature and degree, randomly permute the fitted residuals over the 114 sorted surah positions and compare the absolute lag-1 correlation; the Monte Carlo p-value uses (extreme + 1)/(N + 1).",
+        "dependence_assumption": "Residual values are treated as exchangeable. Permuting individual residuals does not preserve serial dependence, and the script gives no justification for exchangeability.",
+        "effect_estimates": [
+          "Pearson lag-1 correlation of detrended residuals",
+          "Permutation-null mean and standard deviation"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment across all feature-by-degree rows in this output (7 x 4 = 28 tests); no project-wide adjustment.",
+        "selection_and_normalization": "Seven named surah summaries and four polynomial degrees are fixed in the script. No preregistered selection rule or additional length normalization is recorded.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_detrended_surah_continuity",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_detrended_surah_continuity.py",
+          "sha256": "eb4f51017de7f7da09c7d587008fbfc29357462e0544ec4db0b5cc96b3b79d0f"
+        }
+      ],
+      "output_datasets": [
+        "results/detrended_surah_continuity.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Assess lag-1 correlation in cubic-detrended surah-level feature residuals.",
+        "tested_variants": {
+          "features": [
+            "mean_letters",
+            "mean_words",
+            "median_letters",
+            "median_words",
+            "mean_letters_per_word",
+            "std_letters",
+            "std_words"
+          ],
+          "polynomial_degree": 3,
+          "surahs": 114,
+          "permutations_per_test": 10000,
+          "seed": 42
+        },
+        "null_model": "For each feature, randomly permute the fitted cubic residuals across sorted surah positions and compare absolute lag-1 correlation using a plus-one Monte Carlo p-value.",
+        "dependence_assumption": "Treats individual residuals as exchangeable; serial dependence is not preserved and no exchangeability justification is supplied.",
+        "effect_estimates": [
+          "Raw and detrended Pearson lag-1 correlations",
+          "Permutation-null mean and standard deviation"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment across the seven feature p-values in this output; no project-wide adjustment.",
+        "selection_and_normalization": "Seven named surah summaries are fixed in the script. No preregistration or additional length normalization is recorded.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_global_sequential_trends",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_global_sequential_trends.py",
+          "sha256": "8018bbcd168e30f9d0bbb5efa7926b695be1255a601a806622a1b305fe52ce92"
+        }
+      ],
+      "output_datasets": [
+        "results/global_sequential_trend_tests.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/all_surah_trend_robustness.csv",
+          "sha256": "fa8c544678d16eb4541b3aa6a518a223e953b5376d1cb22f81d585bca3efb423"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Summarize signs of per-surah trend correlations across all eligible and longer-surah subsets.",
+        "tested_variants": {
+          "measurements": [
+            "letter",
+            "word"
+          ],
+          "samples": [
+            "all eligible surahs",
+            "surahs with at least 20 ayahs"
+          ],
+          "tests": [
+            "Wilcoxon signed-rank",
+            "binomial sign test"
+          ]
+        },
+        "null_model": "Wilcoxon signed-rank on nonzero correlations and a two-sided binomial sign test with probability 0.5.",
+        "dependence_assumption": "Treats the selected per-surah correlations as independent for the aggregate tests; no adjustment for neighboring-surah dependence is specified.",
+        "effect_estimates": [
+          "Mean and median per-surah correlation",
+          "Wilcoxon rank-biserial effect size",
+          "Positive/negative sign counts"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment across four Wilcoxon tests and separately across four sign tests (2 measures x 2 samples); no project-wide family.",
+        "selection_and_normalization": "The second sample uses surahs with at least 20 ayahs. Inputs are previously computed per-surah correlations, not raw observations.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_long_cluster_significance+src/test_long_surahs",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_long_cluster_significance.py",
+          "sha256": "504207f83685c9a5521d304c70d2a3155cd135ef188cfad8072a30b51ddac377"
+        },
+        {
+          "file_path": "src/test_long_surahs.py",
+          "sha256": "504207f83685c9a5521d304c70d2a3155cd135ef188cfad8072a30b51ddac377"
+        }
+      ],
+      "output_datasets": [
+        "results/long_cluster_significance.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_sequential_trend_outlier_robustness",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_sequential_trend_outlier_robustness.py",
+          "sha256": "0764e7095ae1b91ae55439ea8daf8ebf6996da3592ba0064fe70328461193c9f"
+        }
+      ],
+      "output_datasets": [
+        "results/sequential_trend_outlier_robustness.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Compare OLS, Theil-Sen, and leave-one-out slope directions for a fixed subset of surahs.",
+        "tested_variants": {
+          "measurements": [
+            "letter_count",
+            "word_count"
+          ],
+          "methods": [
+            "OLS slope",
+            "Theil-Sen slope",
+            "leave-one-out OLS slopes"
+          ],
+          "surahs": [
+            2,
+            6,
+            14,
+            15,
+            20,
+            26,
+            31,
+            37,
+            38,
+            51,
+            52,
+            56,
+            68,
+            70,
+            73,
+            77
+          ]
+        },
+        "null_model": "No hypothesis test or permutation null is computed.",
+        "dependence_assumption": "No serial-dependence adjustment; the analysis uses ordered ayah observations within each selected surah.",
+        "effect_estimates": [
+          "OLS and Theil-Sen slopes",
+          "Leave-one-out slope range and same-direction percentage"
+        ],
+        "confidence_intervals": "Theil-Sen interval bounds are not saved; leave-one-out slope ranges are sensitivity ranges, not confidence intervals.",
+        "multiplicity_scope": "No p-values or multiplicity correction are computed.",
+        "selection_and_normalization": "Sixteen surahs are hard-coded; the selection rule is not stated in this script. Word-count denominator is inherited from the input.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_surah_length_differences",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_surah_length_differences.py",
+          "sha256": "42bdb54d43638f728837cfc35997a027793f69d499c298993db78f7c3746c50a"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_length_bootstrap_confidence_intervals.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_surah_order_structure",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_surah_order_structure.py",
+          "sha256": "94899eecb42dc205f02002a754280663682f54ad4b530d5866f74ab351869e75"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_order_permutation_tests.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/test_surah_sequence_continuity",
+      "producer_scripts": [
+        {
+          "file_path": "src/test_surah_sequence_continuity.py",
+          "sha256": "0d25101975556b2d1d689dd7831ab793cb4b94b3ee569b7d6ad87eb66b544408"
+        }
+      ],
+      "output_datasets": [
+        "results/surah_sequence_continuity.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Assess lag-1 correlation in seven un-detrended surah-level summaries.",
+        "tested_variants": {
+          "features": [
+            "mean_letters",
+            "mean_words",
+            "median_letters",
+            "median_words",
+            "mean_letters_per_word",
+            "std_letters",
+            "std_words"
+          ],
+          "surahs": 114,
+          "permutations_per_test": 10000,
+          "seed": 42
+        },
+        "null_model": "Independently permute the 114 feature values across sorted surah positions; compare absolute lag-1 correlation using a plus-one Monte Carlo p-value.",
+        "dependence_assumption": "Treats surah values as exchangeable under the null; permutation does not preserve sequence dependence.",
+        "effect_estimates": [
+          "Observed Pearson lag-1 correlation",
+          "Permutation-null mean and standard deviation"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment across the seven feature p-values in this output; no project-wide adjustment.",
+        "selection_and_normalization": "Seven named summaries are fixed in the script. Mean and median features are not length-normalized by the script; no preregistration is recorded.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "src/validate_long_cluster_patterns",
+      "producer_scripts": [
+        {
+          "file_path": "src/validate_long_cluster_patterns.py",
+          "sha256": "ad96f027fe9e0eb47f2d5e6429c8b406dc6a89ac8bcd2dab34046d33380c3173"
+        }
+      ],
+      "output_datasets": [
+        "results/independent_validation.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/validate_sequential_trends",
+      "producer_scripts": [
+        {
+          "file_path": "src/validate_sequential_trends.py",
+          "sha256": "5b9e1a00895ccb07fec0eebccdf9d3a5ebc6e1f01c4b7b10c93f912971641d49"
+        }
+      ],
+      "output_datasets": [
+        "results/sequential_trend_validation_all.csv",
+        "results/sequential_trend_validation_long.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "static-method-review",
+      "design": {
+        "analysis_question": "Compare per-surah Spearman and Kendall associations between ayah order and letter/word counts.",
+        "tested_variants": {
+          "measurements": [
+            "letter_count",
+            "word_count"
+          ],
+          "methods": [
+            "Spearman",
+            "Kendall"
+          ],
+          "minimum_ayahs_per_surah": [
+            5,
+            20
+          ]
+        },
+        "null_model": "Default SciPy rank-correlation tests for zero association.",
+        "dependence_assumption": "The per-surah tests do not model serial dependence among adjacent ayahs; no dependence adjustment is specified.",
+        "effect_estimates": [
+          "Per-surah Spearman and Kendall correlation statistics"
+        ],
+        "confidence_intervals": "None computed or reported by the script.",
+        "multiplicity_scope": "Benjamini-Hochberg adjustment separately for each measurement and method across eligible surahs; no correction across the four measurement-by-method families or related scripts.",
+        "selection_and_normalization": "Outputs use minimum-ayah thresholds of 5 and 20. The word_count denominator is inherited from the input table.",
+        "review_status": "static-method-review"
+      }
+    },
+    {
+      "analysis_family_id": "unmapped::results/ayah_counts_by_surah.csv",
+      "producer_scripts": [],
+      "output_datasets": [
+        "results/ayah_counts_by_surah.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "unmapped::results/letter_frequencies.csv",
+      "producer_scripts": [],
+      "output_datasets": [
+        "results/letter_frequencies.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "unmapped::results/letter_frequencies_by_ayah.csv",
+      "producer_scripts": [],
+      "output_datasets": [
+        "results/letter_frequencies_by_ayah.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "unmapped::results/letter_frequencies_by_surah.csv",
+      "producer_scripts": [],
+      "output_datasets": [
+        "results/letter_frequencies_by_surah.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "unmapped::results/surah_letter_matrix.csv",
+      "producer_scripts": [],
+      "output_datasets": [
+        "results/surah_letter_matrix.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_name": "all_surah_trend_robustness.csv",
+      "file_path": "results/all_surah_trend_robustness.csv",
+      "sha256": "fa8c544678d16eb4541b3aa6a518a223e953b5376d1cb22f81d585bca3efb423",
+      "row_count": 109,
+      "column_count": 20,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_all_surah_trend_robustness.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_all_surah_trend_robustness",
+      "p_value_columns": [
+        "letter_kendall_adjusted_p",
+        "letter_kendall_p",
+        "letter_spearman_adjusted_p",
+        "letter_spearman_p",
+        "word_kendall_adjusted_p",
+        "word_kendall_p",
+        "word_spearman_adjusted_p",
+        "word_spearman_p"
+      ],
+      "adjustment_columns": [
+        "letter_kendall_adjusted_p",
+        "letter_spearman_adjusted_p",
+        "word_kendall_adjusted_p",
+        "word_spearman_adjusted_p"
+      ],
+      "possible_effect_summary_columns": [
+        "letter_kendall",
+        "letter_kendall_adjusted_p",
+        "letter_kendall_p",
+        "letter_ols_slope",
+        "letter_spearman",
+        "letter_spearman_adjusted_p",
+        "letter_spearman_p",
+        "letter_theil_slope",
+        "word_kendall",
+        "word_kendall_adjusted_p",
+        "word_kendall_p",
+        "word_ols_slope",
+        "word_spearman",
+        "word_spearman_adjusted_p",
+        "word_spearman_p",
+        "word_theil_slope"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "all_surah_trend_robustness_20plus.csv",
+      "file_path": "results/all_surah_trend_robustness_20plus.csv",
+      "sha256": "f56d2ded0a3f24ea663c9e7bbc834a12aa141c7079b9d57d58f2307c299ca2c0",
+      "row_count": 79,
+      "column_count": 20,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_all_surah_trend_robustness.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_all_surah_trend_robustness",
+      "p_value_columns": [
+        "letter_kendall_adjusted_p",
+        "letter_kendall_p",
+        "letter_spearman_adjusted_p",
+        "letter_spearman_p",
+        "word_kendall_adjusted_p",
+        "word_kendall_p",
+        "word_spearman_adjusted_p",
+        "word_spearman_p"
+      ],
+      "adjustment_columns": [
+        "letter_kendall_adjusted_p",
+        "letter_spearman_adjusted_p",
+        "word_kendall_adjusted_p",
+        "word_spearman_adjusted_p"
+      ],
+      "possible_effect_summary_columns": [
+        "letter_kendall",
+        "letter_kendall_adjusted_p",
+        "letter_kendall_p",
+        "letter_ols_slope",
+        "letter_spearman",
+        "letter_spearman_adjusted_p",
+        "letter_spearman_p",
+        "letter_theil_slope",
+        "word_kendall",
+        "word_kendall_adjusted_p",
+        "word_kendall_p",
+        "word_ols_slope",
+        "word_spearman",
+        "word_spearman_adjusted_p",
+        "word_spearman_p",
+        "word_theil_slope"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_counts_by_surah.csv",
+      "file_path": "results/ayah_counts_by_surah.csv",
+      "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b",
+      "row_count": 114,
+      "column_count": 2,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [],
+      "source_datasets": [],
+      "analysis_family_id": "unmapped::results/ayah_counts_by_surah.csv",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_direction_sequences.csv",
+      "file_path": "results/ayah_direction_sequences.csv",
+      "sha256": "361375fb9d6d795a9515c683ebfdaff9647ab07dcf5341b9acade1da66c60180",
+      "row_count": 114,
+      "column_count": 2,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_ayah_length_sequences.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_ayah_length_sequences",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_feature_arithmetic.csv",
+      "file_path": "results/ayah_feature_arithmetic.csv",
+      "sha256": "1fb50f2368f2dd4ba858a84e0cce83b00f4c13eaf8da9b67caafb13ead9977f6",
+      "row_count": 121677,
+      "column_count": 8,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_length_statistics.csv",
+      "file_path": "results/ayah_length_statistics.csv",
+      "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c",
+      "row_count": 6236,
+      "column_count": 5,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_ayah_length_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/analyze_ayah_length_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_position_pairwise_tests.csv",
+      "file_path": "results/ayah_position_pairwise_tests.csv",
+      "sha256": "8c59473efd1630af05e21b354743242523f28d92c0b16dfcf2b30bd4c876cb96",
+      "row_count": 20,
+      "column_count": 5,
+      "primary_key": [
+        "measurement",
+        "group_1",
+        "group_2"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_ayah_position_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_ayah_position_patterns",
+      "p_value_columns": [
+        "adjusted_p_value",
+        "p_value"
+      ],
+      "adjustment_columns": [
+        "adjusted_p_value"
+      ],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_position_summary.csv",
+      "file_path": "results/ayah_position_summary.csv",
+      "sha256": "116fc605c2f28c4c43ce5821e5c701cff2d442bdbe040966ba52ae932a18606f",
+      "row_count": 5,
+      "column_count": 4,
+      "primary_key": [
+        "position_group"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_ayah_position_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_ayah_position_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_sequence_statistics_by_surah.csv",
+      "file_path": "results/ayah_sequence_statistics_by_surah.csv",
+      "sha256": "92cf6e65f4f376afe284bb134cba56497c9c7a16eb2371ec15c0c5e022a1d10d",
+      "row_count": 114,
+      "column_count": 14,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_ayah_length_sequences.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_ayah_length_sequences",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "beginning_ending_correlation"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ayah_three_length_sequences.csv",
+      "file_path": "results/ayah_three_length_sequences.csv",
+      "sha256": "edf1540834c8bd27fce98b3041b0ae9212fb1f5e900124439ea5e32d7848f8f2",
+      "row_count": 6008,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "starting_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_ayah_length_sequences.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_ayah_length_sequences",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "block_permutation_continuity.csv",
+      "file_path": "results/block_permutation_continuity.csv",
+      "sha256": "b47870193058e4dba7d30cfc57b9be39123b8c12e1e0483a0fda834bf260d91f",
+      "row_count": 35,
+      "column_count": 8,
+      "primary_key": [
+        "feature",
+        "block_size"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/est_block_permutation_continuity.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/est_block_permutation_continuity",
+      "p_value_columns": [
+        "fdr_adjusted_p",
+        "permutation_p"
+      ],
+      "adjustment_columns": [
+        "fdr_adjusted_p",
+        "significant_fdr_05"
+      ],
+      "possible_effect_summary_columns": [
+        "observed_residual_correlation"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "continuity_detrending_robustness.csv",
+      "file_path": "results/continuity_detrending_robustness.csv",
+      "sha256": "a40fa3d1b6a16ae7cd0e0111bff1f89fd5c9d07194ccb4f99b89723a0766c6ee",
+      "row_count": 28,
+      "column_count": 8,
+      "primary_key": [
+        "feature",
+        "detrending_degree"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_continuity_detrending_robustness.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/test_continuity_detrending_robustness",
+      "p_value_columns": [
+        "fdr_adjusted_p",
+        "permutation_p"
+      ],
+      "adjustment_columns": [
+        "fdr_adjusted_p",
+        "significant_fdr_05"
+      ],
+      "possible_effect_summary_columns": [
+        "residual_adjacent_correlation"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "cross_scale_feature_inventory.csv",
+      "file_path": "results/cross_scale_feature_inventory.csv",
+      "sha256": "e18209b43f46004f004c85bd5e8c06368ee8e61496844b5751d9426cdcc9a530",
+      "row_count": 37,
+      "column_count": 10,
+      "primary_key": [
+        "dataset_name"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/build_cross_scale_feature_inventory.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/build_cross_scale_feature_inventory",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "detrended_surah_continuity.csv",
+      "file_path": "results/detrended_surah_continuity.csv",
+      "sha256": "c4654516d5b13bdc8af2b98a07e3afce15b581df2d3010ab4e9f55adaa8ee597",
+      "row_count": 7,
+      "column_count": 8,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_detrended_surah_continuity.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/test_detrended_surah_continuity",
+      "p_value_columns": [
+        "fdr_adjusted_p",
+        "permutation_p"
+      ],
+      "adjustment_columns": [
+        "fdr_adjusted_p",
+        "significant_fdr_05"
+      ],
+      "possible_effect_summary_columns": [
+        "detrended_adjacent_correlation",
+        "raw_adjacent_correlation"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "global_numerical_totals.csv",
+      "file_path": "results/global_numerical_totals.csv",
+      "sha256": "7c5eab4bdf19046e0d7276e34406b8a7daf9c90dc55db339338b2cdfa4190a98",
+      "row_count": 4,
+      "column_count": 2,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "global_sequential_trend_tests.csv",
+      "file_path": "results/global_sequential_trend_tests.csv",
+      "sha256": "18a6dfb594c189ef10a049f00c3c35def2657f95975f69633df0b079fda12586",
+      "row_count": 4,
+      "column_count": 12,
+      "primary_key": [
+        "sample",
+        "measure"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_global_sequential_trends.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/all_surah_trend_robustness.csv",
+          "sha256": "fa8c544678d16eb4541b3aa6a518a223e953b5376d1cb22f81d585bca3efb423"
+        }
+      ],
+      "analysis_family_id": "src/test_global_sequential_trends",
+      "p_value_columns": [
+        "sign_adjusted_p",
+        "sign_test_p",
+        "wilcoxon_adjusted_p",
+        "wilcoxon_p"
+      ],
+      "adjustment_columns": [
+        "sign_adjusted_p",
+        "wilcoxon_adjusted_p"
+      ],
+      "possible_effect_summary_columns": [
+        "mean_correlation",
+        "median_correlation",
+        "rank_biserial"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "independent_validation.csv",
+      "file_path": "results/independent_validation.csv",
+      "sha256": "9d9e74ad1a4fe50b63101d82e1d57b3776e7dba722eafc9f55dd11614166fef2",
+      "row_count": 18,
+      "column_count": 6,
+      "primary_key": [
+        "letter"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/validate_long_cluster_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/validate_long_cluster_patterns",
+      "p_value_columns": [
+        "adjusted_p_value",
+        "p_value"
+      ],
+      "adjustment_columns": [
+        "adjusted_p_value"
+      ],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "letter_frequencies.csv",
+      "file_path": "results/letter_frequencies.csv",
+      "sha256": "9299951832e26d1826c3ca1f88a230cc739d04c69b7a223421aa106d9d89e5a8",
+      "row_count": 36,
+      "column_count": 3,
+      "primary_key": [
+        "letter"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [],
+      "source_datasets": [],
+      "analysis_family_id": "unmapped::results/letter_frequencies.csv",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "letter_frequencies_by_ayah.csv",
+      "file_path": "results/letter_frequencies_by_ayah.csv",
+      "sha256": "beff05941cef79b67bfc79285c53ecacc6a86103f6ce8e905e000c5035b16197",
+      "row_count": 117196,
+      "column_count": 5,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "letter"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [],
+      "source_datasets": [],
+      "analysis_family_id": "unmapped::results/letter_frequencies_by_ayah.csv",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "letter_frequencies_by_surah.csv",
+      "file_path": "results/letter_frequencies_by_surah.csv",
+      "sha256": "9bdfc90a0bd8246c3b79b9ef797dbcc343456ab6eb1d0a8c7072ce33be694248",
+      "row_count": 3843,
+      "column_count": 4,
+      "primary_key": [
+        "surah",
+        "letter"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [],
+      "source_datasets": [],
+      "analysis_family_id": "unmapped::results/letter_frequencies_by_surah.csv",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "long_cluster_letter_differences.csv",
+      "file_path": "results/long_cluster_letter_differences.csv",
+      "sha256": "b17e5688f7141127cc596181ffb0cc6f118480f5452bcd9d9a825a389a4a2396",
+      "row_count": 36,
+      "column_count": 5,
+      "primary_key": [
+        "Unnamed: 0"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_long_cluster_features.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/analyze_long_cluster_features",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "long_cluster_significance.csv",
+      "file_path": "results/long_cluster_significance.csv",
+      "sha256": "33480a7baa822d0a384909f27c16e44cabce74bde940286d45018d75ba23065f",
+      "row_count": 36,
+      "column_count": 6,
+      "primary_key": [
+        "letter"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_long_cluster_significance.py",
+        "src/test_long_surahs.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/test_long_cluster_significance+src/test_long_surahs",
+      "p_value_columns": [
+        "adjusted_p_value",
+        "p_value"
+      ],
+      "adjustment_columns": [
+        "adjusted_p_value"
+      ],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_ayah_count_discrepancies.csv",
+      "file_path": "results/morphology_ayah_count_discrepancies.csv",
+      "sha256": "75ce77f1a393060524b57b5132b1db53bfad874fce38b05aff7c918fac04861c",
+      "row_count": 0,
+      "column_count": 6,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_morphology_text_alignment.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/audit_morphology_text_alignment",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_ayah_word_count_comparison.csv",
+      "file_path": "results/morphology_ayah_word_count_comparison.csv",
+      "sha256": "dd77c812fd77820b6e98fe843caafb0d3ade2a38c38039ea30e7b2db685983a9",
+      "row_count": 6236,
+      "column_count": 6,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_morphology_text_alignment.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/audit_morphology_text_alignment",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_composite_pos_records.csv",
+      "file_path": "results/morphology_composite_pos_records.csv",
+      "sha256": "7a63b60ee4d7605a712a19edfe1b27627497c8ccf28a380ebc74fa1f169e2898",
+      "row_count": 485,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_coverage_by_surah.csv",
+      "file_path": "results/morphology_coverage_by_surah.csv",
+      "sha256": "51737536c2b57b1405ae532ad9775c631693d8e7b2acdb046ae2a4b64443213c",
+      "row_count": 114,
+      "column_count": 10,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_first_ayah_comparison.csv",
+      "file_path": "results/morphology_first_ayah_comparison.csv",
+      "sha256": "c4d1b70cb4f2a43a90651f85b6187a038a8258d32c0c76c02c47ea5789c7f029",
+      "row_count": 114,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_morphology_text_alignment.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/audit_morphology_text_alignment",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_grammatical_feature_audit.csv",
+      "file_path": "results/morphology_grammatical_feature_audit.csv",
+      "sha256": "3e21b823177dbe5928cb3ee3bcb1768c484b1d24ae76a9d6c0f439bf1af49b86",
+      "row_count": 186701,
+      "column_count": 5,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah",
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_grammatical_feature_quality.csv",
+      "file_path": "results/morphology_grammatical_feature_quality.csv",
+      "sha256": "016203416dc512a35d620471a5eef01a7ebd7da7ef73edea821fe8818ac8b2d4",
+      "row_count": 95,
+      "column_count": 5,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_lemma_quality_statistics.csv",
+      "file_path": "results/morphology_lemma_quality_statistics.csv",
+      "sha256": "5df9948077599dc240e8e0e28e598f2f031fa06c05fead9ba2a3740d381e1a3b",
+      "row_count": 4854,
+      "column_count": 5,
+      "primary_key": [
+        "lemma"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_master_only_positions.csv",
+      "file_path": "results/morphology_master_only_positions.csv",
+      "sha256": "86e072f2788a956eb65d2f6b347ca583695c692edab04f3050d4416fbe42248c",
+      "row_count": 0,
+      "column_count": 63,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_morphology_text_alignment.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/audit_morphology_text_alignment",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_missing_grammatical_features.csv",
+      "file_path": "results/morphology_missing_grammatical_features.csv",
+      "sha256": "fe8453049b8acb97eb21d7c117a7b519000532b0c2770cfd5a50d4d059ff323a",
+      "row_count": 11736,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_missing_lemmas.csv",
+      "file_path": "results/morphology_missing_lemmas.csv",
+      "sha256": "9b60c2a496d556685583bc5b9982f2c658e7086750d151ee514cff8acc78747d",
+      "row_count": 3759,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_missing_pos.csv",
+      "file_path": "results/morphology_missing_pos.csv",
+      "sha256": "fb3a52b31e884224c6dcc8c63dbfc9ef5ec129e372244967c541d24dbffef9c1",
+      "row_count": 452,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_missing_roots.csv",
+      "file_path": "results/morphology_missing_roots.csv",
+      "sha256": "fe81047a5c9c07d6d2505c7392c7425c277af6e35ea79ea4a6996a23ae2981db",
+      "row_count": 27914,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_multiple_lemmas.csv",
+      "file_path": "results/morphology_multiple_lemmas.csv",
+      "sha256": "39b0d64183a5666c7cbd7a46f2c91a36ff4792b518c67791bb824413db6a54a0",
+      "row_count": 486,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_multiple_pos.csv",
+      "file_path": "results/morphology_multiple_pos.csv",
+      "sha256": "7a63b60ee4d7605a712a19edfe1b27627497c8ccf28a380ebc74fa1f169e2898",
+      "row_count": 485,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_multiple_roots.csv",
+      "file_path": "results/morphology_multiple_roots.csv",
+      "sha256": "df9af8bb55f31b5ac7f413bf3b23394cfb5d3755c4c77b3a8e12eae02a10d4e9",
+      "row_count": 1,
+      "column_count": 43,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_pos_quality_statistics.csv",
+      "file_path": "results/morphology_pos_quality_statistics.csv",
+      "sha256": "e181ed53918214c9c535a6dd70032434a1dd9bbe7784fdb12b2eea8d6ff91c3c",
+      "row_count": 53,
+      "column_count": 5,
+      "primary_key": [
+        "part_of_speech"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_positional_matches.csv",
+      "file_path": "results/morphology_positional_matches.csv",
+      "sha256": "2e20893bb45812c6ae9afcbd0e31c660d8c4f4c4b8f0a16ab3fcb9fd48b968b9",
+      "row_count": 77881,
+      "column_count": 63,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_morphology_text_alignment.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/audit_morphology_text_alignment",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_quality_coverage.csv",
+      "file_path": "results/morphology_quality_coverage.csv",
+      "sha256": "a4d805d1a28b15f1da0c880d304c9133045fe6263eff16614f9afa1f70802242",
+      "row_count": 4,
+      "column_count": 4,
+      "primary_key": [
+        "field"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_quality_summary.csv",
+      "file_path": "results/morphology_quality_summary.csv",
+      "sha256": "6a8a74c546c21e21c1ec32f94cf1aa9483b64fa389a490803e6c4f97a2b6d0a5",
+      "row_count": 12,
+      "column_count": 2,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_root_quality_statistics.csv",
+      "file_path": "results/morphology_root_quality_statistics.csv",
+      "sha256": "8a00e211758c58e2a6a5f8f815e060b7a9fbe15394eb77a2fc04b3c8431e0d83",
+      "row_count": 1643,
+      "column_count": 5,
+      "primary_key": [
+        "root"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/audit_unified_morphology_quality",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "morphology_source_only_positions.csv",
+      "file_path": "results/morphology_source_only_positions.csv",
+      "sha256": "86e072f2788a956eb65d2f6b347ca583695c692edab04f3050d4416fbe42248c",
+      "row_count": 0,
+      "column_count": 63,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_morphology_text_alignment.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/audit_morphology_text_alignment",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "recurring_sequential_patterns.csv",
+      "file_path": "results/recurring_sequential_patterns.csv",
+      "sha256": "6068b26cb7470b3acc44a185c98815c2f964d8d2a153733bb52532dd0e4516d3",
+      "row_count": 16,
+      "column_count": 14,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [
+        "letter_regression_p",
+        "word_regression_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "letter_r_squared",
+        "letter_slope",
+        "word_r_squared",
+        "word_slope"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "repeated_validation_details.csv",
+      "file_path": "results/repeated_validation_details.csv",
+      "sha256": "caba0416aca54d5b071efb11d56af3834ef2e3fa5848882d8e652f6f592e3c83",
+      "row_count": 1476,
+      "column_count": 8,
+      "primary_key": [
+        "seed",
+        "letter"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/repeated_pattern_validation.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/repeated_pattern_validation",
+      "p_value_columns": [
+        "adjusted_p_value",
+        "p_value"
+      ],
+      "adjustment_columns": [
+        "adjusted_p_value"
+      ],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "repeated_validation_summary.csv",
+      "file_path": "results/repeated_validation_summary.csv",
+      "sha256": "a20f555499d80a59632c996f8657374a772f03546a6d110886d70a41cf5dd474",
+      "row_count": 36,
+      "column_count": 5,
+      "primary_key": [
+        "letter"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/repeated_pattern_validation.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_counts_by_surah.csv",
+          "sha256": "e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b"
+        },
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/repeated_pattern_validation",
+      "p_value_columns": [
+        "mean_adjusted_p"
+      ],
+      "adjustment_columns": [
+        "mean_adjusted_p"
+      ],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_coverage_bias_tests.csv",
+      "file_path": "results/root_coverage_bias_tests.csv",
+      "sha256": "8b8e174a4b0fde3ae4747a0fdb915c5263a94071ab95f6eddcb2b361d03e76e2",
+      "row_count": 3,
+      "column_count": 3,
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [
+        "p_value"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_coverage_by_frequency_group.csv",
+      "file_path": "results/root_coverage_by_frequency_group.csv",
+      "sha256": "6539e0ecf35504201699dcf7efecf128c3222790756342cb12256dc6ddf28761",
+      "row_count": 9,
+      "column_count": 6,
+      "primary_key": [
+        "frequency_group"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_coverage_by_pos.csv",
+      "file_path": "results/root_coverage_by_pos.csv",
+      "sha256": "c2d43225d3301cd3ed2ea53110f29ba485144124858f277891a9b3f3e487fd2d",
+      "row_count": 34,
+      "column_count": 5,
+      "primary_key": [
+        "POS_labels"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_coverage_by_surah.csv",
+      "file_path": "results/root_coverage_by_surah.csv",
+      "sha256": "a33c6901beb5ceb023713b7ebcb2ea47193f7f318b1106cf6b5dc3a47b9ac690",
+      "row_count": 114,
+      "column_count": 5,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_coverage_by_word_length.csv",
+      "file_path": "results/root_coverage_by_word_length.csv",
+      "sha256": "f22019573386d5ecf9bcdcd0934d5358788860151f4b1f7954910b6a4fe6de5e",
+      "row_count": 11,
+      "column_count": 5,
+      "primary_key": [
+        "word_length"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_coverage_by_word_type.csv",
+      "file_path": "results/root_coverage_by_word_type.csv",
+      "sha256": "1e71dd39a3efbe2c33c5133ffbc79fa5877bec552da2f63efee5a48460f83369",
+      "row_count": 14810,
+      "column_count": 6,
+      "primary_key": [
+        "normalized_word"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_coverage_word_type_categories.csv",
+      "file_path": "results/root_coverage_word_type_categories.csv",
+      "sha256": "f9661c3ceba599fea417f5ba4891974ce081fbf622b1a7361cbc40cef5d79a48",
+      "row_count": 3,
+      "column_count": 5,
+      "primary_key": [
+        "coverage_category"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_missing_word_records.csv",
+      "file_path": "results/root_missing_word_records.csv",
+      "sha256": "918372fbf47257d2f711ad8e549a9d2bae642836dde6ee6902138d755f166b29",
+      "row_count": 27914,
+      "column_count": 46,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "root_never_annotated_word_types.csv",
+      "file_path": "results/root_never_annotated_word_types.csv",
+      "sha256": "ada8732de35fe38688768188a74da5a4e1506fff06392047d631b3449344fdc6",
+      "row_count": 698,
+      "column_count": 8,
+      "primary_key": [
+        "normalized_word"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_morphology_coverage_bias.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/unified_morphology_word_dataset.csv",
+          "sha256": "08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42"
+        }
+      ],
+      "analysis_family_id": "src/analyze_morphology_coverage_bias",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "sequence_null_model_audit.csv",
+      "file_path": "results/sequence_null_model_audit.csv",
+      "sha256": "3acf7ece086c4292fb710dd83d88d9108358619fa1e5cb292b4ddf4e2afa99be",
+      "row_count": 90,
+      "column_count": 10,
+      "primary_key": [
+        "feature",
+        "method"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_sequence_null_models.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/block_permutation_continuity.csv",
+          "sha256": "b47870193058e4dba7d30cfc57b9be39123b8c12e1e0483a0fda834bf260d91f"
+        },
+        {
+          "file_path": "results/continuity_detrending_robustness.csv",
+          "sha256": "a40fa3d1b6a16ae7cd0e0111bff1f89fd5c9d07194ccb4f99b89723a0766c6ee"
+        },
+        {
+          "file_path": "results/detrended_surah_continuity.csv",
+          "sha256": "c4654516d5b13bdc8af2b98a07e3afce15b581df2d3010ab4e9f55adaa8ee597"
+        },
+        {
+          "file_path": "results/surah_order_permutation_tests.csv",
+          "sha256": "644435f57f95cad2bf03907a1b2489d42a41fc7bbd7207b2f97402f8af9a2fc6"
+        },
+        {
+          "file_path": "results/surah_sequence_continuity.csv",
+          "sha256": "750fdca29e2c8ae6d978ec0115c1302c094279098a2f660906506229e8c600a6"
+        }
+      ],
+      "analysis_family_id": "src/audit_sequence_null_models",
+      "p_value_columns": [
+        "adjusted_p",
+        "p_value"
+      ],
+      "adjustment_columns": [
+        "adjusted_p",
+        "significant_adjusted"
+      ],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "sequential_ayah_trends.csv",
+      "file_path": "results/sequential_ayah_trends.csv",
+      "sha256": "52646f034a6984abaaa986492c47ab1f17a84943c590c17ba9692dd77585a450",
+      "row_count": 109,
+      "column_count": 8,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_sequential_ayah_trends.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_sequential_ayah_trends",
+      "p_value_columns": [
+        "letter_adjusted_p",
+        "letter_p_value",
+        "word_adjusted_p",
+        "word_p_value"
+      ],
+      "adjustment_columns": [
+        "letter_adjusted_p",
+        "word_adjusted_p"
+      ],
+      "possible_effect_summary_columns": [
+        "letter_correlation",
+        "word_correlation"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "sequential_trend_outlier_robustness.csv",
+      "file_path": "results/sequential_trend_outlier_robustness.csv",
+      "sha256": "94fb9f5444ff974702fb4dda2c7b5cb134006b455419e55cfd9a51cb660c61d7",
+      "row_count": 16,
+      "column_count": 16,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_sequential_trend_outlier_robustness.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/test_sequential_trend_outlier_robustness",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "letter_loo_max_slope",
+        "letter_loo_min_slope",
+        "letter_ols_slope",
+        "letter_theil_slope",
+        "word_loo_max_slope",
+        "word_loo_min_slope",
+        "word_ols_slope",
+        "word_theil_slope"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "sequential_trend_validation_all.csv",
+      "file_path": "results/sequential_trend_validation_all.csv",
+      "sha256": "75aae1dd1cda4022b00c84cb4c35f17fb6700ae54ae7fb644d02d86d9d1507fd",
+      "row_count": 109,
+      "column_count": 14,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/validate_sequential_trends.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/validate_sequential_trends",
+      "p_value_columns": [
+        "letter_kendall_p",
+        "letter_spearman_p",
+        "word_kendall_p",
+        "word_spearman_p"
+      ],
+      "adjustment_columns": [
+        "letter_kendall_adjusted",
+        "letter_spearman_adjusted",
+        "word_kendall_adjusted",
+        "word_spearman_adjusted"
+      ],
+      "possible_effect_summary_columns": [
+        "letter_kendall",
+        "letter_kendall_adjusted",
+        "letter_kendall_p",
+        "letter_spearman",
+        "letter_spearman_adjusted",
+        "letter_spearman_p",
+        "word_kendall",
+        "word_kendall_adjusted",
+        "word_kendall_p",
+        "word_spearman",
+        "word_spearman_adjusted",
+        "word_spearman_p"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "sequential_trend_validation_long.csv",
+      "file_path": "results/sequential_trend_validation_long.csv",
+      "sha256": "135edc1eb716b4498850e093221a2ee81f8c190f44a1e82f20408b7369cb1750",
+      "row_count": 79,
+      "column_count": 14,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/validate_sequential_trends.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/validate_sequential_trends",
+      "p_value_columns": [
+        "letter_kendall_p",
+        "letter_spearman_p",
+        "word_kendall_p",
+        "word_spearman_p"
+      ],
+      "adjustment_columns": [
+        "letter_kendall_adjusted",
+        "letter_spearman_adjusted",
+        "word_kendall_adjusted",
+        "word_spearman_adjusted"
+      ],
+      "possible_effect_summary_columns": [
+        "letter_kendall",
+        "letter_kendall_adjusted",
+        "letter_kendall_p",
+        "letter_spearman",
+        "letter_spearman_adjusted",
+        "letter_spearman_p",
+        "word_kendall",
+        "word_kendall_adjusted",
+        "word_kendall_p",
+        "word_spearman",
+        "word_spearman_adjusted",
+        "word_spearman_p"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_14_sequential_detail.csv",
+      "file_path": "results/surah_14_sequential_detail.csv",
+      "sha256": "2431613b2064bd9feddc05c96b6f0403fabf74f34af6d389302562acee447ebb",
+      "row_count": 52,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_15_sequential_detail.csv",
+      "file_path": "results/surah_15_sequential_detail.csv",
+      "sha256": "8771328b0ceb98a35723c32a829d276312c74d45038291ae615585ab94699f03",
+      "row_count": 99,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_20_sequential_detail.csv",
+      "file_path": "results/surah_20_sequential_detail.csv",
+      "sha256": "575a4b3b2c774cf9dcedd08c67498d41ca559741630d58c2fce9feb54452202a",
+      "row_count": 135,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_26_sequential_detail.csv",
+      "file_path": "results/surah_26_sequential_detail.csv",
+      "sha256": "73df8c42a8c015a1c228a87f76c9b639a87cd6ab4c1e9378c9286f72dfcddd35",
+      "row_count": 227,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_2_sequential_detail.csv",
+      "file_path": "results/surah_2_sequential_detail.csv",
+      "sha256": "ede80dd66f9664cef869082090a7a34700684ae590683ecf7a456a341e24769e",
+      "row_count": 286,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_31_sequential_detail.csv",
+      "file_path": "results/surah_31_sequential_detail.csv",
+      "sha256": "cd33794cb5ad0847a148901b5d9aaf8cc57c32ad9899737ddda28504ffe2cca3",
+      "row_count": 34,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_37_sequential_detail.csv",
+      "file_path": "results/surah_37_sequential_detail.csv",
+      "sha256": "6fd580cd1004c89f2b8710848223407e566b19f93b46c9582ceb46110348f08a",
+      "row_count": 182,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_38_sequential_detail.csv",
+      "file_path": "results/surah_38_sequential_detail.csv",
+      "sha256": "8d0269c4e096afba5cf8357f2e79a83d44e0b1471f02a3dcdb8f9c7b1116b195",
+      "row_count": 88,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_51_sequential_detail.csv",
+      "file_path": "results/surah_51_sequential_detail.csv",
+      "sha256": "94c556df43ea4df67c51d92c9f10b3da5f9393e55590c7b8907dca9b1f4a81c0",
+      "row_count": 60,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_52_sequential_detail.csv",
+      "file_path": "results/surah_52_sequential_detail.csv",
+      "sha256": "02beb85bfa1b8eb14fb173c90dd7f629e8836a455f2a6cd03fa83dce82d03737",
+      "row_count": 49,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_56_sequential_detail.csv",
+      "file_path": "results/surah_56_sequential_detail.csv",
+      "sha256": "5c3d6b92573342e122d6dd6d9749f37b6fec64d09b633f195affd2b0b5106c1e",
+      "row_count": 96,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_68_sequential_detail.csv",
+      "file_path": "results/surah_68_sequential_detail.csv",
+      "sha256": "518bef848642c46ef53d4a9ad071dd58ff6c272207e2984c5a50adb16d3cd6bd",
+      "row_count": 52,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_6_sequential_detail.csv",
+      "file_path": "results/surah_6_sequential_detail.csv",
+      "sha256": "072d6f54ffa36b1526076b913f2353972f5e6361bc8e484427c73dce5a1d5c99",
+      "row_count": 165,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_70_sequential_detail.csv",
+      "file_path": "results/surah_70_sequential_detail.csv",
+      "sha256": "c1359a678522cfeb4809e8fbc4798a464caab66b4eb77536863aa0743f48bb6a",
+      "row_count": 44,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_73_sequential_detail.csv",
+      "file_path": "results/surah_73_sequential_detail.csv",
+      "sha256": "874d19b7d08f1b278886cf2606990a11d90e0e28956cd81e0c729c5d790df0af",
+      "row_count": 20,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_77_sequential_detail.csv",
+      "file_path": "results/surah_77_sequential_detail.csv",
+      "sha256": "7a7d2304d449e806bd776f36cf02b2559779ecc816e59c1708b0471bf09061d4",
+      "row_count": 50,
+      "column_count": 7,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/investigate_recurring_sequential_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/investigate_recurring_sequential_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_ayah_distribution_comparison.csv",
+      "file_path": "results/surah_ayah_distribution_comparison.csv",
+      "sha256": "d247fa440a3bb407a259af499db5d2d6ab21625e38824abb739ca4469b0ca94f",
+      "row_count": 114,
+      "column_count": 16,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/compare_surah_ayah_distributions.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/compare_surah_ayah_distributions",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_clusters.csv",
+      "file_path": "results/surah_clusters.csv",
+      "sha256": "c2825772d04ce46aad939dde43cf208ecfa860583caed1a691513d85853b522a",
+      "row_count": 114,
+      "column_count": 2,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/cluster_surahs.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/cluster_surahs",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_clusters_k2.csv",
+      "file_path": "results/surah_clusters_k2.csv",
+      "sha256": "05d0a7a3692abb523c460e6e5c482d6b57bae89abf81f73395c7e52ce8eecfef",
+      "row_count": 114,
+      "column_count": 2,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/examine_two_clusters.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/examine_two_clusters",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_clusters_raw_k2.csv",
+      "file_path": "results/surah_clusters_raw_k2.csv",
+      "sha256": "f15a5af82477c8e003c8fea2e6e203c20b7890303984076bf514d367b0ca25a4",
+      "row_count": 114,
+      "column_count": 2,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/cluster_raw_proportions.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/surah_letter_relative_frequencies.csv",
+          "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "analysis_family_id": "src/cluster_raw_proportions",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_digit_analysis.csv",
+      "file_path": "results/surah_digit_analysis.csv",
+      "sha256": "4bd4d268d0bf603dd54ba759418715c5adbdfc648f957d93f897a7ef0fa3da79",
+      "row_count": 2716,
+      "column_count": 7,
+      "primary_key": [
+        "feature",
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_feature_arithmetic.csv",
+      "file_path": "results/surah_feature_arithmetic.csv",
+      "sha256": "8690a2e2122b4fb326f8559690cdc539fe0aa692e6ed7da235b28a15cff5549f",
+      "row_count": 2716,
+      "column_count": 12,
+      "primary_key": [
+        "feature",
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_feature_prime_summary.csv",
+      "file_path": "results/surah_feature_prime_summary.csv",
+      "sha256": "d2eb906b36b1a554b1a1dd92512bf75c05bfcda912e922340628551284eca648",
+      "row_count": 41,
+      "column_count": 6,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_length_bootstrap_confidence_intervals.csv",
+      "file_path": "results/surah_length_bootstrap_confidence_intervals.csv",
+      "sha256": "233907301b93e6a50c0cd6037091fb88c0a9ba6d6e150ae2b90fb83a54a7cbd7",
+      "row_count": 114,
+      "column_count": 8,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_surah_length_differences.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/test_surah_length_differences",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "letter_ci_lower",
+        "letter_ci_upper",
+        "word_ci_lower",
+        "word_ci_upper"
+      ]
+    },
+    {
+      "dataset_name": "surah_length_relationships.csv",
+      "file_path": "results/surah_length_relationships.csv",
+      "sha256": "ba3c5e8ecb793d3fff3e81f3cb9bc3486680b2fb98b2d76e2c90b9378938760d",
+      "row_count": 114,
+      "column_count": 10,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_surah_length_relationships.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/ayah_length_statistics.csv",
+          "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
+        }
+      ],
+      "analysis_family_id": "src/analyze_surah_length_relationships",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_length_residual_analysis.csv",
+      "file_path": "results/surah_length_residual_analysis.csv",
+      "sha256": "faf91e126c060e50f5dd37334f083a6d1371e2dcbdb0747f4fab36fe33abd13b",
+      "row_count": 114,
+      "column_count": 15,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_surah_length_residuals.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/surah_length_relationships.csv",
+          "sha256": "ba3c5e8ecb793d3fff3e81f3cb9bc3486680b2fb98b2d76e2c90b9378938760d"
+        }
+      ],
+      "analysis_family_id": "src/analyze_surah_length_residuals",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_length_statistics.csv",
+      "file_path": "results/surah_length_statistics.csv",
+      "sha256": "e02ee6e3e517652ed968edd4ee7931f4d215e55c3042c87f78b93badfb57917d",
+      "row_count": 114,
+      "column_count": 8,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_ayah_length_patterns.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/analyze_ayah_length_patterns",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_letter_matrix.csv",
+      "file_path": "results/surah_letter_matrix.csv",
+      "sha256": "5558f647a19520c8a1979ed710d431fc5cf1a6df4c001ca583b1e6c755ed90c5",
+      "row_count": 114,
+      "column_count": 37,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [],
+      "source_datasets": [],
+      "analysis_family_id": "unmapped::results/surah_letter_matrix.csv",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_letter_relative_frequencies.csv",
+      "file_path": "results/surah_letter_relative_frequencies.csv",
+      "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491",
+      "row_count": 114,
+      "column_count": 37,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/audit_quran.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "results/surah_letter_matrix.csv",
+          "sha256": "5558f647a19520c8a1979ed710d431fc5cf1a6df4c001ca583b1e6c755ed90c5"
+        }
+      ],
+      "analysis_family_id": "src/audit_quran",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_number_properties.csv",
+      "file_path": "results/surah_number_properties.csv",
+      "sha256": "c07382b9d01b632403956471c01e6e0bf10953d6a295ac83b85c951453a197c7",
+      "row_count": 114,
+      "column_count": 10,
+      "primary_key": [
+        "surah_number"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_number_relationships.csv",
+      "file_path": "results/surah_number_relationships.csv",
+      "sha256": "a9c8beb0f51f23a1354ad2b4a56b4b0f5d3f502fcf7e30d9f04d3966f42b0717",
+      "row_count": 45,
+      "column_count": 4,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [
+        "p_value"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "spearman_rho_with_surah_number"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_numeric_correlation_pairs.csv",
+      "file_path": "results/surah_numeric_correlation_pairs.csv",
+      "sha256": "8463d6f04d2deb8d4dec15da52da78f277f0f0f1dc3c31b82d9e777d42a632be",
+      "row_count": 990,
+      "column_count": 5,
+      "primary_key": [
+        "feature_1",
+        "feature_2"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [
+        "p_value"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "spearman_rho"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_numeric_feature_distributions.csv",
+      "file_path": "results/surah_numeric_feature_distributions.csv",
+      "sha256": "b2b86e508da0bf25bff9ed22aba16ff61b12392f38459ad38180a3ccc0534f8a",
+      "row_count": 45,
+      "column_count": 9,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_numeric_spearman_matrix.csv",
+      "file_path": "results/surah_numeric_spearman_matrix.csv",
+      "sha256": "aa98106ae7f5be88757aa55f9876cd40e112aecf46160eb8c5c4bd6474eaf095",
+      "row_count": 45,
+      "column_count": 46,
+      "primary_key": [
+        "Unnamed: 0"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_order_permutation_tests.csv",
+      "file_path": "results/surah_order_permutation_tests.csv",
+      "sha256": "644435f57f95cad2bf03907a1b2489d42a41fc7bbd7207b2f97402f8af9a2fc6",
+      "row_count": 13,
+      "column_count": 8,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_surah_order_structure.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/test_surah_order_structure",
+      "p_value_columns": [
+        "fdr_adjusted_p",
+        "permutation_p"
+      ],
+      "adjustment_columns": [
+        "fdr_adjusted_p",
+        "significant_fdr_05"
+      ],
+      "possible_effect_summary_columns": [
+        "observed_spearman"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_remainder_distributions.csv",
+      "file_path": "results/surah_remainder_distributions.csv",
+      "sha256": "9ab9d42149018131df43c115dcc308eefd78c09d12979e753feb8da7c8a8b451",
+      "row_count": 4424,
+      "column_count": 4,
+      "primary_key": [
+        "feature",
+        "divisor",
+        "remainder"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/analyze_global_numerical_architecture.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "surah_sequence_continuity.csv",
+      "file_path": "results/surah_sequence_continuity.csv",
+      "sha256": "750fdca29e2c8ae6d978ec0115c1302c094279098a2f660906506229e8c600a6",
+      "row_count": 7,
+      "column_count": 7,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/test_surah_sequence_continuity.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_surah_dataset.csv",
+          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+        }
+      ],
+      "analysis_family_id": "src/test_surah_sequence_continuity",
+      "p_value_columns": [
+        "fdr_adjusted_p",
+        "permutation_p"
+      ],
+      "adjustment_columns": [
+        "fdr_adjusted_p",
+        "significant_fdr_05"
+      ],
+      "possible_effect_summary_columns": [
+        "lag1_correlation"
+      ],
+      "interval_columns": []
+    }
+  ]
+}

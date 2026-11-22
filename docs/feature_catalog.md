@@ -11,7 +11,7 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 38 |
+| `processed` | 39 |
 | `raw` | 2 |
 | `results` | 98 |
 | `validated` | 2 |
@@ -28,10 +28,12 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_advanced_ayah_features.py`
+- **Builder code SHA-256:** `src/build_advanced_ayah_features.py`: `73fdaabc150273b4cb3f6f7bba8214ca5a5e2b065bc14c244ac3bae226500d13`
 - **Audit(s):** `src/audit/audit_feature_integration.py`
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_feature_catalog.py`
 - **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_letter_dataset.csv`, `data/processed/master_word_dataset.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** word_count is replaced with the letter-bearing occurrence count, but previous_word_count, next_word_count, word_count differences and ratios, word_count moving averages, word_direction, and average_letters_per_word are inherited from the legacy raw whitespace-token table. Use explicitly named canonical-denominator fields for new analyses; do not assume these legacy neighboring features use the current word_count unit.
 - **SHA-256:** `4771494b17b55cb57e4ea02435ae1e295c9d20a999be4c75999ee55f2f2c83f4`
 
 | Column | Dtype | Definition | Status |
@@ -42,151 +44,149 @@ this catalog is not a clean-release lockfile.
 | `letter_bearing_word_count` | `int64` | Number of master word occurrences containing at least one Unicode letter-category Lo character. | curated |
 | `letter_count` | `int64` | Number of Unicode letter-category Lo occurrences in the ayah. | curated |
 | `word_count` | `int64` | Letter-bearing word occurrence count; equals cleaned_word_count. The separate raw_whitespace_token_count retains unfiltered source whitespace tokens. | curated |
-| `surah_ayah_count` | `int64` | Count or frequency of surah ayah; confirm unit and denominator in its builder. | name-inferred |
-| `ayah_position` | `int64` | Position coordinate: ayah position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_position` | `float64` | Position coordinate: relative position; coordinate convention is dataset-specific. | name-inferred |
+| `surah_ayah_count` | `int64` | Number of ayahs in this surah. | curated |
+| `ayah_position` | `int64` | One-based ayah position within its surah. | curated |
+| `relative_position` | `float64` | Zero-based position within the surah, divided by ayah_count minus one; the first ayah is 0 and the last is 1, with a singleton surah set to 0. | curated |
 | `average_letters_per_word` | `float64` | Legacy raw whitespace-token denominator from the source ayah table; use letters_per_word for a letter-bearing-word denominator. | curated |
-| `average_letters_per_letter_bearing_word` | `float64` | No curated definition is available for `average_letters_per_letter_bearing_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `previous_letter_count` | `float64` | Count or frequency of previous letter; confirm unit and denominator in its builder. | name-inferred |
-| `next_letter_count` | `float64` | Count or frequency of next letter; confirm unit and denominator in its builder. | name-inferred |
-| `letter_count_difference_previous` | `float64` | No curated definition is available for `letter_count_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_difference_next` | `float64` | No curated definition is available for `letter_count_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ratio_previous` | `float64` | No curated definition is available for `letter_count_ratio_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ratio_next` | `float64` | No curated definition is available for `letter_count_ratio_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `previous_word_count` | `float64` | Count or frequency of previous word; confirm unit and denominator in its builder. | name-inferred |
-| `next_word_count` | `float64` | Count or frequency of next word; confirm unit and denominator in its builder. | name-inferred |
-| `word_count_difference_previous` | `float64` | No curated definition is available for `word_count_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_difference_next` | `float64` | No curated definition is available for `word_count_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_ratio_previous` | `float64` | No curated definition is available for `word_count_ratio_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_ratio_next` | `float64` | No curated definition is available for `word_count_ratio_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_moving_average_3` | `float64` | No curated definition is available for `letter_count_moving_average_3`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_moving_average_5` | `float64` | No curated definition is available for `letter_count_moving_average_5`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_moving_average_3` | `float64` | No curated definition is available for `word_count_moving_average_3`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_moving_average_5` | `float64` | No curated definition is available for `word_count_moving_average_5`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `average_letters_per_letter_bearing_word` | `float64` | Ayah Lo-letter count divided by letter_bearing_word_count. | curated |
+| `previous_letter_count` | `float64` | letter_count of the previous ayah within the same surah. | curated |
+| `next_letter_count` | `float64` | letter_count of the next ayah within the same surah. | curated |
+| `letter_count_difference_previous` | `float64` | Current ayah letter_count minus the previous ayah's letter_count. | curated |
+| `letter_count_difference_next` | `float64` | Next ayah letter_count minus the current ayah's letter_count. | curated |
+| `letter_count_ratio_previous` | `float64` | Current ayah letter_count divided by previous ayah letter_count. | curated |
+| `letter_count_ratio_next` | `float64` | Next ayah letter_count divided by current ayah letter_count. | curated |
+| `previous_word_count` | `float64` | Legacy raw whitespace-token word_count of the previous ayah. | curated |
+| `next_word_count` | `float64` | Legacy raw whitespace-token word_count of the next ayah. | curated |
+| `word_count_difference_previous` | `float64` | Difference computed from legacy raw whitespace-token counts: current ayah minus previous ayah. | curated |
+| `word_count_difference_next` | `float64` | Difference computed from legacy raw whitespace-token counts: next ayah minus current ayah. | curated |
+| `word_count_ratio_previous` | `float64` | Current legacy raw whitespace-token count divided by the previous ayah's raw whitespace-token count. | curated |
+| `word_count_ratio_next` | `float64` | Next ayah's legacy raw whitespace-token count divided by the current ayah's raw whitespace-token count. | curated |
+| `letter_count_moving_average_3` | `float64` | Trailing mean of current and up to two prior ayah letter counts within the surah. | curated |
+| `letter_count_moving_average_5` | `float64` | Trailing mean of current and up to four prior ayah letter counts within the surah. | curated |
+| `word_count_moving_average_3` | `float64` | Trailing mean of current and up to two prior legacy raw whitespace-token counts within the surah. | curated |
+| `word_count_moving_average_5` | `float64` | Trailing mean of current and up to four prior legacy raw whitespace-token counts within the surah. | curated |
 | `is_local_peak` | `int64` | Boolean indicator for local peak. | name-inferred |
 | `is_local_valley` | `int64` | Boolean indicator for local valley. | name-inferred |
-| `letter_direction` | `int64` | No curated definition is available for `letter_direction`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_direction` | `int64` | No curated definition is available for `word_direction`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `letter_direction` | `int64` | 1 if current letter_count exceeds the previous ayah, -1 if lower, otherwise 0; the first ayah is 0. | curated |
+| `word_direction` | `int64` | Direction derived from the legacy raw whitespace-token word_count difference; 1 if higher, -1 if lower, otherwise 0. | curated |
 | `is_first_ayah` | `int64` | Boolean indicator for first ayah. | name-inferred |
 | `is_last_ayah` | `int64` | Boolean indicator for last ayah. | name-inferred |
-| `letter_count_ء` | `int64` | No curated definition is available for `letter_count_ء`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_أ` | `int64` | No curated definition is available for `letter_count_أ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ؤ` | `int64` | No curated definition is available for `letter_count_ؤ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_إ` | `int64` | No curated definition is available for `letter_count_إ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ئ` | `int64` | No curated definition is available for `letter_count_ئ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ا` | `int64` | No curated definition is available for `letter_count_ا`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ب` | `int64` | No curated definition is available for `letter_count_ب`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ة` | `int64` | No curated definition is available for `letter_count_ة`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ت` | `int64` | No curated definition is available for `letter_count_ت`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ث` | `int64` | No curated definition is available for `letter_count_ث`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ج` | `int64` | No curated definition is available for `letter_count_ج`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ح` | `int64` | No curated definition is available for `letter_count_ح`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_خ` | `int64` | No curated definition is available for `letter_count_خ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_د` | `int64` | No curated definition is available for `letter_count_د`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ذ` | `int64` | No curated definition is available for `letter_count_ذ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ر` | `int64` | No curated definition is available for `letter_count_ر`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ز` | `int64` | No curated definition is available for `letter_count_ز`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_س` | `int64` | No curated definition is available for `letter_count_س`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ش` | `int64` | No curated definition is available for `letter_count_ش`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ص` | `int64` | No curated definition is available for `letter_count_ص`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ض` | `int64` | No curated definition is available for `letter_count_ض`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ط` | `int64` | No curated definition is available for `letter_count_ط`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ظ` | `int64` | No curated definition is available for `letter_count_ظ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ع` | `int64` | No curated definition is available for `letter_count_ع`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_غ` | `int64` | No curated definition is available for `letter_count_غ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ف` | `int64` | No curated definition is available for `letter_count_ف`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ق` | `int64` | No curated definition is available for `letter_count_ق`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ك` | `int64` | No curated definition is available for `letter_count_ك`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ل` | `int64` | No curated definition is available for `letter_count_ل`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_م` | `int64` | No curated definition is available for `letter_count_م`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ن` | `int64` | No curated definition is available for `letter_count_ن`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ه` | `int64` | No curated definition is available for `letter_count_ه`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_و` | `int64` | No curated definition is available for `letter_count_و`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ى` | `int64` | No curated definition is available for `letter_count_ى`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ي` | `int64` | No curated definition is available for `letter_count_ي`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ٱ` | `int64` | No curated definition is available for `letter_count_ٱ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_entropy` | `float64` | No curated definition is available for `letter_entropy`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_gini_simpson` | `float64` | No curated definition is available for `letter_gini_simpson`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `distinct_letter_forms` | `int64` | No curated definition is available for `distinct_letter_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `most_frequent_letter_count` | `int64` | Count or frequency of most frequent letter; confirm unit and denominator in its builder. | name-inferred |
-| `least_frequent_present_letter_count` | `float64` | Count or frequency of least frequent present letter; confirm unit and denominator in its builder. | name-inferred |
-| `letter_frequency_std` | `float64` | No curated definition is available for `letter_frequency_std`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_frequency_mean` | `float64` | No curated definition is available for `letter_frequency_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_frequency_range` | `int64` | No curated definition is available for `letter_frequency_range`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ء` | `float64` | No curated definition is available for `letter_relative_frequency_ء`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_أ` | `float64` | No curated definition is available for `letter_relative_frequency_أ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ؤ` | `float64` | No curated definition is available for `letter_relative_frequency_ؤ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_إ` | `float64` | No curated definition is available for `letter_relative_frequency_إ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ئ` | `float64` | No curated definition is available for `letter_relative_frequency_ئ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ا` | `float64` | No curated definition is available for `letter_relative_frequency_ا`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ب` | `float64` | No curated definition is available for `letter_relative_frequency_ب`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ة` | `float64` | No curated definition is available for `letter_relative_frequency_ة`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ت` | `float64` | No curated definition is available for `letter_relative_frequency_ت`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ث` | `float64` | No curated definition is available for `letter_relative_frequency_ث`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ج` | `float64` | No curated definition is available for `letter_relative_frequency_ج`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ح` | `float64` | No curated definition is available for `letter_relative_frequency_ح`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_خ` | `float64` | No curated definition is available for `letter_relative_frequency_خ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_د` | `float64` | No curated definition is available for `letter_relative_frequency_د`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ذ` | `float64` | No curated definition is available for `letter_relative_frequency_ذ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ر` | `float64` | No curated definition is available for `letter_relative_frequency_ر`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ز` | `float64` | No curated definition is available for `letter_relative_frequency_ز`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_س` | `float64` | No curated definition is available for `letter_relative_frequency_س`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ش` | `float64` | No curated definition is available for `letter_relative_frequency_ش`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ص` | `float64` | No curated definition is available for `letter_relative_frequency_ص`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ض` | `float64` | No curated definition is available for `letter_relative_frequency_ض`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ط` | `float64` | No curated definition is available for `letter_relative_frequency_ط`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ظ` | `float64` | No curated definition is available for `letter_relative_frequency_ظ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ع` | `float64` | No curated definition is available for `letter_relative_frequency_ع`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_غ` | `float64` | No curated definition is available for `letter_relative_frequency_غ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ف` | `float64` | No curated definition is available for `letter_relative_frequency_ف`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ق` | `float64` | No curated definition is available for `letter_relative_frequency_ق`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ك` | `float64` | No curated definition is available for `letter_relative_frequency_ك`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ل` | `float64` | No curated definition is available for `letter_relative_frequency_ل`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_م` | `float64` | No curated definition is available for `letter_relative_frequency_م`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ن` | `float64` | No curated definition is available for `letter_relative_frequency_ن`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ه` | `float64` | No curated definition is available for `letter_relative_frequency_ه`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_و` | `float64` | No curated definition is available for `letter_relative_frequency_و`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ى` | `float64` | No curated definition is available for `letter_relative_frequency_ى`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ي` | `float64` | No curated definition is available for `letter_relative_frequency_ي`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_relative_frequency_ٱ` | `float64` | No curated definition is available for `letter_relative_frequency_ٱ`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `cleaned_word_count` | `int64` | Number of letter-bearing master word occurrences represented in the ayah. | curated |
-| `unique_word_count` | `int64` | Count or frequency of unique word; confirm unit and denominator in its builder. | name-inferred |
-| `lexical_diversity` | `float64` | No curated definition is available for `lexical_diversity`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `repeated_word_types` | `int64` | No curated definition is available for `repeated_word_types`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `hapax_word_types` | `int64` | No curated definition is available for `hapax_word_types`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `hapax_ratio` | `float64` | Normalized measure for hapax; denominator must be checked in the builder. | name-inferred |
-| `word_length_mean` | `float64` | No curated definition is available for `word_length_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_length_median` | `float64` | No curated definition is available for `word_length_median`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_length_std` | `float64` | No curated definition is available for `word_length_std`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_length_min` | `float64` | No curated definition is available for `word_length_min`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_length_max` | `float64` | No curated definition is available for `word_length_max`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_length_range` | `float64` | No curated definition is available for `word_length_range`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_length_entropy` | `float64` | No curated definition is available for `word_length_entropy`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `one_letter_word_count` | `int64` | Count or frequency of one letter word; confirm unit and denominator in its builder. | name-inferred |
-| `two_letter_word_count` | `int64` | Count or frequency of two letter word; confirm unit and denominator in its builder. | name-inferred |
-| `three_letter_word_count` | `int64` | Count or frequency of three letter word; confirm unit and denominator in its builder. | name-inferred |
-| `long_word_count` | `int64` | Count or frequency of long word; confirm unit and denominator in its builder. | name-inferred |
-| `short_word_ratio` | `float64` | Normalized measure for short word; denominator must be checked in the builder. | name-inferred |
-| `long_word_ratio` | `float64` | Normalized measure for long word; denominator must be checked in the builder. | name-inferred |
-| `average_word_frequency` | `float64` | Count or frequency of average word; confirm unit and denominator in its builder. | name-inferred |
-| `minimum_word_frequency` | `float64` | Count or frequency of minimum word; confirm unit and denominator in its builder. | name-inferred |
-| `maximum_word_frequency` | `float64` | Count or frequency of maximum word; confirm unit and denominator in its builder. | name-inferred |
-| `average_word_relative_frequency` | `float64` | Count or frequency of average word relative; confirm unit and denominator in its builder. | name-inferred |
-| `rare_word_count` | `int64` | Count or frequency of rare word; confirm unit and denominator in its builder. | name-inferred |
-| `common_word_count` | `int64` | Count or frequency of common word; confirm unit and denominator in its builder. | name-inferred |
-| `previous_ayah_shared_word_count` | `int64` | Count or frequency of previous ayah shared word; confirm unit and denominator in its builder. | name-inferred |
-| `next_ayah_shared_word_count` | `int64` | Count or frequency of next ayah shared word; confirm unit and denominator in its builder. | name-inferred |
-| `previous_ayah_word_jaccard` | `float64` | No curated definition is available for `previous_ayah_word_jaccard`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `next_ayah_word_jaccard` | `float64` | No curated definition is available for `next_ayah_word_jaccard`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `previous_ayah_overlap_ratio` | `float64` | Normalized measure for previous ayah overlap; denominator must be checked in the builder. | name-inferred |
-| `next_ayah_overlap_ratio` | `float64` | Normalized measure for next ayah overlap; denominator must be checked in the builder. | name-inferred |
+| `letter_count_ء` | `int64` | Count of Unicode letter glyph `ء` in the ayah. | curated |
+| `letter_count_أ` | `int64` | Count of Unicode letter glyph `أ` in the ayah. | curated |
+| `letter_count_ؤ` | `int64` | Count of Unicode letter glyph `ؤ` in the ayah. | curated |
+| `letter_count_إ` | `int64` | Count of Unicode letter glyph `إ` in the ayah. | curated |
+| `letter_count_ئ` | `int64` | Count of Unicode letter glyph `ئ` in the ayah. | curated |
+| `letter_count_ا` | `int64` | Count of Unicode letter glyph `ا` in the ayah. | curated |
+| `letter_count_ب` | `int64` | Count of Unicode letter glyph `ب` in the ayah. | curated |
+| `letter_count_ة` | `int64` | Count of Unicode letter glyph `ة` in the ayah. | curated |
+| `letter_count_ت` | `int64` | Count of Unicode letter glyph `ت` in the ayah. | curated |
+| `letter_count_ث` | `int64` | Count of Unicode letter glyph `ث` in the ayah. | curated |
+| `letter_count_ج` | `int64` | Count of Unicode letter glyph `ج` in the ayah. | curated |
+| `letter_count_ح` | `int64` | Count of Unicode letter glyph `ح` in the ayah. | curated |
+| `letter_count_خ` | `int64` | Count of Unicode letter glyph `خ` in the ayah. | curated |
+| `letter_count_د` | `int64` | Count of Unicode letter glyph `د` in the ayah. | curated |
+| `letter_count_ذ` | `int64` | Count of Unicode letter glyph `ذ` in the ayah. | curated |
+| `letter_count_ر` | `int64` | Count of Unicode letter glyph `ر` in the ayah. | curated |
+| `letter_count_ز` | `int64` | Count of Unicode letter glyph `ز` in the ayah. | curated |
+| `letter_count_س` | `int64` | Count of Unicode letter glyph `س` in the ayah. | curated |
+| `letter_count_ش` | `int64` | Count of Unicode letter glyph `ش` in the ayah. | curated |
+| `letter_count_ص` | `int64` | Count of Unicode letter glyph `ص` in the ayah. | curated |
+| `letter_count_ض` | `int64` | Count of Unicode letter glyph `ض` in the ayah. | curated |
+| `letter_count_ط` | `int64` | Count of Unicode letter glyph `ط` in the ayah. | curated |
+| `letter_count_ظ` | `int64` | Count of Unicode letter glyph `ظ` in the ayah. | curated |
+| `letter_count_ع` | `int64` | Count of Unicode letter glyph `ع` in the ayah. | curated |
+| `letter_count_غ` | `int64` | Count of Unicode letter glyph `غ` in the ayah. | curated |
+| `letter_count_ف` | `int64` | Count of Unicode letter glyph `ف` in the ayah. | curated |
+| `letter_count_ق` | `int64` | Count of Unicode letter glyph `ق` in the ayah. | curated |
+| `letter_count_ك` | `int64` | Count of Unicode letter glyph `ك` in the ayah. | curated |
+| `letter_count_ل` | `int64` | Count of Unicode letter glyph `ل` in the ayah. | curated |
+| `letter_count_م` | `int64` | Count of Unicode letter glyph `م` in the ayah. | curated |
+| `letter_count_ن` | `int64` | Count of Unicode letter glyph `ن` in the ayah. | curated |
+| `letter_count_ه` | `int64` | Count of Unicode letter glyph `ه` in the ayah. | curated |
+| `letter_count_و` | `int64` | Count of Unicode letter glyph `و` in the ayah. | curated |
+| `letter_count_ى` | `int64` | Count of Unicode letter glyph `ى` in the ayah. | curated |
+| `letter_count_ي` | `int64` | Count of Unicode letter glyph `ي` in the ayah. | curated |
+| `letter_count_ٱ` | `int64` | Count of Unicode letter glyph `ٱ` in the ayah. | curated |
+| `letter_entropy` | `float64` | Shannon entropy in bits of the within-ayah distribution over the 36 letter glyphs in the source letter table. | curated |
+| `letter_gini_simpson` | `float64` | 1 minus the sum of squared within-ayah proportions over the source letter glyphs. | curated |
+| `distinct_letter_forms` | `int64` | Number of the source letter glyphs present at least once in the ayah. | curated |
+| `most_frequent_letter_count` | `int64` | Maximum count of any one letter glyph in the ayah. | curated |
+| `least_frequent_present_letter_count` | `float64` | Minimum positive count among letter glyphs present in the ayah. | curated |
+| `letter_frequency_std` | `float64` | Sample standard deviation (pandas ddof=1) of 36 per-glyph counts, including zeros. | curated |
+| `letter_frequency_mean` | `float64` | Mean of the 36 per-glyph counts, including zeros. | curated |
+| `letter_frequency_range` | `int64` | Maximum minus minimum of the 36 per-glyph counts, including zeros. | curated |
+| `letter_relative_frequency_ء` | `float64` | Count of Unicode letter glyph `ء` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_أ` | `float64` | Count of Unicode letter glyph `أ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ؤ` | `float64` | Count of Unicode letter glyph `ؤ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_إ` | `float64` | Count of Unicode letter glyph `إ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ئ` | `float64` | Count of Unicode letter glyph `ئ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ا` | `float64` | Count of Unicode letter glyph `ا` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ب` | `float64` | Count of Unicode letter glyph `ب` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ة` | `float64` | Count of Unicode letter glyph `ة` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ت` | `float64` | Count of Unicode letter glyph `ت` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ث` | `float64` | Count of Unicode letter glyph `ث` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ج` | `float64` | Count of Unicode letter glyph `ج` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ح` | `float64` | Count of Unicode letter glyph `ح` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_خ` | `float64` | Count of Unicode letter glyph `خ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_د` | `float64` | Count of Unicode letter glyph `د` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ذ` | `float64` | Count of Unicode letter glyph `ذ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ر` | `float64` | Count of Unicode letter glyph `ر` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ز` | `float64` | Count of Unicode letter glyph `ز` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_س` | `float64` | Count of Unicode letter glyph `س` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ش` | `float64` | Count of Unicode letter glyph `ش` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ص` | `float64` | Count of Unicode letter glyph `ص` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ض` | `float64` | Count of Unicode letter glyph `ض` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ط` | `float64` | Count of Unicode letter glyph `ط` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ظ` | `float64` | Count of Unicode letter glyph `ظ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ع` | `float64` | Count of Unicode letter glyph `ع` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_غ` | `float64` | Count of Unicode letter glyph `غ` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ف` | `float64` | Count of Unicode letter glyph `ف` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ق` | `float64` | Count of Unicode letter glyph `ق` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ك` | `float64` | Count of Unicode letter glyph `ك` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ل` | `float64` | Count of Unicode letter glyph `ل` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_م` | `float64` | Count of Unicode letter glyph `م` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ن` | `float64` | Count of Unicode letter glyph `ن` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ه` | `float64` | Count of Unicode letter glyph `ه` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_و` | `float64` | Count of Unicode letter glyph `و` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ى` | `float64` | Count of Unicode letter glyph `ى` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ي` | `float64` | Count of Unicode letter glyph `ي` divided by the ayah's total Lo-letter count. | curated |
+| `letter_relative_frequency_ٱ` | `float64` | Count of Unicode letter glyph `ٱ` divided by the ayah's total Lo-letter count. | curated |
+| `cleaned_word_count` | `int64` | Number of letter-bearing master word occurrences in the ayah. | curated |
+| `unique_word_count` | `int64` | Number of distinct normalized word types in the ayah. | curated |
+| `lexical_diversity` | `float64` | unique_word_count divided by cleaned_word_count. | curated |
+| `repeated_word_types` | `int64` | Number of distinct normalized word types occurring more than once in the ayah. | curated |
+| `hapax_word_types` | `int64` | Number of distinct normalized word types occurring exactly once in the ayah. | curated |
+| `hapax_ratio` | `float64` | hapax_word_types divided by unique_word_count. | curated |
+| `word_length_mean` | `float64` | Mean Lo-letter count across word occurrences in the ayah. | curated |
+| `word_length_median` | `float64` | Median Lo-letter count across word occurrences in the ayah. | curated |
+| `word_length_std` | `float64` | Population standard deviation of word-occurrence Lo-letter counts in the ayah. | curated |
+| `word_length_min` | `float64` | Minimum word-occurrence Lo-letter count in the ayah. | curated |
+| `word_length_max` | `float64` | Maximum word-occurrence Lo-letter count in the ayah. | curated |
+| `word_length_range` | `float64` | Maximum minus minimum word-occurrence Lo-letter count in the ayah. | curated |
+| `word_length_entropy` | `float64` | Shannon entropy in bits over the frequency distribution of word lengths in the ayah. | curated |
+| `one_letter_word_count` | `int64` | Number of word occurrences with one Lo letter. | curated |
+| `two_letter_word_count` | `int64` | Number of word occurrences with two Lo letters. | curated |
+| `three_letter_word_count` | `int64` | Number of word occurrences with three Lo letters. | curated |
+| `long_word_count` | `int64` | Number of word occurrences with at least seven Lo letters. | curated |
+| `short_word_ratio` | `float64` | Word occurrences with at most three Lo letters divided by cleaned_word_count. | curated |
+| `long_word_ratio` | `float64` | Word occurrences with at least seven Lo letters divided by cleaned_word_count. | curated |
+| `average_word_frequency` | `float64` | Mean global_word_frequency across word occurrences in the ayah. | curated |
+| `minimum_word_frequency` | `float64` | Minimum global_word_frequency among word occurrences in the ayah. | curated |
+| `maximum_word_frequency` | `float64` | Maximum global_word_frequency among word occurrences in the ayah. | curated |
+| `average_word_relative_frequency` | `float64` | Mean global_word_relative_frequency across word occurrences in the ayah. | curated |
+| `rare_word_count` | `int64` | Number of word occurrences whose global_word_frequency is at most 5. | curated |
+| `common_word_count` | `int64` | Number of word occurrences whose global_word_frequency is at least 100. | curated |
+| `previous_ayah_shared_word_count` | `int64` | Count of distinct normalized word types shared with the immediately previous ayah in the same surah. | curated |
+| `next_ayah_shared_word_count` | `int64` | Count of distinct normalized word types shared with the immediately next ayah in the same surah. | curated |
+| `previous_ayah_word_jaccard` | `float64` | Jaccard similarity between current and previous ayah sets of distinct normalized word types. | curated |
+| `next_ayah_word_jaccard` | `float64` | Jaccard similarity between current and next ayah sets of distinct normalized word types. | curated |
+| `previous_ayah_overlap_ratio` | `float64` | Distinct normalized word types shared with the previous ayah divided by the current ayah's distinct normalized word types. | curated |
+| `next_ayah_overlap_ratio` | `float64` | Distinct normalized word types shared with the next ayah divided by the current ayah's distinct normalized word types. | curated |
 | `letters_per_word` | `float64` | Ayah letter_count divided by letter-bearing word_count. | curated |
-| `unique_word_ratio` | `float64` | Normalized measure for unique word; denominator must be checked in the builder. | name-inferred |
-| `letter_diversity_ratio` | `float64` | Normalized measure for letter diversity; denominator must be checked in the builder. | name-inferred |
+| `unique_word_ratio` | `float64` | unique_word_count divided by letter-bearing word_count. | curated |
+| `letter_diversity_ratio` | `float64` | distinct_letter_forms divided by ayah letter_count. | curated |
 | `word_count_per_letter` | `float64` | Letter-bearing word_count divided by ayah letter_count. | curated |
 | `letter_count_per_word` | `float64` | Ayah letter_count divided by letter-bearing word_count. | curated |
-
-**Definition gaps:** `average_letters_per_letter_bearing_word`, `letter_count_difference_previous`, `letter_count_difference_next`, `letter_count_ratio_previous`, `letter_count_ratio_next`, `word_count_difference_previous`, `word_count_difference_next`, `word_count_ratio_previous`, `word_count_ratio_next`, `letter_count_moving_average_3`, `letter_count_moving_average_5`, `word_count_moving_average_3`, `word_count_moving_average_5`, `letter_direction`, `word_direction`, `letter_count_ء`, `letter_count_أ`, `letter_count_ؤ`, `letter_count_إ`, `letter_count_ئ`, `letter_count_ا`, `letter_count_ب`, `letter_count_ة`, `letter_count_ت`, `letter_count_ث`, `letter_count_ج`, `letter_count_ح`, `letter_count_خ`, `letter_count_د`, `letter_count_ذ`, `letter_count_ر`, `letter_count_ز`, `letter_count_س`, `letter_count_ش`, `letter_count_ص`, `letter_count_ض`, `letter_count_ط`, `letter_count_ظ`, `letter_count_ع`, `letter_count_غ`, `letter_count_ف`, `letter_count_ق`, `letter_count_ك`, `letter_count_ل`, `letter_count_م`, `letter_count_ن`, `letter_count_ه`, `letter_count_و`, `letter_count_ى`, `letter_count_ي`, `letter_count_ٱ`, `letter_entropy`, `letter_gini_simpson`, `distinct_letter_forms`, `letter_frequency_std`, `letter_frequency_mean`, `letter_frequency_range`, `letter_relative_frequency_ء`, `letter_relative_frequency_أ`, `letter_relative_frequency_ؤ`, `letter_relative_frequency_إ`, `letter_relative_frequency_ئ`, `letter_relative_frequency_ا`, `letter_relative_frequency_ب`, `letter_relative_frequency_ة`, `letter_relative_frequency_ت`, `letter_relative_frequency_ث`, `letter_relative_frequency_ج`, `letter_relative_frequency_ح`, `letter_relative_frequency_خ`, `letter_relative_frequency_د`, `letter_relative_frequency_ذ`, `letter_relative_frequency_ر`, `letter_relative_frequency_ز`, `letter_relative_frequency_س`, `letter_relative_frequency_ش`, `letter_relative_frequency_ص`, `letter_relative_frequency_ض`, `letter_relative_frequency_ط`, `letter_relative_frequency_ظ`, `letter_relative_frequency_ع`, `letter_relative_frequency_غ`, `letter_relative_frequency_ف`, `letter_relative_frequency_ق`, `letter_relative_frequency_ك`, `letter_relative_frequency_ل`, `letter_relative_frequency_م`, `letter_relative_frequency_ن`, `letter_relative_frequency_ه`, `letter_relative_frequency_و`, `letter_relative_frequency_ى`, `letter_relative_frequency_ي`, `letter_relative_frequency_ٱ`, `lexical_diversity`, `repeated_word_types`, `hapax_word_types`, `word_length_mean`, `word_length_median`, `word_length_std`, `word_length_min`, `word_length_max`, `word_length_range`, `word_length_entropy`, `previous_ayah_word_jaccard`, `next_ayah_word_jaccard`
 
 ### `grammatical_feature_frequencies.csv`
 
@@ -197,10 +197,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `ed23d29403f4cd3b6d1584c44c0e9b5462cb361620969fc18ee71fe8a7a54077`
 
@@ -220,22 +222,22 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Rows are expanded by lemma label and use morphology-source word positions; do not join directly to canonical master word positions.
 - **SHA-256:** `bafc826de6f0e2e2d3ecdd59ec8838bde4b380e0b4a155fd7a120a8ba70d36e3`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
-| `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-
-**Definition gaps:** `lemma`, `root`
+| `word_position_in_ayah` | `int64` | One-based morphology-source word coordinate; not a canonical master word position. | curated |
 
 ### `master_ayah_dataset.csv`
 
@@ -247,10 +249,12 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_master_ayah_dataset.py`
+- **Builder code SHA-256:** `src/build_master_ayah_dataset.py`: `c124ef20b572ae2ef9f9aac1490be015fac9c996c1480add271afe6ab97db487`
 - **Audit(s):** `src/audit/audit_ayah_alignment.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`
 - **Test coverage:** `tests/test_feature_catalog.py`
 - **Source datasets:** `data/processed/master_letter_dataset.csv`, `data/processed/master_word_dataset.csv`, `data/raw/quran-uthmani.txt`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** word_count is retained as the raw whitespace-token count for compatibility; use letter_bearing_word_count for canonical word-occurrence joins.
 - **SHA-256:** `2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363`
 
 | Column | Dtype | Definition | Status |
@@ -261,35 +265,33 @@ this catalog is not a clean-release lockfile.
 | `letter_bearing_word_count` | `int64` | Number of master word occurrences containing at least one Unicode letter-category Lo character. | curated |
 | `letter_count` | `int64` | Number of Unicode letter-category Lo occurrences in the ayah. | curated |
 | `word_count` | `int64` | Legacy raw whitespace-token count in master_ayah_dataset.csv; this is not the count of master_word_dataset.csv occurrences. | curated |
-| `surah_ayah_count` | `int64` | Count or frequency of surah ayah; confirm unit and denominator in its builder. | name-inferred |
-| `ayah_position` | `int64` | Position coordinate: ayah position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_position` | `float64` | Position coordinate: relative position; coordinate convention is dataset-specific. | name-inferred |
+| `surah_ayah_count` | `int64` | Number of ayahs in this surah. | curated |
+| `ayah_position` | `int64` | One-based ayah position within its surah. | curated |
+| `relative_position` | `float64` | Zero-based position within the surah, divided by ayah_count minus one; the first ayah is 0 and the last is 1, with a singleton surah set to 0. | curated |
 | `average_letters_per_word` | `float64` | Legacy ratio using the raw whitespace-token count denominator; not a letter-bearing-word average. | curated |
 | `average_letters_per_letter_bearing_word` | `float64` | Letter count divided by letter_bearing_word_count. | curated |
-| `previous_letter_count` | `float64` | Count or frequency of previous letter; confirm unit and denominator in its builder. | name-inferred |
-| `next_letter_count` | `float64` | Count or frequency of next letter; confirm unit and denominator in its builder. | name-inferred |
-| `letter_count_difference_previous` | `float64` | No curated definition is available for `letter_count_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_difference_next` | `float64` | No curated definition is available for `letter_count_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ratio_previous` | `float64` | No curated definition is available for `letter_count_ratio_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_ratio_next` | `float64` | No curated definition is available for `letter_count_ratio_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `previous_word_count` | `float64` | Count or frequency of previous word; confirm unit and denominator in its builder. | name-inferred |
-| `next_word_count` | `float64` | Count or frequency of next word; confirm unit and denominator in its builder. | name-inferred |
-| `word_count_difference_previous` | `float64` | No curated definition is available for `word_count_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_difference_next` | `float64` | No curated definition is available for `word_count_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_ratio_previous` | `float64` | No curated definition is available for `word_count_ratio_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_ratio_next` | `float64` | No curated definition is available for `word_count_ratio_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_moving_average_3` | `float64` | No curated definition is available for `letter_count_moving_average_3`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_count_moving_average_5` | `float64` | No curated definition is available for `letter_count_moving_average_5`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_moving_average_3` | `float64` | No curated definition is available for `word_count_moving_average_3`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_count_moving_average_5` | `float64` | No curated definition is available for `word_count_moving_average_5`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `is_local_peak` | `int64` | Boolean indicator for local peak. | name-inferred |
-| `is_local_valley` | `int64` | Boolean indicator for local valley. | name-inferred |
-| `letter_direction` | `int64` | No curated definition is available for `letter_direction`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_direction` | `int64` | No curated definition is available for `word_direction`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `is_first_ayah` | `int64` | Boolean indicator for first ayah. | name-inferred |
-| `is_last_ayah` | `int64` | Boolean indicator for last ayah. | name-inferred |
-
-**Definition gaps:** `letter_count_difference_previous`, `letter_count_difference_next`, `letter_count_ratio_previous`, `letter_count_ratio_next`, `word_count_difference_previous`, `word_count_difference_next`, `word_count_ratio_previous`, `word_count_ratio_next`, `letter_count_moving_average_3`, `letter_count_moving_average_5`, `word_count_moving_average_3`, `word_count_moving_average_5`, `letter_direction`, `word_direction`
+| `previous_letter_count` | `float64` | letter_count of the immediately previous ayah in this surah. | curated |
+| `next_letter_count` | `float64` | letter_count of the immediately next ayah in this surah. | curated |
+| `letter_count_difference_previous` | `float64` | Current ayah letter_count minus the previous ayah's letter_count. | curated |
+| `letter_count_difference_next` | `float64` | Next ayah letter_count minus the current ayah's letter_count. | curated |
+| `letter_count_ratio_previous` | `float64` | Current ayah letter_count divided by previous ayah letter_count. | curated |
+| `letter_count_ratio_next` | `float64` | Next ayah letter_count divided by current ayah letter_count. | curated |
+| `previous_word_count` | `float64` | Legacy raw whitespace word_count of the previous ayah in this surah. | curated |
+| `next_word_count` | `float64` | Legacy raw whitespace word_count of the next ayah in this surah. | curated |
+| `word_count_difference_previous` | `float64` | Current raw whitespace word_count minus the previous ayah's word_count. | curated |
+| `word_count_difference_next` | `float64` | Next raw whitespace word_count minus the current ayah's word_count. | curated |
+| `word_count_ratio_previous` | `float64` | Current raw whitespace word_count divided by previous ayah word_count. | curated |
+| `word_count_ratio_next` | `float64` | Next ayah raw whitespace word_count divided by current ayah word_count. | curated |
+| `letter_count_moving_average_3` | `float64` | Trailing mean of current and up to two prior ayah letter counts within the surah. | curated |
+| `letter_count_moving_average_5` | `float64` | Trailing mean of current and up to four prior ayah letter counts within the surah. | curated |
+| `word_count_moving_average_3` | `float64` | Trailing mean of current and up to two prior raw whitespace word counts within the surah. | curated |
+| `word_count_moving_average_5` | `float64` | Trailing mean of current and up to four prior raw whitespace word counts within the surah. | curated |
+| `is_local_peak` | `int64` | 1 when current letter_count is strictly greater than both adjacent ayah counts; otherwise 0. | curated |
+| `is_local_valley` | `int64` | 1 when current letter_count is strictly lower than both adjacent ayah counts; otherwise 0. | curated |
+| `letter_direction` | `int64` | 1 if current letter_count exceeds the prior ayah, -1 if lower, else 0; first ayah is 0. | curated |
+| `word_direction` | `int64` | 1 if current raw whitespace word_count exceeds the prior ayah, -1 if lower, else 0; first ayah is 0. | curated |
+| `is_first_ayah` | `int64` | 1 for the first ayah of its surah; otherwise 0. | curated |
+| `is_last_ayah` | `int64` | 1 for the last ayah of its surah; otherwise 0. | curated |
 
 ### `master_letter_dataset.csv`
 
@@ -301,10 +303,12 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_master_letter_dataset.py`
+- **Builder code SHA-256:** `src/build_master_letter_dataset.py`: `67cef70a6a1d0e8d6bd3b0c43bad33c508227a6386793990d5e9735c6ca8d088`
 - **Audit(s):** `src/audit/audit_feature_integration.py`
 - **Test coverage:** `tests/test_feature_catalog.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Legacy word_position is a raw whitespace coordinate. Use word_position_in_ayah for canonical joins to master word occurrences.
 - **SHA-256:** `faf53cdc6d00076a154f24401667e770dd303a74b3f24b573dfaffecff914e96`
 
 | Column | Dtype | Definition | Status |
@@ -315,18 +319,18 @@ this catalog is not a clean-release lockfile.
 | `raw_whitespace_word_position` | `int64` | Original one-based whitespace-token position before letter filtering. | curated |
 | `word_position` | `int64` | Compatibility alias of raw_whitespace_word_position; do not use as the canonical word occurrence join key. | curated |
 | `letter` | `str` | No curated definition is available for `letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `unicode_codepoint` | `str` | No curated definition is available for `unicode_codepoint`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `unicode_codepoint` | `str` | Unicode code point of the letter glyph, formatted as U+XXXX. | curated |
 | `word_letter_position` | `int64` | One-based Unicode-letter position within the word token. | curated |
 | `ayah_letter_position` | `int64` | One-based Unicode-letter position within the ayah. | curated |
 | `surah_total_letters` | `int64` | No curated definition is available for `surah_total_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `surah_letter_position` | `int64` | One-based Unicode-letter position within the surah. | curated |
-| `relative_surah_letter_position` | `float64` | Position coordinate: relative surah letter position; coordinate convention is dataset-specific. | name-inferred |
-| `global_letter_frequency` | `int64` | Count or frequency of global letter; confirm unit and denominator in its builder. | name-inferred |
-| `global_letter_relative_frequency` | `float64` | Count or frequency of global letter relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_letter_frequency` | `int64` | Count or frequency of surah letter; confirm unit and denominator in its builder. | name-inferred |
-| `surah_letter_relative_frequency` | `float64` | Count or frequency of surah letter relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_letter_position` | `float64` | One-based surah_letter_position divided by surah_total_letters. | curated |
+| `global_letter_frequency` | `int64` | Number of occurrences of this letter glyph in the complete letter table. | curated |
+| `global_letter_relative_frequency` | `float64` | global_letter_frequency divided by the complete letter occurrence count. | curated |
+| `surah_letter_frequency` | `int64` | Number of occurrences of this letter glyph within this surah. | curated |
+| `surah_letter_relative_frequency` | `float64` | surah_letter_frequency divided by the total letter occurrences in this surah. | curated |
 
-**Definition gaps:** `letter`, `unicode_codepoint`, `surah_total_letters`
+**Definition gaps:** `letter`, `surah_total_letters`
 
 ### `master_letter_frequencies.csv`
 
@@ -338,20 +342,22 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_master_letter_dataset.py`
+- **Builder code SHA-256:** `src/build_master_letter_dataset.py`: `67cef70a6a1d0e8d6bd3b0c43bad33c508227a6386793990d5e9735c6ca8d088`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `eb9309f13081823c4c81217e0bd22238675bef6609ebacbf7dcad1d96e001851`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `letter` | `str` | No curated definition is available for `letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `unicode_codepoint` | `str` | No curated definition is available for `unicode_codepoint`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `unicode_codepoint` | `str` | Unicode code point of the letter glyph, formatted as U+XXXX. | curated |
 | `frequency` | `int64` | No curated definition is available for `frequency`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `relative_frequency` | `float64` | Count or frequency of relative; confirm unit and denominator in its builder. | name-inferred |
 
-**Definition gaps:** `letter`, `unicode_codepoint`, `frequency`
+**Definition gaps:** `letter`, `frequency`
 
 ### `master_surah_dataset.csv`
 
@@ -363,62 +369,62 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_master_surah_dataset.py`
+- **Builder code SHA-256:** `src/build_master_surah_dataset.py`: `6f7a56e0c60d1c6fa02cd4320e00b58b40b98321e5e697612d2a9ee05b4b2532`
 - **Audit(s):** `src/audit/audit_feature_integration.py`
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_feature_catalog.py`
 - **Source datasets:** `data/processed/master_ayah_dataset.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Word totals and distribution statistics aggregate the legacy raw whitespace-token word_count, not letter-bearing word occurrences.
 - **SHA-256:** `10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
-| `total_letters` | `float64` | No curated definition is available for `total_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `total_letters` | `float64` | Sum of ayah letter_count within the surah. | curated |
 | `total_words` | `float64` | Sum of legacy raw whitespace-token counts over ayahs. | curated |
-| `mean_letters` | `float64` | No curated definition is available for `mean_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `median_letters` | `float64` | No curated definition is available for `median_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `std_letters` | `float64` | No curated definition is available for `std_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `min_letters` | `float64` | No curated definition is available for `min_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `max_letters` | `float64` | No curated definition is available for `max_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `range_letters` | `float64` | No curated definition is available for `range_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_skewness` | `float64` | No curated definition is available for `letter_skewness`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_kurtosis` | `float64` | No curated definition is available for `letter_kurtosis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `mean_letters` | `float64` | Arithmetic mean of ayah letter_count within the surah. | curated |
+| `median_letters` | `float64` | Median ayah letter_count within the surah. | curated |
+| `std_letters` | `float64` | Population standard deviation (ddof=0) of ayah letter_count within the surah. | curated |
+| `min_letters` | `float64` | Minimum ayah letter_count within the surah. | curated |
+| `max_letters` | `float64` | Maximum ayah letter_count within the surah. | curated |
+| `range_letters` | `float64` | Maximum minus minimum ayah letter_count within the surah. | curated |
+| `letter_skewness` | `float64` | SciPy skewness of ayah letter_count values within the surah (default biased moment estimator). | curated |
+| `letter_kurtosis` | `float64` | SciPy Fisher excess kurtosis of ayah letter_count values within the surah (default biased estimator). | curated |
 | `mean_words` | `float64` | Mean raw whitespace-token count per ayah. | curated |
 | `median_words` | `float64` | Median raw whitespace-token count per ayah. | curated |
 | `std_words` | `float64` | Standard deviation of raw whitespace-token counts per ayah. | curated |
 | `min_words` | `float64` | Minimum raw whitespace-token count among ayahs. | curated |
 | `max_words` | `float64` | Maximum raw whitespace-token count among ayahs. | curated |
-| `range_words` | `float64` | No curated definition is available for `range_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_skewness` | `float64` | No curated definition is available for `word_skewness`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_kurtosis` | `float64` | No curated definition is available for `word_kurtosis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `range_words` | `float64` | Maximum minus minimum legacy raw whitespace-token word_count within the surah. | curated |
+| `word_skewness` | `float64` | SciPy skewness of legacy raw whitespace-token word_count values within the surah (default biased moment estimator). | curated |
+| `word_kurtosis` | `float64` | SciPy Fisher excess kurtosis of legacy raw whitespace-token word_count values within the surah (default biased estimator). | curated |
 | `mean_letters_per_word` | `float64` | Total letters divided by total raw whitespace-token count; legacy denominator, not letter-bearing word occurrences. | curated |
 | `letters_per_ayah_ratio` | `float64` | Normalized measure for letters per ayah; denominator must be checked in the builder. | name-inferred |
-| `letter_increases` | `int64` | No curated definition is available for `letter_increases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_decreases` | `int64` | No curated definition is available for `letter_decreases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_unchanged` | `int64` | No curated definition is available for `letter_unchanged`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_increases` | `int64` | No curated definition is available for `word_increases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_decreases` | `int64` | No curated definition is available for `word_decreases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_unchanged` | `int64` | No curated definition is available for `word_unchanged`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `mean_absolute_letter_change` | `float64` | No curated definition is available for `mean_absolute_letter_change`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `mean_absolute_word_change` | `float64` | No curated definition is available for `mean_absolute_word_change`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `local_peaks` | `int64` | No curated definition is available for `local_peaks`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `local_valleys` | `int64` | No curated definition is available for `local_valleys`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `first_ayah_letters` | `float64` | No curated definition is available for `first_ayah_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_ayah_letters` | `float64` | No curated definition is available for `last_ayah_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `first_ayah_words` | `float64` | No curated definition is available for `first_ayah_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_ayah_words` | `float64` | No curated definition is available for `last_ayah_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `first_half_mean_letters` | `float64` | No curated definition is available for `first_half_mean_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `second_half_mean_letters` | `float64` | No curated definition is available for `second_half_mean_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `first_half_mean_words` | `float64` | No curated definition is available for `first_half_mean_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `second_half_mean_words` | `float64` | No curated definition is available for `second_half_mean_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_direction_alternation_rate` | `float64` | Normalized measure for letter direction alternation; denominator must be checked in the builder. | name-inferred |
-| `word_direction_alternation_rate` | `float64` | Normalized measure for word direction alternation; denominator must be checked in the builder. | name-inferred |
-| `letter_increase_proportion` | `float64` | Normalized measure for letter increase; denominator must be checked in the builder. | name-inferred |
-| `letter_decrease_proportion` | `float64` | Normalized measure for letter decrease; denominator must be checked in the builder. | name-inferred |
-| `word_increase_proportion` | `float64` | Normalized measure for word increase; denominator must be checked in the builder. | name-inferred |
-| `word_decrease_proportion` | `float64` | Normalized measure for word decrease; denominator must be checked in the builder. | name-inferred |
-
-**Definition gaps:** `total_letters`, `mean_letters`, `median_letters`, `std_letters`, `min_letters`, `max_letters`, `range_letters`, `letter_skewness`, `letter_kurtosis`, `range_words`, `word_skewness`, `word_kurtosis`, `letter_increases`, `letter_decreases`, `letter_unchanged`, `word_increases`, `word_decreases`, `word_unchanged`, `mean_absolute_letter_change`, `mean_absolute_word_change`, `local_peaks`, `local_valleys`, `first_ayah_letters`, `last_ayah_letters`, `first_ayah_words`, `last_ayah_words`, `first_half_mean_letters`, `second_half_mean_letters`, `first_half_mean_words`, `second_half_mean_words`
+| `letter_increases` | `int64` | Number of within-surah adjacent ayah transitions where letter_count increases. | curated |
+| `letter_decreases` | `int64` | Number of within-surah adjacent ayah transitions where letter_count decreases. | curated |
+| `letter_unchanged` | `int64` | Number of within-surah adjacent ayah transitions where letter_count is unchanged. | curated |
+| `word_increases` | `int64` | Number of within-surah adjacent ayah transitions where raw whitespace word_count increases. | curated |
+| `word_decreases` | `int64` | Number of within-surah adjacent ayah transitions where raw whitespace word_count decreases. | curated |
+| `word_unchanged` | `int64` | Number of within-surah adjacent ayah transitions where raw whitespace word_count is unchanged. | curated |
+| `mean_absolute_letter_change` | `float64` | Mean absolute change in letter_count over adjacent ayah transitions in the surah. | curated |
+| `mean_absolute_word_change` | `float64` | Mean absolute change in raw whitespace word_count over adjacent ayah transitions in the surah. | curated |
+| `local_peaks` | `int64` | Number of ayahs marked is_local_peak in the surah. | curated |
+| `local_valleys` | `int64` | Number of ayahs marked is_local_valley in the surah. | curated |
+| `first_ayah_letters` | `float64` | letter_count of the first ayah in the surah. | curated |
+| `last_ayah_letters` | `float64` | letter_count of the last ayah in the surah. | curated |
+| `first_ayah_words` | `float64` | Legacy raw whitespace word_count of the first ayah in the surah. | curated |
+| `last_ayah_words` | `float64` | Legacy raw whitespace word_count of the last ayah in the surah. | curated |
+| `first_half_mean_letters` | `float64` | Mean letter_count in the first floor(n/2) ayahs in surah order. | curated |
+| `second_half_mean_letters` | `float64` | Mean letter_count in the remaining ayahs, including the middle ayah for odd-length surahs. | curated |
+| `first_half_mean_words` | `float64` | Mean legacy raw whitespace word_count in the first floor(n/2) ayahs in surah order. | curated |
+| `second_half_mean_words` | `float64` | Mean legacy raw whitespace word_count in the remaining ayahs, including the middle ayah for odd-length surahs. | curated |
+| `letter_direction_alternation_rate` | `float64` | Fraction of consecutive letter-count differences whose product is negative; zero differences do not count as direction changes. | curated |
+| `word_direction_alternation_rate` | `float64` | Fraction of consecutive raw whitespace word-count differences whose product is negative; zero differences do not count as direction changes. | curated |
+| `letter_increase_proportion` | `float64` | letter_increases divided by the number of within-surah adjacent ayah transitions. | curated |
+| `letter_decrease_proportion` | `float64` | letter_decreases divided by the number of within-surah adjacent ayah transitions. | curated |
+| `word_increase_proportion` | `float64` | word_increases divided by the number of within-surah adjacent ayah transitions. | curated |
+| `word_decrease_proportion` | `float64` | word_decreases divided by the number of within-surah adjacent ayah transitions. | curated |
 
 ### `master_word_dataset.csv`
 
@@ -430,9 +436,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_master_word_dataset.py`
+- **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
 - **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit_morphology_text_alignment.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112`
 
@@ -441,27 +449,27 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
-| `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `word_length_difference_previous` | `float64` | Current word_letter_count minus the previous word's word_letter_count within the same ayah. | curated |
+| `word_length_difference_next` | `float64` | Next word's word_letter_count minus the current word_letter_count within the same ayah. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
+**Definition gaps:** `surah_total_words`
 
 ### `master_word_frequencies.csv`
 
@@ -473,19 +481,21 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_master_word_dataset.py`
+- **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `eee912d656478343f397092a760dce8f2a82ed2719226edf1f8a307b207f6392`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
 | `frequency` | `int64` | No curated definition is available for `frequency`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `relative_frequency` | `float64` | Count or frequency of relative; confirm unit and denominator in its builder. | name-inferred |
 
-**Definition gaps:** `normalized_word`, `frequency`
+**Definition gaps:** `frequency`
 
 ### `morphology_alignment_audit.csv`
 
@@ -496,21 +506,21 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_morphology_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `2fb92383265e7d16213f2279b2c61ff2f2c4be0caaa84aba8a3f14fc3d8c6aba`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `morphology_alignment_status` | `str` | No curated definition is available for `morphology_alignment_status`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `morphology_alignment_status` | `str` | Alignment category: exact_1_to_1, basmala_not_annotated_by_source, or source_token_combines_master_tokens. | curated |
 | `master_word_count` | `int64` | Count or frequency of master word; confirm unit and denominator in its builder. | name-inferred |
 | `matched_master_word_count` | `int64` | Count or frequency of matched master word; confirm unit and denominator in its builder. | name-inferred |
 | `unmatched_master_word_count` | `int64` | Count or frequency of unmatched master word; confirm unit and denominator in its builder. | name-inferred |
-
-**Definition gaps:** `morphology_alignment_status`
 
 ### `morphology_by_word.csv`
 
@@ -522,45 +532,68 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_morphology_alignment.py`
-- **Test coverage:** `tests/test_morphology_alignment.py`
-- **Source datasets:** `data/processed/grammatical_feature_frequencies.csv`, `data/processed/lemma_occurrences.csv`, `data/processed/master_word_dataset.csv`, `data/processed/morphology_alignment_audit.csv`, `data/processed/morphology_segments.csv`, `data/processed/morphology_unmatched_master_words.csv`, `data/processed/morphology_unmatched_source_words.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/part_of_speech_frequencies.csv`, `data/processed/root_occurrences.csv`, `data/processed/word_lemmas.csv`, `data/processed/word_roots.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Rows use morphology-source word positions before master alignment. Join to canonical master words only through morphology_word_dataset.
 - **SHA-256:** `3c44335cf9d9610668956191a97a596e873024b5dfff90680c78343e4b15dc9e`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
-| `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `morphology_segment_count` | `int64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_surface_segment_count` | `int64` | Count or frequency of morphology surface segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_empty_form_segment_count` | `int64` | Count or frequency of morphology empty form segment; confirm unit and denominator in its builder. | name-inferred |
-| `has_empty_form_segment` | `bool` | Boolean indicator for empty form segment. | name-inferred |
-| `empty_form_segment_tags` | `str` | No curated definition is available for `empty_form_segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `empty_form_morphological_features` | `str` | No curated definition is available for `empty_form_morphological_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_suffix_annotation` | `bool` | Boolean indicator for suffix annotation. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `str` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `bool` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `bool` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `bool` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `bool` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `bool` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `bool` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `bool` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `bool` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `bool` | Boolean indicator for multiple pos tags. | name-inferred |
+| `word_position_in_ayah` | `int64` | One-based word coordinate from the morphology source before master-word alignment; do not join directly to canonical master words. | curated |
+| `morphology_segment_count` | `int64` | Number of morphology source segments in the word. | curated |
+| `morphology_surface_segment_count` | `int64` | Number of morphology segments with a non-empty surface form. | curated |
+| `morphology_empty_form_segment_count` | `int64` | Number of morphology segments with an empty surface form. | curated |
+| `has_empty_form_segment` | `bool` | Whether the word has one or more empty-form segments. | curated |
+| `empty_form_segment_tags` | `str` | Pipe-delimited source segment tags for empty-form segments, in segment order. | curated |
+| `empty_form_morphological_features` | `str` | Pipe-delimited feature strings for empty-form segments, in segment order. | curated |
+| `has_suffix_annotation` | `bool` | Whether any SUFFIX segment annotation exists, including empty-form suffixes. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `str` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `bool` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `bool` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `bool` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `bool` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `bool` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `bool` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `bool` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `bool` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `bool` | Whether more than one distinct POS label is present. | curated |
 
-**Definition gaps:** `empty_form_segment_tags`, `empty_form_morphological_features`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `lemma`, `root`, `part_of_speech`, `grammatical_features`, `segment_tags`, `raw_morphology_analysis`
+### `morphology_malformed_lines.csv`
+
+- **Path:** `data/processed/morphology_malformed_lines.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 0 × 2
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Zero malformed records are expected for the current source. Earlier whitespace parsing misclassified 208 empty-form annotations; the current tab-delimited parser preserves them as valid records.
+- **SHA-256:** `b92a717f1e430ba086ca542165ed7a4eda9404cf6b762e6e6a6e3a79868447c1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `line_number` | `object` | One-based raw morphology source line number for a malformed non-comment record. | curated |
+| `raw_line` | `object` | Unmodified malformed morphology source record. | curated |
 
 ### `morphology_segments.csv`
 
@@ -572,32 +605,32 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_morphology_alignment.py`
-- **Test coverage:** `tests/test_morphology_alignment.py`
-- **Source datasets:** `data/processed/grammatical_feature_frequencies.csv`, `data/processed/lemma_occurrences.csv`, `data/processed/master_word_dataset.csv`, `data/processed/morphology_alignment_audit.csv`, `data/processed/morphology_by_word.csv`, `data/processed/morphology_unmatched_master_words.csv`, `data/processed/morphology_unmatched_source_words.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/part_of_speech_frequencies.csv`, `data/processed/root_occurrences.csv`, `data/processed/word_lemmas.csv`, `data/processed/word_roots.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Word positions use the source morphology coordinate convention, not canonical master word positions.
 - **SHA-256:** `968a526c373ec8e942e7bee100ee3fc4d33a250b0c56d76c21e7c55cb873f659`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
-| `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `segment_position` | `int64` | Position coordinate: segment position; coordinate convention is dataset-specific. | name-inferred |
-| `location` | `str` | No curated definition is available for `location`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_form` | `str` | No curated definition is available for `segment_form`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_surface_form` | `bool` | Boolean indicator for surface form. | name-inferred |
-| `is_empty_form` | `bool` | Boolean indicator for empty form. | name-inferred |
-| `segment_tag` | `str` | No curated definition is available for `segment_tag`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_type` | `str` | No curated definition is available for `segment_type`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `pos` | `str` | No curated definition is available for `pos`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphological_features` | `str` | No curated definition is available for `morphological_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphological_features_text` | `str` | No curated definition is available for `morphological_features_text`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_features` | `str` | No curated definition is available for `raw_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-
-**Definition gaps:** `location`, `segment_form`, `segment_tag`, `segment_type`, `pos`, `lemma`, `root`, `morphological_features`, `morphological_features_text`, `raw_features`
+| `word_position_in_ayah` | `int64` | One-based word coordinate from the morphology source; it is not the canonical master word position because the source tokenization and basmala conventions differ. | curated |
+| `segment_position` | `int64` | One-based segment position within the source word. | curated |
+| `location` | `str` | Source morphology location in (surah:ayah:word:segment) notation. | curated |
+| `segment_form` | `str` | Surface form supplied for this morphology segment; may be empty. | curated |
+| `has_surface_form` | `bool` | Whether the morphology segment has a non-empty surface form. | curated |
+| `is_empty_form` | `bool` | Whether the morphology segment's surface form is empty. | curated |
+| `segment_tag` | `str` | Segment-level category supplied in the morphology source. | curated |
+| `segment_type` | `str` | PREFIX, STEM, or SUFFIX marker parsed from source features. | curated |
+| `pos` | `str` | Word-level part of speech parsed from STEM POS features, with the STEM segment tag used only when no POS feature is present. | curated |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `morphological_features` | `str` | Parsed source feature values excluding segment type, lemma, root, and POS. | curated |
+| `morphological_features_text` | `str` | Pipe-delimited serialization of morphological_features. | curated |
+| `raw_features` | `str` | Unmodified source feature field for this morphology segment. | curated |
 
 ### `morphology_unmatched_master_words.csv`
 
@@ -608,11 +641,13 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Contains 448 source-omitted basmalah master tokens and 8 master tokens quarantined for four source tokenization differences.
 - **SHA-256:** `d4ef6df31b000263be53db948f010edd83d0560c033808e3ada8553f5f97fae4`
 
 | Column | Dtype | Definition | Status |
@@ -620,56 +655,56 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_source_word_position` | `float64` | Position coordinate: morphology source word position; coordinate convention is dataset-specific. | name-inferred |
-| `morphology_alignment_status` | `str` | No curated definition is available for `morphology_alignment_status`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_surface_segment_count` | `float64` | Count or frequency of morphology surface segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_empty_form_segment_count` | `float64` | Count or frequency of morphology empty form segment; confirm unit and denominator in its builder. | name-inferred |
-| `has_empty_form_segment` | `float64` | Boolean indicator for empty form segment. | name-inferred |
-| `empty_form_segment_tags` | `float64` | No curated definition is available for `empty_form_segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `empty_form_morphological_features` | `float64` | No curated definition is available for `empty_form_morphological_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_suffix_annotation` | `float64` | Boolean indicator for suffix annotation. | name-inferred |
-| `morphology_segment_forms` | `float64` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `float64` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `float64` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `float64` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `float64` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `float64` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `float64` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `float64` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `float64` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `float64` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `float64` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `float64` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `float64` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `float64` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `float64` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `float64` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `float64` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `float64` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `morphology_source_word_position` | `float64` | Word position in the morphology source after the documented basmala and tokenization offsets; missing for intentionally quarantined master words. | curated |
+| `morphology_alignment_status` | `str` | Alignment category: exact_1_to_1, basmala_not_annotated_by_source, or source_token_combines_master_tokens. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_surface_segment_count` | `float64` | Number of morphology segments with a non-empty surface form. | curated |
+| `morphology_empty_form_segment_count` | `float64` | Number of morphology segments with an empty surface form. | curated |
+| `has_empty_form_segment` | `float64` | Whether the word has one or more empty-form segments. | curated |
+| `empty_form_segment_tags` | `float64` | Pipe-delimited source segment tags for empty-form segments, in segment order. | curated |
+| `empty_form_morphological_features` | `float64` | Pipe-delimited feature strings for empty-form segments, in segment order. | curated |
+| `has_suffix_annotation` | `float64` | Whether any SUFFIX segment annotation exists, including empty-form suffixes. | curated |
+| `morphology_segment_forms` | `float64` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `float64` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `float64` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `lemma` | `float64` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `float64` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `float64` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `float64` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `segment_tags` | `float64` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `raw_morphology_analysis` | `float64` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `float64` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `float64` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `float64` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `float64` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `float64` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `float64` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `float64` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `float64` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `float64` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `morphology_alignment_status`, `empty_form_segment_tags`, `empty_form_morphological_features`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `lemma`, `root`, `part_of_speech`, `grammatical_features`, `segment_tags`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_unmatched_source_words.csv`
 
@@ -680,47 +715,47 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_morphology_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Contains four morphology source words that each combine two master tokens; they are retained without assigning morphology to either token.
 - **SHA-256:** `74dfae4a9680ee1d336b84745e1229d73fc1cb9a16dae7c66a6fa72236a252d5`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
-| `morphology_source_word_position` | `int64` | Position coordinate: morphology source word position; coordinate convention is dataset-specific. | name-inferred |
-| `morphology_segment_count` | `int64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_surface_segment_count` | `int64` | Count or frequency of morphology surface segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_empty_form_segment_count` | `int64` | Count or frequency of morphology empty form segment; confirm unit and denominator in its builder. | name-inferred |
-| `has_empty_form_segment` | `bool` | Boolean indicator for empty form segment. | name-inferred |
-| `empty_form_segment_tags` | `float64` | No curated definition is available for `empty_form_segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `empty_form_morphological_features` | `float64` | No curated definition is available for `empty_form_morphological_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_suffix_annotation` | `bool` | Boolean indicator for suffix annotation. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `float64` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `bool` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `bool` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `bool` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `bool` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `bool` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `bool` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `bool` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `bool` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `bool` | Boolean indicator for multiple pos tags. | name-inferred |
-| `morphology_alignment_status` | `str` | No curated definition is available for `morphology_alignment_status`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-
-**Definition gaps:** `empty_form_segment_tags`, `empty_form_morphological_features`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `lemma`, `root`, `part_of_speech`, `grammatical_features`, `segment_tags`, `raw_morphology_analysis`, `morphology_alignment_status`
+| `morphology_source_word_position` | `int64` | Word position in the morphology source after the documented basmala and tokenization offsets; missing for intentionally quarantined master words. | curated |
+| `morphology_segment_count` | `int64` | Number of morphology source segments in the word. | curated |
+| `morphology_surface_segment_count` | `int64` | Number of morphology segments with a non-empty surface form. | curated |
+| `morphology_empty_form_segment_count` | `int64` | Number of morphology segments with an empty surface form. | curated |
+| `has_empty_form_segment` | `bool` | Whether the word has one or more empty-form segments. | curated |
+| `empty_form_segment_tags` | `float64` | Pipe-delimited source segment tags for empty-form segments, in segment order. | curated |
+| `empty_form_morphological_features` | `float64` | Pipe-delimited feature strings for empty-form segments, in segment order. | curated |
+| `has_suffix_annotation` | `bool` | Whether any SUFFIX segment annotation exists, including empty-form suffixes. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `float64` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `bool` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `bool` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `bool` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `bool` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `bool` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `bool` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `bool` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `bool` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `bool` | Whether more than one distinct POS label is present. | curated |
+| `morphology_alignment_status` | `str` | Alignment category: exact_1_to_1, basmala_not_annotated_by_source, or source_token_combines_master_tokens. | curated |
 
 ### `morphology_word_dataset.csv`
 
@@ -731,11 +766,13 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
 - **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_surah_morphology_features.py`
-- **Source datasets:** Not discovered
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
 - **SHA-256:** `e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96`
 
 | Column | Dtype | Definition | Status |
@@ -743,56 +780,56 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_source_word_position` | `float64` | Position coordinate: morphology source word position; coordinate convention is dataset-specific. | name-inferred |
-| `morphology_alignment_status` | `str` | No curated definition is available for `morphology_alignment_status`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_surface_segment_count` | `float64` | Count or frequency of morphology surface segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_empty_form_segment_count` | `float64` | Count or frequency of morphology empty form segment; confirm unit and denominator in its builder. | name-inferred |
-| `has_empty_form_segment` | `object` | Boolean indicator for empty form segment. | name-inferred |
-| `empty_form_segment_tags` | `str` | No curated definition is available for `empty_form_segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `empty_form_morphological_features` | `str` | No curated definition is available for `empty_form_morphological_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_suffix_annotation` | `object` | Boolean indicator for suffix annotation. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `str` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `morphology_source_word_position` | `float64` | Word position in the morphology source after the documented basmala and tokenization offsets; missing for intentionally quarantined master words. | curated |
+| `morphology_alignment_status` | `str` | Alignment category: exact_1_to_1, basmala_not_annotated_by_source, or source_token_combines_master_tokens. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_surface_segment_count` | `float64` | Number of morphology segments with a non-empty surface form. | curated |
+| `morphology_empty_form_segment_count` | `float64` | Number of morphology segments with an empty surface form. | curated |
+| `has_empty_form_segment` | `object` | Whether the word has one or more empty-form segments. | curated |
+| `empty_form_segment_tags` | `str` | Pipe-delimited source segment tags for empty-form segments, in segment order. | curated |
+| `empty_form_morphological_features` | `str` | Pipe-delimited feature strings for empty-form segments, in segment order. | curated |
+| `has_suffix_annotation` | `object` | Whether any SUFFIX segment annotation exists, including empty-form suffixes. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `str` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `morphology_alignment_status`, `empty_form_segment_tags`, `empty_form_morphological_features`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `lemma`, `root`, `part_of_speech`, `grammatical_features`, `segment_tags`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `part_of_speech_frequencies.csv`
 
@@ -803,21 +840,21 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `1144aeab4d3f824924c7817ceb88a502a5a82ba467ee4ea74496d9d79e468723`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `unique_ayah_count` | `int64` | Count or frequency of unique ayah; confirm unit and denominator in its builder. | name-inferred |
 | `unique_surah_count` | `int64` | Count or frequency of unique surah; confirm unit and denominator in its builder. | name-inferred |
-
-**Definition gaps:** `part_of_speech`
 
 ### `repeated_word_position_distances.csv`
 
@@ -828,10 +865,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_word_relationship_dataset.py`
+- **Builder code SHA-256:** `src/build_word_relationship_dataset.py`: `1de8b6db99ae59d473d5a304ccb3582c2f45a7b00b8e4c5a84f5778980314938`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `f2e16d6df696f12fe705c60b025d48b9d03aeaf05272e1d37f4d174b31d23b6c`
 
@@ -855,10 +894,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_word_relationship_dataset.py`
+- **Builder code SHA-256:** `src/build_word_relationship_dataset.py`: `1de8b6db99ae59d473d5a304ccb3582c2f45a7b00b8e4c5a84f5778980314938`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `bb0bc920495dbb22dd4f5f1e00fea2a272da9b201a7c698877a0acd9588d2187`
 
@@ -885,22 +926,22 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
+- **Provenance / limitations:** Rows are expanded by root label and use morphology-source word positions; do not join directly to canonical master word positions.
 - **SHA-256:** `e3ef99a2b460e340a5f0dda503d37d1225ef1473529872f28e82a592a2b83b50`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
-| `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-
-**Definition gaps:** `root`, `lemma`
+| `word_position_in_ayah` | `int64` | One-based morphology-source word coordinate; not a canonical master word position. | curated |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
 
 ### `surah_morphology_features.csv`
 
@@ -912,9 +953,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** validated artifact stored in the processed layer
 - **Builder(s):** `src/build_surah_morphology_features.py`
+- **Builder code SHA-256:** `src/build_surah_morphology_features.py`: `f2503dcb69733408ad731f46e5232d30b5df1cb9ee257dac41a0af80f58b3043`
 - **Audit(s):** `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_surah_morphology_features.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/validated/ayah_morphology_features.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations contribute linguistic and morphology totals. Non-one-to-one cases are retained as explicit coverage counts and are not imputed.
 - **SHA-256:** `77a9842d12b04cab4dab7e4cc7756d36675acdf2b570f56615485d8670834ece`
 
@@ -1227,17 +1270,19 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `data/processed/unified_grammatical_feature_frequencies.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 95 × 5
+- **Rows × columns:** 94 × 5
 - **Primary key:** `feature`
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `86aab16cd60f8a0df9050138dee0374992454dcfc820ac234f3c68f6f0e0e21f`
+- **SHA-256:** `2ce02a635ac791d77959ed8512be0549e53d34f05601efa396fc08f537d425a8`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -1253,106 +1298,110 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `data/processed/unified_grammatical_feature_occurrences.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 186,701 × 5
+- **Rows × columns:** 186,907 × 5
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `feature`
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `3e21b823177dbe5928cb3ee3bcb1768c484b1d24ae76a9d6c0f439bf1af49b86`
+- **SHA-256:** `425a7668bffc0c7b8b32da1e80c9f720825cca5d504312b9ae29cd5c51c7b5e9`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `normalized_word`, `feature`
+**Definition gaps:** `feature`
 
 ### `unified_lemma_by_surah.csv`
 
 - **Path:** `data/processed/unified_lemma_by_surah.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 26,855 × 3
+- **Rows × columns:** 26,852 × 3
 - **Primary key:** `lemma`, `surah`
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `0c2e6920c7e6ae4bd9d9a90e977af6d86f5c3fd35a02067661dd469006fb49f7`
+- **SHA-256:** `21832d79e846e5da20dfcc1eaa53554895d28f7357eca3a3be48078f68d7be7a`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `lemma` | `str` | Pipe-delimited lemma-label combination counted as one group within the surah; multiple labels are not exploded. | curated |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
-
-**Definition gaps:** `lemma`
 
 ### `unified_lemma_frequencies.csv`
 
 - **Path:** `data/processed/unified_lemma_frequencies.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 4,854 × 5
+- **Rows × columns:** 4,853 × 5
 - **Primary key:** `lemma`
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `a22454f125e2bbffda049bdb4eca92278b107543b0852bc17ad5ca33ffe43634`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Frequency groups use the complete pipe-delimited lemma string, so multi-lemma words are counted as a combined category.
+- **SHA-256:** `1139d0433a60bda9aae90a4dec7524e108a0e057b4e0d4671f55d6fc56caf452`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `lemma` | `str` | Pipe-delimited lemma-label combination treated as one frequency group; multiple labels are not exploded into separate groups. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `unique_surahs` | `int64` | No curated definition is available for `unique_surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `unique_roots` | `int64` | No curated definition is available for `unique_roots`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `unique_ayah_count` | `int64` | Count or frequency of unique ayah; confirm unit and denominator in its builder. | name-inferred |
 
-**Definition gaps:** `lemma`, `unique_surahs`, `unique_roots`
+**Definition gaps:** `unique_surahs`, `unique_roots`
 
 ### `unified_lemma_occurrences.csv`
 
 - **Path:** `data/processed/unified_lemma_occurrences.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 77,881 × 8
+- **Rows × columns:** 74,118 × 8
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `ccf7bff3e9f8d26300c830719850ff09679317086a937f91316cb0bf5346654a`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** One row per canonical word occurrence with a non-empty lemma field; pipe-delimited multiple lemmas are not exploded into separate rows.
+- **SHA-256:** `6b18c901f64e5958d8755382506f924b18dfefc5524ddebf06ae265043ac3fde`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-
-**Definition gaps:** `original_word`, `normalized_word`, `lemma`, `root`, `part_of_speech`
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `lemma` | `str` | Pipe-delimited lemma labels retained on one canonical word occurrence; the builder does not explode multiple labels into separate rows. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
 
 ### `unified_morphology_word_dataset.csv`
 
@@ -1363,110 +1412,114 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed and audited
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
-- **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `aa6e67643c5003a987f6a84905840d007faa4a6bbc3020686262dff91eb85f58`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Overlapping full-word view with selected morphology fields. Missing morphology strings are serialized as blanks; use has_morphology_annotation to distinguish unannotated words. Explicit empty-form segment fields are available in morphology_word_dataset.
+- **SHA-256:** `08dd6cf11845a72c792deccbfe69a8107fe752d16432a5d9511a4569b1bd3c42`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `str` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `str` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `unified_pos_by_surah.csv`
 
 - **Path:** `data/processed/unified_pos_by_surah.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 2,233 × 3
+- **Rows × columns:** 2,230 × 3
 - **Primary key:** `part_of_speech`, `surah`
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `f3004b47f5da670e6b74c117c933b6562e4c693f3f2e3102376e40529269a2de`
+- **SHA-256:** `aa9e95e1c786270cf7cabf7f08fb3b10b727f7204906b9585d5b6ed9d59ba4e9`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `part_of_speech` | `str` | Pipe-delimited POS-label combination counted as one group within the surah; multiple labels are not exploded. | curated |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
-
-**Definition gaps:** `part_of_speech`
 
 ### `unified_pos_frequencies.csv`
 
 - **Path:** `data/processed/unified_pos_frequencies.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 53 × 5
+- **Rows × columns:** 52 × 5
 - **Primary key:** `part_of_speech`
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `82e8a52a7aba1cba1124de48460057df0b9b6a6c416142fa99ab2f2e633fa472`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Frequency groups use the complete pipe-delimited POS string, so multi-POS words are counted as a combined category.
+- **SHA-256:** `ad9c94ccbc5833fa7092a1f06975d1ecb0e78e11d8ca73afde9a4a3619b9d601`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `part_of_speech` | `str` | Pipe-delimited POS-label combination treated as one frequency group; multiple labels are not exploded into separate groups. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `unique_words` | `int64` | No curated definition is available for `unique_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `unique_surahs` | `int64` | No curated definition is available for `unique_surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `unique_ayah_count` | `int64` | Count or frequency of unique ayah; confirm unit and denominator in its builder. | name-inferred |
 
-**Definition gaps:** `part_of_speech`, `unique_words`, `unique_surahs`
+**Definition gaps:** `unique_words`, `unique_surahs`
 
 ### `unified_root_by_surah.csv`
 
@@ -1478,19 +1531,19 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_frequencies.csv`, `data/processed/unified_root_occurrences.csv`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `25d7b3250d7f0c8e8cf22a60ff2641338abfb97275bc8a9e987b2388a7f75031`
+- **SHA-256:** `74164ab9a909f4c9354c0693996fc09e9e598660fa8511bc93421c2650b9b88b`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `root` | `str` | Pipe-delimited root-label combination counted as one group within the surah; multiple labels are not exploded. | curated |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
-
-**Definition gaps:** `root`
 
 ### `unified_root_frequencies.csv`
 
@@ -1502,50 +1555,52 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_occurrences.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `9e7a9305ef3148aae2499e01816d203a2197c3394ad4761e6edbfb794800e771`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Frequency groups use the complete pipe-delimited root string, so multi-root words are counted as a combined category.
+- **SHA-256:** `0328226c688de2bd96e6631c1076092669bab8148dbeb6d553f112c0d6338e37`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `root` | `str` | Pipe-delimited root-label combination treated as one frequency group; multiple labels are not exploded into separate groups. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `unique_words` | `int64` | No curated definition is available for `unique_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `unique_surahs` | `int64` | No curated definition is available for `unique_surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `unique_ayah_count` | `int64` | Count or frequency of unique ayah; confirm unit and denominator in its builder. | name-inferred |
 
-**Definition gaps:** `root`, `unique_words`, `unique_surahs`
+**Definition gaps:** `unique_words`, `unique_surahs`
 
 ### `unified_root_occurrences.csv`
 
 - **Path:** `data/processed/unified_root_occurrences.csv`
 - **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 77,881 × 8
+- **Rows × columns:** 49,964 × 8
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_unified_morphology_features.py`
+- **Builder code SHA-256:** `src/build_unified_morphology_features.py`: `00c0de7dfa04a5052c9c570e9cd687de7b962732d1c1bc2496b02b5e94b3aa6b`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/unified_grammatical_feature_frequencies.csv`, `data/processed/unified_grammatical_feature_occurrences.csv`, `data/processed/unified_lemma_by_surah.csv`, `data/processed/unified_lemma_frequencies.csv`, `data/processed/unified_lemma_occurrences.csv`, `data/processed/unified_morphology_word_dataset.csv`, `data/processed/unified_pos_by_surah.csv`, `data/processed/unified_pos_frequencies.csv`, `data/processed/unified_root_by_surah.csv`, `data/processed/unified_root_frequencies.csv`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `2097ae9ace649929f42509aeec55a415e6a5b1d55b32d29dd881e6318b3b6cf6`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** One row per canonical word occurrence with a non-empty root field; pipe-delimited multiple roots are not exploded into separate rows.
+- **SHA-256:** `fe4897d38a3d49d98cb8d75174b7bb377eb6af41064747cda0767fe29430ed7e`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-
-**Definition gaps:** `original_word`, `normalized_word`, `root`, `lemma`, `part_of_speech`
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `root` | `str` | Pipe-delimited root labels retained on one canonical word occurrence; the builder does not explode multiple labels into separate rows. | curated |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
 
 ### `word_adjacency_pairs.csv`
 
@@ -1556,10 +1611,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_word_relationship_dataset.py`
+- **Builder code SHA-256:** `src/build_word_relationship_dataset.py`: `1de8b6db99ae59d473d5a304ccb3582c2f45a7b00b8e4c5a84f5778980314938`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `7b93b35d6a14968280b1f9941f94fe6fd55a3f3d625b887982c69d1f9760d615`
 
@@ -1582,10 +1639,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_word_relationship_dataset.py`
+- **Builder code SHA-256:** `src/build_word_relationship_dataset.py`: `1de8b6db99ae59d473d5a304ccb3582c2f45a7b00b8e4c5a84f5778980314938`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Test coverage:** `tests/test_feature_catalog.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `9ab394163ba466937c8096b3d35ff9d64fbfff3d81243e19f138257843f19216`
 
@@ -1613,21 +1672,23 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/grammatical_feature_frequencies.csv`, `data/processed/lemma_occurrences.csv`, `data/processed/master_word_dataset.csv`, `data/processed/morphology_alignment_audit.csv`, `data/processed/morphology_by_word.csv`, `data/processed/morphology_segments.csv`, `data/processed/morphology_unmatched_master_words.csv`, `data/processed/morphology_unmatched_source_words.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/part_of_speech_frequencies.csv`, `data/processed/root_occurrences.csv`, `data/processed/word_roots.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `517ba70a1d9010829ca249fdaa618b42923f2b639cc30c8d3d1aaba1e4404985`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `unique_ayah_count` | `int64` | Count or frequency of unique ayah; confirm unit and denominator in its builder. | name-inferred |
 | `unique_surah_count` | `int64` | Count or frequency of unique surah; confirm unit and denominator in its builder. | name-inferred |
 | `roots` | `str` | No curated definition is available for `roots`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `lemma`, `roots`
+**Definition gaps:** `roots`
 
 ### `word_pair_surah_distribution.csv`
 
@@ -1638,10 +1699,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_word_relationship_dataset.py`
+- **Builder code SHA-256:** `src/build_word_relationship_dataset.py`: `1de8b6db99ae59d473d5a304ccb3582c2f45a7b00b8e4c5a84f5778980314938`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8e28c32e642216a66ec34fcb00c7503e3cdcad9914d93ae4cd9f33027668e5a6`
 
@@ -1663,16 +1726,18 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_word_relationship_dataset.py`
+- **Builder code SHA-256:** `src/build_word_relationship_dataset.py`: `1de8b6db99ae59d473d5a304ccb3582c2f45a7b00b8e4c5a84f5778980314938`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8ca497a174bef2de91dd7a5bee91163ac2bd97c930016bde59599567dfcc9089`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `unique_ayah_count` | `int64` | Count or frequency of unique ayah; confirm unit and denominator in its builder. | name-inferred |
 | `unique_surah_count` | `int64` | Count or frequency of unique surah; confirm unit and denominator in its builder. | name-inferred |
@@ -1688,7 +1753,7 @@ this catalog is not a clean-release lockfile.
 | `ayah_initial_ratio` | `float64` | Normalized measure for ayah initial; denominator must be checked in the builder. | name-inferred |
 | `ayah_final_ratio` | `float64` | Normalized measure for ayah final; denominator must be checked in the builder. | name-inferred |
 
-**Definition gaps:** `normalized_word`, `average_word_length`, `minimum_word_length`, `maximum_word_length`, `ayah_initial_occurrences`, `ayah_final_occurrences`
+**Definition gaps:** `average_word_length`, `minimum_word_length`, `maximum_word_length`, `ayah_initial_occurrences`, `ayah_final_occurrences`
 
 ### `word_roots.csv`
 
@@ -1700,21 +1765,23 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/build_morphology_dataset.py`
+- **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/grammatical_feature_frequencies.csv`, `data/processed/lemma_occurrences.csv`, `data/processed/master_word_dataset.csv`, `data/processed/morphology_alignment_audit.csv`, `data/processed/morphology_by_word.csv`, `data/processed/morphology_segments.csv`, `data/processed/morphology_unmatched_master_words.csv`, `data/processed/morphology_unmatched_source_words.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/part_of_speech_frequencies.csv`, `data/processed/root_occurrences.csv`, `data/processed/word_lemmas.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Source datasets:** `data/raw/quranic-corpus-morphology-0.4.txt`
+- **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `ef019d9af5f616b27319c8efd6372a949b8c2e154a79a557957e0967273addab`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `unique_ayah_count` | `int64` | Count or frequency of unique ayah; confirm unit and denominator in its builder. | name-inferred |
 | `unique_surah_count` | `int64` | Count or frequency of unique surah; confirm unit and denominator in its builder. | name-inferred |
 | `unique_lemmas` | `int64` | No curated definition is available for `unique_lemmas`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `root`, `unique_lemmas`
+**Definition gaps:** `unique_lemmas`
 
 ### `word_surah_distribution.csv`
 
@@ -1725,16 +1792,18 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/build_word_relationship_dataset.py`
+- **Builder code SHA-256:** `src/build_word_relationship_dataset.py`: `1de8b6db99ae59d473d5a304ccb3582c2f45a7b00b8e4c5a84f5778980314938`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `e125c0b29bc44ce206d1090dcc48037f5d6596fa8ebff54f79a4b130c3e4af50`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
@@ -1744,7 +1813,7 @@ this catalog is not a clean-release lockfile.
 | `relative_surah_frequency` | `float64` | Count or frequency of relative surah; confirm unit and denominator in its builder. | name-inferred |
 | `share_of_word_occurrences` | `float64` | No curated definition is available for `share_of_word_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `normalized_word`, `average_word_length`, `surah_total_words`, `word_total_occurrences`, `share_of_word_occurrences`
+**Definition gaps:** `average_word_length`, `surah_total_words`, `word_total_occurrences`, `share_of_word_occurrences`
 
 ### `quran-uthmani.txt`
 
@@ -1756,9 +1825,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** source input; immutable
 - **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
 - **SHA-256:** `aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf`
 
@@ -1775,9 +1846,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** source input; immutable
 - **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
 - **SHA-256:** `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46`
 
@@ -1794,9 +1867,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** validated-artifact
 - **Builder(s):** `src/build_ayah_morphology_composition.py`
+- **Builder code SHA-256:** `src/build_ayah_morphology_composition.py`: `a3f0d43e474e600ca2f85d3703c6c72538d5b1c56959215bb5c59b2b78b53dc2`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_feature_integration.py`
 - **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/validated/ayah_morphology_features.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Linguistic values use only strict one-to-one source annotations. Alignment exceptions remain coverage fields and are never imputed.
 - **SHA-256:** `6a1780127088a63c0cb61754f51d9393db9c2bdd0c66b36ae4c91eb7bed65cdf`
 
@@ -2109,9 +2184,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** validated-artifact
 - **Builder(s):** `src/build_validated_ayah_morphology_features.py`
+- **Builder code SHA-256:** `src/build_validated_ayah_morphology_features.py`: `4076a2f2a6262499926c78191d7d11a1633e9bb3ab6890fa176944007895a5de`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`
 - **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_surah_morphology_features.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are aggregated. Source-omitted basmalah words and many-to-one tokenization cases are reported separately and never imputed.
 - **SHA-256:** `094e518a6d637ee07b2d89efa69e48b8bad95614cd6bd39fc121fbed84c418e5`
 
@@ -2151,9 +2228,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_all_surah_trend_robustness.py`
+- **Builder code SHA-256:** `src/analyze_all_surah_trend_robustness.py`: `faf06effe339eab9f6efb13d745d6ddfded4f4a5e7baca7dd614b8096858435b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/all_surah_trend_robustness_20plus.csv`, `results/ayah_length_statistics.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `fa8c544678d16eb4541b3aa6a518a223e953b5376d1cb22f81d585bca3efb423`
 
@@ -2162,21 +2241,21 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
 | `letter_spearman` | `float64` | No curated definition is available for `letter_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_kendall` | `float64` | No curated definition is available for `letter_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_ols_slope` | `float64` | No curated definition is available for `letter_ols_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `letter_theil_slope` | `float64` | No curated definition is available for `letter_theil_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_spearman` | `float64` | No curated definition is available for `word_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_kendall` | `float64` | No curated definition is available for `word_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_ols_slope` | `float64` | No curated definition is available for `word_ols_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_theil_slope` | `float64` | No curated definition is available for `word_theil_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_spearman_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `letter_kendall_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `word_spearman_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `word_kendall_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_spearman_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `letter_kendall_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `word_spearman_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `word_kendall_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_direction_agreement` | `bool` | No curated definition is available for `letter_direction_agreement`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_direction_agreement` | `bool` | No curated definition is available for `word_direction_agreement`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
@@ -2192,9 +2271,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_all_surah_trend_robustness.py`
+- **Builder code SHA-256:** `src/analyze_all_surah_trend_robustness.py`: `faf06effe339eab9f6efb13d745d6ddfded4f4a5e7baca7dd614b8096858435b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/all_surah_trend_robustness.csv`, `results/ayah_length_statistics.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `f56d2ded0a3f24ea663c9e7bbc834a12aa141c7079b9d57d58f2307c299ca2c0`
 
@@ -2203,21 +2284,21 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
 | `letter_spearman` | `float64` | No curated definition is available for `letter_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_kendall` | `float64` | No curated definition is available for `letter_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_ols_slope` | `float64` | No curated definition is available for `letter_ols_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `letter_theil_slope` | `float64` | No curated definition is available for `letter_theil_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_spearman` | `float64` | No curated definition is available for `word_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_kendall` | `float64` | No curated definition is available for `word_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_ols_slope` | `float64` | No curated definition is available for `word_ols_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_theil_slope` | `float64` | No curated definition is available for `word_theil_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_spearman_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `letter_kendall_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `word_spearman_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `word_kendall_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_spearman_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `letter_kendall_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `word_spearman_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `word_kendall_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_direction_agreement` | `bool` | No curated definition is available for `letter_direction_agreement`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_direction_agreement` | `bool` | No curated definition is available for `word_direction_agreement`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
@@ -2233,9 +2314,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `e6ec3bc3f3039855753d58a4413e613168d4bab42870447610ba4c33683ea09b`
 
@@ -2253,10 +2336,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/analyze_ayah_length_sequences.py`
+- **Builder code SHA-256:** `src/analyze_ayah_length_sequences.py`: `36c11782bd06a87e0b7a2d3b0e6b8f4fcc369b7b176767223ee7ed18093eab35`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `361375fb9d6d795a9515c683ebfdaff9647ab07dcf5341b9acade1da66c60180`
 
@@ -2277,9 +2362,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/global_numerical_totals.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_properties.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `1fb50f2368f2dd4ba858a84e0cce83b00f4c13eaf8da9b67caafb13ead9977f6`
 
@@ -2306,9 +2393,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_ayah_length_patterns.py`
+- **Builder code SHA-256:** `src/analyze_ayah_length_patterns.py`: `c617222e42ed4ed0f0abd14b48a1df6f51f2a20ea4e1f7b9025daf5a215adc69`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/raw/quran-uthmani.txt`, `results/surah_length_statistics.csv`
+- **Source datasets:** `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c`
 
@@ -2332,9 +2421,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_ayah_position_patterns.py`
+- **Builder code SHA-256:** `src/analyze_ayah_position_patterns.py`: `fcbab5ee4a00f253fbf6c2bf8aefbba1700093217954d0de85a738d0b563eabd`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_length_statistics.csv`, `results/ayah_position_summary.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8c59473efd1630af05e21b354743242523f28d92c0b16dfcf2b30bd4c876cb96`
 
@@ -2343,8 +2434,8 @@ this catalog is not a clean-release lockfile.
 | `measurement` | `str` | No curated definition is available for `measurement`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `group_1` | `int64` | No curated definition is available for `group_1`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `group_2` | `int64` | No curated definition is available for `group_2`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `adjusted_p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `adjusted_p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `measurement`, `group_1`, `group_2`
 
@@ -2358,9 +2449,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_ayah_position_patterns.py`
+- **Builder code SHA-256:** `src/analyze_ayah_position_patterns.py`: `fcbab5ee4a00f253fbf6c2bf8aefbba1700093217954d0de85a738d0b563eabd`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_length_statistics.csv`, `results/ayah_position_pairwise_tests.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `116fc605c2f28c4c43ce5821e5c701cff2d442bdbe040966ba52ae932a18606f`
 
@@ -2383,9 +2476,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_ayah_length_sequences.py`
+- **Builder code SHA-256:** `src/analyze_ayah_length_sequences.py`: `36c11782bd06a87e0b7a2d3b0e6b8f4fcc369b7b176767223ee7ed18093eab35`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_direction_sequences.csv`, `results/ayah_length_statistics.csv`, `results/ayah_three_length_sequences.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `92cf6e65f4f376afe284bb134cba56497c9c7a16eb2371ec15c0c5e022a1d10d`
 
@@ -2418,9 +2513,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_ayah_length_sequences.py`
+- **Builder code SHA-256:** `src/analyze_ayah_length_sequences.py`: `36c11782bd06a87e0b7a2d3b0e6b8f4fcc369b7b176767223ee7ed18093eab35`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_direction_sequences.csv`, `results/ayah_length_statistics.csv`, `results/ayah_sequence_statistics_by_surah.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `edf1540834c8bd27fce98b3041b0ae9212fb1f5e900124439ea5e32d7848f8f2`
 
@@ -2446,9 +2543,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/est_block_permutation_continuity.py`
+- **Builder code SHA-256:** `src/est_block_permutation_continuity.py`: `32f97ef5e799a001f3de04f979d72efc0ae1cb04be8662464b7233a101c2f01f`
 - **Audit(s):** `src/audit_sequence_null_models.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `b47870193058e4dba7d30cfc57b9be39123b8c12e1e0483a0fda834bf260d91f`
 
@@ -2457,10 +2556,10 @@ this catalog is not a clean-release lockfile.
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `block_size` | `int64` | No curated definition is available for `block_size`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `observed_residual_correlation` | `float64` | No curated definition is available for `observed_residual_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `permutation_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `permutation_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `null_sd` | `float64` | No curated definition is available for `null_sd`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `fdr_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `fdr_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `significant_fdr_05` | `bool` | No curated definition is available for `significant_fdr_05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `feature`, `block_size`, `observed_residual_correlation`, `null_mean`, `null_sd`, `significant_fdr_05`
@@ -2475,9 +2574,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/test_continuity_detrending_robustness.py`
+- **Builder code SHA-256:** `src/test_continuity_detrending_robustness.py`: `54d745827bc8a3793fb796d757e17260516799506dba6a60c1a7be1317a3413c`
 - **Audit(s):** `src/audit_sequence_null_models.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `a40fa3d1b6a16ae7cd0e0111bff1f89fd5c9d07194ccb4f99b89723a0766c6ee`
 
@@ -2486,10 +2587,10 @@ this catalog is not a clean-release lockfile.
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `detrending_degree` | `int64` | No curated definition is available for `detrending_degree`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `residual_adjacent_correlation` | `float64` | No curated definition is available for `residual_adjacent_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `permutation_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `permutation_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `null_sd` | `float64` | No curated definition is available for `null_sd`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `fdr_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `fdr_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `significant_fdr_05` | `bool` | No curated definition is available for `significant_fdr_05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `feature`, `detrending_degree`, `residual_adjacent_correlation`, `null_mean`, `null_sd`, `significant_fdr_05`
@@ -2504,9 +2605,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/build_cross_scale_feature_inventory.py`
+- **Builder code SHA-256:** `src/build_cross_scale_feature_inventory.py`: `34d9617230c5d90e7c0047d0486f5c1cca7afbf4eedc955b6bb281d4e27c3cd6`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `e18209b43f46004f004c85bd5e8c06368ee8e61496844b5751d9426cdcc9a530`
 
@@ -2535,9 +2638,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/test_detrended_surah_continuity.py`
+- **Builder code SHA-256:** `src/test_detrended_surah_continuity.py`: `eb4f51017de7f7da09c7d587008fbfc29357462e0544ec4db0b5cc96b3b79d0f`
 - **Audit(s):** `src/audit_sequence_null_models.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `c4654516d5b13bdc8af2b98a07e3afce15b581df2d3010ab4e9f55adaa8ee597`
 
@@ -2546,10 +2651,10 @@ this catalog is not a clean-release lockfile.
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `raw_adjacent_correlation` | `float64` | No curated definition is available for `raw_adjacent_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `detrended_adjacent_correlation` | `float64` | No curated definition is available for `detrended_adjacent_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `permutation_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `permutation_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `null_sd` | `float64` | No curated definition is available for `null_sd`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `fdr_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `fdr_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `significant_fdr_05` | `bool` | No curated definition is available for `significant_fdr_05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `feature`, `raw_adjacent_correlation`, `detrended_adjacent_correlation`, `null_mean`, `null_sd`, `significant_fdr_05`
@@ -2564,9 +2669,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_properties.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `7c5eab4bdf19046e0d7276e34406b8a7daf9c90dc55db339338b2cdfa4190a98`
 
@@ -2587,9 +2694,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/test_global_sequential_trends.py`
+- **Builder code SHA-256:** `src/test_global_sequential_trends.py`: `8018bbcd168e30f9d0bbb5efa7926b695be1255a601a806622a1b305fe52ce92`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/all_surah_trend_robustness.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `18a6dfb594c189ef10a049f00c3c35def2657f95975f69633df0b079fda12586`
 
@@ -2602,11 +2711,11 @@ this catalog is not a clean-release lockfile.
 | `negative` | `int64` | No curated definition is available for `negative`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `median_correlation` | `float64` | No curated definition is available for `median_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `mean_correlation` | `float64` | No curated definition is available for `mean_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `wilcoxon_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `wilcoxon_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `rank_biserial` | `float64` | No curated definition is available for `rank_biserial`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `sign_test_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `wilcoxon_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `sign_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `sign_test_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `wilcoxon_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `sign_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `sample`, `measure`, `surahs`, `positive`, `negative`, `median_correlation`, `mean_correlation`, `rank_biserial`
 
@@ -2620,9 +2729,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/validate_long_cluster_patterns.py`
+- **Builder code SHA-256:** `src/validate_long_cluster_patterns.py`: `ad96f027fe9e0eb47f2d5e6429c8b406dc6a89ac8bcd2dab34046d33380c3173`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/ayah_counts_by_surah.csv`, `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `9d9e74ad1a4fe50b63101d82e1d57b3776e7dba722eafc9f55dd11614166fef2`
 
@@ -2632,8 +2743,8 @@ this catalog is not a clean-release lockfile.
 | `cluster0_mean` | `float64` | No curated definition is available for `cluster0_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `cluster1_mean` | `float64` | No curated definition is available for `cluster1_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `difference` | `float64` | No curated definition is available for `difference`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `adjusted_p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `adjusted_p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `letter`, `cluster0_mean`, `cluster1_mean`, `difference`
 
@@ -2646,10 +2757,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** `src/build_master_letter_dataset.py`
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/raw/quran-uthmani.txt`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `9299951832e26d1826c3ca1f88a230cc739d04c69b7a223421aa106d9d89e5a8`
 
@@ -2671,9 +2784,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `beff05941cef79b67bfc79285c53ecacc6a86103f6ce8e905e000c5035b16197`
 
@@ -2697,9 +2812,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `9bdfc90a0bd8246c3b79b9ef797dbcc343456ab6eb1d0a8c7072ce33be694248`
 
@@ -2722,9 +2839,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** `Unnamed: 0`
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_long_cluster_features.py`
+- **Builder code SHA-256:** `src/analyze_long_cluster_features.py`: `ab64986793f1d26923d09d3a8e1a0ed9af37b459beff5ec54d0daa070198c33f`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_feature_catalog.py`
 - **Source datasets:** `results/ayah_counts_by_surah.csv`, `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `b17e5688f7141127cc596181ffb0cc6f118480f5452bcd9d9a825a389a4a2396`
 
@@ -2747,10 +2866,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** `src/test_long_surahs.py`, `src/test_long_cluster_significance.py`
+- **Builder(s):** `src/test_long_cluster_significance.py`, `src/test_long_surahs.py`
+- **Builder code SHA-256:** `src/test_long_cluster_significance.py`: `504207f83685c9a5521d304c70d2a3155cd135ef188cfad8072a30b51ddac377`; `src/test_long_surahs.py`: `504207f83685c9a5521d304c70d2a3155cd135ef188cfad8072a30b51ddac377`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/ayah_counts_by_surah.csv`, `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `33480a7baa822d0a384909f27c16e44cabce74bde940286d45018d75ba23065f`
 
@@ -2760,8 +2881,8 @@ this catalog is not a clean-release lockfile.
 | `cluster0_mean` | `float64` | No curated definition is available for `cluster0_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `cluster1_mean` | `float64` | No curated definition is available for `cluster1_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `difference` | `float64` | No curated definition is available for `difference`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `adjusted_p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `adjusted_p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `letter`, `cluster0_mean`, `cluster1_mean`, `difference`
 
@@ -2775,9 +2896,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_morphology_text_alignment.py`
+- **Builder code SHA-256:** `src/audit_morphology_text_alignment.py`: `db730e8ee265f2b9368affd497174bacbc10e6d73b7a3257b0cd07eb19fc71fe`
 - **Audit(s):** `src/audit_morphology_text_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `results/morphology_ayah_word_count_comparison.csv`, `results/morphology_first_ayah_comparison.csv`, `results/morphology_master_only_positions.csv`, `results/morphology_positional_matches.csv`, `results/morphology_source_only_positions.csv`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `75ce77f1a393060524b57b5132b1db53bfad874fce38b05aff7c918fac04861c`
 
@@ -2801,10 +2924,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/audit_morphology_text_alignment.py`
+- **Builder code SHA-256:** `src/audit_morphology_text_alignment.py`: `db730e8ee265f2b9368affd497174bacbc10e6d73b7a3257b0cd07eb19fc71fe`
 - **Audit(s):** `src/audit_morphology_text_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `dd77c812fd77820b6e98fe843caafb0d3ade2a38c38039ea30e7b2db685983a9`
 
@@ -2829,9 +2954,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `7a63b60ee4d7605a712a19edfe1b27627497c8ccf28a380ebc74fa1f169e2898`
 
@@ -2840,48 +2967,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `bool` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `bool` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `bool` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `bool` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `bool` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `bool` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `bool` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `bool` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `bool` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `bool` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `bool` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `bool` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `bool` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `bool` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `bool` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `bool` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `bool` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `bool` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_coverage_by_surah.csv`
 
@@ -2893,9 +3020,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `51737536c2b57b1405ae532ad9775c631693d8e7b2acdb046ae2a4b64443213c`
 
@@ -2923,10 +3052,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/audit_morphology_text_alignment.py`
+- **Builder code SHA-256:** `src/audit_morphology_text_alignment.py`: `db730e8ee265f2b9368affd497174bacbc10e6d73b7a3257b0cd07eb19fc71fe`
 - **Audit(s):** `src/audit_morphology_text_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `c4d1b70cb4f2a43a90651f85b6187a038a8258d32c0c76c02c47ea5789c7f029`
 
@@ -2952,9 +3083,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `3e21b823177dbe5928cb3ee3bcb1768c484b1d24ae76a9d6c0f439bf1af49b86`
 
@@ -2963,10 +3096,10 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `normalized_word`, `feature`
+**Definition gaps:** `feature`
 
 ### `morphology_grammatical_feature_quality.csv`
 
@@ -2977,10 +3110,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `016203416dc512a35d620471a5eef01a7ebd7da7ef73edea821fe8818ac8b2d4`
 
@@ -3004,21 +3139,23 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `5df9948077599dc240e8e0e28e598f2f031fa06c05fead9ba2a3740d381e1a3b`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `distinct_words` | `int64` | No curated definition is available for `distinct_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `distinct_surahs` | `int64` | No curated definition is available for `distinct_surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `distinct_ayahs` | `int64` | No curated definition is available for `distinct_ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `lemma`, `distinct_words`, `distinct_surahs`, `distinct_ayahs`
+**Definition gaps:** `distinct_words`, `distinct_surahs`, `distinct_ayahs`
 
 ### `morphology_master_only_positions.csv`
 
@@ -3030,9 +3167,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_morphology_text_alignment.py`
+- **Builder code SHA-256:** `src/audit_morphology_text_alignment.py`: `db730e8ee265f2b9368affd497174bacbc10e6d73b7a3257b0cd07eb19fc71fe`
 - **Audit(s):** `src/audit_morphology_text_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `results/morphology_ayah_count_discrepancies.csv`, `results/morphology_ayah_word_count_comparison.csv`, `results/morphology_first_ayah_comparison.csv`, `results/morphology_positional_matches.csv`, `results/morphology_source_only_positions.csv`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `86e072f2788a956eb65d2f6b347ca583695c692edab04f3050d4416fbe42248c`
 
@@ -3079,30 +3218,30 @@ this catalog is not a clean-release lockfile.
 | `next_word_letter_count_morph` | `object` | No curated definition is available for `next_word_letter_count_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_previous_morph` | `object` | No curated definition is available for `word_length_difference_previous_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next_morph` | `object` | No curated definition is available for `word_length_difference_next_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `object` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `object` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `object` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `object` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `object` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `object` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `object` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `object` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `object` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `object` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `object` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `object` | Boolean indicator for morphology annotation. | name-inferred |
+| `morphology_segment_count` | `object` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `object` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `object` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `object` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `object` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `lemma` | `object` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `object` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `object` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `object` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `segment_tags` | `object` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `raw_morphology_analysis` | `object` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `object` | Whether a source morphology word was joined to this master word occurrence. | curated |
 | `_merge` | `object` | No curated definition is available for `_merge`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `original_word_master`, `normalized_word_master`, `word_letter_count_master`, `distinct_letter_count_master`, `first_letter_master`, `last_letter_master`, `ayah_word_count_master`, `surah_total_words_master`, `global_word_frequency_master`, `global_word_relative_frequency_master`, `surah_word_frequency_master`, `surah_word_relative_frequency_master`, `previous_word_letter_count_master`, `next_word_letter_count_master`, `word_length_difference_previous_master`, `word_length_difference_next_master`, `original_word_morph`, `normalized_word_morph`, `word_letter_count_morph`, `distinct_letter_count_morph`, `first_letter_morph`, `last_letter_morph`, `ayah_word_count_morph`, `surah_total_words_morph`, `global_word_frequency_morph`, `global_word_relative_frequency_morph`, `surah_word_frequency_morph`, `surah_word_relative_frequency_morph`, `previous_word_letter_count_morph`, `next_word_letter_count_morph`, `word_length_difference_previous_morph`, `word_length_difference_next_morph`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `lemma`, `root`, `part_of_speech`, `grammatical_features`, `segment_tags`, `raw_morphology_analysis`, `_merge`
+**Definition gaps:** `original_word_master`, `normalized_word_master`, `word_letter_count_master`, `distinct_letter_count_master`, `first_letter_master`, `last_letter_master`, `ayah_word_count_master`, `surah_total_words_master`, `global_word_frequency_master`, `global_word_relative_frequency_master`, `surah_word_frequency_master`, `surah_word_relative_frequency_master`, `previous_word_letter_count_master`, `next_word_letter_count_master`, `word_length_difference_previous_master`, `word_length_difference_next_master`, `original_word_morph`, `normalized_word_morph`, `word_letter_count_morph`, `distinct_letter_count_morph`, `first_letter_morph`, `last_letter_morph`, `ayah_word_count_morph`, `surah_total_words_morph`, `global_word_frequency_morph`, `global_word_relative_frequency_morph`, `surah_word_frequency_morph`, `surah_word_relative_frequency_morph`, `previous_word_letter_count_morph`, `next_word_letter_count_morph`, `word_length_difference_previous_morph`, `word_length_difference_next_morph`, `_merge`
 
 ### `morphology_missing_grammatical_features.csv`
 
@@ -3113,10 +3252,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `fe8453049b8acb97eb21d7c117a7b519000532b0c2770cfd5a50d4d059ff323a`
 
@@ -3125,48 +3266,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `float64` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `float64` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `float64` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `float64` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_missing_lemmas.csv`
 
@@ -3178,9 +3319,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `9b60c2a496d556685583bc5b9982f2c658e7086750d151ee514cff8acc78747d`
 
@@ -3189,48 +3332,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `float64` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `float64` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `float64` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `float64` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_missing_pos.csv`
 
@@ -3242,9 +3385,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `fb3a52b31e884224c6dcc8c63dbfc9ef5ec129e372244967c541d24dbffef9c1`
 
@@ -3253,48 +3398,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `float64` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `float64` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `float64` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `float64` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `float64` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `float64` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `float64` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `float64` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `float64` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `float64` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `float64` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `float64` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `float64` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `float64` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `float64` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `float64` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `float64` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `float64` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `float64` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `float64` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `float64` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `float64` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `float64` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `float64` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `float64` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `float64` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `float64` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `float64` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `float64` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `float64` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `float64` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `float64` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `float64` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `float64` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `float64` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `float64` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_missing_roots.csv`
 
@@ -3306,9 +3451,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `fe81047a5c9c07d6d2505c7392c7425c277af6e35ea79ea4a6996a23ae2981db`
 
@@ -3317,48 +3464,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `float64` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `str` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `float64` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `str` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_multiple_lemmas.csv`
 
@@ -3370,9 +3517,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `39b0d64183a5666c7cbd7a46f2c91a36ff4792b518c67791bb824413db6a54a0`
 
@@ -3381,48 +3530,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `bool` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `bool` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `bool` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `bool` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `bool` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `bool` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `bool` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `bool` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `bool` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `bool` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `bool` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `bool` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `bool` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `bool` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `bool` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `bool` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `bool` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `bool` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_multiple_pos.csv`
 
@@ -3434,9 +3583,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `7a63b60ee4d7605a712a19edfe1b27627497c8ccf28a380ebc74fa1f169e2898`
 
@@ -3445,48 +3596,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `bool` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `bool` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `bool` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `bool` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `bool` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `bool` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `bool` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `bool` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `bool` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `bool` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `bool` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `bool` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `bool` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `bool` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `bool` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `bool` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `bool` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `bool` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_multiple_roots.csv`
 
@@ -3498,9 +3649,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `df9af8bb55f31b5ac7f413bf3b23394cfb5d3755c4c77b3a8e12eae02a10d4e9`
 
@@ -3509,48 +3662,48 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `float64` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `bool` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `bool` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `bool` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `bool` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `bool` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `bool` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `bool` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `bool` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `bool` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `float64` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `bool` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `bool` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `bool` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `bool` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `bool` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `bool` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `bool` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `bool` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `bool` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
 ### `morphology_pos_quality_statistics.csv`
 
@@ -3562,21 +3715,23 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `e181ed53918214c9c535a6dd70032434a1dd9bbe7784fdb12b2eea8d6ff91c3c`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `distinct_words` | `int64` | No curated definition is available for `distinct_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `distinct_surahs` | `int64` | No curated definition is available for `distinct_surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `distinct_ayahs` | `int64` | No curated definition is available for `distinct_ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `part_of_speech`, `distinct_words`, `distinct_surahs`, `distinct_ayahs`
+**Definition gaps:** `distinct_words`, `distinct_surahs`, `distinct_ayahs`
 
 ### `morphology_positional_matches.csv`
 
@@ -3588,9 +3743,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_morphology_text_alignment.py`
+- **Builder code SHA-256:** `src/audit_morphology_text_alignment.py`: `db730e8ee265f2b9368affd497174bacbc10e6d73b7a3257b0cd07eb19fc71fe`
 - **Audit(s):** `src/audit_morphology_text_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `results/morphology_ayah_count_discrepancies.csv`, `results/morphology_ayah_word_count_comparison.csv`, `results/morphology_first_ayah_comparison.csv`, `results/morphology_master_only_positions.csv`, `results/morphology_source_only_positions.csv`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `2e20893bb45812c6ae9afcbd0e31c660d8c4f4c4b8f0a16ab3fcb9fd48b968b9`
 
@@ -3637,30 +3794,30 @@ this catalog is not a clean-release lockfile.
 | `next_word_letter_count_morph` | `float64` | No curated definition is available for `next_word_letter_count_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_previous_morph` | `float64` | No curated definition is available for `word_length_difference_previous_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next_morph` | `float64` | No curated definition is available for `word_length_difference_next_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `str` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `str` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 | `_merge` | `str` | No curated definition is available for `_merge`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `original_word_master`, `normalized_word_master`, `word_letter_count_master`, `distinct_letter_count_master`, `first_letter_master`, `last_letter_master`, `ayah_word_count_master`, `surah_total_words_master`, `global_word_frequency_master`, `global_word_relative_frequency_master`, `surah_word_frequency_master`, `surah_word_relative_frequency_master`, `previous_word_letter_count_master`, `next_word_letter_count_master`, `word_length_difference_previous_master`, `word_length_difference_next_master`, `original_word_morph`, `normalized_word_morph`, `word_letter_count_morph`, `distinct_letter_count_morph`, `first_letter_morph`, `last_letter_morph`, `ayah_word_count_morph`, `surah_total_words_morph`, `global_word_frequency_morph`, `global_word_relative_frequency_morph`, `surah_word_frequency_morph`, `surah_word_relative_frequency_morph`, `previous_word_letter_count_morph`, `next_word_letter_count_morph`, `word_length_difference_previous_morph`, `word_length_difference_next_morph`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `lemma`, `root`, `part_of_speech`, `grammatical_features`, `segment_tags`, `raw_morphology_analysis`, `_merge`
+**Definition gaps:** `original_word_master`, `normalized_word_master`, `word_letter_count_master`, `distinct_letter_count_master`, `first_letter_master`, `last_letter_master`, `ayah_word_count_master`, `surah_total_words_master`, `global_word_frequency_master`, `global_word_relative_frequency_master`, `surah_word_frequency_master`, `surah_word_relative_frequency_master`, `previous_word_letter_count_master`, `next_word_letter_count_master`, `word_length_difference_previous_master`, `word_length_difference_next_master`, `original_word_morph`, `normalized_word_morph`, `word_letter_count_morph`, `distinct_letter_count_morph`, `first_letter_morph`, `last_letter_morph`, `ayah_word_count_morph`, `surah_total_words_morph`, `global_word_frequency_morph`, `global_word_relative_frequency_morph`, `surah_word_frequency_morph`, `surah_word_relative_frequency_morph`, `previous_word_letter_count_morph`, `next_word_letter_count_morph`, `word_length_difference_previous_morph`, `word_length_difference_next_morph`, `_merge`
 
 ### `morphology_quality_coverage.csv`
 
@@ -3672,9 +3829,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_summary.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `a4d805d1a28b15f1da0c880d304c9133045fe6263eff16614f9afa1f70802242`
 
@@ -3697,9 +3856,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_root_quality_statistics.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `6a8a74c546c21e21c1ec32f94cf1aa9483b64fa389a490803e6c4f97a2b6d0a5`
 
@@ -3720,21 +3881,23 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_unified_morphology_quality.py`
+- **Builder code SHA-256:** `src/audit_unified_morphology_quality.py`: `09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c`
 - **Audit(s):** `src/audit_unified_morphology_quality.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/morphology_composite_pos_records.csv`, `results/morphology_coverage_by_surah.csv`, `results/morphology_grammatical_feature_audit.csv`, `results/morphology_grammatical_feature_quality.csv`, `results/morphology_lemma_quality_statistics.csv`, `results/morphology_missing_grammatical_features.csv`, `results/morphology_missing_lemmas.csv`, `results/morphology_missing_pos.csv`, `results/morphology_missing_roots.csv`, `results/morphology_multiple_lemmas.csv`, `results/morphology_multiple_pos.csv`, `results/morphology_multiple_roots.csv`, `results/morphology_pos_quality_statistics.csv`, `results/morphology_quality_coverage.csv`, `results/morphology_quality_summary.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8a00e211758c58e2a6a5f8f815e060b7a9fbe15394eb77a2fc04b3c8431e0d83`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `root` | `str` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 | `distinct_words` | `int64` | No curated definition is available for `distinct_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `distinct_surahs` | `int64` | No curated definition is available for `distinct_surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `distinct_ayahs` | `int64` | No curated definition is available for `distinct_ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `root`, `distinct_words`, `distinct_surahs`, `distinct_ayahs`
+**Definition gaps:** `distinct_words`, `distinct_surahs`, `distinct_ayahs`
 
 ### `morphology_source_only_positions.csv`
 
@@ -3746,9 +3909,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_morphology_text_alignment.py`
+- **Builder code SHA-256:** `src/audit_morphology_text_alignment.py`: `db730e8ee265f2b9368affd497174bacbc10e6d73b7a3257b0cd07eb19fc71fe`
 - **Audit(s):** `src/audit_morphology_text_alignment.py`
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `results/morphology_ayah_count_discrepancies.csv`, `results/morphology_ayah_word_count_comparison.csv`, `results/morphology_first_ayah_comparison.csv`, `results/morphology_master_only_positions.csv`, `results/morphology_positional_matches.csv`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `86e072f2788a956eb65d2f6b347ca583695c692edab04f3050d4416fbe42248c`
 
@@ -3795,30 +3960,30 @@ this catalog is not a clean-release lockfile.
 | `next_word_letter_count_morph` | `object` | No curated definition is available for `next_word_letter_count_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_previous_morph` | `object` | No curated definition is available for `word_length_difference_previous_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next_morph` | `object` | No curated definition is available for `word_length_difference_next_morph`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `object` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `object` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `object` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `object` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `object` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `object` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `object` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `object` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `object` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `object` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `object` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `object` | Boolean indicator for morphology annotation. | name-inferred |
+| `morphology_segment_count` | `object` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `object` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `object` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `object` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `object` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `lemma` | `object` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `object` | Root label parsed from the source ROOT feature when present. | curated |
+| `part_of_speech` | `object` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `object` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `segment_tags` | `object` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `raw_morphology_analysis` | `object` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `object` | Whether a source morphology word was joined to this master word occurrence. | curated |
 | `_merge` | `object` | No curated definition is available for `_merge`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `original_word_master`, `normalized_word_master`, `word_letter_count_master`, `distinct_letter_count_master`, `first_letter_master`, `last_letter_master`, `ayah_word_count_master`, `surah_total_words_master`, `global_word_frequency_master`, `global_word_relative_frequency_master`, `surah_word_frequency_master`, `surah_word_relative_frequency_master`, `previous_word_letter_count_master`, `next_word_letter_count_master`, `word_length_difference_previous_master`, `word_length_difference_next_master`, `original_word_morph`, `normalized_word_morph`, `word_letter_count_morph`, `distinct_letter_count_morph`, `first_letter_morph`, `last_letter_morph`, `ayah_word_count_morph`, `surah_total_words_morph`, `global_word_frequency_morph`, `global_word_relative_frequency_morph`, `surah_word_frequency_morph`, `surah_word_relative_frequency_morph`, `previous_word_letter_count_morph`, `next_word_letter_count_morph`, `word_length_difference_previous_morph`, `word_length_difference_next_morph`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `lemma`, `root`, `part_of_speech`, `grammatical_features`, `segment_tags`, `raw_morphology_analysis`, `_merge`
+**Definition gaps:** `original_word_master`, `normalized_word_master`, `word_letter_count_master`, `distinct_letter_count_master`, `first_letter_master`, `last_letter_master`, `ayah_word_count_master`, `surah_total_words_master`, `global_word_frequency_master`, `global_word_relative_frequency_master`, `surah_word_frequency_master`, `surah_word_relative_frequency_master`, `previous_word_letter_count_master`, `next_word_letter_count_master`, `word_length_difference_previous_master`, `word_length_difference_next_master`, `original_word_morph`, `normalized_word_morph`, `word_letter_count_morph`, `distinct_letter_count_morph`, `first_letter_morph`, `last_letter_morph`, `ayah_word_count_morph`, `surah_total_words_morph`, `global_word_frequency_morph`, `global_word_relative_frequency_morph`, `surah_word_frequency_morph`, `surah_word_relative_frequency_morph`, `previous_word_letter_count_morph`, `next_word_letter_count_morph`, `word_length_difference_previous_morph`, `word_length_difference_next_morph`, `_merge`
 
 ### `recurring_sequential_patterns.csv`
 
@@ -3830,9 +3995,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `6068b26cb7470b3acc44a185c98815c2f964d8d2a153733bb52532dd0e4516d3`
 
@@ -3842,11 +4009,11 @@ this catalog is not a clean-release lockfile.
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
 | `letter_slope` | `float64` | No curated definition is available for `letter_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `letter_r_squared` | `float64` | No curated definition is available for `letter_r_squared`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_regression_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_regression_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_half_difference` | `float64` | No curated definition is available for `letter_half_difference`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_slope` | `float64` | No curated definition is available for `word_slope`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_r_squared` | `float64` | No curated definition is available for `word_r_squared`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_regression_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_regression_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_half_difference` | `float64` | No curated definition is available for `word_half_difference`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `letter_first_half_mean` | `float64` | No curated definition is available for `letter_first_half_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `letter_second_half_mean` | `float64` | No curated definition is available for `letter_second_half_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
@@ -3865,9 +4032,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/repeated_pattern_validation.py`
+- **Builder code SHA-256:** `src/repeated_pattern_validation.py`: `32777536f048baceb9391b02d6fd10e38f7d039d69c056434cea55257416f112`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_counts_by_surah.csv`, `results/repeated_validation_summary.csv`, `results/surah_letter_relative_frequencies.csv`
+- **Source datasets:** `results/ayah_counts_by_surah.csv`, `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `caba0416aca54d5b071efb11d56af3834ef2e3fa5848882d8e652f6f592e3c83`
 
@@ -3878,8 +4047,8 @@ this catalog is not a clean-release lockfile.
 | `cluster0_mean` | `float64` | No curated definition is available for `cluster0_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `cluster1_mean` | `float64` | No curated definition is available for `cluster1_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `difference` | `float64` | No curated definition is available for `difference`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `adjusted_p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `adjusted_p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `significant` | `bool` | No curated definition is available for `significant`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `seed`, `letter`, `cluster0_mean`, `cluster1_mean`, `difference`, `significant`
@@ -3894,9 +4063,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/repeated_pattern_validation.py`
+- **Builder code SHA-256:** `src/repeated_pattern_validation.py`: `32777536f048baceb9391b02d6fd10e38f7d039d69c056434cea55257416f112`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_counts_by_surah.csv`, `results/repeated_validation_details.csv`, `results/surah_letter_relative_frequencies.csv`
+- **Source datasets:** `results/ayah_counts_by_surah.csv`, `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `a20f555499d80a59632c996f8657374a772f03546a6d110886d70a41cf5dd474`
 
@@ -3905,7 +4076,7 @@ this catalog is not a clean-release lockfile.
 | `letter` | `str` | No curated definition is available for `letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `experiments_tested` | `int64` | No curated definition is available for `experiments_tested`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `significant_count` | `int64` | Count or frequency of significant; confirm unit and denominator in its builder. | name-inferred |
-| `mean_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `mean_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `significance_rate` | `float64` | Normalized measure for significance; denominator must be checked in the builder. | name-inferred |
 
 **Definition gaps:** `letter`, `experiments_tested`
@@ -3920,9 +4091,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_by_word_type.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_missing_word_records.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8b8e174a4b0fde3ae4747a0fdb915c5263a94071ab95f6eddcb2b361d03e76e2`
 
@@ -3930,7 +4103,7 @@ this catalog is not a clean-release lockfile.
 | --- | --- | --- | --- |
 | `test` | `str` | No curated definition is available for `test`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `statistic` | `float64` | No curated definition is available for `statistic`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `test`, `statistic`
 
@@ -3944,9 +4117,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_by_word_type.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_missing_word_records.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `6539e0ecf35504201699dcf7efecf128c3222790756342cb12256dc6ddf28761`
 
@@ -3971,9 +4146,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_by_word_type.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_missing_word_records.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `c2d43225d3301cd3ed2ea53110f29ba485144124858f277891a9b3f3e487fd2d`
 
@@ -3997,9 +4174,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_by_word_type.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_missing_word_records.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `a33c6901beb5ceb023713b7ebcb2ea47193f7f318b1106cf6b5dc3a47b9ac690`
 
@@ -4023,9 +4202,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_type.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_missing_word_records.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `f22019573386d5ecf9bcdcd0934d5358788860151f4b1f7954910b6a4fe6de5e`
 
@@ -4049,22 +4230,24 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_missing_word_records.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `1e71dd39a3efbe2c33c5133ffbc79fa5877bec552da2f63efee5a48460f83369`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
 | `word_occurrences` | `int64` | No curated definition is available for `word_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `annotated_occurrences` | `int64` | No curated definition is available for `annotated_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `missing_occurrences` | `int64` | No curated definition is available for `missing_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length` | `int64` | No curated definition is available for `word_length`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `coverage_percent` | `float64` | No curated definition is available for `coverage_percent`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `normalized_word`, `word_occurrences`, `annotated_occurrences`, `missing_occurrences`, `word_length`, `coverage_percent`
+**Definition gaps:** `word_occurrences`, `annotated_occurrences`, `missing_occurrences`, `word_length`, `coverage_percent`
 
 ### `root_coverage_word_type_categories.csv`
 
@@ -4076,9 +4259,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_by_word_type.csv`, `results/root_missing_word_records.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `f9661c3ceba599fea417f5ba4891974ce081fbf622b1a7361cbc40cef5d79a48`
 
@@ -4102,9 +4287,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_by_word_type.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_never_annotated_word_types.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `918372fbf47257d2f711ad8e549a9d2bae642836dde6ee6902138d755f166b29`
 
@@ -4113,51 +4300,51 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
-| `original_word` | `str` | No curated definition is available for `original_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_letter_count` | `int64` | Count or frequency of word letter; confirm unit and denominator in its builder. | name-inferred |
-| `distinct_letter_count` | `int64` | Count or frequency of distinct letter; confirm unit and denominator in its builder. | name-inferred |
-| `first_letter` | `str` | No curated definition is available for `first_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `last_letter` | `str` | No curated definition is available for `last_letter`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayah_word_count` | `int64` | Count or frequency of ayah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_position` | `int64` | Position coordinate: surah word position; coordinate convention is dataset-specific. | name-inferred |
+| `original_word` | `str` | Original whitespace-delimited source token, including marks. | curated |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
+| `word_letter_count` | `int64` | Number of Unicode letter-category Lo characters in the word. | curated |
+| `distinct_letter_count` | `int64` | Number of distinct Unicode Lo glyphs in the word. | curated |
+| `first_letter` | `str` | First Unicode Lo character in the word occurrence. | curated |
+| `last_letter` | `str` | Last Unicode Lo character in the word occurrence. | curated |
+| `ayah_word_count` | `int64` | Number of letter-bearing word occurrences in the ayah. | curated |
+| `surah_word_position` | `int64` | One-based letter-bearing word position within the surah. | curated |
 | `surah_total_words` | `int64` | No curated definition is available for `surah_total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `relative_surah_word_position` | `float64` | Position coordinate: relative surah word position; coordinate convention is dataset-specific. | name-inferred |
-| `relative_ayah_word_position` | `float64` | Position coordinate: relative ayah word position; coordinate convention is dataset-specific. | name-inferred |
-| `global_word_frequency` | `int64` | Count or frequency of global word; confirm unit and denominator in its builder. | name-inferred |
-| `global_word_relative_frequency` | `float64` | Count or frequency of global word relative; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_frequency` | `int64` | Count or frequency of surah word; confirm unit and denominator in its builder. | name-inferred |
-| `surah_word_relative_frequency` | `float64` | Count or frequency of surah word relative; confirm unit and denominator in its builder. | name-inferred |
+| `relative_surah_word_position` | `float64` | One-based surah_word_position divided by the total letter-bearing word occurrences in the surah. | curated |
+| `relative_ayah_word_position` | `float64` | One-based word_position_in_ayah divided by ayah_word_count. | curated |
+| `global_word_frequency` | `int64` | Number of occurrences of normalized_word in the complete master word table. | curated |
+| `global_word_relative_frequency` | `float64` | global_word_frequency divided by the total master word occurrence count. | curated |
+| `surah_word_frequency` | `int64` | Number of occurrences of normalized_word within this surah. | curated |
+| `surah_word_relative_frequency` | `float64` | surah_word_frequency divided by the number of letter-bearing word occurrences in this surah. | curated |
 | `previous_word_letter_count` | `float64` | Count or frequency of previous word letter; confirm unit and denominator in its builder. | name-inferred |
 | `next_word_letter_count` | `float64` | Count or frequency of next word letter; confirm unit and denominator in its builder. | name-inferred |
 | `word_length_difference_previous` | `float64` | No curated definition is available for `word_length_difference_previous`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length_difference_next` | `float64` | No curated definition is available for `word_length_difference_next`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `lemma` | `str` | No curated definition is available for `lemma`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `root` | `float64` | No curated definition is available for `root`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `segment_tags` | `str` | No curated definition is available for `segment_tags`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `morphology_segment_count` | `float64` | Count or frequency of morphology segment; confirm unit and denominator in its builder. | name-inferred |
-| `morphology_segment_forms` | `str` | No curated definition is available for `morphology_segment_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `prefix_forms` | `str` | No curated definition is available for `prefix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `stem_forms` | `str` | No curated definition is available for `stem_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `suffix_forms` | `str` | No curated definition is available for `suffix_forms`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `part_of_speech` | `str` | No curated definition is available for `part_of_speech`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `grammatical_features` | `str` | No curated definition is available for `grammatical_features`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `raw_morphology_analysis` | `str` | No curated definition is available for `raw_morphology_analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `has_prefix` | `object` | Boolean indicator for prefix. | name-inferred |
-| `has_stem` | `object` | Boolean indicator for stem. | name-inferred |
-| `has_suffix` | `object` | Boolean indicator for suffix. | name-inferred |
-| `has_root_annotation` | `object` | Boolean indicator for root annotation. | name-inferred |
-| `has_lemma_annotation` | `object` | Boolean indicator for lemma annotation. | name-inferred |
-| `has_pos_annotation` | `object` | Boolean indicator for pos annotation. | name-inferred |
-| `has_multiple_roots` | `object` | Boolean indicator for multiple roots. | name-inferred |
-| `has_multiple_lemmas` | `object` | Boolean indicator for multiple lemmas. | name-inferred |
-| `has_multiple_pos_tags` | `object` | Boolean indicator for multiple pos tags. | name-inferred |
-| `has_morphology_annotation` | `bool` | Boolean indicator for morphology annotation. | name-inferred |
+| `lemma` | `str` | Lemma label parsed from the source LEM feature when present. | curated |
+| `root` | `float64` | Root label parsed from the source ROOT feature when present. | curated |
+| `segment_tags` | `str` | Pipe-delimited segment-level source tags in segment order. | curated |
+| `morphology_segment_count` | `float64` | Number of morphology source segments in the word. | curated |
+| `morphology_segment_forms` | `str` | Pipe-delimited morphology segment surface forms in source segment order. | curated |
+| `prefix_forms` | `str` | Pipe-delimited non-empty PREFIX surface forms in segment order. | curated |
+| `stem_forms` | `str` | Pipe-delimited STEM surface forms in segment order. | curated |
+| `suffix_forms` | `str` | Pipe-delimited non-empty SUFFIX surface forms in segment order. | curated |
+| `part_of_speech` | `str` | Sorted, pipe-delimited distinct word-level POS labels from morphology segments. | curated |
+| `grammatical_features` | `str` | Sorted, pipe-delimited distinct grammatical feature values from the word's segments. | curated |
+| `raw_morphology_analysis` | `str` | Original feature strings for the word's segments joined with ' \|\| '. | curated |
+| `has_prefix` | `object` | Whether one or more non-empty PREFIX surface forms are present. | curated |
+| `has_stem` | `object` | Whether one or more STEM surface forms are present. | curated |
+| `has_suffix` | `object` | Whether one or more non-empty SUFFIX surface forms are present. | curated |
+| `has_root_annotation` | `object` | Whether one or more root labels are present. | curated |
+| `has_lemma_annotation` | `object` | Whether one or more lemma labels are present. | curated |
+| `has_pos_annotation` | `object` | Whether one or more POS labels are present. | curated |
+| `has_multiple_roots` | `object` | Whether more than one distinct root label is present. | curated |
+| `has_multiple_lemmas` | `object` | Whether more than one distinct lemma label is present. | curated |
+| `has_multiple_pos_tags` | `object` | Whether more than one distinct POS label is present. | curated |
+| `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 | `root_annotated` | `bool` | No curated definition is available for `root_annotated`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `root_missing` | `bool` | No curated definition is available for `root_missing`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_length` | `int64` | No curated definition is available for `word_length`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `original_word`, `normalized_word`, `first_letter`, `last_letter`, `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `lemma`, `root`, `segment_tags`, `morphology_segment_forms`, `prefix_forms`, `stem_forms`, `suffix_forms`, `part_of_speech`, `grammatical_features`, `raw_morphology_analysis`, `root_annotated`, `root_missing`, `word_length`
+**Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`, `root_annotated`, `root_missing`, `word_length`
 
 ### `root_never_annotated_word_types.csv`
 
@@ -4169,15 +4356,17 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_morphology_coverage_bias.py`
+- **Builder code SHA-256:** `src/analyze_morphology_coverage_bias.py`: `cab966cacf5662ef27c44912d59d9399bd7ba762470e2d1c74251085a5c6e411`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`, `results/root_coverage_bias_tests.csv`, `results/root_coverage_by_frequency_group.csv`, `results/root_coverage_by_pos.csv`, `results/root_coverage_by_surah.csv`, `results/root_coverage_by_word_length.csv`, `results/root_coverage_by_word_type.csv`, `results/root_coverage_word_type_categories.csv`, `results/root_missing_word_records.csv`
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `ada8732de35fe38688768188a74da5a4e1506fff06392047d631b3449344fdc6`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
-| `normalized_word` | `str` | No curated definition is available for `normalized_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `normalized_word` | `str` | Word occurrence formed by concatenating its Unicode letter-category Lo characters, preserving their source order. | curated |
 | `word_occurrences` | `int64` | No curated definition is available for `word_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `annotated_occurrences` | `int64` | No curated definition is available for `annotated_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `missing_occurrences` | `int64` | No curated definition is available for `missing_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
@@ -4186,7 +4375,7 @@ this catalog is not a clean-release lockfile.
 | `frequency_group` | `str` | No curated definition is available for `frequency_group`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `coverage_category` | `str` | No curated definition is available for `coverage_category`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
-**Definition gaps:** `normalized_word`, `word_occurrences`, `annotated_occurrences`, `missing_occurrences`, `word_length`, `coverage_percent`, `frequency_group`, `coverage_category`
+**Definition gaps:** `word_occurrences`, `annotated_occurrences`, `missing_occurrences`, `word_length`, `coverage_percent`, `frequency_group`, `coverage_category`
 
 ### `sequence_null_model_audit.csv`
 
@@ -4198,9 +4387,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_sequence_null_models.py`
+- **Builder code SHA-256:** `src/audit_sequence_null_models.py`: `c7cd308248c93cf0fd82faa2709b36af2a63347d555f98bf36882dd65f2767b3`
 - **Audit(s):** `src/audit_sequence_null_models.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/block_permutation_continuity.csv`, `results/continuity_detrending_robustness.csv`, `results/detrended_surah_continuity.csv`, `results/surah_order_permutation_tests.csv`, `results/surah_sequence_continuity.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `3acf7ece086c4292fb710dd83d88d9108358619fa1e5cb292b4ddf4e2afa99be`
 
@@ -4210,8 +4401,8 @@ this catalog is not a clean-release lockfile.
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `method` | `str` | No curated definition is available for `method`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `statistic` | `float64` | No curated definition is available for `statistic`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `positive` | `bool` | No curated definition is available for `positive`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `negative` | `bool` | No curated definition is available for `negative`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `significant_raw` | `bool` | No curated definition is available for `significant_raw`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
@@ -4229,9 +4420,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_sequential_ayah_trends.py`
+- **Builder code SHA-256:** `src/analyze_sequential_ayah_trends.py`: `6fe651b7792ba6c73da7d4824f19962cd042ad559df2556f54361d64aa0f07b8`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `52646f034a6984abaaa986492c47ab1f17a84943c590c17ba9692dd77585a450`
 
@@ -4240,11 +4433,11 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
 | `letter_correlation` | `float64` | No curated definition is available for `letter_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_correlation` | `float64` | No curated definition is available for `word_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `letter_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
-| `word_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `letter_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+| `word_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `letter_correlation`, `word_correlation`
 
@@ -4258,9 +4451,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/test_sequential_trend_outlier_robustness.py`
+- **Builder code SHA-256:** `src/test_sequential_trend_outlier_robustness.py`: `0764e7095ae1b91ae55439ea8daf8ebf6996da3592ba0064fe70328461193c9f`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `94fb9f5444ff974702fb4dda2c7b5cb134006b455419e55cfd9a51cb660c61d7`
 
@@ -4295,9 +4490,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/validate_sequential_trends.py`
+- **Builder code SHA-256:** `src/validate_sequential_trends.py`: `5b9e1a00895ccb07fec0eebccdf9d3a5ebc6e1f01c4b7b10c93f912971641d49`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_length_statistics.csv`, `results/sequential_trend_validation_long.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `75aae1dd1cda4022b00c84cb4c35f17fb6700ae54ae7fb644d02d86d9d1507fd`
 
@@ -4306,13 +4503,13 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
 | `letter_spearman` | `float64` | No curated definition is available for `letter_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_kendall` | `float64` | No curated definition is available for `letter_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_spearman` | `float64` | No curated definition is available for `word_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_kendall` | `float64` | No curated definition is available for `word_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_spearman_adjusted` | `float64` | No curated definition is available for `letter_spearman_adjusted`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `letter_kendall_adjusted` | `float64` | No curated definition is available for `letter_kendall_adjusted`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_spearman_adjusted` | `float64` | No curated definition is available for `word_spearman_adjusted`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
@@ -4330,9 +4527,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/validate_sequential_trends.py`
+- **Builder code SHA-256:** `src/validate_sequential_trends.py`: `5b9e1a00895ccb07fec0eebccdf9d3a5ebc6e1f01c4b7b10c93f912971641d49`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `results/ayah_length_statistics.csv`, `results/sequential_trend_validation_all.csv`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `135edc1eb716b4498850e093221a2ee81f8c190f44a1e82f20408b7369cb1750`
 
@@ -4341,13 +4540,13 @@ this catalog is not a clean-release lockfile.
 | `surah` | `int64` | Canonical surah number (1 through 114). | curated |
 | `ayah_count` | `int64` | Count or frequency of ayah; confirm unit and denominator in its builder. | name-inferred |
 | `letter_spearman` | `float64` | No curated definition is available for `letter_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_kendall` | `float64` | No curated definition is available for `letter_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `letter_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `letter_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_spearman` | `float64` | No curated definition is available for `word_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_spearman_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `word_kendall` | `float64` | No curated definition is available for `word_kendall`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `word_kendall_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `word_kendall_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `letter_spearman_adjusted` | `float64` | No curated definition is available for `letter_spearman_adjusted`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `letter_kendall_adjusted` | `float64` | No curated definition is available for `letter_kendall_adjusted`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `word_spearman_adjusted` | `float64` | No curated definition is available for `word_spearman_adjusted`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
@@ -4364,10 +4563,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `2431613b2064bd9feddc05c96b6f0403fabf74f34af6d389302562acee447ebb`
 
@@ -4392,10 +4593,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8771328b0ceb98a35723c32a829d276312c74d45038291ae615585ab94699f03`
 
@@ -4420,10 +4623,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `575a4b3b2c774cf9dcedd08c67498d41ca559741630d58c2fce9feb54452202a`
 
@@ -4448,10 +4653,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `73df8c42a8c015a1c228a87f76c9b639a87cd6ab4c1e9378c9286f72dfcddd35`
 
@@ -4476,10 +4683,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Test coverage:** `tests/test_feature_catalog.py`
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `ede80dd66f9664cef869082090a7a34700684ae590683ecf7a456a341e24769e`
 
@@ -4504,10 +4713,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `cd33794cb5ad0847a148901b5d9aaf8cc57c32ad9899737ddda28504ffe2cca3`
 
@@ -4532,10 +4743,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `6fd580cd1004c89f2b8710848223407e566b19f93b46c9582ceb46110348f08a`
 
@@ -4560,10 +4773,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8d0269c4e096afba5cf8357f2e79a83d44e0b1471f02a3dcdb8f9c7b1116b195`
 
@@ -4588,10 +4803,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `94c556df43ea4df67c51d92c9f10b3da5f9393e55590c7b8907dca9b1f4a81c0`
 
@@ -4616,10 +4833,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `02beb85bfa1b8eb14fb173c90dd7f629e8836a455f2a6cd03fa83dce82d03737`
 
@@ -4644,10 +4863,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `5c3d6b92573342e122d6dd6d9749f37b6fec64d09b633f195affd2b0b5106c1e`
 
@@ -4672,10 +4893,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `518bef848642c46ef53d4a9ad071dd58ff6c272207e2984c5a50adb16d3cd6bd`
 
@@ -4700,10 +4923,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `072d6f54ffa36b1526076b913f2353972f5e6361bc8e484427c73dce5a1d5c99`
 
@@ -4728,10 +4953,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `c1359a678522cfeb4809e8fbc4798a464caab66b4eb77536863aa0743f48bb6a`
 
@@ -4756,10 +4983,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `874d19b7d08f1b278886cf2606990a11d90e0e28956cd81e0c729c5d790df0af`
 
@@ -4784,10 +5013,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/investigate_recurring_sequential_patterns.py`
+- **Builder code SHA-256:** `src/investigate_recurring_sequential_patterns.py`: `f6418d3bf1aa12cf551b948c0c0f1d16aacd62c884dd2c91ad3d99ad6bb02b07`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `7a7d2304d449e806bd776f36cf02b2559779ecc816e59c1708b0471bf09061d4`
 
@@ -4813,9 +5044,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/compare_surah_ayah_distributions.py`
+- **Builder code SHA-256:** `src/compare_surah_ayah_distributions.py`: `1d757f406e6929a1b145c4348b5ea7ff3dfce6b4444220c089a50403613dcac2`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `d247fa440a3bb407a259af499db5d2d6ab21625e38824abb739ca4469b0ca94f`
 
@@ -4850,9 +5083,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/cluster_surahs.py`
+- **Builder code SHA-256:** `src/cluster_surahs.py`: `37cbb431ef1f3f7dd8d037ea3b1bead01bbe4b2b5529f2aca7636ce0813de242`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `c2825772d04ce46aad939dde43cf208ecfa860583caed1a691513d85853b522a`
 
@@ -4872,10 +5107,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/examine_two_clusters.py`
+- **Builder code SHA-256:** `src/examine_two_clusters.py`: `afd27e5fd521dcf193232ce0840841d8d989a48189547a4650ad9b2963ca0c4a`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `05d0a7a3692abb523c460e6e5c482d6b57bae89abf81f73395c7e52ce8eecfef`
 
@@ -4896,9 +5133,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/cluster_raw_proportions.py`
+- **Builder code SHA-256:** `src/cluster_raw_proportions.py`: `0bafce23cd7c87df02785d5ee4ef119275197ff8e8a8272527a1e7b3517977ba`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/surah_letter_relative_frequencies.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `f15a5af82477c8e003c8fea2e6e203c20b7890303984076bf514d367b0ca25a4`
 
@@ -4919,9 +5158,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/global_numerical_totals.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_properties.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `4bd4d268d0bf603dd54ba759418715c5adbdfc648f957d93f897a7ef0fa3da79`
 
@@ -4947,9 +5188,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/global_numerical_totals.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_properties.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8690a2e2122b4fb326f8559690cdc539fe0aa692e6ed7da235b28a15cff5549f`
 
@@ -4980,9 +5223,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/global_numerical_totals.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_number_properties.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `d2eb906b36b1a554b1a1dd92512bf75c05bfcda912e922340628551284eca648`
 
@@ -5006,10 +5251,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/test_surah_length_differences.py`
+- **Builder code SHA-256:** `src/test_surah_length_differences.py`: `42bdb54d43638f728837cfc35997a027793f69d499c298993db78f7c3746c50a`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `233907301b93e6a50c0cd6037091fb88c0a9ba6d6e150ae2b90fb83a54a7cbd7`
 
@@ -5036,9 +5283,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_surah_length_relationships.py`
+- **Builder code SHA-256:** `src/analyze_surah_length_relationships.py`: `b4afd4383d5e7dcd8f1fae2e8061493fc84d897564e4af80a75d79b8831f376b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/ayah_length_statistics.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `ba3c5e8ecb793d3fff3e81f3cb9bc3486680b2fb98b2d76e2c90b9378938760d`
 
@@ -5067,9 +5316,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_surah_length_residuals.py`
+- **Builder code SHA-256:** `src/analyze_surah_length_residuals.py`: `91d0abea1523238b0699a946e3d6ce342711213aebed335409ee4e904ec4fd15`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/surah_length_relationships.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `faf91e126c060e50f5dd37334f083a6d1371e2dcbdb0747f4fab36fe33abd13b`
 
@@ -5103,9 +5354,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_ayah_length_patterns.py`
+- **Builder code SHA-256:** `src/analyze_ayah_length_patterns.py`: `c617222e42ed4ed0f0abd14b48a1df6f51f2a20ea4e1f7b9025daf5a215adc69`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/raw/quran-uthmani.txt`, `results/ayah_length_statistics.csv`
+- **Source datasets:** `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `e02ee6e3e517652ed968edd4ee7931f4d215e55c3042c87f78b93badfb57917d`
 
@@ -5132,9 +5385,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
 - **Audit(s):** `src/audit_quran.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `5558f647a19520c8a1979ed710d431fc5cf1a6df4c001ca583b1e6c755ed90c5`
 
@@ -5190,9 +5445,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/audit_quran.py`
+- **Builder code SHA-256:** `src/audit_quran.py`: `d3e9c152c7f5fd1604ea8d7ee369f2f95994928c70a471d78fa58a5f92fced6a`
 - **Audit(s):** `src/audit_quran.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** `results/surah_letter_matrix.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491`
 
@@ -5248,9 +5505,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/global_numerical_totals.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `c07382b9d01b632403956471c01e6e0bf10953d6a295ac83b85c951453a197c7`
 
@@ -5279,9 +5538,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/global_numerical_totals.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_properties.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `a9c8beb0f51f23a1354ad2b4a56b4b0f5d3f502fcf7e30d9f04d3966f42b0717`
 
@@ -5289,7 +5550,7 @@ this catalog is not a clean-release lockfile.
 | --- | --- | --- | --- |
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `spearman_rho_with_surah_number` | `float64` | No curated definition is available for `spearman_rho_with_surah_number`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `sample_size` | `int64` | No curated definition is available for `sample_size`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `feature`, `spearman_rho_with_surah_number`, `sample_size`
@@ -5304,9 +5565,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/global_numerical_totals.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_properties.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_numeric_spearman_matrix.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `8463d6f04d2deb8d4dec15da52da78f277f0f0f1dc3c31b82d9e777d42a632be`
 
@@ -5316,7 +5579,7 @@ this catalog is not a clean-release lockfile.
 | `feature_2` | `str` | No curated definition is available for `feature_2`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `sample_size` | `int64` | No curated definition is available for `sample_size`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `spearman_rho` | `float64` | No curated definition is available for `spearman_rho`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_value` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `feature_1`, `feature_2`, `sample_size`, `spearman_rho`
 
@@ -5329,10 +5592,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** inferred-unique-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `b2b86e508da0bf25bff9ed22aba16ff61b12392f38459ad38180a3ccc0534f8a`
 
@@ -5360,9 +5625,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** `Unnamed: 0`
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_feature_catalog.py`
-- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`, `results/ayah_feature_arithmetic.csv`, `results/global_numerical_totals.csv`, `results/surah_digit_analysis.csv`, `results/surah_feature_arithmetic.csv`, `results/surah_feature_prime_summary.csv`, `results/surah_number_properties.csv`, `results/surah_number_relationships.csv`, `results/surah_numeric_correlation_pairs.csv`, `results/surah_numeric_feature_distributions.csv`, `results/surah_remainder_distributions.csv`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `aa98106ae7f5be88757aa55f9876cd40e112aecf46160eb8c5c4bd6474eaf095`
 
@@ -5427,9 +5694,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/test_surah_order_structure.py`
+- **Builder code SHA-256:** `src/test_surah_order_structure.py`: `94899eecb42dc205f02002a754280663682f54ad4b530d5866f74ab351869e75`
 - **Audit(s):** `src/audit_sequence_null_models.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `644435f57f95cad2bf03907a1b2489d42a41fc7bbd7207b2f97402f8af9a2fc6`
 
@@ -5437,10 +5706,10 @@ this catalog is not a clean-release lockfile.
 | --- | --- | --- | --- |
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `observed_spearman` | `float64` | No curated definition is available for `observed_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `permutation_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `permutation_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `null_sd` | `float64` | No curated definition is available for `null_sd`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `fdr_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `fdr_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `significant_fdr_05` | `bool` | No curated definition is available for `significant_fdr_05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `direction` | `str` | No curated definition is available for `direction`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
@@ -5455,10 +5724,12 @@ this catalog is not a clean-release lockfile.
 - **Key declaration / uniqueness:** catalog-curated-candidate / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
+- **Builder(s):** `src/analyze_global_numerical_architecture.py`
+- **Builder code SHA-256:** `src/analyze_global_numerical_architecture.py`: `b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
+- **Test coverage:** `tests/test_feature_catalog.py`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `9ab9d42149018131df43c115dcc308eefd78c09d12979e753feb8da7c8a8b451`
 
@@ -5481,9 +5752,11 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/test_surah_sequence_continuity.py`
+- **Builder code SHA-256:** `src/test_surah_sequence_continuity.py`: `0d25101975556b2d1d689dd7831ab793cb4b94b3ee569b7d6ad87eb66b544408`
 - **Audit(s):** `src/audit_sequence_null_models.py`
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/master_surah_dataset.csv`
+- **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `750fdca29e2c8ae6d978ec0115c1302c094279098a2f660906506229e8c600a6`
 
@@ -5491,10 +5764,10 @@ this catalog is not a clean-release lockfile.
 | --- | --- | --- | --- |
 | `feature` | `str` | No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `lag1_correlation` | `float64` | No curated definition is available for `lag1_correlation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `permutation_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `permutation_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 | `null_sd` | `float64` | No curated definition is available for `null_sd`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `fdr_adjusted_p` | `float64` | Statistical p-value; inferential assumptions and test family are documented by the analysis script. | name-inferred |
+| `fdr_adjusted_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 | `significant_fdr_05` | `bool` | No curated definition is available for `significant_fdr_05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `feature`, `lag1_correlation`, `null_mean`, `null_sd`, `significant_fdr_05`

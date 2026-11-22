@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -81,6 +82,141 @@ class FeatureCatalogTests(unittest.TestCase):
                 )
                 actual = pd.read_csv(ROOT / path, nrows=1)
                 self.assertEqual(entry["column_count"], len(actual.columns))
+
+    def test_core_legacy_features_have_curated_definitions(self):
+        examples = {
+            "data/processed/advanced_ayah_features.csv": [
+                "letter_count_ا",
+                "letter_relative_frequency_ا",
+                "letter_count_moving_average_3",
+                "previous_ayah_word_jaccard",
+            ],
+            "data/processed/master_ayah_dataset.csv": [
+                "letter_count_difference_previous",
+                "word_count_ratio_next",
+                "relative_position",
+            ],
+            "data/processed/master_surah_dataset.csv": [
+                "total_words",
+                "letter_direction_alternation_rate",
+                "second_half_mean_words",
+            ],
+            "data/processed/morphology_segments.csv": [
+                "is_empty_form",
+                "segment_type",
+                "raw_features",
+            ],
+            "data/processed/morphology_word_dataset.csv": [
+                "morphology_alignment_status",
+                "empty_form_morphological_features",
+                "has_suffix_annotation",
+            ],
+        }
+        for path, columns in examples.items():
+            with self.subTest(path=path):
+                definitions = self.datasets[path]["column_definitions"]
+                for column in columns:
+                    with self.subTest(column=column):
+                        self.assertEqual(
+                            definitions[column]["definition_source"], "curated"
+                        )
+
+    def test_advanced_word_count_derivatives_retain_legacy_denominators(self):
+        entry = self.datasets["data/processed/advanced_ayah_features.csv"]
+        definitions = entry["column_definitions"]
+        self.assertIn("raw whitespace", definitions["previous_word_count"]["definition"])
+        self.assertIn(
+            "legacy raw whitespace",
+            definitions["word_count_difference_previous"]["definition"],
+        )
+        self.assertIn(
+            "legacy raw whitespace",
+            definitions["average_letters_per_word"]["definition"].lower(),
+        )
+        self.assertIn("legacy raw whitespace-token table", entry["limitations"])
+
+    def test_builder_code_hashes_match_the_catalogued_scripts(self):
+        for entry in self.catalog["datasets"]:
+            for item in entry["builder_script_hashes"]:
+                with self.subTest(dataset=entry["file_path"], script=item["file_path"]):
+                    actual = hashlib.sha256(
+                        (ROOT / item["file_path"]).read_bytes()
+                    ).hexdigest()
+                    self.assertEqual(item["sha256"], actual)
+
+    def test_multiline_output_builders_are_mapped_explicitly(self):
+        expected = {
+            "data/processed/morphology_word_dataset.csv": (
+                "src/build_morphology_dataset.py"
+            ),
+            "data/processed/root_occurrences.csv": (
+                "src/build_morphology_dataset.py"
+            ),
+            "data/processed/lemma_occurrences.csv": (
+                "src/build_morphology_dataset.py"
+            ),
+            "data/processed/word_cooccurrence_pairs.csv": (
+                "src/build_word_relationship_dataset.py"
+            ),
+            "data/processed/unified_morphology_word_dataset.csv": (
+                "src/build_unified_morphology_features.py"
+            ),
+            "results/surah_remainder_distributions.csv": (
+                "src/analyze_global_numerical_architecture.py"
+            ),
+            "results/surah_2_sequential_detail.csv": (
+                "src/investigate_recurring_sequential_patterns.py"
+            ),
+        }
+        for path, script in expected.items():
+            with self.subTest(path=path):
+                self.assertIn(script, self.datasets[path]["builder_scripts"])
+
+    def test_morphology_provenance_excludes_outputs_as_inputs(self):
+        entry = self.datasets["data/processed/morphology_word_dataset.csv"]
+        self.assertEqual(
+            set(entry["source_datasets"]),
+            {
+                "data/processed/master_word_dataset.csv",
+                "data/raw/quranic-corpus-morphology-0.4.txt",
+            },
+        )
+        self.assertEqual(
+            entry["provenance"]["metadata_file"],
+            "data/processed/morphology_source_metadata.json",
+        )
+
+    def test_morphology_coordinate_grains_and_unified_coverage_are_documented(self):
+        morphology_source = "data/raw/quranic-corpus-morphology-0.4.txt"
+        for path in [
+            "data/processed/morphology_by_word.csv",
+            "data/processed/morphology_segments.csv",
+            "data/processed/root_occurrences.csv",
+            "data/processed/lemma_occurrences.csv",
+        ]:
+            with self.subTest(path=path):
+                entry = self.datasets[path]
+                self.assertEqual(entry["source_datasets"], [morphology_source])
+                definition = entry["column_definitions"]["word_position_in_ayah"][
+                    "definition"
+                ]
+                self.assertIn("morphology", definition.lower())
+                self.assertIn("canonical", definition.lower())
+
+        self.assertEqual(
+            self.datasets["data/processed/unified_root_occurrences.csv"]["row_count"],
+            49964,
+        )
+        self.assertEqual(
+            self.datasets["data/processed/unified_lemma_occurrences.csv"]["row_count"],
+            74118,
+        )
+        self.assertIn(
+            "pipe-delimited",
+            self.datasets["data/processed/unified_lemma_occurrences.csv"][
+                "limitations"
+            ],
+        )
 
 
 if __name__ == "__main__":
