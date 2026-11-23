@@ -41,6 +41,17 @@ the aligned morphology word table. Aggregate to surah only after retaining
 coverage and alignment denominators. Do not join by text, row order, or the
 legacy letter `word_position` field.
 
+## Higher-order lexical sequence layer
+
+The new within-ayah trigram family extends ordered lexical context beyond
+`word_adjacency_pairs.csv` without replacing or relabeling pairwise features.
+Occurrences use the canonical ayah key plus the one-based starting word
+position; the next two words must be consecutive and remain in the same ayah.
+The family also includes sparse observed-trigram frequencies and one
+information summary row per ayah. Definitions, candidate-gap comparison,
+normalization, entropy handling, and leakage limits are in
+[`computational_dimension_gap_assessment.md`](./computational_dimension_gap_assessment.md).
+
 ## Morphology coordinates and dataset grain
 
 `morphology_word_dataset.csv` is the canonical morphology join: one row per
@@ -118,7 +129,8 @@ Run `./.venv/bin/python src/build_research_features.py` from the repository
 root. The entry point runs project scripts as modules and rebuilds the master
 letter table from raw text, the master ayah table from raw text plus canonical
 word and letter tables, then
-the surah and advanced ayah tables; rebuilds morphology-derived tables from
+the surah and advanced ayah tables; builds the word-trigram family from the
+existing canonical word table; rebuilds morphology-derived tables from
 the preserved morphology source and aligned unified morphology view; rebuilds
 the validated ayah and surah morphology families; runs morphology,
 raw-checksum, ayah-coordinate, feature, and integration audits; regenerates

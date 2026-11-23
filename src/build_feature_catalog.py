@@ -384,6 +384,46 @@ DATASET_COLUMN_DEFINITIONS = {
         "word_length_difference_previous": "Current word_letter_count minus the previous word's word_letter_count within the same ayah.",
         "word_length_difference_next": "Next word's word_letter_count minus the current word_letter_count within the same ayah.",
     },
+    "word_trigram_occurrences.csv": {
+        "trigram_start_word_position_in_ayah": (
+            "One-based canonical word position of the first token in this ordered "
+            "three-word window; the next two positions are consecutive within the ayah."
+        ),
+        "word_1": "normalized_word at trigram_start_word_position_in_ayah.",
+        "word_2": "normalized_word at trigram_start_word_position_in_ayah plus one.",
+        "word_3": "normalized_word at trigram_start_word_position_in_ayah plus two.",
+    },
+    "word_trigram_frequencies.csv": {
+        "occurrence_count": (
+            "Number of within-ayah occurrences of this ordered normalized-word triple."
+        ),
+        "unique_ayah_count": (
+            "Number of distinct canonical (surah, ayah) keys containing this triple."
+        ),
+        "unique_surah_count": (
+            "Number of distinct surahs containing this triple."
+        ),
+    },
+    "ayah_word_trigram_features.csv": {
+        "trigram_window_count": (
+            "Number of consecutive three-word windows wholly within this ayah."
+        ),
+        "unique_trigram_count": (
+            "Number of distinct ordered normalized-word triples within this ayah."
+        ),
+        "trigram_entropy_bits": (
+            "Shannon entropy in bits of the within-ayah trigram occurrence "
+            "distribution: -sum(p * log2(p))."
+        ),
+        "trigram_entropy_normalized": (
+            "trigram_entropy_bits / log2(unique_trigram_count) when the support "
+            "has more than one type; zero for a non-empty single-type support; "
+            "missing when the ayah has no trigram windows."
+        ),
+        "has_trigram_windows": (
+            "True when the ayah contains at least one within-ayah three-word window."
+        ),
+    },
     "morphology_segments.csv": {
         "word_position_in_ayah": (
             "One-based word coordinate from the morphology source; it is not the "
@@ -486,6 +526,9 @@ DATASET_BUILDER_OVERRIDES = {
     ],
     "word_adjacency_pairs.csv": ["src/build_word_relationship_dataset.py"],
     "word_cooccurrence_pairs.csv": ["src/build_word_relationship_dataset.py"],
+    "word_trigram_occurrences.csv": ["src/build_word_trigram_features.py"],
+    "word_trigram_frequencies.csv": ["src/build_word_trigram_features.py"],
+    "ayah_word_trigram_features.csv": ["src/build_word_trigram_features.py"],
     "word_pair_surah_distribution.csv": ["src/build_word_relationship_dataset.py"],
     "word_position_profiles.csv": ["src/build_word_relationship_dataset.py"],
     "word_surah_distribution.csv": ["src/build_word_relationship_dataset.py"],
@@ -522,6 +565,15 @@ DATASET_BUILDER_PATH_OVERRIDES = [
 ]
 
 DATASET_SOURCE_OVERRIDES = {
+    "word_trigram_occurrences.csv": [
+        "data/processed/master_word_dataset.csv"
+    ],
+    "word_trigram_frequencies.csv": [
+        "data/processed/master_word_dataset.csv"
+    ],
+    "ayah_word_trigram_features.csv": [
+        "data/processed/master_word_dataset.csv"
+    ],
     "grammatical_feature_frequencies.csv": [
         "data/raw/quranic-corpus-morphology-0.4.txt"
     ],
@@ -600,6 +652,20 @@ DATASET_PROVENANCE_METADATA = {
 }
 
 DATASET_LIMITATIONS = {
+    "word_trigram_occurrences.csv": (
+        "Only consecutive windows wholly within an ayah are represented; no "
+        "cross-ayah transition is created. Token strings inherit the master "
+        "word table's normalized_word representation."
+    ),
+    "word_trigram_frequencies.csv": (
+        "Counts are corpus-wide descriptive frequencies. Recompute frequencies "
+        "on training partitions before using them as predictive features to "
+        "avoid train/test leakage."
+    ),
+    "ayah_word_trigram_features.csv": (
+        "Ayahs with fewer than three words have no trigram windows; their "
+        "entropy values are undefined and intentionally missing rather than zero."
+    ),
     "advanced_ayah_features.csv": (
         "word_count is replaced with the letter-bearing occurrence count, but "
         "previous_word_count, next_word_count, word_count differences and ratios, "
@@ -684,6 +750,13 @@ DATASET_LIMITATIONS = {
 
 
 DATASET_KEY_OVERRIDES = {
+    "ayah_word_trigram_features.csv": ["surah", "ayah"],
+    "word_trigram_occurrences.csv": [
+        "surah",
+        "ayah",
+        "trigram_start_word_position_in_ayah",
+    ],
+    "word_trigram_frequencies.csv": ["word_1", "word_2", "word_3"],
     "grammatical_feature_frequencies.csv": ["grammatical_feature"],
     "part_of_speech_frequencies.csv": ["part_of_speech"],
     "lemma_occurrences.csv": [

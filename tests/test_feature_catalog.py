@@ -230,6 +230,58 @@ class FeatureCatalogTests(unittest.TestCase):
             ],
         )
 
+    def test_word_trigram_datasets_have_canonical_lineage_and_validation(self):
+        expected = {
+            "data/processed/word_trigram_occurrences.csv": (
+                65411,
+                [
+                    "surah",
+                    "ayah",
+                    "trigram_start_word_position_in_ayah",
+                ],
+            ),
+            "data/processed/word_trigram_frequencies.csv": (
+                53173,
+                ["word_1", "word_2", "word_3"],
+            ),
+            "data/processed/ayah_word_trigram_features.csv": (
+                6236,
+                ["surah", "ayah"],
+            ),
+        }
+        for path, (row_count, primary_key) in expected.items():
+            with self.subTest(path=path):
+                entry = self.datasets[path]
+                self.assertEqual(entry["row_count"], row_count)
+                self.assertEqual(entry["primary_key"], primary_key)
+                self.assertTrue(entry["primary_key_unique"])
+                self.assertEqual(
+                    entry["source_datasets"],
+                    ["data/processed/master_word_dataset.csv"],
+                )
+                self.assertEqual(
+                    entry["builder_scripts"],
+                    ["src/build_word_trigram_features.py"],
+                )
+                self.assertIn(
+                    "src/audit/audit_word_trigram_features.py",
+                    entry["audit_scripts"],
+                )
+                self.assertIn(
+                    "tests/test_word_trigram_features.py",
+                    entry["test_coverage"],
+                )
+                self.assertEqual(entry["validation_status"], "processed and audited")
+
+        entropy_definition = self.datasets[
+            "data/processed/ayah_word_trigram_features.csv"
+        ]["column_definitions"]["trigram_entropy_bits"]
+        self.assertEqual(entropy_definition["definition_source"], "curated")
+        self.assertIn(
+            "Shannon entropy",
+            entropy_definition["definition"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

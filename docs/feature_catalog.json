@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 141,
+  "dataset_count": 144,
   "datasets": [
     {
       "file_type": "csv",
@@ -795,7 +795,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "processed and audited",
@@ -805,6 +805,103 @@
         "manifest_provenance": "word_count is replaced with the letter-bearing occurrence count, but previous_word_count, next_word_count, word_count differences and ratios, word_count moving averages, word_direction, and average_letters_per_word are inherited from the legacy raw whitespace-token table. Use explicitly named canonical-denominator fields for new analyses; do not assume these legacy neighboring features use the current word_count unit."
       },
       "limitations": "word_count is replaced with the letter-bearing occurrence count, but previous_word_count, next_word_count, word_count differences and ratios, word_count moving averages, word_direction, and average_letters_per_word are inherited from the legacy raw whitespace-token table. Use explicitly named canonical-denominator fields for new analyses; do not assume these legacy neighboring features use the current word_count unit.",
+      "research_class": "processed",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "ayah_word_trigram_features.csv",
+      "file_path": "data/processed/ayah_word_trigram_features.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "catalog-curated-candidate",
+      "primary_key_unique": true,
+      "row_count": 6236,
+      "column_count": 7,
+      "empty_header_columns": [],
+      "sha256": "272b3610f8ba50b96f7d23dea42bd3003e6c5e238fc72fd20d45d945e0612ef0",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Canonical surah number (1 through 114).",
+          "definition_source": "curated"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Canonical ayah number within the surah.",
+          "definition_source": "curated"
+        },
+        "trigram_window_count": {
+          "dtype": "int64",
+          "definition": "Number of consecutive three-word windows wholly within this ayah.",
+          "definition_source": "curated"
+        },
+        "unique_trigram_count": {
+          "dtype": "int64",
+          "definition": "Number of distinct ordered normalized-word triples within this ayah.",
+          "definition_source": "curated"
+        },
+        "trigram_entropy_bits": {
+          "dtype": "float64",
+          "definition": "Shannon entropy in bits of the within-ayah trigram occurrence distribution: -sum(p * log2(p)).",
+          "definition_source": "curated"
+        },
+        "trigram_entropy_normalized": {
+          "dtype": "float64",
+          "definition": "trigram_entropy_bits / log2(unique_trigram_count) when the support has more than one type; zero for a non-empty single-type support; missing when the ayah has no trigram windows.",
+          "definition_source": "curated"
+        },
+        "has_trigram_windows": {
+          "dtype": "bool",
+          "definition": "True when the ayah contains at least one within-ayah three-word window.",
+          "definition_source": "curated"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/build_word_trigram_features.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_word_trigram_features.py",
+          "sha256": "a6bc007dc84b5181aaaee0e80c0eece2b33f49933c5a20290b4ca65b92e28135"
+        }
+      ],
+      "audit_scripts": [
+        "src/audit/audit_word_trigram_features.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_word_trigram_features.py",
+          "sha256": "dbc0e014de76962c682fc6a34937dfd0576b89da68ef5db801f0f03aba18228f"
+        }
+      ],
+      "test_coverage": [
+        "tests/test_feature_catalog.py",
+        "tests/test_word_trigram_features.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_feature_catalog.py",
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
+        },
+        {
+          "file_path": "tests/test_word_trigram_features.py",
+          "sha256": "14fb8818997aff637dd7d93276dd83f4a3b639e5abb07ffe0ff5d395e73a31d7"
+        }
+      ],
+      "validation_status": "processed and audited",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "Ayahs with fewer than three words have no trigram windows; their entropy values are undefined and intentionally missing rather than zero."
+      },
+      "limitations": "Ayahs with fewer than three words have no trigram windows; their entropy values are undefined and intentionally missing rather than zero.",
       "research_class": "processed",
       "undocumented_columns": []
     },
@@ -934,7 +1031,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -1172,7 +1269,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "processed and audited",
@@ -1311,7 +1408,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "processed and audited",
@@ -1665,7 +1762,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "processed and audited",
@@ -1821,6 +1918,7 @@
       "audit_scripts": [
         "src/audit/audit_dataset_inventory.py",
         "src/audit/audit_feature_integration.py",
+        "src/audit/audit_word_trigram_features.py",
         "src/audit_morphology_text_alignment.py"
       ],
       "audit_script_hashes": [
@@ -1831,6 +1929,10 @@
         {
           "file_path": "src/audit/audit_feature_integration.py",
           "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+        },
+        {
+          "file_path": "src/audit/audit_word_trigram_features.py",
+          "sha256": "dbc0e014de76962c682fc6a34937dfd0576b89da68ef5db801f0f03aba18228f"
         },
         {
           "file_path": "src/audit_morphology_text_alignment.py",
@@ -1844,7 +1946,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -2183,7 +2285,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -2382,7 +2484,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -3247,7 +3349,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -3579,7 +3681,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -5157,7 +5259,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -5540,7 +5642,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -5824,7 +5926,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -6192,7 +6294,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -6362,7 +6464,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -6801,6 +6903,196 @@
         "word_total_occurrences",
         "share_of_word_occurrences"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "word_trigram_frequencies.csv",
+      "file_path": "data/processed/word_trigram_frequencies.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "word_1",
+        "word_2",
+        "word_3"
+      ],
+      "primary_key_source": "catalog-curated-candidate",
+      "primary_key_unique": true,
+      "row_count": 53173,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "b971ce941f01f173d9c26f9d0005514f16eee9a53b90aeda6a4332f5ec0bfa8a",
+      "column_definitions": {
+        "word_1": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `word_1`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "word_2": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `word_2`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "word_3": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `word_3`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "occurrence_count": {
+          "dtype": "int64",
+          "definition": "Number of within-ayah occurrences of this ordered normalized-word triple.",
+          "definition_source": "curated"
+        },
+        "unique_ayah_count": {
+          "dtype": "int64",
+          "definition": "Number of distinct canonical (surah, ayah) keys containing this triple.",
+          "definition_source": "curated"
+        },
+        "unique_surah_count": {
+          "dtype": "int64",
+          "definition": "Number of distinct surahs containing this triple.",
+          "definition_source": "curated"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/build_word_trigram_features.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_word_trigram_features.py",
+          "sha256": "a6bc007dc84b5181aaaee0e80c0eece2b33f49933c5a20290b4ca65b92e28135"
+        }
+      ],
+      "audit_scripts": [
+        "src/audit/audit_word_trigram_features.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_word_trigram_features.py",
+          "sha256": "dbc0e014de76962c682fc6a34937dfd0576b89da68ef5db801f0f03aba18228f"
+        }
+      ],
+      "test_coverage": [
+        "tests/test_feature_catalog.py",
+        "tests/test_word_trigram_features.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_feature_catalog.py",
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
+        },
+        {
+          "file_path": "tests/test_word_trigram_features.py",
+          "sha256": "14fb8818997aff637dd7d93276dd83f4a3b639e5abb07ffe0ff5d395e73a31d7"
+        }
+      ],
+      "validation_status": "processed and audited",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "Counts are corpus-wide descriptive frequencies. Recompute frequencies on training partitions before using them as predictive features to avoid train/test leakage."
+      },
+      "limitations": "Counts are corpus-wide descriptive frequencies. Recompute frequencies on training partitions before using them as predictive features to avoid train/test leakage.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "word_1",
+        "word_2",
+        "word_3"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "word_trigram_occurrences.csv",
+      "file_path": "data/processed/word_trigram_occurrences.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah",
+        "ayah",
+        "trigram_start_word_position_in_ayah"
+      ],
+      "primary_key_source": "catalog-curated-candidate",
+      "primary_key_unique": true,
+      "row_count": 65411,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "7646ecb0482d4ccf6734f8a70208bcf2b516882a2a88f4180cc68a9009b8d5e1",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Canonical surah number (1 through 114).",
+          "definition_source": "curated"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Canonical ayah number within the surah.",
+          "definition_source": "curated"
+        },
+        "trigram_start_word_position_in_ayah": {
+          "dtype": "int64",
+          "definition": "One-based canonical word position of the first token in this ordered three-word window; the next two positions are consecutive within the ayah.",
+          "definition_source": "curated"
+        },
+        "word_1": {
+          "dtype": "str",
+          "definition": "normalized_word at trigram_start_word_position_in_ayah.",
+          "definition_source": "curated"
+        },
+        "word_2": {
+          "dtype": "str",
+          "definition": "normalized_word at trigram_start_word_position_in_ayah plus one.",
+          "definition_source": "curated"
+        },
+        "word_3": {
+          "dtype": "str",
+          "definition": "normalized_word at trigram_start_word_position_in_ayah plus two.",
+          "definition_source": "curated"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/build_word_trigram_features.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_word_trigram_features.py",
+          "sha256": "a6bc007dc84b5181aaaee0e80c0eece2b33f49933c5a20290b4ca65b92e28135"
+        }
+      ],
+      "audit_scripts": [
+        "src/audit/audit_word_trigram_features.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit/audit_word_trigram_features.py",
+          "sha256": "dbc0e014de76962c682fc6a34937dfd0576b89da68ef5db801f0f03aba18228f"
+        }
+      ],
+      "test_coverage": [
+        "tests/test_feature_catalog.py",
+        "tests/test_word_trigram_features.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_feature_catalog.py",
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
+        },
+        {
+          "file_path": "tests/test_word_trigram_features.py",
+          "sha256": "14fb8818997aff637dd7d93276dd83f4a3b639e5abb07ffe0ff5d395e73a31d7"
+        }
+      ],
+      "validation_status": "processed and audited",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "Only consecutive windows wholly within an ayah are represented; no cross-ayah transition is created. Token strings inherit the master word table's normalized_word representation."
+      },
+      "limitations": "Only consecutive windows wholly within an ayah are represented; no cross-ayah transition is created. Token strings inherit the master word table's normalized_word representation.",
+      "research_class": "processed",
+      "undocumented_columns": []
     },
     {
       "file_type": "txt",
@@ -8396,7 +8688,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -8599,7 +8891,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10403,7 +10695,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -16906,7 +17198,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19951,7 +20243,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20157,7 +20449,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "4fe79762c30dfc6472b950e293ee8549a09291b23e97fd83a6038c0cb8e6644b"
+          "sha256": "9292ca9b3279a75893a61757654c4963c9711e452145db91ba0722b1c5ba19d9"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

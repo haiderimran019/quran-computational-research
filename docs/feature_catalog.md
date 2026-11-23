@@ -11,7 +11,7 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 39 |
+| `processed` | 42 |
 | `raw` | 2 |
 | `results` | 98 |
 | `validated` | 2 |
@@ -187,6 +187,34 @@ this catalog is not a clean-release lockfile.
 | `letter_diversity_ratio` | `float64` | distinct_letter_forms divided by ayah letter_count. | curated |
 | `word_count_per_letter` | `float64` | Letter-bearing word_count divided by ayah letter_count. | curated |
 | `letter_count_per_word` | `float64` | Ayah letter_count divided by letter-bearing word_count. | curated |
+
+### `ayah_word_trigram_features.csv`
+
+- **Path:** `data/processed/ayah_word_trigram_features.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 7
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** catalog-curated-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed and audited
+- **Builder(s):** `src/build_word_trigram_features.py`
+- **Builder code SHA-256:** `src/build_word_trigram_features.py`: `a6bc007dc84b5181aaaee0e80c0eece2b33f49933c5a20290b4ca65b92e28135`
+- **Audit(s):** `src/audit/audit_word_trigram_features.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_word_trigram_features.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Ayahs with fewer than three words have no trigram windows; their entropy values are undefined and intentionally missing rather than zero.
+- **SHA-256:** `272b3610f8ba50b96f7d23dea42bd3003e6c5e238fc72fd20d45d945e0612ef0`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `trigram_window_count` | `int64` | Number of consecutive three-word windows wholly within this ayah. | curated |
+| `unique_trigram_count` | `int64` | Number of distinct ordered normalized-word triples within this ayah. | curated |
+| `trigram_entropy_bits` | `float64` | Shannon entropy in bits of the within-ayah trigram occurrence distribution: -sum(p * log2(p)). | curated |
+| `trigram_entropy_normalized` | `float64` | trigram_entropy_bits / log2(unique_trigram_count) when the support has more than one type; zero for a non-empty single-type support; missing when the ayah has no trigram windows. | curated |
+| `has_trigram_windows` | `bool` | True when the ayah contains at least one within-ayah three-word window. | curated |
 
 ### `grammatical_feature_frequencies.csv`
 
@@ -437,7 +465,7 @@ this catalog is not a clean-release lockfile.
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_master_word_dataset.py`
 - **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
-- **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit_morphology_text_alignment.py`
+- **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
@@ -1814,6 +1842,62 @@ this catalog is not a clean-release lockfile.
 | `share_of_word_occurrences` | `float64` | No curated definition is available for `share_of_word_occurrences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `average_word_length`, `surah_total_words`, `word_total_occurrences`, `share_of_word_occurrences`
+
+### `word_trigram_frequencies.csv`
+
+- **Path:** `data/processed/word_trigram_frequencies.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 53,173 × 6
+- **Primary key:** `word_1`, `word_2`, `word_3`
+- **Key declaration / uniqueness:** catalog-curated-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed and audited
+- **Builder(s):** `src/build_word_trigram_features.py`
+- **Builder code SHA-256:** `src/build_word_trigram_features.py`: `a6bc007dc84b5181aaaee0e80c0eece2b33f49933c5a20290b4ca65b92e28135`
+- **Audit(s):** `src/audit/audit_word_trigram_features.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_word_trigram_features.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Counts are corpus-wide descriptive frequencies. Recompute frequencies on training partitions before using them as predictive features to avoid train/test leakage.
+- **SHA-256:** `b971ce941f01f173d9c26f9d0005514f16eee9a53b90aeda6a4332f5ec0bfa8a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `word_1` | `str` | No curated definition is available for `word_1`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `word_2` | `str` | No curated definition is available for `word_2`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `word_3` | `str` | No curated definition is available for `word_3`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `occurrence_count` | `int64` | Number of within-ayah occurrences of this ordered normalized-word triple. | curated |
+| `unique_ayah_count` | `int64` | Number of distinct canonical (surah, ayah) keys containing this triple. | curated |
+| `unique_surah_count` | `int64` | Number of distinct surahs containing this triple. | curated |
+
+**Definition gaps:** `word_1`, `word_2`, `word_3`
+
+### `word_trigram_occurrences.csv`
+
+- **Path:** `data/processed/word_trigram_occurrences.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 65,411 × 6
+- **Primary key:** `surah`, `ayah`, `trigram_start_word_position_in_ayah`
+- **Key declaration / uniqueness:** catalog-curated-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed and audited
+- **Builder(s):** `src/build_word_trigram_features.py`
+- **Builder code SHA-256:** `src/build_word_trigram_features.py`: `a6bc007dc84b5181aaaee0e80c0eece2b33f49933c5a20290b4ca65b92e28135`
+- **Audit(s):** `src/audit/audit_word_trigram_features.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_word_trigram_features.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Only consecutive windows wholly within an ayah are represented; no cross-ayah transition is created. Token strings inherit the master word table's normalized_word representation.
+- **SHA-256:** `7646ecb0482d4ccf6734f8a70208bcf2b516882a2a88f4180cc68a9009b8d5e1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `trigram_start_word_position_in_ayah` | `int64` | One-based canonical word position of the first token in this ordered three-word window; the next two positions are consecutive within the ayah. | curated |
+| `word_1` | `str` | normalized_word at trigram_start_word_position_in_ayah. | curated |
+| `word_2` | `str` | normalized_word at trigram_start_word_position_in_ayah plus one. | curated |
+| `word_3` | `str` | normalized_word at trigram_start_word_position_in_ayah plus two. | curated |
 
 ### `quran-uthmani.txt`
 
