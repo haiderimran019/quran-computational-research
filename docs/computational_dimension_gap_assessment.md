@@ -4,7 +4,7 @@
 
 | Dimension | Existing coverage |
 | --- | --- |
-| Letter representation | Per-ayah and per-surah letter counts/frequencies, letter diversity and entropy, canonical letter positions. |
+| Letter representation | Per-ayah and per-surah letter counts/frequencies, letter diversity and entropy, canonical letter positions. Explicit within-word letter-transition tables are absent. |
 | Word representation | Canonical word occurrences, lengths, normalized forms, global/surah frequency, repeated-word positions, and ayah/surah summaries. |
 | Pairwise lexical relations | Directed adjacent-word pairs and within-ayah co-occurrence with Jaccard, lift, and PMI summaries. |
 | Morphology | Strictly aligned word-level lemma, root, POS, segment, and grammatical annotations, plus ayah/surah aggregates. |
@@ -23,6 +23,7 @@ order.
 | Candidate | Gap status | Decision |
 | --- | --- | --- |
 | Ordered lexical sequences of length three | Absent; pairwise adjacency cannot identify the middle-to-next transition conditional on two preceding words. | Build sparse within-ayah trigram occurrences, corpus counts, and per-ayah information summaries. |
+| Within-word letter transitions | Canonical letter order is available, but no explicit ordered letter-pair representation or per-word transition entropy exists. | Build sparse within-word letter bigrams and per-word transition summaries; keep these distinct from lexical word trigrams. |
 | Local-versus-global trigram variation | Absent at trigram order; existing word frequency and pairwise co-occurrence are different grains. | Include per-ayah trigram entropy and a separate corpus frequency table; do not treat corpus frequencies as prediction-safe features. |
 | Conditional/Markov entropy | No reviewed estimator, smoothing rule, or train/test protocol is established. | Defer; a defensible estimator requires an explicit null and held-out-data design. |
 | Longer n-grams | Not present, but sparse support would grow quickly and adds little without a concrete analysis question. | Defer until trigram coverage is evaluated. |
@@ -64,10 +65,44 @@ corpus-wide frequency table is descriptive; recompute its vocabulary and
 counts on training partitions before using it in any future predictive task
 to avoid leakage.
 
-To build only this family without rerunning existing feature builders:
+## New family: within-word letter bigrams
+
+The builder uses `master_letter_dataset.csv` and its canonical word and
+one-based letter positions. Each observed pair `(l_i, l_(i+1))` is restricted
+to consecutive letters in the same canonical word; it never crosses a word
+boundary. This adds explicit ordered transition statistics that are not
+present in the marginal letter counts, while remaining fully reconstructible
+from the source letter sequence.
+
+Outputs:
+
+- `data/processed/letter_bigram_occurrences.csv`: sparse pair occurrences
+  keyed by `(surah, ayah, word_position_in_ayah, bigram_start_letter_position)`.
+- `data/processed/letter_bigram_frequencies.csv`: ordered letter-pair
+  occurrence counts and distinct word-occurrence, ayah, and surah coverage.
+- `data/processed/word_letter_bigram_features.csv`: one row per canonical
+  word, with window count, distinct pair count, Shannon entropy in bits,
+  normalized entropy, and an explicit window-availability flag.
+
+Entropy uses the same Shannon formula and support-size normalization as the
+trigram family, but its sample space is within-word letter pairs. A
+single-letter word has no transition windows; its entropy remains missing,
+not zero. The current source yields 249,633 pair occurrences, 910 distinct
+ordered pairs, 77,881 word rows, and 3 words without a pair. The global pair
+frequency table is descriptive and must be recomputed within training folds
+before any future predictive use.
+
+These are new statistical representations, not new source information: the
+canonical words and letters already preserve order. Their utility is sparse
+transition/count access and explicitly tested local entropy, rather than a
+claim that the underlying text was absent from the source tables.
+
+To build only the new families without rerunning existing feature builders:
 
 ```sh
 ./.venv/bin/python -m src.build_word_trigram_features
 ./.venv/bin/python -m src.audit.audit_word_trigram_features
+./.venv/bin/python -m src.build_letter_bigram_features
+./.venv/bin/python -m src.audit.audit_letter_bigram_features
 ./.venv/bin/python -m src.build_feature_catalog
 ```

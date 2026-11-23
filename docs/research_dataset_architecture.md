@@ -52,6 +52,15 @@ information summary row per ayah. Definitions, candidate-gap comparison,
 normalization, entropy handling, and leakage limits are in
 [`computational_dimension_gap_assessment.md`](./computational_dimension_gap_assessment.md).
 
+## Within-word letter-transition layer
+
+The letter-bigram family represents ordered adjacent Lo-letter pairs inside
+canonical words. Occurrences use the canonical word key plus the one-based
+starting letter position; they never cross word boundaries. Sparse pair
+frequencies and per-word transition entropy are separate grains from letter
+marginals and lexical word trigrams. One-letter words retain a feature row but
+have no transition windows, so their entropy is undefined.
+
 ## Morphology coordinates and dataset grain
 
 `morphology_word_dataset.csv` is the canonical morphology join: one row per
@@ -130,7 +139,8 @@ root. The entry point runs project scripts as modules and rebuilds the master
 letter table from raw text, the master ayah table from raw text plus canonical
 word and letter tables, then
 the surah and advanced ayah tables; builds the word-trigram family from the
-existing canonical word table; rebuilds morphology-derived tables from
+existing canonical word table and the letter-bigram family from canonical
+word and letter tables; rebuilds morphology-derived tables from
 the preserved morphology source and aligned unified morphology view; rebuilds
 the validated ayah and surah morphology families; runs morphology,
 raw-checksum, ayah-coordinate, feature, and integration audits; regenerates

@@ -282,6 +282,62 @@ class FeatureCatalogTests(unittest.TestCase):
             entropy_definition["definition"],
         )
 
+    def test_letter_bigram_datasets_have_canonical_lineage_and_validation(self):
+        expected = {
+            "data/processed/letter_bigram_occurrences.csv": (
+                249633,
+                [
+                    "surah",
+                    "ayah",
+                    "word_position_in_ayah",
+                    "bigram_start_letter_position",
+                ],
+                ["data/processed/master_letter_dataset.csv"],
+            ),
+            "data/processed/letter_bigram_frequencies.csv": (
+                910,
+                ["letter_1", "letter_2"],
+                ["data/processed/master_letter_dataset.csv"],
+            ),
+            "data/processed/word_letter_bigram_features.csv": (
+                77881,
+                ["surah", "ayah", "word_position_in_ayah"],
+                [
+                    "data/processed/master_letter_dataset.csv",
+                    "data/processed/master_word_dataset.csv",
+                ],
+            ),
+        }
+        for path, (row_count, primary_key, sources) in expected.items():
+            with self.subTest(path=path):
+                entry = self.datasets[path]
+                self.assertEqual(entry["row_count"], row_count)
+                self.assertEqual(entry["primary_key"], primary_key)
+                self.assertTrue(entry["primary_key_unique"])
+                self.assertEqual(entry["source_datasets"], sources)
+                self.assertEqual(
+                    entry["builder_scripts"],
+                    ["src/build_letter_bigram_features.py"],
+                )
+                self.assertIn(
+                    "src/audit/audit_letter_bigram_features.py",
+                    entry["audit_scripts"],
+                )
+                self.assertIn(
+                    "tests/test_letter_bigram_features.py",
+                    entry["test_coverage"],
+                )
+                self.assertEqual(entry["validation_status"], "processed and audited")
+
+        entropy_definition = self.datasets[
+            "data/processed/word_letter_bigram_features.csv"
+        ]["column_definitions"]["letter_bigram_entropy_bits"]
+        self.assertEqual(entropy_definition["definition_source"], "curated")
+        self.assertIn(
+            "Shannon entropy",
+            entropy_definition["definition"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

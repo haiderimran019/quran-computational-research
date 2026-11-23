@@ -424,6 +424,44 @@ DATASET_COLUMN_DEFINITIONS = {
             "True when the ayah contains at least one within-ayah three-word window."
         ),
     },
+    "letter_bigram_occurrences.csv": {
+        "bigram_start_letter_position": (
+            "One-based canonical Lo-letter position of the first letter in this "
+            "ordered within-word pair."
+        ),
+        "letter_1": "Letter at bigram_start_letter_position.",
+        "letter_2": "Letter at bigram_start_letter_position plus one.",
+    },
+    "letter_bigram_frequencies.csv": {
+        "occurrence_count": "Number of observed within-word occurrences of this ordered letter pair.",
+        "unique_word_occurrence_count": (
+            "Number of distinct canonical word occurrences containing this pair."
+        ),
+        "unique_ayah_count": (
+            "Number of distinct canonical (surah, ayah) keys containing this pair."
+        ),
+        "unique_surah_count": "Number of distinct surahs containing this pair.",
+    },
+    "word_letter_bigram_features.csv": {
+        "letter_bigram_window_count": (
+            "Number of consecutive Lo-letter pairs wholly within this word occurrence."
+        ),
+        "unique_letter_bigram_count": (
+            "Number of distinct ordered letter pairs within this word occurrence."
+        ),
+        "letter_bigram_entropy_bits": (
+            "Shannon entropy in bits of the within-word letter-pair distribution: "
+            "-sum(p * log2(p))."
+        ),
+        "letter_bigram_entropy_normalized": (
+            "letter_bigram_entropy_bits / log2(unique_letter_bigram_count) when "
+            "the support has more than one type; zero for a non-empty single-type "
+            "support; missing when the word has no letter-pair windows."
+        ),
+        "has_letter_bigram_windows": (
+            "True when the word occurrence contains at least one adjacent letter pair."
+        ),
+    },
     "morphology_segments.csv": {
         "word_position_in_ayah": (
             "One-based word coordinate from the morphology source; it is not the "
@@ -529,6 +567,9 @@ DATASET_BUILDER_OVERRIDES = {
     "word_trigram_occurrences.csv": ["src/build_word_trigram_features.py"],
     "word_trigram_frequencies.csv": ["src/build_word_trigram_features.py"],
     "ayah_word_trigram_features.csv": ["src/build_word_trigram_features.py"],
+    "letter_bigram_occurrences.csv": ["src/build_letter_bigram_features.py"],
+    "letter_bigram_frequencies.csv": ["src/build_letter_bigram_features.py"],
+    "word_letter_bigram_features.csv": ["src/build_letter_bigram_features.py"],
     "word_pair_surah_distribution.csv": ["src/build_word_relationship_dataset.py"],
     "word_position_profiles.csv": ["src/build_word_relationship_dataset.py"],
     "word_surah_distribution.csv": ["src/build_word_relationship_dataset.py"],
@@ -565,6 +606,16 @@ DATASET_BUILDER_PATH_OVERRIDES = [
 ]
 
 DATASET_SOURCE_OVERRIDES = {
+    "letter_bigram_occurrences.csv": [
+        "data/processed/master_letter_dataset.csv"
+    ],
+    "letter_bigram_frequencies.csv": [
+        "data/processed/master_letter_dataset.csv"
+    ],
+    "word_letter_bigram_features.csv": [
+        "data/processed/master_letter_dataset.csv",
+        "data/processed/master_word_dataset.csv",
+    ],
     "word_trigram_occurrences.csv": [
         "data/processed/master_word_dataset.csv"
     ],
@@ -652,6 +703,19 @@ DATASET_PROVENANCE_METADATA = {
 }
 
 DATASET_LIMITATIONS = {
+    "letter_bigram_occurrences.csv": (
+        "Only consecutive Lo-letter pairs wholly within a canonical word "
+        "occurrence are represented; no cross-word transition is created."
+    ),
+    "letter_bigram_frequencies.csv": (
+        "Counts are corpus-wide descriptive frequencies. Recompute frequencies "
+        "on training partitions before using them as predictive features to "
+        "avoid train/test leakage."
+    ),
+    "word_letter_bigram_features.csv": (
+        "One-letter words have no letter-pair windows; their entropy values are "
+        "undefined and intentionally missing rather than zero."
+    ),
     "word_trigram_occurrences.csv": (
         "Only consecutive windows wholly within an ayah are represented; no "
         "cross-ayah transition is created. Token strings inherit the master "
@@ -750,6 +814,18 @@ DATASET_LIMITATIONS = {
 
 
 DATASET_KEY_OVERRIDES = {
+    "word_letter_bigram_features.csv": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah",
+    ],
+    "letter_bigram_occurrences.csv": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah",
+        "bigram_start_letter_position",
+    ],
+    "letter_bigram_frequencies.csv": ["letter_1", "letter_2"],
     "ayah_word_trigram_features.csv": ["surah", "ayah"],
     "word_trigram_occurrences.csv": [
         "surah",

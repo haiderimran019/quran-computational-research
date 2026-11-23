@@ -11,7 +11,7 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 42 |
+| `processed` | 45 |
 | `raw` | 2 |
 | `results` | 98 |
 | `validated` | 2 |
@@ -267,6 +267,62 @@ this catalog is not a clean-release lockfile.
 | `ayah` | `int64` | Canonical ayah number within the surah. | curated |
 | `word_position_in_ayah` | `int64` | One-based morphology-source word coordinate; not a canonical master word position. | curated |
 
+### `letter_bigram_frequencies.csv`
+
+- **Path:** `data/processed/letter_bigram_frequencies.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 910 × 6
+- **Primary key:** `letter_1`, `letter_2`
+- **Key declaration / uniqueness:** catalog-curated-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed and audited
+- **Builder(s):** `src/build_letter_bigram_features.py`
+- **Builder code SHA-256:** `src/build_letter_bigram_features.py`: `0f87dbec51fee47f104006e2cff5c9e4ce14c39524edf2c1b0e0c26eb0dbbee2`
+- **Audit(s):** `src/audit/audit_letter_bigram_features.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_letter_bigram_features.py`
+- **Source datasets:** `data/processed/master_letter_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Counts are corpus-wide descriptive frequencies. Recompute frequencies on training partitions before using them as predictive features to avoid train/test leakage.
+- **SHA-256:** `b6ceaa5c57412033473c5b830cb57758aff2c86521c44a1024b4c536f6d1e4e1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `letter_1` | `str` | No curated definition is available for `letter_1`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `letter_2` | `str` | No curated definition is available for `letter_2`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `occurrence_count` | `int64` | Number of observed within-word occurrences of this ordered letter pair. | curated |
+| `unique_word_occurrence_count` | `int64` | Number of distinct canonical word occurrences containing this pair. | curated |
+| `unique_ayah_count` | `int64` | Number of distinct canonical (surah, ayah) keys containing this pair. | curated |
+| `unique_surah_count` | `int64` | Number of distinct surahs containing this pair. | curated |
+
+**Definition gaps:** `letter_1`, `letter_2`
+
+### `letter_bigram_occurrences.csv`
+
+- **Path:** `data/processed/letter_bigram_occurrences.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 249,633 × 6
+- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `bigram_start_letter_position`
+- **Key declaration / uniqueness:** catalog-curated-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed and audited
+- **Builder(s):** `src/build_letter_bigram_features.py`
+- **Builder code SHA-256:** `src/build_letter_bigram_features.py`: `0f87dbec51fee47f104006e2cff5c9e4ce14c39524edf2c1b0e0c26eb0dbbee2`
+- **Audit(s):** `src/audit/audit_letter_bigram_features.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_letter_bigram_features.py`
+- **Source datasets:** `data/processed/master_letter_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Only consecutive Lo-letter pairs wholly within a canonical word occurrence are represented; no cross-word transition is created.
+- **SHA-256:** `4aa717aa143b3ac244693edb64eac0134ab592c0ed3d39845282218483dc647a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
+| `bigram_start_letter_position` | `int64` | One-based canonical Lo-letter position of the first letter in this ordered within-word pair. | curated |
+| `letter_1` | `str` | Letter at bigram_start_letter_position. | curated |
+| `letter_2` | `str` | Letter at bigram_start_letter_position plus one. | curated |
+
 ### `master_ayah_dataset.csv`
 
 - **Path:** `data/processed/master_ayah_dataset.csv`
@@ -332,7 +388,7 @@ this catalog is not a clean-release lockfile.
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_master_letter_dataset.py`
 - **Builder code SHA-256:** `src/build_master_letter_dataset.py`: `67cef70a6a1d0e8d6bd3b0c43bad33c508227a6386793990d5e9735c6ca8d088`
-- **Audit(s):** `src/audit/audit_feature_integration.py`
+- **Audit(s):** `src/audit/audit_feature_integration.py`, `src/audit/audit_letter_bigram_features.py`
 - **Test coverage:** `tests/test_feature_catalog.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
@@ -465,7 +521,7 @@ this catalog is not a clean-release lockfile.
 - **Validation:** processed and audited
 - **Builder(s):** `src/build_master_word_dataset.py`
 - **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
-- **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
+- **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_letter_bigram_features.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
 - **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
@@ -1717,6 +1773,35 @@ this catalog is not a clean-release lockfile.
 | `roots` | `str` | No curated definition is available for `roots`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `roots`
+
+### `word_letter_bigram_features.csv`
+
+- **Path:** `data/processed/word_letter_bigram_features.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 77,881 × 8
+- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
+- **Key declaration / uniqueness:** catalog-curated-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed and audited
+- **Builder(s):** `src/build_letter_bigram_features.py`
+- **Builder code SHA-256:** `src/build_letter_bigram_features.py`: `0f87dbec51fee47f104006e2cff5c9e4ce14c39524edf2c1b0e0c26eb0dbbee2`
+- **Audit(s):** `src/audit/audit_letter_bigram_features.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_letter_bigram_features.py`
+- **Source datasets:** `data/processed/master_letter_dataset.csv`, `data/processed/master_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** One-letter words have no letter-pair windows; their entropy values are undefined and intentionally missing rather than zero.
+- **SHA-256:** `df8b4a30ed1368c321aca8d9de92eb91b694f7cccffd48dcc8696e952358d033`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `word_position_in_ayah` | `int64` | One-based position among whitespace tokens containing at least one Unicode letter (category Lo), within the ayah. | curated |
+| `letter_bigram_window_count` | `int64` | Number of consecutive Lo-letter pairs wholly within this word occurrence. | curated |
+| `unique_letter_bigram_count` | `int64` | Number of distinct ordered letter pairs within this word occurrence. | curated |
+| `letter_bigram_entropy_bits` | `float64` | Shannon entropy in bits of the within-word letter-pair distribution: -sum(p * log2(p)). | curated |
+| `letter_bigram_entropy_normalized` | `float64` | letter_bigram_entropy_bits / log2(unique_letter_bigram_count) when the support has more than one type; zero for a non-empty single-type support; missing when the word has no letter-pair windows. | curated |
+| `has_letter_bigram_windows` | `bool` | True when the word occurrence contains at least one adjacent letter pair. | curated |
 
 ### `word_pair_surah_distribution.csv`
 
