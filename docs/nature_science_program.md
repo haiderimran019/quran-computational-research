@@ -132,5 +132,12 @@ a lexical nature reference is not by itself a cosmological statement.
 1. Arabic scholarly review of the lexicon (v2 with classical lexicon citations: Lisān al-ʿArab, al-Rāghib's *Mufradāt*; a *Mufradāt* extract is in `quran-bil-quran`).
 2. Arabic tafsir sources (al-Ṭabarī, Ibn Kathīr) to widen the interpretive range beyond four English works.
 3. Hadith grading from a documented, attributable source (e.g. per-report grades published with a named grader), added as a separate, attributed layer.
-4. Pilot one programme end-to-end (suggested: atmosphere, 24:43 / 30:48): passage, Arabic semantics, tafsir range, then a reviewed scientific literature summary, then a pre-registered test.
+4. ~~Pilot one programme end-to-end~~ **Done (iteration 1):** atmosphere pilot, 24:43 / 30:48. See
+   `results/exploratory/atmosphere_pilot/PILOT_DOSSIER.md` (preregistration frozen in `ab71e13`).
+   AP-1 met its preregistered criterion (τ̄ = 0.58, exact p = 3.2e-5, independently verified), but
+   the effect is carried by the recurring "water sent down → brought forth" formula; the
+   wind → cloud → rain component is not supported (p = 0.058). Science-correspondence questions
+   were classified as interpretive or untestable rather than forced into a test. Next: formula- and
+   syntax-aware null models; AP-2 (plural *riyāḥ* vs singular *rīḥ*), to be frozen before running;
+   reuse the dossier as the template for the other five programmes.
 5. Ayah-window association (±2 ayahs) and passage-level motif mining; re-run boundary-dependent tests under the seven verse-counting systems.

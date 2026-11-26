@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 111,
-  "analysis_family_count": 39,
+  "dataset_count": 117,
+  "analysis_family_count": 41,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -727,6 +727,88 @@
         {
           "file_path": "results/surah_letter_relative_frequencies.csv",
           "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/atmosphere_pilot.py",
+          "sha256": "f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/atmosphere_pilot/ap1_calibration.csv",
+        "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+        "results/exploratory/atmosphere_pilot/ap1_posthoc_formula.csv",
+        "results/exploratory/atmosphere_pilot/ap1_result.csv",
+        "results/exploratory/atmosphere_pilot/ap1_sensitivity.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/atmosphere_pilot+src/exploratory/atmosphere_pilot_verify",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/atmosphere_pilot.py",
+          "sha256": "f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f"
+        },
+        {
+          "file_path": "src/exploratory/atmosphere_pilot_verify.py",
+          "sha256": "a6fa3dc441232a9dc72d9ab5a808eb5b05e472bf0a0d92fdf94a059c08a8ab0c"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/atmosphere_pilot/ap1_verification.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/word_semantic_domains.csv",
+          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+        },
+        {
+          "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+          "sha256": "159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47"
         }
       ],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
@@ -2117,6 +2199,195 @@
       ],
       "source_datasets": [],
       "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_calibration.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_calibration.csv",
+      "sha256": "93ee78d656acbd1295a530febd2380942f002cf542ae6dcd48ab988e45d31e40",
+      "row_count": 2,
+      "column_count": 5,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_passages.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+      "sha256": "159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47",
+      "row_count": 32,
+      "column_count": 7,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_posthoc_formula.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_posthoc_formula.csv",
+      "sha256": "0f190d3b13f475df90eda44680db4229d851130b2c002521b5b08398348c6bb7",
+      "row_count": 2,
+      "column_count": 6,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_result.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_result.csv",
+      "sha256": "fe07e03d2bb2472bc77a1b46b43c1dc84018e81c5726e7c0a97d636a8a0bc17e",
+      "row_count": 1,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_sensitivity.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_sensitivity.csv",
+      "sha256": "56091d1ec9a50ca5867e465d127fc6d195860d5b796b5222758604c027d87227",
+      "row_count": 5,
+      "column_count": 9,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_verification.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_verification.csv",
+      "sha256": "b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732",
+      "row_count": 1,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py",
+        "src/exploratory/atmosphere_pilot_verify.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/word_semantic_domains.csv",
+          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+        },
+        {
+          "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+          "sha256": "159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot+src/exploratory/atmosphere_pilot_verify",
       "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],

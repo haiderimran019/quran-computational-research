@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 75 |
 | `raw` | 10 |
-| `results` | 111 |
+| `results` | 117 |
 | `validated` | 2 |
 
 ## Datasets
@@ -4790,6 +4790,186 @@ this catalog is not a clean-release lockfile.
 | `p_one_sided` | `float64` | No curated definition is available for `p_one_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `similarity`, `ordering`, `observed_mean_adjacent`, `null_mean`, `null_sd`, `z`, `p_one_sided`
+
+### `ap1_calibration.csv`
+
+- **Path:** `results/exploratory/atmosphere_pilot/ap1_calibration.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2 × 5
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/atmosphere_pilot.py`
+- **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `93ee78d656acbd1295a530febd2380942f002cf542ae6dcd48ab988e45d31e40`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `pair` | `str` | No curated definition is available for `pair`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ayahs` | `int64` | No curated definition is available for `ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `a_first` | `int64` | No curated definition is available for `a_first`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `b_first` | `int64` | No curated definition is available for `b_first`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tau_bar` | `float64` | No curated definition is available for `tau_bar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `pair`, `ayahs`, `a_first`, `b_first`, `tau_bar`
+
+### `ap1_passages.csv`
+
+- **Path:** `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 32 × 7
+- **Primary key:** `surah`
+- **Key declaration / uniqueness:** inferred-nonunique-candidate / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/atmosphere_pilot.py`
+- **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah_start` | `int64` | No curated definition is available for `ayah_start`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ayah_end` | `int64` | No curated definition is available for `ayah_end`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `k` | `int64` | No curated definition is available for `k`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `stage_order` | `str` | No curated definition is available for `stage_order`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `first_mentions` | `str` | No curated definition is available for `first_mentions`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `contains_pilot_ayah` | `bool` | No curated definition is available for `contains_pilot_ayah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `ayah_start`, `ayah_end`, `k`, `stage_order`, `first_mentions`, `contains_pilot_ayah`
+
+### `ap1_posthoc_formula.csv`
+
+- **Path:** `results/exploratory/atmosphere_pilot/ap1_posthoc_formula.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2 × 6
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/atmosphere_pilot.py`
+- **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_atmosphere_pilot.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `0f190d3b13f475df90eda44680db4229d851130b2c002521b5b08398348c6bb7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `subset` | `str` | No curated definition is available for `subset`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_passages` | `int64` | No curated definition is available for `n_passages`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `T` | `int64` | No curated definition is available for `T`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `pairs` | `int64` | No curated definition is available for `pairs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tau_bar` | `float64` | No curated definition is available for `tau_bar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `label` | `str` | No curated definition is available for `label`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `subset`, `n_passages`, `T`, `pairs`, `tau_bar`, `label`
+
+### `ap1_result.csv`
+
+- **Path:** `results/exploratory/atmosphere_pilot/ap1_result.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 1 × 8
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/atmosphere_pilot.py`
+- **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_atmosphere_pilot.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `fe07e03d2bb2472bc77a1b46b43c1dc84018e81c5726e7c0a97d636a8a0bc17e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `analysis` | `str` | No curated definition is available for `analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_passages` | `int64` | No curated definition is available for `n_passages`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `T` | `int64` | No curated definition is available for `T`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `pairs` | `int64` | No curated definition is available for `pairs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tau_bar` | `float64` | No curated definition is available for `tau_bar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p` | `float64` | No curated definition is available for `p`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `decision` | `str` | No curated definition is available for `decision`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `analysis`, `n_passages`, `T`, `pairs`, `tau_bar`, `null_mean`, `p`, `decision`
+
+### `ap1_sensitivity.csv`
+
+- **Path:** `results/exploratory/atmosphere_pilot/ap1_sensitivity.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 5 × 9
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/atmosphere_pilot.py`
+- **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_atmosphere_pilot.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `56091d1ec9a50ca5867e465d127fc6d195860d5b796b5222758604c027d87227`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `analysis` | `str` | No curated definition is available for `analysis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_passages` | `int64` | No curated definition is available for `n_passages`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `T` | `float64` | No curated definition is available for `T`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `pairs` | `float64` | No curated definition is available for `pairs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tau_bar` | `float64` | No curated definition is available for `tau_bar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p` | `float64` | No curated definition is available for `p`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `note` | `str` | No curated definition is available for `note`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `decision_if_primary_rule` | `str` | No curated definition is available for `decision_if_primary_rule`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `analysis`, `n_passages`, `T`, `pairs`, `tau_bar`, `null_mean`, `p`, `note`, `decision_if_primary_rule`
+
+### `ap1_verification.csv`
+
+- **Path:** `results/exploratory/atmosphere_pilot/ap1_verification.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 1 × 7
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/atmosphere_pilot_verify.py`
+- **Builder code SHA-256:** `src/exploratory/atmosphere_pilot_verify.py`: `a6fa3dc441232a9dc72d9ab5a808eb5b05e472bf0a0d92fdf94a059c08a8ab0c`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_atmosphere_pilot.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `n_passages_verify` | `int64` | No curated definition is available for `n_passages_verify`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_passages_primary` | `int64` | No curated definition is available for `n_passages_primary`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `passage_sets_identical` | `bool` | No curated definition is available for `passage_sets_identical`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `only_in_primary` | `float64` | No curated definition is available for `only_in_primary`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `only_in_verify` | `float64` | No curated definition is available for `only_in_verify`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `T_verify` | `int64` | No curated definition is available for `T_verify`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_exact_one_sided` | `float64` | No curated definition is available for `p_exact_one_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `n_passages_verify`, `n_passages_primary`, `passage_sets_identical`, `only_in_primary`, `only_in_verify`, `T_verify`, `p_exact_one_sided`
 
 ### `n1_concept_association.csv`
 

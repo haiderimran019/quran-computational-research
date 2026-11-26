@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 111
-- Producer families: 39
+- Result datasets: 117
+- Producer families: 41
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -384,6 +384,44 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Inputs:** `results/surah_letter_relative_frequencies.csv`
 - **Outputs:**
   - `results/surah_clusters_k2.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
+### `src/exploratory/atmosphere_pilot`
+
+- **Producer(s):** `src/exploratory/atmosphere_pilot.py`
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Outputs:**
+  - `results/exploratory/atmosphere_pilot/ap1_calibration.csv`
+  - `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+  - `results/exploratory/atmosphere_pilot/ap1_posthoc_formula.csv`
+  - `results/exploratory/atmosphere_pilot/ap1_result.csv`
+  - `results/exploratory/atmosphere_pilot/ap1_sensitivity.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
+### `src/exploratory/atmosphere_pilot+src/exploratory/atmosphere_pilot_verify`
+
+- **Producer(s):** `src/exploratory/atmosphere_pilot.py`, `src/exploratory/atmosphere_pilot_verify.py`
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+- **Outputs:**
+  - `results/exploratory/atmosphere_pilot/ap1_verification.csv`
 - **Question:** Not registered in the curated analysis metadata.
 - **Tested variants:** Not reviewed; inspect the producer before use.
 - **Null model:** Not reviewed; not inferred from output column names.
@@ -1006,6 +1044,78 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** [] (unique: False)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `2b544a84aa1e599d222ca9fabde7f5bbb8f31b3b12f1fd9c96ff59133d7c6fe3`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/atmosphere_pilot/ap1_calibration.csv`
+
+- **Family:** `src/exploratory/atmosphere_pilot`
+- **Shape:** 2 rows x 5 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `93ee78d656acbd1295a530febd2380942f002cf542ae6dcd48ab988e45d31e40`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** ['tau_bar']
+- **Interval columns:** None detected by name
+
+### `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+
+- **Family:** `src/exploratory/atmosphere_pilot`
+- **Shape:** 32 rows x 7 columns
+- **Primary key candidate:** ['surah'] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/atmosphere_pilot/ap1_posthoc_formula.csv`
+
+- **Family:** `src/exploratory/atmosphere_pilot`
+- **Shape:** 2 rows x 6 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `0f190d3b13f475df90eda44680db4229d851130b2c002521b5b08398348c6bb7`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** ['tau_bar']
+- **Interval columns:** None detected by name
+
+### `results/exploratory/atmosphere_pilot/ap1_result.csv`
+
+- **Family:** `src/exploratory/atmosphere_pilot`
+- **Shape:** 1 rows x 8 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `fe07e03d2bb2472bc77a1b46b43c1dc84018e81c5726e7c0a97d636a8a0bc17e`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** ['tau_bar']
+- **Interval columns:** None detected by name
+
+### `results/exploratory/atmosphere_pilot/ap1_sensitivity.csv`
+
+- **Family:** `src/exploratory/atmosphere_pilot`
+- **Shape:** 5 rows x 9 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `56091d1ec9a50ca5867e465d127fc6d195860d5b796b5222758604c027d87227`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** ['tau_bar']
+- **Interval columns:** None detected by name
+
+### `results/exploratory/atmosphere_pilot/ap1_verification.csv`
+
+- **Family:** `src/exploratory/atmosphere_pilot+src/exploratory/atmosphere_pilot_verify`
+- **Shape:** 1 rows x 7 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
