@@ -1,0 +1,76 @@
+{
+  "dataset_name": "nature_word_matches.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_nature_index.py",
+  "built_at_utc": "2026-11-26T08:07:05+00:00",
+  "inputs": [
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/processed/world/word_semantic_domains.csv",
+      "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+    }
+  ],
+  "output_sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e",
+  "row_count": 3316,
+  "key_columns": [
+    "surah",
+    "ayah",
+    "word_position_in_ayah",
+    "concept_id"
+  ],
+  "provenance_policy": "Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "word_position_in_ayah": {
+      "dtype": "int64",
+      "description": "Master word position."
+    },
+    "lemma": {
+      "dtype": "str",
+      "description": "QAC lemma."
+    },
+    "root": {
+      "dtype": "str",
+      "description": "QAC root."
+    },
+    "part_of_speech": {
+      "dtype": "str",
+      "description": "QAC POS."
+    },
+    "gloss_en": {
+      "dtype": "str",
+      "description": "Word-by-word English gloss of this token."
+    },
+    "concept_id": {
+      "dtype": "str",
+      "description": "Lexicon concept."
+    },
+    "domain": {
+      "dtype": "str",
+      "description": "Lexicon domain."
+    },
+    "subdomain": {
+      "dtype": "str",
+      "description": "Lexicon subdomain."
+    },
+    "concept_en": {
+      "dtype": "str",
+      "description": "English concept label."
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "dataset_name": "hadith_quran_quotations.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_hadith_layer.py",
+  "built_at_utc": "2026-11-26T08:18:40+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/kaggle_hadiths_clean.csv",
+      "sha256": "a6800edb54d45a6e6c5228cf0342c0c72d90eca62a857bcbb5c61684e550db15"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/kaggle_rawis.csv",
+      "sha256": "160857eef0dd646b80c068bbbbfa8d61656378a673165adc7f44ffb7d935ea6e"
+    },
+    {
+      "path": "data/processed/atlas/ayah_text_editions.csv",
+      "sha256": "4bffd8d06456429e5c203a2567d10f7520a87627ffde7d368359832478538618"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/arabic_hadith/Maliks Muwatta.csv",
+      "sha256": "53acb6e8d02681bb606452bdf18f6f4f881122527f36e7f230e1818c23cf8e8b"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/arabic_hadith/Musnad Ahmad ibn Hanbal.csv",
+      "sha256": "dcb6cae42c840f0c817a0b12e7f6ec483668833a1a5995d2d7dc89e44182a6af"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/arabic_hadith/Sunan al Darami.csv",
+      "sha256": "fe4cc4075b9a1c309a3d4632a2f1be75a97238ee75a7f83861653b2dce9e6d4a"
+    }
+  ],
+  "output_sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203",
+  "row_count": 10921,
+  "key_columns": [
+    "collection",
+    "source_row",
+    "hadith_token_start",
+    "surah",
+    "ayah_start",
+    "ayah_token_start"
+  ],
+  "provenance_policy": "Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "collection": {
+      "dtype": "str",
+      "description": "Collection slug (hadith_collections.csv)."
+    },
+    "source_row": {
+      "dtype": "int64",
+      "description": "0-based row in the source file."
+    },
+    "hadith_no": {
+      "dtype": "object",
+      "description": "Hadith number as given in the source."
+    },
+    "chapter": {
+      "dtype": "str",
+      "description": "Chapter as given in the source."
+    },
+    "hadith_id": {
+      "dtype": "object",
+      "description": "Source hadith_id (six books only)."
+    },
+    "span_tokens": {
+      "dtype": "int64",
+      "description": "Matched span length in tokens."
+    },
+    "hadith_token_start": {
+      "dtype": "int64",
+      "description": "1-based token offset of the span in the report."
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Quran surah."
+    },
+    "ayah_start": {
+      "dtype": "int64",
+      "description": "Ayah where the span starts."
+    },
+    "ayah_token_start": {
+      "dtype": "int64",
+      "description": "Token offset in ayah_start (Tanzil Simple, basmala excluded)."
+    },
+    "ayah_end": {
+      "dtype": "int64",
+      "description": "Ayah where the span ends."
+    },
+    "ayah_token_end": {
+      "dtype": "int64",
+      "description": "Token offset in ayah_end."
+    },
+    "n_candidate_locations": {
+      "dtype": "int64",
+      "description": "Distinct Quran locations matching the same report tokens."
+    },
+    "formulaic": {
+      "dtype": "bool",
+      "description": "Every 5-gram of the span occurs >= 3 times in the Quran."
+    },
+    "citation_marker": {
+      "dtype": "str",
+      "description": "Citation marker found within 8 tokens before the span ('' = none)."
+    },
+    "quoted_skeleton": {
+      "dtype": "str",
+      "description": "Matched Quran text (skeleton_v1)."
+    },
+    "grade": {
+      "dtype": "str",
+      "description": "Report grade: not_available in any source."
+    },
+    "unambiguous_explicit": {
+      "dtype": "bool",
+      "description": "Single location, not formulaic, and explicitly cited."
+    },
+    "tradition": {
+      "dtype": "str",
+      "description": "Sunni or Shia (Imami)."
+    }
+  }
+}

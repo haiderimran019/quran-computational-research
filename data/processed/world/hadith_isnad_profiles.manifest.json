@@ -1,0 +1,70 @@
+{
+  "dataset_name": "hadith_isnad_profiles.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_hadith_layer.py",
+  "built_at_utc": "2026-11-26T08:18:40+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/kaggle_hadiths_clean.csv",
+      "sha256": "a6800edb54d45a6e6c5228cf0342c0c72d90eca62a857bcbb5c61684e550db15"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/kaggle_rawis.csv",
+      "sha256": "160857eef0dd646b80c068bbbbfa8d61656378a673165adc7f44ffb7d935ea6e"
+    }
+  ],
+  "output_sha256": "81def728ef8c1d520140998f801861a200b53d787eb479a9d08361bdba79c8e1",
+  "row_count": 34441,
+  "key_columns": [
+    "collection",
+    "source_row"
+  ],
+  "provenance_policy": "Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity. Tier = tabaqa (generation), not a reliability grade.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "collection": {
+      "dtype": "str",
+      "description": "Collection."
+    },
+    "source_row": {
+      "dtype": "int64",
+      "description": "0-based physical data row in kaggle_hadiths_clean.csv (source id column is not unique)."
+    },
+    "hadith_no": {
+      "dtype": "str",
+      "description": "Hadith number."
+    },
+    "chain_length": {
+      "dtype": "int64",
+      "description": "Narrator ids listed."
+    },
+    "narrators_resolved": {
+      "dtype": "int64",
+      "description": "Ids found in kaggle_rawis.csv."
+    },
+    "reaches_companion": {
+      "dtype": "bool",
+      "description": "A Companion-tier narrator is in the chain."
+    },
+    "reaches_prophet": {
+      "dtype": "bool",
+      "description": "The Prophet is listed as the chain's source."
+    },
+    "tiers_compiler_to_source": {
+      "dtype": "str",
+      "description": "Generation tiers in listed order (GENERATION labels, not reliability)."
+    },
+    "generations_monotone": {
+      "dtype": "object",
+      "description": "Numbered generations never increase along the chain (NaN if <2 numbered)."
+    },
+    "narrator_names": {
+      "dtype": "str",
+      "description": "Resolved narrator names."
+    }
+  }
+}

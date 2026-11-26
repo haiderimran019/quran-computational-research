@@ -1,0 +1,65 @@
+{
+  "dataset_name": "tafsir_alignment_summary.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_tafsir_layer.py",
+  "built_at_utc": "2026-11-26T08:14:18+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/QURAN-NLP/data/canonical/tafaseer.csv",
+      "sha256": "d76e18d826c774a57fc212874ade3370e643ac1bad98a60e2e9a33ea2355137e"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/canonical/translations.csv",
+      "sha256": "38d58071d9acfb64594995fe4399e52f10900285e5725314836614df96cf1984"
+    },
+    {
+      "path": "data/processed/world/nature_passages.csv",
+      "sha256": "fff5dd85b86f1493b1a352a3cb2185c5df748dfc3f736a66dc6510dc25d0eec0"
+    }
+  ],
+  "output_sha256": "e53d3041f3cfd5616786e0a67d262f843987ba9a14a92515ee5fbd7972f9ab34",
+  "row_count": 4,
+  "key_columns": [
+    "work"
+  ],
+  "provenance_policy": "Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "work": {
+      "dtype": "str",
+      "description": "Count per work: work."
+    },
+    "aligned_verified": {
+      "dtype": "int64",
+      "description": "Count per work: aligned_verified."
+    },
+    "empty": {
+      "dtype": "int64",
+      "description": "Count per work: empty."
+    },
+    "repeat": {
+      "dtype": "int64",
+      "description": "Count per work: repeat."
+    },
+    "review_offset": {
+      "dtype": "int64",
+      "description": "Count per work: review_offset."
+    },
+    "unverified": {
+      "dtype": "int64",
+      "description": "Count per work: unverified."
+    },
+    "contaminated": {
+      "dtype": "int64",
+      "description": "Count per work: contaminated."
+    },
+    "usable_for_ayah": {
+      "dtype": "int64",
+      "description": "Count per work: usable_for_ayah."
+    }
+  }
+}

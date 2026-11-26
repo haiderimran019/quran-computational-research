@@ -1,0 +1,159 @@
+{
+  "dataset_name": "word_semantic_domains.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_semantic_domains.py",
+  "built_at_utc": "2026-11-26T08:03:30+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/arabic-wordnet-v4/output/awn4.xml",
+      "sha256": "269117da60be588c44aca1c39b34747c46b099619a3c9205044181c42d5cc1e8"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/translations/wbw.en.json",
+      "sha256": "32c58b3b7e2bb7215d2c3b28b568f58cf704d2ea9f16a908acc5a85583dcf3b2"
+    },
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/raw/pwn30/corpora/wordnet.zip",
+      "sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+    },
+    {
+      "path": "data/raw/cili/ili-map-pwn30.tab",
+      "sha256": "13b6741395a8bdf20e5a19686ffa49167653696d4f523db17a79dce3211a6627"
+    }
+  ],
+  "output_sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b",
+  "row_count": 77881,
+  "key_columns": [
+    "surah",
+    "ayah",
+    "word_position_in_ayah"
+  ],
+  "provenance_policy": "WordNet senses are assigned automatically; filter by method. gloss_overlap = gloss-confirmed; awn_first_sense / gloss_direct = low confidence.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "word_position_in_ayah": {
+      "dtype": "int64",
+      "description": "Master word position (basmala included in ayah 1)."
+    },
+    "lemma": {
+      "dtype": "str",
+      "description": "QAC lemma (Buckwalter)."
+    },
+    "root": {
+      "dtype": "str",
+      "description": "QAC root."
+    },
+    "part_of_speech": {
+      "dtype": "str",
+      "description": "QAC POS tag(s)."
+    },
+    "gloss_en": {
+      "dtype": "str",
+      "description": "Word-by-word English gloss (quran.com via quran-bil-quran); empty if not position-alignable."
+    },
+    "method": {
+      "dtype": "str",
+      "description": "Sense selection method (see module docstring)."
+    },
+    "n_awn_candidates": {
+      "dtype": "int64",
+      "description": "AWN synsets matching lemma skeleton and POS."
+    },
+    "synset": {
+      "dtype": "str",
+      "description": "Chosen PWN 3.0 synset name."
+    },
+    "lexname": {
+      "dtype": "str",
+      "description": "PWN lexicographer file of the chosen synset."
+    },
+    "synset_definition": {
+      "dtype": "str",
+      "description": "PWN gloss of the chosen synset."
+    },
+    "is_person": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) person.n.01."
+    },
+    "is_animal": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) animal.n.01."
+    },
+    "is_plant": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) plant.n.02."
+    },
+    "is_body_part": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) body_part.n.01."
+    },
+    "is_location": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) location.n.01."
+    },
+    "is_body_of_water": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) body_of_water.n.01."
+    },
+    "is_celestial_body": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) celestial_body.n.01."
+    },
+    "is_natural_phenomenon": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) natural_phenomenon.n.01."
+    },
+    "is_food": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) food.n.01."
+    },
+    "is_time_period": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) time_period.n.01."
+    },
+    "is_artifact": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) artifact.n.01."
+    },
+    "is_substance": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) substance.n.01."
+    },
+    "is_social_group": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) social_group.n.01."
+    },
+    "is_feeling": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) feeling.n.01."
+    },
+    "is_color": {
+      "dtype": "bool",
+      "description": "Chosen synset is (an instance/hyponym of) color.n.01."
+    }
+  },
+  "method_counts": {
+    "skipped_function_word": 27519,
+    "gloss_overlap": 20952,
+    "awn_first_sense": 15548,
+    "gloss_direct": 11126,
+    "none": 2736
+  },
+  "gloss_aligned_ayahs": 6232
+}

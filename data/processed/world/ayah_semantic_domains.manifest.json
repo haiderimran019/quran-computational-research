@@ -1,0 +1,290 @@
+{
+  "dataset_name": "ayah_semantic_domains.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_semantic_domains.py",
+  "built_at_utc": "2026-11-26T08:03:30+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/arabic-wordnet-v4/output/awn4.xml",
+      "sha256": "269117da60be588c44aca1c39b34747c46b099619a3c9205044181c42d5cc1e8"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/translations/wbw.en.json",
+      "sha256": "32c58b3b7e2bb7215d2c3b28b568f58cf704d2ea9f16a908acc5a85583dcf3b2"
+    },
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/raw/pwn30/corpora/wordnet.zip",
+      "sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
+    },
+    {
+      "path": "data/raw/cili/ili-map-pwn30.tab",
+      "sha256": "13b6741395a8bdf20e5a19686ffa49167653696d4f523db17a79dce3211a6627"
+    }
+  ],
+  "output_sha256": "cd870079662061edc152a8c9a9099c838dbd400c69168bcbede79ffac9920a94",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "WordNet senses are assigned automatically; filter by method. gloss_overlap = gloss-confirmed; awn_first_sense / gloss_direct = low confidence.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "dom_adj_all": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file adj.all."
+    },
+    "dom_adj_pert": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file adj.pert."
+    },
+    "dom_noun_Tops": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.Tops."
+    },
+    "dom_noun_act": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.act."
+    },
+    "dom_noun_animal": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.animal."
+    },
+    "dom_noun_artifact": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.artifact."
+    },
+    "dom_noun_attribute": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.attribute."
+    },
+    "dom_noun_body": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.body."
+    },
+    "dom_noun_cognition": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.cognition."
+    },
+    "dom_noun_communication": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.communication."
+    },
+    "dom_noun_event": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.event."
+    },
+    "dom_noun_feeling": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.feeling."
+    },
+    "dom_noun_food": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.food."
+    },
+    "dom_noun_group": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.group."
+    },
+    "dom_noun_location": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.location."
+    },
+    "dom_noun_motive": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.motive."
+    },
+    "dom_noun_object": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.object."
+    },
+    "dom_noun_person": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.person."
+    },
+    "dom_noun_phenomenon": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.phenomenon."
+    },
+    "dom_noun_plant": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.plant."
+    },
+    "dom_noun_possession": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.possession."
+    },
+    "dom_noun_process": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.process."
+    },
+    "dom_noun_quantity": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.quantity."
+    },
+    "dom_noun_relation": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.relation."
+    },
+    "dom_noun_shape": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.shape."
+    },
+    "dom_noun_state": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.state."
+    },
+    "dom_noun_substance": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.substance."
+    },
+    "dom_noun_time": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file noun.time."
+    },
+    "dom_verb_body": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.body."
+    },
+    "dom_verb_change": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.change."
+    },
+    "dom_verb_cognition": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.cognition."
+    },
+    "dom_verb_communication": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.communication."
+    },
+    "dom_verb_competition": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.competition."
+    },
+    "dom_verb_consumption": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.consumption."
+    },
+    "dom_verb_contact": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.contact."
+    },
+    "dom_verb_creation": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.creation."
+    },
+    "dom_verb_emotion": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.emotion."
+    },
+    "dom_verb_motion": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.motion."
+    },
+    "dom_verb_perception": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.perception."
+    },
+    "dom_verb_possession": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.possession."
+    },
+    "dom_verb_social": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.social."
+    },
+    "dom_verb_stative": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.stative."
+    },
+    "dom_verb_weather": {
+      "dtype": "int64",
+      "description": "Words in WordNet lexicographer file verb.weather."
+    },
+    "n_is_person": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under person.n.01."
+    },
+    "n_is_animal": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under animal.n.01."
+    },
+    "n_is_plant": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under plant.n.02."
+    },
+    "n_is_body_part": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under body_part.n.01."
+    },
+    "n_is_location": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under location.n.01."
+    },
+    "n_is_body_of_water": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under body_of_water.n.01."
+    },
+    "n_is_celestial_body": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under celestial_body.n.01."
+    },
+    "n_is_natural_phenomenon": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under natural_phenomenon.n.01."
+    },
+    "n_is_food": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under food.n.01."
+    },
+    "n_is_time_period": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under time_period.n.01."
+    },
+    "n_is_artifact": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under artifact.n.01."
+    },
+    "n_is_substance": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under substance.n.01."
+    },
+    "n_is_social_group": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under social_group.n.01."
+    },
+    "n_is_feeling": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under feeling.n.01."
+    },
+    "n_is_color": {
+      "dtype": "int64",
+      "description": "Words whose synset falls under color.n.01."
+    },
+    "semantic_tagged_words": {
+      "dtype": "int64",
+      "description": "Words with any assigned synset."
+    },
+    "semantic_tagged_words_high_conf": {
+      "dtype": "int64",
+      "description": "Words tagged by gloss_overlap."
+    }
+  }
+}

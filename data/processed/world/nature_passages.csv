@@ -1,0 +1,2033 @@
+domain,surah,ayah_start,ayah_end,n_ayahs_span,n_ayahs_with_domain,concepts
+biology_general,2,19,21,3,2,creation_act death
+biology_general,2,28,29,2,2,creation_act death give_life
+biology_general,2,56,56,1,1,death
+biology_general,2,73,73,1,1,death give_life
+biology_general,2,85,86,2,2,life
+biology_general,2,94,96,3,2,death life
+biology_general,2,133,133,1,1,death
+biology_general,2,154,154,1,1,death
+biology_general,2,164,164,1,1,creation_act death give_life
+biology_general,2,173,173,1,1,death
+biology_general,2,179,180,2,2,death life
+biology_general,2,204,204,1,1,life
+biology_general,2,212,212,1,1,life
+biology_general,2,228,228,1,1,creation_act
+biology_general,2,243,243,1,1,death give_life
+biology_general,2,258,260,3,3,death give_life
+biology_general,3,14,14,1,1,life
+biology_general,3,27,27,1,1,death
+biology_general,3,47,49,3,2,creation_act death give_life
+biology_general,3,59,59,1,1,creation_act
+biology_general,3,117,117,1,1,life
+biology_general,3,143,143,1,1,death
+biology_general,3,156,156,1,1,give_life
+biology_general,3,168,169,2,2,death
+biology_general,3,185,185,1,1,death life
+biology_general,3,190,191,2,2,creation_act
+biology_general,4,1,1,1,1,creation_act pairs
+biology_general,4,15,15,1,1,death
+biology_general,4,18,18,1,1,death
+biology_general,4,28,28,1,1,creation_act
+biology_general,4,74,74,1,1,life
+biology_general,4,78,78,1,1,death
+biology_general,4,94,94,1,1,life
+biology_general,4,100,100,1,1,death
+biology_general,4,109,109,1,1,life
+biology_general,4,119,119,1,1,creation_act
+biology_general,4,159,159,1,1,death
+biology_general,5,3,3,1,1,death
+biology_general,5,17,18,2,2,creation_act
+biology_general,5,32,32,1,1,give_life
+biology_general,5,106,106,1,1,death
+biology_general,5,110,110,1,1,creation_act death
+biology_general,6,1,2,2,2,creation_act
+biology_general,6,29,29,1,1,life
+biology_general,6,32,32,1,1,life
+biology_general,6,36,36,1,1,death
+biology_general,6,61,61,1,1,death
+biology_general,6,70,70,1,1,life
+biology_general,6,73,73,1,1,creation_act
+biology_general,6,93,95,3,3,creation_act death
+biology_general,6,100,101,2,2,creation_act
+biology_general,6,111,111,1,1,death
+biology_general,6,122,122,1,1,death give_life
+biology_general,6,130,130,1,1,life
+biology_general,6,139,139,1,1,death
+biology_general,6,143,145,3,2,death pairs
+biology_general,6,162,162,1,1,death
+biology_general,7,11,12,2,2,creation_act
+biology_general,7,32,32,1,1,life
+biology_general,7,51,51,1,1,life
+biology_general,7,54,54,1,1,creation_act
+biology_general,7,57,57,1,1,death
+biology_general,7,69,69,1,1,creation_act
+biology_general,7,152,152,1,1,life
+biology_general,7,158,158,1,1,give_life
+biology_general,7,181,181,1,1,creation_act
+biology_general,7,185,185,1,1,creation_act
+biology_general,7,189,191,3,2,creation_act pairs
+biology_general,8,6,6,1,1,death
+biology_general,8,24,24,1,1,give_life
+biology_general,9,36,38,3,2,creation_act life
+biology_general,9,55,55,1,1,life
+biology_general,9,116,116,1,1,give_life
+biology_general,10,3,7,5,5,creation_act life
+biology_general,10,23,24,2,2,life
+biology_general,10,31,31,1,1,death
+biology_general,10,34,34,1,1,creation_act
+biology_general,10,56,56,1,1,give_life
+biology_general,10,64,64,1,1,life
+biology_general,10,88,88,1,1,life
+biology_general,10,98,98,1,1,life
+biology_general,11,7,7,1,1,creation_act death
+biology_general,11,15,15,1,1,life
+biology_general,11,40,40,1,1,pairs
+biology_general,11,119,119,1,1,creation_act
+biology_general,13,3,5,3,2,creation_act pairs
+biology_general,13,16,16,1,1,creation_act
+biology_general,13,26,26,1,1,life
+biology_general,13,31,31,1,1,death
+biology_general,13,34,34,1,1,life
+biology_general,14,3,3,1,1,life
+biology_general,14,17,19,3,2,creation_act death
+biology_general,14,27,27,1,1,life
+biology_general,14,32,32,1,1,creation_act
+biology_general,15,23,23,1,1,give_life
+biology_general,15,26,27,2,2,creation_act
+biology_general,15,33,33,1,1,creation_act
+biology_general,15,85,85,1,1,creation_act
+biology_general,16,3,5,3,3,creation_act
+biology_general,16,8,8,1,1,creation_act
+biology_general,16,17,17,1,1,creation_act
+biology_general,16,20,21,2,2,creation_act death
+biology_general,16,48,48,1,1,creation_act
+biology_general,16,65,65,1,1,death give_life
+biology_general,16,70,70,1,1,creation_act
+biology_general,16,81,81,1,1,creation_act
+biology_general,16,97,97,1,1,give_life life
+biology_general,16,107,107,1,1,life
+biology_general,16,115,115,1,1,death
+biology_general,17,49,51,3,2,creation_act
+biology_general,17,61,61,1,1,creation_act
+biology_general,17,70,70,1,1,creation_act
+biology_general,17,75,75,1,1,death life
+biology_general,17,98,99,2,2,creation_act
+biology_general,18,28,28,1,1,life
+biology_general,18,37,37,1,1,creation_act
+biology_general,18,45,48,4,3,creation_act life
+biology_general,18,51,51,1,1,creation_act
+biology_general,18,104,104,1,1,life
+biology_general,19,9,9,1,1,creation_act
+biology_general,19,67,67,1,1,creation_act
+biology_general,20,4,4,1,1,creation_act
+biology_general,20,50,50,1,1,creation_act
+biology_general,20,53,55,3,2,creation_act pairs
+biology_general,20,72,72,1,1,life
+biology_general,20,97,97,1,1,life
+biology_general,20,131,131,1,1,life pairs
+biology_general,21,16,16,1,1,creation_act
+biology_general,21,33,37,5,3,creation_act death
+biology_general,21,104,104,1,1,creation_act
+biology_general,22,5,6,2,2,creation_act death give_life pairs
+biology_general,22,66,66,1,1,give_life
+biology_general,22,73,73,1,1,creation_act
+biology_general,23,12,17,6,4,creation_act death
+biology_general,23,27,27,1,1,pairs
+biology_general,23,33,33,1,1,life
+biology_general,23,37,37,1,1,life
+biology_general,23,80,80,1,1,give_life
+biology_general,23,91,91,1,1,creation_act
+biology_general,23,99,99,1,1,death
+biology_general,23,115,115,1,1,creation_act
+biology_general,24,33,33,1,1,life
+biology_general,24,45,45,1,1,creation_act
+biology_general,25,2,3,2,2,creation_act death life
+biology_general,25,49,49,1,1,creation_act death give_life
+biology_general,25,54,54,1,1,creation_act
+biology_general,25,59,59,1,1,creation_act
+biology_general,26,7,7,1,1,pairs
+biology_general,26,78,78,1,1,creation_act
+biology_general,26,81,81,1,1,give_life
+biology_general,26,166,166,1,1,creation_act pairs
+biology_general,26,184,184,1,1,creation_act
+biology_general,27,60,60,1,1,creation_act
+biology_general,27,64,64,1,1,creation_act
+biology_general,27,80,80,1,1,death
+biology_general,28,60,61,2,2,life
+biology_general,28,68,68,1,1,creation_act
+biology_general,28,79,79,1,1,life
+biology_general,29,17,20,4,3,creation_act
+biology_general,29,25,25,1,1,life
+biology_general,29,44,44,1,1,creation_act
+biology_general,29,57,57,1,1,death
+biology_general,29,61,64,4,3,creation_act death give_life life
+biology_general,30,7,8,2,2,creation_act life
+biology_general,30,11,11,1,1,creation_act
+biology_general,30,19,24,6,5,creation_act death give_life pairs
+biology_general,30,27,27,1,1,creation_act
+biology_general,30,30,30,1,1,creation_act
+biology_general,30,40,40,1,1,creation_act give_life
+biology_general,30,50,54,5,3,creation_act death give_life
+biology_general,31,10,11,2,2,creation_act pairs
+biology_general,31,25,25,1,1,creation_act
+biology_general,31,28,28,1,1,creation_act
+biology_general,31,33,33,1,1,life
+biology_general,32,4,4,1,1,creation_act
+biology_general,32,7,7,1,1,creation_act
+biology_general,32,10,11,2,2,creation_act death
+biology_general,33,16,16,1,1,death
+biology_general,33,19,19,1,1,death
+biology_general,33,28,28,1,1,life
+biology_general,34,7,7,1,1,creation_act
+biology_general,34,14,14,1,1,death
+biology_general,35,1,1,1,1,creation_act
+biology_general,35,5,5,1,1,life
+biology_general,35,9,11,3,2,creation_act death give_life pairs
+biology_general,35,16,16,1,1,creation_act
+biology_general,35,22,22,1,1,death
+biology_general,35,40,40,1,1,creation_act
+biology_general,36,12,12,1,1,death give_life
+biology_general,36,33,33,1,1,death give_life
+biology_general,36,36,36,1,1,creation_act pairs
+biology_general,36,42,42,1,1,creation_act
+biology_general,36,68,68,1,1,creation_act
+biology_general,36,71,71,1,1,creation_act
+biology_general,36,77,81,5,4,creation_act give_life
+biology_general,37,11,11,1,1,creation_act
+biology_general,37,22,22,1,1,pairs
+biology_general,37,58,59,2,2,death
+biology_general,37,96,96,1,1,creation_act
+biology_general,37,150,150,1,1,creation_act
+biology_general,38,27,27,1,1,creation_act
+biology_general,38,58,58,1,1,pairs
+biology_general,38,75,76,2,2,creation_act
+biology_general,39,4,6,3,3,creation_act pairs
+biology_general,39,26,26,1,1,life
+biology_general,39,30,30,1,1,death
+biology_general,39,38,38,1,1,creation_act
+biology_general,39,42,42,1,1,death
+biology_general,40,11,11,1,1,give_life
+biology_general,40,39,39,1,1,life
+biology_general,40,51,51,1,1,life
+biology_general,40,57,57,1,1,creation_act
+biology_general,40,67,68,2,2,creation_act give_life
+biology_general,41,9,9,1,1,creation_act
+biology_general,41,15,16,2,2,creation_act life
+biology_general,41,21,21,1,1,creation_act
+biology_general,41,31,31,1,1,life
+biology_general,41,37,39,3,2,creation_act death give_life
+biology_general,42,9,11,3,2,death give_life pairs
+biology_general,42,29,29,1,1,creation_act
+biology_general,42,36,36,1,1,life
+biology_general,42,49,49,1,1,creation_act
+biology_general,43,9,12,4,3,creation_act death pairs
+biology_general,43,16,16,1,1,creation_act
+biology_general,43,19,19,1,1,creation_act
+biology_general,43,32,32,1,1,life
+biology_general,43,35,35,1,1,life
+biology_general,43,87,87,1,1,creation_act
+biology_general,44,8,8,1,1,give_life
+biology_general,44,35,35,1,1,death
+biology_general,44,38,39,2,2,creation_act
+biology_general,44,56,56,1,1,death
+biology_general,45,4,5,2,2,creation_act death give_life
+biology_general,45,21,26,6,4,creation_act death give_life life
+biology_general,45,35,35,1,1,life
+biology_general,46,3,4,2,2,creation_act
+biology_general,46,20,20,1,1,life
+biology_general,46,33,33,1,1,creation_act death give_life
+biology_general,47,20,20,1,1,death
+biology_general,47,36,36,1,1,life
+biology_general,49,12,13,2,2,creation_act death
+biology_general,50,7,7,1,1,pairs
+biology_general,50,11,11,1,1,death give_life
+biology_general,50,15,16,2,2,creation_act
+biology_general,50,19,19,1,1,death
+biology_general,50,38,38,1,1,creation_act
+biology_general,50,43,43,1,1,give_life
+biology_general,51,49,49,1,1,creation_act pairs
+biology_general,51,56,56,1,1,creation_act
+biology_general,52,35,36,2,2,creation_act
+biology_general,53,29,29,1,1,life
+biology_general,53,44,45,2,2,creation_act give_life pairs
+biology_general,54,49,49,1,1,creation_act
+biology_general,55,3,3,1,1,creation_act
+biology_general,55,14,15,2,2,creation_act
+biology_general,55,52,52,1,1,pairs
+biology_general,56,7,7,1,1,pairs
+biology_general,56,57,60,4,3,creation_act death
+biology_general,57,2,4,3,2,creation_act give_life
+biology_general,57,17,17,1,1,death give_life
+biology_general,57,20,20,1,1,life
+biology_general,62,6,8,3,2,death
+biology_general,63,10,10,1,1,death
+biology_general,64,2,3,2,2,creation_act
+biology_general,65,12,12,1,1,creation_act
+biology_general,67,2,3,2,2,creation_act death life
+biology_general,67,14,14,1,1,creation_act
+biology_general,70,19,19,1,1,creation_act
+biology_general,70,39,39,1,1,creation_act
+biology_general,71,14,15,2,2,creation_act
+biology_general,74,11,11,1,1,creation_act
+biology_general,75,38,40,3,3,creation_act death give_life pairs
+biology_general,76,2,2,1,1,creation_act
+biology_general,76,28,28,1,1,creation_act
+biology_general,77,20,20,1,1,creation_act
+biology_general,77,26,26,1,1,death
+biology_general,78,8,8,1,1,creation_act pairs
+biology_general,79,27,27,1,1,creation_act
+biology_general,79,38,38,1,1,life
+biology_general,80,18,19,2,2,creation_act
+biology_general,82,7,7,1,1,creation_act
+biology_general,86,5,6,2,2,creation_act
+biology_general,87,2,2,1,1,creation_act
+biology_general,87,16,16,1,1,life
+biology_general,88,17,17,1,1,creation_act
+biology_general,89,8,8,1,1,creation_act
+biology_general,89,24,24,1,1,life
+biology_general,90,4,4,1,1,creation_act
+biology_general,92,3,3,1,1,creation_act
+biology_general,95,4,4,1,1,creation_act
+biology_general,96,1,2,2,2,creation_act
+biology_general,113,2,2,1,1,creation_act
+botany,2,22,22,1,1,fruit
+botany,2,25,25,1,1,fruit
+botany,2,35,35,1,1,tree
+botany,2,61,61,1,1,herbs plant_growth
+botany,2,126,126,1,1,fruit
+botany,2,155,155,1,1,fruit
+botany,2,261,261,1,1,grain_seed plant_growth
+botany,2,266,266,1,1,date_palm fruit grape
+botany,3,37,37,1,1,plant_growth
+botany,6,59,59,1,1,grain_seed leaf
+botany,6,95,95,1,1,date_seed grain_seed
+botany,6,99,99,1,1,date_palm fruit grain_seed grape green olive plant_growth pomegranate
+botany,6,141,141,1,1,crop date_palm fruit olive pomegranate
+botany,7,19,22,4,3,leaf tree
+botany,7,57,58,2,2,fruit plant_growth
+botany,7,130,130,1,1,fruit
+botany,10,24,24,1,1,plant_growth
+botany,12,43,43,1,1,green
+botany,12,46,47,2,2,crop green
+botany,13,3,4,2,2,crop date_palm fruit grape
+botany,14,24,26,3,2,tree
+botany,14,32,32,1,1,fruit
+botany,14,37,37,1,1,crop fruit
+botany,15,19,19,1,1,plant_growth
+botany,16,10,11,2,2,crop date_palm fruit grape olive plant_growth tree
+botany,16,67,69,3,3,date_palm fruit grape tree
+botany,17,60,60,1,1,tree
+botany,17,91,91,1,1,date_palm grape
+botany,18,31,34,4,3,crop date_palm fruit grape green
+botany,18,42,42,1,1,fruit
+botany,18,45,45,1,1,plant_growth
+botany,19,23,25,3,2,date_palm
+botany,20,53,53,1,1,plant_growth
+botany,20,71,71,1,1,date_palm
+botany,20,120,121,2,2,leaf tree
+botany,21,47,47,1,1,grain_seed
+botany,22,5,5,1,1,plant_growth
+botany,22,18,18,1,1,tree
+botany,22,63,63,1,1,green
+botany,23,19,20,2,2,date_palm grape plant_growth tree
+botany,24,35,35,1,1,olive tree
+botany,26,7,7,1,1,plant_growth
+botany,26,148,148,1,1,crop date_palm
+botany,27,60,60,1,1,plant_growth tree
+botany,28,30,30,1,1,tree
+botany,28,57,57,1,1,fruit
+botany,31,10,10,1,1,plant_growth
+botany,31,16,16,1,1,grain_seed
+botany,31,27,27,1,1,tree
+botany,32,27,27,1,1,crop
+botany,34,16,16,1,1,lote_tree tamarisk
+botany,35,27,27,1,1,fruit
+botany,36,33,36,4,4,date_palm fruit grain_seed grape plant_growth
+botany,36,80,80,1,1,green tree
+botany,37,62,64,3,2,tree
+botany,37,146,146,1,1,plant_growth tree
+botany,39,21,21,1,1,crop
+botany,41,47,47,1,1,fruit
+botany,44,26,26,1,1,crop
+botany,44,43,43,1,1,tree
+botany,47,15,15,1,1,fruit
+botany,48,18,18,1,1,tree
+botany,48,29,29,1,1,crop
+botany,50,7,10,4,3,date_palm grain_seed plant_growth
+botany,53,14,16,3,2,lote_tree
+botany,54,20,20,1,1,date_palm
+botany,55,6,6,1,1,tree
+botany,55,11,12,2,2,date_palm grain_seed
+botany,55,68,68,1,1,date_palm pomegranate
+botany,55,76,76,1,1,green
+botany,56,28,28,1,1,lote_tree
+botany,56,52,52,1,1,tree
+botany,56,64,64,1,1,crop
+botany,56,72,72,1,1,tree
+botany,57,20,20,1,1,plant_growth
+botany,69,7,7,1,1,date_palm
+botany,71,17,17,1,1,plant_growth
+botany,76,21,21,1,1,green
+botany,78,15,15,1,1,grain_seed plant_growth
+botany,78,32,32,1,1,grape
+botany,80,27,29,3,3,date_palm grain_seed grape olive plant_growth
+botany,95,1,1,1,1,fig olive
+cosmology_astronomy,1,2,2,1,1,worlds
+cosmology_astronomy,2,19,19,1,1,sky
+cosmology_astronomy,2,22,22,1,1,sky
+cosmology_astronomy,2,29,29,1,1,sky
+cosmology_astronomy,2,33,33,1,1,sky
+cosmology_astronomy,2,47,47,1,1,worlds
+cosmology_astronomy,2,59,59,1,1,sky
+cosmology_astronomy,2,107,107,1,1,sky
+cosmology_astronomy,2,116,117,2,2,sky
+cosmology_astronomy,2,122,122,1,1,worlds
+cosmology_astronomy,2,131,131,1,1,worlds
+cosmology_astronomy,2,144,144,1,1,sky
+cosmology_astronomy,2,164,164,1,1,sky
+cosmology_astronomy,2,189,189,1,1,new_moon
+cosmology_astronomy,2,236,236,1,1,expander
+cosmology_astronomy,2,251,251,1,1,worlds
+cosmology_astronomy,2,255,255,1,1,sky
+cosmology_astronomy,2,258,258,1,1,sun
+cosmology_astronomy,2,284,284,1,1,sky
+cosmology_astronomy,3,5,5,1,1,sky
+cosmology_astronomy,3,29,29,1,1,sky
+cosmology_astronomy,3,33,33,1,1,worlds
+cosmology_astronomy,3,42,42,1,1,worlds
+cosmology_astronomy,3,83,83,1,1,sky
+cosmology_astronomy,3,96,97,2,2,worlds
+cosmology_astronomy,3,108,109,2,2,sky worlds
+cosmology_astronomy,3,129,129,1,1,sky
+cosmology_astronomy,3,133,133,1,1,sky
+cosmology_astronomy,3,180,180,1,1,sky
+cosmology_astronomy,3,189,191,3,3,sky
+cosmology_astronomy,4,78,78,1,1,constellation
+cosmology_astronomy,4,126,126,1,1,sky
+cosmology_astronomy,4,131,132,2,2,sky
+cosmology_astronomy,4,153,153,1,1,sky
+cosmology_astronomy,4,170,171,2,2,sky
+cosmology_astronomy,5,17,20,4,3,sky worlds
+cosmology_astronomy,5,28,28,1,1,worlds
+cosmology_astronomy,5,40,40,1,1,sky
+cosmology_astronomy,5,97,97,1,1,sky
+cosmology_astronomy,5,112,115,4,3,sky worlds
+cosmology_astronomy,5,120,120,1,1,sky
+cosmology_astronomy,6,1,3,3,2,sky
+cosmology_astronomy,6,6,6,1,1,sky
+cosmology_astronomy,6,12,14,3,2,sky
+cosmology_astronomy,6,35,35,1,1,sky
+cosmology_astronomy,6,45,45,1,1,worlds
+cosmology_astronomy,6,71,79,9,7,moon sky star_kawkab sun worlds
+cosmology_astronomy,6,86,86,1,1,worlds
+cosmology_astronomy,6,90,90,1,1,worlds
+cosmology_astronomy,6,96,101,6,4,moon sky star_najm sun
+cosmology_astronomy,6,125,125,1,1,sky
+cosmology_astronomy,6,162,162,1,1,worlds
+cosmology_astronomy,7,40,40,1,1,sky
+cosmology_astronomy,7,54,54,1,1,moon sky star_najm sun worlds
+cosmology_astronomy,7,61,61,1,1,worlds
+cosmology_astronomy,7,67,67,1,1,worlds
+cosmology_astronomy,7,80,80,1,1,worlds
+cosmology_astronomy,7,96,96,1,1,sky
+cosmology_astronomy,7,104,104,1,1,worlds
+cosmology_astronomy,7,121,121,1,1,worlds
+cosmology_astronomy,7,140,140,1,1,worlds
+cosmology_astronomy,7,158,158,1,1,sky
+cosmology_astronomy,7,162,162,1,1,sky
+cosmology_astronomy,7,185,187,3,2,sky
+cosmology_astronomy,8,11,11,1,1,sky
+cosmology_astronomy,8,32,32,1,1,sky
+cosmology_astronomy,9,36,36,1,1,sky
+cosmology_astronomy,9,116,116,1,1,sky
+cosmology_astronomy,10,3,6,4,3,moon sky sun
+cosmology_astronomy,10,10,10,1,1,worlds
+cosmology_astronomy,10,18,18,1,1,sky
+cosmology_astronomy,10,24,24,1,1,sky
+cosmology_astronomy,10,31,31,1,1,sky
+cosmology_astronomy,10,37,37,1,1,worlds
+cosmology_astronomy,10,55,55,1,1,sky
+cosmology_astronomy,10,61,61,1,1,sky
+cosmology_astronomy,10,66,68,3,2,sky
+cosmology_astronomy,10,101,101,1,1,sky
+cosmology_astronomy,11,7,7,1,1,sky
+cosmology_astronomy,11,44,44,1,1,sky
+cosmology_astronomy,11,52,52,1,1,sky
+cosmology_astronomy,11,107,108,2,2,sky
+cosmology_astronomy,11,123,123,1,1,sky
+cosmology_astronomy,12,4,4,1,1,moon star_kawkab sun
+cosmology_astronomy,12,101,101,1,1,sky
+cosmology_astronomy,12,104,105,2,2,sky worlds
+cosmology_astronomy,13,2,2,1,1,moon sky sun
+cosmology_astronomy,13,15,17,3,3,sky
+cosmology_astronomy,14,2,2,1,1,sky
+cosmology_astronomy,14,10,10,1,1,sky
+cosmology_astronomy,14,19,19,1,1,sky
+cosmology_astronomy,14,24,24,1,1,sky
+cosmology_astronomy,14,32,33,2,2,moon sky sun
+cosmology_astronomy,14,38,38,1,1,sky
+cosmology_astronomy,14,48,48,1,1,sky
+cosmology_astronomy,15,14,18,5,3,constellation meteor_flame sky
+cosmology_astronomy,15,22,22,1,1,sky
+cosmology_astronomy,15,70,70,1,1,worlds
+cosmology_astronomy,15,85,85,1,1,sky
+cosmology_astronomy,16,3,3,1,1,sky
+cosmology_astronomy,16,10,12,3,2,moon sky star_najm sun
+cosmology_astronomy,16,16,16,1,1,star_najm
+cosmology_astronomy,16,49,49,1,1,sky
+cosmology_astronomy,16,52,52,1,1,sky
+cosmology_astronomy,16,65,65,1,1,sky
+cosmology_astronomy,16,73,73,1,1,sky
+cosmology_astronomy,16,77,79,3,2,sky
+cosmology_astronomy,17,44,44,1,1,sky
+cosmology_astronomy,17,55,55,1,1,sky
+cosmology_astronomy,17,78,78,1,1,sun
+cosmology_astronomy,17,92,95,4,3,sky
+cosmology_astronomy,17,99,99,1,1,sky
+cosmology_astronomy,17,102,102,1,1,sky
+cosmology_astronomy,18,14,14,1,1,sky
+cosmology_astronomy,18,17,17,1,1,sun
+cosmology_astronomy,18,26,26,1,1,sky
+cosmology_astronomy,18,40,40,1,1,sky
+cosmology_astronomy,18,45,45,1,1,sky
+cosmology_astronomy,18,51,51,1,1,sky
+cosmology_astronomy,18,86,86,1,1,sun
+cosmology_astronomy,18,90,90,1,1,sun
+cosmology_astronomy,19,65,65,1,1,sky
+cosmology_astronomy,19,90,90,1,1,sky
+cosmology_astronomy,19,93,93,1,1,sky
+cosmology_astronomy,20,4,6,3,2,sky
+cosmology_astronomy,20,53,53,1,1,sky
+cosmology_astronomy,20,130,130,1,1,sun
+cosmology_astronomy,21,4,4,1,1,sky
+cosmology_astronomy,21,16,16,1,1,sky
+cosmology_astronomy,21,19,19,1,1,sky
+cosmology_astronomy,21,30,33,4,3,floating_orbit joined_entity moon orbit parting sky sun
+cosmology_astronomy,21,56,56,1,1,sky
+cosmology_astronomy,21,71,71,1,1,worlds
+cosmology_astronomy,21,91,91,1,1,worlds
+cosmology_astronomy,21,104,104,1,1,sky
+cosmology_astronomy,21,107,107,1,1,worlds
+cosmology_astronomy,22,15,15,1,1,sky
+cosmology_astronomy,22,18,18,1,1,moon sky star_najm sun
+cosmology_astronomy,22,31,31,1,1,sky
+cosmology_astronomy,22,63,65,3,3,sky
+cosmology_astronomy,22,70,70,1,1,sky
+cosmology_astronomy,23,18,18,1,1,sky
+cosmology_astronomy,23,71,71,1,1,sky
+cosmology_astronomy,23,86,86,1,1,sky
+cosmology_astronomy,24,35,35,1,1,sky star_kawkab
+cosmology_astronomy,24,41,43,3,3,sky
+cosmology_astronomy,24,64,64,1,1,sky
+cosmology_astronomy,25,1,2,2,2,sky worlds
+cosmology_astronomy,25,6,6,1,1,sky
+cosmology_astronomy,25,25,25,1,1,sky
+cosmology_astronomy,25,45,45,1,1,sun
+cosmology_astronomy,25,48,48,1,1,sky
+cosmology_astronomy,25,59,61,3,2,constellation moon sky
+cosmology_astronomy,26,4,4,1,1,sky
+cosmology_astronomy,26,16,16,1,1,worlds
+cosmology_astronomy,26,23,24,2,2,sky worlds
+cosmology_astronomy,26,47,47,1,1,worlds
+cosmology_astronomy,26,77,77,1,1,worlds
+cosmology_astronomy,26,98,98,1,1,worlds
+cosmology_astronomy,26,109,109,1,1,worlds
+cosmology_astronomy,26,127,127,1,1,worlds
+cosmology_astronomy,26,145,145,1,1,worlds
+cosmology_astronomy,26,164,165,2,2,worlds
+cosmology_astronomy,26,180,180,1,1,worlds
+cosmology_astronomy,26,187,187,1,1,sky
+cosmology_astronomy,26,192,192,1,1,worlds
+cosmology_astronomy,27,7,8,2,2,meteor_flame worlds
+cosmology_astronomy,27,24,25,2,2,sky sun
+cosmology_astronomy,27,44,44,1,1,worlds
+cosmology_astronomy,27,60,60,1,1,sky
+cosmology_astronomy,27,64,65,2,2,sky
+cosmology_astronomy,27,75,75,1,1,sky
+cosmology_astronomy,27,87,87,1,1,sky
+cosmology_astronomy,28,30,30,1,1,worlds
+cosmology_astronomy,29,6,6,1,1,worlds
+cosmology_astronomy,29,10,10,1,1,worlds
+cosmology_astronomy,29,15,15,1,1,worlds
+cosmology_astronomy,29,22,22,1,1,sky
+cosmology_astronomy,29,28,28,1,1,worlds
+cosmology_astronomy,29,34,34,1,1,sky
+cosmology_astronomy,29,44,44,1,1,sky
+cosmology_astronomy,29,52,52,1,1,sky
+cosmology_astronomy,29,61,63,3,2,moon sky sun
+cosmology_astronomy,30,8,8,1,1,sky
+cosmology_astronomy,30,18,18,1,1,sky
+cosmology_astronomy,30,22,27,6,5,sky
+cosmology_astronomy,30,48,48,1,1,sky
+cosmology_astronomy,31,10,10,1,1,sky
+cosmology_astronomy,31,16,16,1,1,sky
+cosmology_astronomy,31,20,20,1,1,sky
+cosmology_astronomy,31,25,26,2,2,sky
+cosmology_astronomy,31,29,29,1,1,moon sun
+cosmology_astronomy,32,2,5,4,3,sky worlds
+cosmology_astronomy,33,72,72,1,1,sky
+cosmology_astronomy,34,1,3,3,3,sky
+cosmology_astronomy,34,9,9,1,1,sky
+cosmology_astronomy,34,22,24,3,2,sky
+cosmology_astronomy,35,1,3,3,2,sky
+cosmology_astronomy,35,13,13,1,1,moon sun
+cosmology_astronomy,35,27,27,1,1,sky
+cosmology_astronomy,35,38,41,4,3,sky
+cosmology_astronomy,35,44,44,1,1,sky
+cosmology_astronomy,36,28,28,1,1,sky
+cosmology_astronomy,36,38,40,3,3,floating_orbit moon orbit sun
+cosmology_astronomy,36,81,81,1,1,sky
+cosmology_astronomy,37,5,6,2,2,sky star_kawkab
+cosmology_astronomy,37,10,10,1,1,meteor_flame
+cosmology_astronomy,37,79,79,1,1,worlds
+cosmology_astronomy,37,87,88,2,2,star_najm worlds
+cosmology_astronomy,37,182,182,1,1,worlds
+cosmology_astronomy,38,10,10,1,1,sky
+cosmology_astronomy,38,27,27,1,1,sky
+cosmology_astronomy,38,66,66,1,1,sky
+cosmology_astronomy,38,87,87,1,1,worlds
+cosmology_astronomy,39,5,5,1,1,moon sky sun
+cosmology_astronomy,39,21,21,1,1,sky
+cosmology_astronomy,39,38,38,1,1,sky
+cosmology_astronomy,39,44,46,3,2,sky
+cosmology_astronomy,39,63,63,1,1,sky
+cosmology_astronomy,39,67,68,2,2,sky
+cosmology_astronomy,39,75,75,1,1,worlds
+cosmology_astronomy,40,13,13,1,1,sky
+cosmology_astronomy,40,37,37,1,1,sky
+cosmology_astronomy,40,57,57,1,1,sky
+cosmology_astronomy,40,64,66,3,3,sky worlds
+cosmology_astronomy,41,9,12,4,3,sky smoke_dukhan worlds
+cosmology_astronomy,41,37,37,1,1,moon sun
+cosmology_astronomy,42,4,5,2,2,sky
+cosmology_astronomy,42,11,12,2,2,sky
+cosmology_astronomy,42,29,29,1,1,sky
+cosmology_astronomy,42,49,49,1,1,sky
+cosmology_astronomy,42,53,53,1,1,sky
+cosmology_astronomy,43,9,11,3,2,sky
+cosmology_astronomy,43,46,46,1,1,worlds
+cosmology_astronomy,43,82,85,4,3,sky
+cosmology_astronomy,44,7,7,1,1,sky
+cosmology_astronomy,44,10,10,1,1,sky smoke_dukhan
+cosmology_astronomy,44,29,29,1,1,sky
+cosmology_astronomy,44,32,32,1,1,worlds
+cosmology_astronomy,44,38,38,1,1,sky
+cosmology_astronomy,45,3,5,3,2,sky
+cosmology_astronomy,45,13,13,1,1,sky
+cosmology_astronomy,45,16,16,1,1,worlds
+cosmology_astronomy,45,22,22,1,1,sky
+cosmology_astronomy,45,27,27,1,1,sky
+cosmology_astronomy,45,36,37,2,2,sky worlds
+cosmology_astronomy,46,3,4,2,2,sky
+cosmology_astronomy,46,33,33,1,1,sky
+cosmology_astronomy,48,4,4,1,1,sky
+cosmology_astronomy,48,7,7,1,1,sky
+cosmology_astronomy,48,14,14,1,1,sky
+cosmology_astronomy,49,16,18,3,2,sky
+cosmology_astronomy,50,6,6,1,1,sky
+cosmology_astronomy,50,9,9,1,1,sky
+cosmology_astronomy,50,38,39,2,2,sky sun
+cosmology_astronomy,51,7,7,1,1,sky
+cosmology_astronomy,51,22,23,2,2,sky
+cosmology_astronomy,51,47,47,1,1,expander sky
+cosmology_astronomy,52,9,9,1,1,sky
+cosmology_astronomy,52,36,36,1,1,sky
+cosmology_astronomy,52,44,44,1,1,sky
+cosmology_astronomy,52,49,49,1,1,star_najm
+cosmology_astronomy,53,1,1,1,1,star_najm
+cosmology_astronomy,53,26,26,1,1,sky
+cosmology_astronomy,53,31,31,1,1,sky
+cosmology_astronomy,53,49,49,1,1,sirius
+cosmology_astronomy,54,1,1,1,1,moon
+cosmology_astronomy,54,11,11,1,1,sky
+cosmology_astronomy,55,5,7,3,3,moon sky star_najm sun
+cosmology_astronomy,55,29,29,1,1,sky
+cosmology_astronomy,55,33,33,1,1,sky
+cosmology_astronomy,55,37,37,1,1,sky
+cosmology_astronomy,56,75,75,1,1,star_najm
+cosmology_astronomy,56,80,80,1,1,worlds
+cosmology_astronomy,57,1,5,5,4,sky
+cosmology_astronomy,57,10,10,1,1,sky
+cosmology_astronomy,57,21,21,1,1,sky
+cosmology_astronomy,58,7,7,1,1,sky
+cosmology_astronomy,59,1,1,1,1,sky
+cosmology_astronomy,59,16,16,1,1,worlds
+cosmology_astronomy,59,24,24,1,1,sky
+cosmology_astronomy,61,1,1,1,1,sky
+cosmology_astronomy,62,1,1,1,1,sky
+cosmology_astronomy,63,7,7,1,1,sky
+cosmology_astronomy,64,1,4,4,3,sky
+cosmology_astronomy,65,12,12,1,1,sky
+cosmology_astronomy,67,3,5,3,2,sky
+cosmology_astronomy,67,16,17,2,2,sky
+cosmology_astronomy,68,52,52,1,1,worlds
+cosmology_astronomy,69,16,16,1,1,sky
+cosmology_astronomy,69,43,43,1,1,worlds
+cosmology_astronomy,70,8,8,1,1,sky
+cosmology_astronomy,71,11,11,1,1,sky
+cosmology_astronomy,71,15,16,2,2,moon sky sun
+cosmology_astronomy,72,8,9,2,2,meteor_flame sky
+cosmology_astronomy,73,18,18,1,1,sky
+cosmology_astronomy,74,32,32,1,1,moon
+cosmology_astronomy,75,8,9,2,2,moon sun
+cosmology_astronomy,76,13,13,1,1,sun
+cosmology_astronomy,77,8,9,2,2,sky star_najm
+cosmology_astronomy,78,19,19,1,1,sky
+cosmology_astronomy,78,37,37,1,1,sky
+cosmology_astronomy,79,3,3,1,1,floating_orbit
+cosmology_astronomy,79,27,27,1,1,sky
+cosmology_astronomy,81,1,2,2,2,star_najm sun
+cosmology_astronomy,81,11,11,1,1,sky
+cosmology_astronomy,81,15,15,1,1,retreating_stars
+cosmology_astronomy,81,27,29,3,2,worlds
+cosmology_astronomy,82,1,2,2,2,sky star_kawkab
+cosmology_astronomy,83,6,6,1,1,worlds
+cosmology_astronomy,84,1,1,1,1,sky
+cosmology_astronomy,84,18,18,1,1,moon
+cosmology_astronomy,85,1,1,1,1,constellation sky
+cosmology_astronomy,85,9,9,1,1,sky
+cosmology_astronomy,86,1,3,3,3,night_comer sky star_najm
+cosmology_astronomy,86,11,11,1,1,sky
+cosmology_astronomy,88,18,18,1,1,sky
+cosmology_astronomy,91,1,2,2,2,moon sun
+cosmology_astronomy,91,5,5,1,1,sky
+earth_science,2,11,11,1,1,earth
+earth_science,2,22,30,9,6,earth river stone water
+earth_science,2,33,33,1,1,earth
+earth_science,2,36,36,1,1,earth
+earth_science,2,50,50,1,1,sea
+earth_science,2,60,61,2,2,earth spring_ayn stone
+earth_science,2,71,71,1,1,earth
+earth_science,2,74,74,1,1,river stone water
+earth_science,2,107,107,1,1,earth
+earth_science,2,116,117,2,2,earth
+earth_science,2,164,164,1,1,earth sea water
+earth_science,2,168,168,1,1,earth
+earth_science,2,205,205,1,1,earth
+earth_science,2,214,214,1,1,earthquake
+earth_science,2,249,251,3,2,earth river
+earth_science,2,255,255,1,1,earth
+earth_science,2,260,260,1,1,mountain
+earth_science,2,264,267,4,3,dust earth river
+earth_science,2,273,273,1,1,earth
+earth_science,2,284,284,1,1,earth
+earth_science,3,5,5,1,1,earth
+earth_science,3,15,15,1,1,river
+earth_science,3,29,29,1,1,earth
+earth_science,3,49,49,1,1,clay
+earth_science,3,59,59,1,1,dust
+earth_science,3,83,83,1,1,earth
+earth_science,3,91,91,1,1,earth
+earth_science,3,109,109,1,1,earth
+earth_science,3,129,129,1,1,earth
+earth_science,3,133,133,1,1,earth
+earth_science,3,136,137,2,2,earth river
+earth_science,3,156,156,1,1,earth
+earth_science,3,180,180,1,1,earth
+earth_science,3,189,191,3,3,earth
+earth_science,3,195,195,1,1,river
+earth_science,3,198,198,1,1,river
+earth_science,4,13,13,1,1,river
+earth_science,4,42,43,2,2,earth water
+earth_science,4,57,57,1,1,river
+earth_science,4,97,97,1,1,earth
+earth_science,4,100,101,2,2,earth
+earth_science,4,122,122,1,1,river
+earth_science,4,126,126,1,1,earth
+earth_science,4,131,132,2,2,earth
+earth_science,4,170,171,2,2,earth
+earth_science,5,6,6,1,1,water
+earth_science,5,12,12,1,1,river
+earth_science,5,17,18,2,2,earth
+earth_science,5,21,21,1,1,earth
+earth_science,5,26,26,1,1,earth
+earth_science,5,31,33,3,3,earth
+earth_science,5,36,36,1,1,earth
+earth_science,5,40,40,1,1,earth
+earth_science,5,64,64,1,1,earth
+earth_science,5,85,85,1,1,river
+earth_science,5,96,97,2,2,earth sea
+earth_science,5,106,106,1,1,earth
+earth_science,5,110,110,1,1,clay
+earth_science,5,119,120,2,2,earth river
+earth_science,6,1,3,3,3,clay earth
+earth_science,6,6,6,1,1,earth river
+earth_science,6,11,14,4,3,earth
+earth_science,6,35,35,1,1,earth
+earth_science,6,38,38,1,1,earth
+earth_science,6,59,59,1,1,earth sea
+earth_science,6,63,63,1,1,sea
+earth_science,6,71,75,5,3,earth
+earth_science,6,79,79,1,1,earth
+earth_science,6,97,101,5,3,earth sea water
+earth_science,6,116,116,1,1,earth
+earth_science,6,165,165,1,1,earth
+earth_science,7,10,12,3,2,clay earth
+earth_science,7,24,24,1,1,earth
+earth_science,7,43,43,1,1,river
+earth_science,7,50,50,1,1,water
+earth_science,7,54,57,4,3,earth water
+earth_science,7,73,74,2,2,earth mountain
+earth_science,7,85,85,1,1,earth
+earth_science,7,96,96,1,1,earth
+earth_science,7,100,100,1,1,earth
+earth_science,7,110,110,1,1,earth
+earth_science,7,127,129,3,3,earth
+earth_science,7,137,138,2,2,earth sea
+earth_science,7,143,143,1,1,mountain
+earth_science,7,146,146,1,1,earth
+earth_science,7,158,160,3,2,earth spring_ayn stone
+earth_science,7,163,163,1,1,sea
+earth_science,7,168,168,1,1,earth
+earth_science,7,171,171,1,1,mountain
+earth_science,7,176,176,1,1,earth
+earth_science,7,185,187,3,2,earth
+earth_science,8,11,11,1,1,water
+earth_science,8,26,26,1,1,earth
+earth_science,8,32,32,1,1,stone
+earth_science,8,63,63,1,1,earth
+earth_science,8,67,67,1,1,earth
+earth_science,8,73,73,1,1,earth
+earth_science,9,2,2,1,1,earth
+earth_science,9,25,25,1,1,earth
+earth_science,9,36,38,3,2,earth
+earth_science,9,72,74,3,2,earth river
+earth_science,9,89,89,1,1,river
+earth_science,9,100,100,1,1,river
+earth_science,9,116,118,3,2,earth
+earth_science,9,121,121,1,1,valley
+earth_science,10,3,3,1,1,earth
+earth_science,10,6,6,1,1,earth
+earth_science,10,9,9,1,1,river
+earth_science,10,14,14,1,1,earth
+earth_science,10,18,18,1,1,earth
+earth_science,10,22,24,3,3,earth sea water wave
+earth_science,10,31,31,1,1,earth
+earth_science,10,54,55,2,2,earth
+earth_science,10,61,61,1,1,earth
+earth_science,10,66,68,3,2,earth
+earth_science,10,78,78,1,1,earth
+earth_science,10,83,83,1,1,earth
+earth_science,10,90,90,1,1,sea
+earth_science,10,99,101,3,2,earth
+earth_science,11,6,7,2,2,earth water
+earth_science,11,20,20,1,1,earth
+earth_science,11,42,44,3,3,earth mountain water wave
+earth_science,11,61,61,1,1,earth
+earth_science,11,64,64,1,1,earth
+earth_science,11,82,82,1,1,stone
+earth_science,11,85,85,1,1,earth
+earth_science,11,107,108,2,2,earth
+earth_science,11,116,116,1,1,earth
+earth_science,11,123,123,1,1,earth
+earth_science,12,9,9,1,1,earth
+earth_science,12,21,21,1,1,earth
+earth_science,12,55,56,2,2,earth
+earth_science,12,73,73,1,1,earth
+earth_science,12,80,80,1,1,earth
+earth_science,12,101,101,1,1,earth
+earth_science,12,105,105,1,1,earth
+earth_science,12,109,109,1,1,earth
+earth_science,13,3,5,3,3,dust earth firm_mountain river water
+earth_science,13,14,18,5,5,earth valley water
+earth_science,13,25,25,1,1,earth
+earth_science,13,31,35,5,3,earth mountain river
+earth_science,13,41,41,1,1,earth
+earth_science,14,2,2,1,1,earth
+earth_science,14,8,10,3,2,earth
+earth_science,14,13,16,4,3,earth water
+earth_science,14,19,19,1,1,earth
+earth_science,14,23,23,1,1,river
+earth_science,14,26,26,1,1,earth
+earth_science,14,32,32,1,1,earth river sea water
+earth_science,14,37,38,2,2,earth valley
+earth_science,14,46,48,3,2,earth mountain
+earth_science,15,19,19,1,1,earth firm_mountain
+earth_science,15,22,22,1,1,water
+earth_science,15,26,28,3,2,black_mud sounding_clay
+earth_science,15,33,33,1,1,black_mud sounding_clay
+earth_science,15,39,39,1,1,earth
+earth_science,15,45,45,1,1,spring_ayn
+earth_science,15,74,74,1,1,stone
+earth_science,15,82,82,1,1,mountain
+earth_science,15,85,85,1,1,earth
+earth_science,16,3,3,1,1,earth
+earth_science,16,10,10,1,1,water
+earth_science,16,13,15,3,3,earth firm_mountain river sea
+earth_science,16,31,31,1,1,river
+earth_science,16,36,36,1,1,earth
+earth_science,16,45,45,1,1,earth
+earth_science,16,49,49,1,1,earth
+earth_science,16,52,52,1,1,earth
+earth_science,16,59,59,1,1,dust
+earth_science,16,65,65,1,1,earth water
+earth_science,16,68,68,1,1,mountain
+earth_science,16,73,73,1,1,earth
+earth_science,16,77,77,1,1,earth
+earth_science,16,81,81,1,1,mountain
+earth_science,17,4,4,1,1,earth
+earth_science,17,37,37,1,1,earth mountain
+earth_science,17,44,44,1,1,earth
+earth_science,17,50,50,1,1,stone
+earth_science,17,55,55,1,1,earth
+earth_science,17,61,61,1,1,clay
+earth_science,17,66,67,2,2,sea
+earth_science,17,70,70,1,1,sea
+earth_science,17,76,76,1,1,earth
+earth_science,17,90,91,2,2,earth river
+earth_science,17,95,95,1,1,earth
+earth_science,17,99,99,1,1,earth
+earth_science,17,102,104,3,3,earth
+earth_science,18,7,7,1,1,earth
+earth_science,18,14,14,1,1,earth
+earth_science,18,26,26,1,1,earth
+earth_science,18,29,33,5,3,river water
+earth_science,18,37,37,1,1,dust
+earth_science,18,41,41,1,1,water
+earth_science,18,45,47,3,2,earth mountain water
+earth_science,18,51,51,1,1,earth
+earth_science,18,60,63,4,3,rock_sakhr sea
+earth_science,18,79,79,1,1,sea
+earth_science,18,84,86,3,2,black_mud earth spring_ayn
+earth_science,18,94,94,1,1,earth
+earth_science,18,99,99,1,1,wave
+earth_science,18,109,109,1,1,sea
+earth_science,19,40,40,1,1,earth
+earth_science,19,65,65,1,1,earth
+earth_science,19,90,90,1,1,earth mountain
+earth_science,19,93,93,1,1,earth
+earth_science,20,4,6,3,2,earth
+earth_science,20,12,12,1,1,valley
+earth_science,20,53,53,1,1,earth water
+earth_science,20,57,57,1,1,earth
+earth_science,20,63,63,1,1,earth
+earth_science,20,76,77,2,2,river sea
+earth_science,20,105,105,1,1,mountain
+earth_science,21,4,4,1,1,earth
+earth_science,21,16,16,1,1,earth
+earth_science,21,19,21,3,2,earth
+earth_science,21,30,31,2,2,earth firm_mountain water
+earth_science,21,44,44,1,1,earth
+earth_science,21,56,56,1,1,earth
+earth_science,21,71,71,1,1,earth
+earth_science,21,79,81,3,2,earth mountain
+earth_science,21,105,105,1,1,earth
+earth_science,22,1,1,1,1,earthquake
+earth_science,22,5,5,1,1,dust earth water
+earth_science,22,14,14,1,1,river
+earth_science,22,18,18,1,1,earth mountain
+earth_science,22,23,23,1,1,river
+earth_science,22,41,41,1,1,earth
+earth_science,22,46,46,1,1,earth
+earth_science,22,63,65,3,3,earth sea water
+earth_science,22,70,70,1,1,earth
+earth_science,23,12,12,1,1,clay
+earth_science,23,18,18,1,1,earth water
+earth_science,23,35,35,1,1,dust
+earth_science,23,50,50,1,1,spring_main
+earth_science,23,71,71,1,1,earth
+earth_science,23,79,79,1,1,earth
+earth_science,23,82,84,3,2,dust earth
+earth_science,23,100,100,1,1,barrier
+earth_science,23,112,112,1,1,earth
+earth_science,24,35,35,1,1,earth
+earth_science,24,39,45,7,6,earth mountain sea water wave
+earth_science,24,55,57,3,2,earth
+earth_science,24,64,64,1,1,earth
+earth_science,25,2,2,1,1,earth
+earth_science,25,6,6,1,1,earth
+earth_science,25,10,10,1,1,river
+earth_science,25,48,48,1,1,water
+earth_science,25,53,54,2,2,barrier salty sea sweet_water water
+earth_science,25,59,59,1,1,earth
+earth_science,25,63,63,1,1,earth
+earth_science,26,7,7,1,1,earth
+earth_science,26,24,24,1,1,earth
+earth_science,26,35,35,1,1,earth
+earth_science,26,57,57,1,1,spring_ayn
+earth_science,26,63,63,1,1,sea
+earth_science,26,134,134,1,1,spring_ayn
+earth_science,26,147,149,3,2,mountain spring_ayn
+earth_science,26,152,152,1,1,earth
+earth_science,26,183,183,1,1,earth
+earth_science,26,225,225,1,1,valley
+earth_science,27,18,18,1,1,valley
+earth_science,27,25,25,1,1,earth
+earth_science,27,48,48,1,1,earth
+earth_science,27,60,69,10,8,barrier_hajiz dust earth firm_mountain river sea water
+earth_science,27,75,75,1,1,earth
+earth_science,27,82,82,1,1,earth
+earth_science,27,87,88,2,2,earth mountain
+earth_science,28,4,6,3,3,earth
+earth_science,28,19,19,1,1,earth
+earth_science,28,23,23,1,1,water
+earth_science,28,30,30,1,1,valley
+earth_science,28,38,39,2,2,clay earth
+earth_science,28,57,57,1,1,earth
+earth_science,28,77,77,1,1,earth
+earth_science,28,81,83,3,2,earth
+earth_science,29,20,22,3,2,earth
+earth_science,29,36,36,1,1,earth
+earth_science,29,39,40,2,2,earth
+earth_science,29,44,44,1,1,earth
+earth_science,29,52,52,1,1,earth
+earth_science,29,56,58,3,2,earth river
+earth_science,29,61,63,3,2,earth water
+earth_science,30,3,3,1,1,earth
+earth_science,30,8,9,2,2,earth
+earth_science,30,18,27,10,8,dust earth water
+earth_science,30,41,42,2,2,earth sea
+earth_science,30,50,50,1,1,earth
+earth_science,31,10,10,1,1,earth firm_mountain water
+earth_science,31,16,20,5,3,earth rock_sakhr
+earth_science,31,25,27,3,3,earth sea
+earth_science,31,31,34,4,3,earth sea wave
+earth_science,32,4,10,7,5,clay earth water
+earth_science,32,27,27,1,1,earth water
+earth_science,33,11,11,1,1,earthquake
+earth_science,33,27,27,1,1,earth
+earth_science,33,72,72,1,1,earth mountain
+earth_science,34,1,3,3,3,earth
+earth_science,34,9,14,6,5,earth firm_mountain mountain spring_ayn
+earth_science,34,22,24,3,2,earth
+earth_science,35,1,3,3,2,earth
+earth_science,35,9,12,4,3,dust earth salty sea sweet_water
+earth_science,35,27,27,1,1,mountain water
+earth_science,35,38,44,7,6,earth
+earth_science,36,33,36,4,3,earth spring_ayn
+earth_science,36,81,81,1,1,earth
+earth_science,37,5,5,1,1,earth
+earth_science,37,11,11,1,1,clay
+earth_science,37,16,16,1,1,dust
+earth_science,37,45,45,1,1,spring_main
+earth_science,37,53,53,1,1,dust
+earth_science,38,10,12,3,2,earth peg
+earth_science,38,18,18,1,1,mountain
+earth_science,38,26,28,3,3,earth
+earth_science,38,66,66,1,1,earth
+earth_science,38,71,71,1,1,clay
+earth_science,38,76,76,1,1,clay
+earth_science,39,5,5,1,1,earth
+earth_science,39,10,10,1,1,earth
+earth_science,39,20,21,2,2,earth river water
+earth_science,39,38,38,1,1,earth
+earth_science,39,44,47,4,3,earth
+earth_science,39,63,63,1,1,earth
+earth_science,39,67,69,3,3,earth
+earth_science,39,74,74,1,1,earth
+earth_science,40,21,21,1,1,earth
+earth_science,40,26,26,1,1,earth
+earth_science,40,29,29,1,1,earth
+earth_science,40,57,57,1,1,earth
+earth_science,40,64,64,1,1,earth
+earth_science,40,67,67,1,1,dust
+earth_science,40,75,75,1,1,earth
+earth_science,40,82,82,1,1,earth
+earth_science,41,9,11,3,3,earth firm_mountain
+earth_science,41,15,15,1,1,earth
+earth_science,41,39,39,1,1,earth water
+earth_science,42,4,5,2,2,earth
+earth_science,42,11,12,2,2,earth
+earth_science,42,27,32,6,4,earth sea
+earth_science,42,42,42,1,1,earth
+earth_science,42,49,49,1,1,earth
+earth_science,42,53,53,1,1,earth
+earth_science,43,9,11,3,3,earth water
+earth_science,43,51,51,1,1,river
+earth_science,43,60,60,1,1,earth
+earth_science,43,82,85,4,3,earth
+earth_science,44,7,7,1,1,earth
+earth_science,44,24,25,2,2,sea spring_ayn
+earth_science,44,29,29,1,1,earth
+earth_science,44,38,38,1,1,earth
+earth_science,44,52,52,1,1,spring_ayn
+earth_science,45,3,5,3,2,earth
+earth_science,45,12,13,2,2,earth sea
+earth_science,45,22,22,1,1,earth
+earth_science,45,27,27,1,1,earth
+earth_science,45,36,37,2,2,earth
+earth_science,46,3,4,2,2,earth
+earth_science,46,20,20,1,1,earth
+earth_science,46,24,24,1,1,valley
+earth_science,46,32,33,2,2,earth
+earth_science,47,10,12,3,2,earth river
+earth_science,47,15,15,1,1,river water
+earth_science,47,22,22,1,1,earth
+earth_science,48,4,7,4,3,earth river
+earth_science,48,14,14,1,1,earth
+earth_science,48,17,17,1,1,river
+earth_science,49,16,18,3,2,earth
+earth_science,50,3,4,2,2,dust earth
+earth_science,50,7,9,3,2,earth firm_mountain water
+earth_science,50,38,38,1,1,earth
+earth_science,50,44,44,1,1,earth
+earth_science,51,15,15,1,1,spring_ayn
+earth_science,51,20,20,1,1,earth
+earth_science,51,23,23,1,1,earth
+earth_science,51,33,33,1,1,clay stone
+earth_science,51,48,48,1,1,earth
+earth_science,52,6,6,1,1,sea
+earth_science,52,10,10,1,1,mountain
+earth_science,52,36,36,1,1,earth
+earth_science,53,31,32,2,2,earth
+earth_science,54,11,12,2,2,earth spring_ayn water
+earth_science,54,28,28,1,1,water
+earth_science,54,54,54,1,1,river
+earth_science,55,10,10,1,1,earth
+earth_science,55,14,14,1,1,sounding_clay
+earth_science,55,19,20,2,2,barrier sea
+earth_science,55,24,24,1,1,sea
+earth_science,55,29,29,1,1,earth
+earth_science,55,33,33,1,1,earth
+earth_science,55,50,50,1,1,spring_ayn
+earth_science,55,66,66,1,1,spring_ayn
+earth_science,56,4,5,2,2,earth mountain
+earth_science,56,18,18,1,1,spring_main
+earth_science,56,31,31,1,1,water
+earth_science,56,47,47,1,1,dust
+earth_science,56,68,68,1,1,water
+earth_science,57,1,5,5,4,earth
+earth_science,57,10,12,3,2,earth river
+earth_science,57,17,17,1,1,earth
+earth_science,57,21,22,2,2,earth
+earth_science,58,7,7,1,1,earth
+earth_science,58,22,22,1,1,river
+earth_science,59,1,1,1,1,earth
+earth_science,59,21,21,1,1,mountain
+earth_science,59,24,24,1,1,earth
+earth_science,61,1,1,1,1,earth
+earth_science,61,12,12,1,1,river
+earth_science,62,1,1,1,1,earth
+earth_science,62,10,10,1,1,earth
+earth_science,63,7,7,1,1,earth
+earth_science,64,1,4,4,3,earth
+earth_science,64,9,9,1,1,river
+earth_science,65,11,12,2,2,earth river
+earth_science,66,6,8,3,2,river stone
+earth_science,67,15,16,2,2,earth
+earth_science,67,24,24,1,1,earth
+earth_science,67,30,30,1,1,spring_main water
+earth_science,69,11,11,1,1,water
+earth_science,69,14,14,1,1,earth mountain
+earth_science,70,9,9,1,1,mountain
+earth_science,70,14,14,1,1,earth
+earth_science,71,12,12,1,1,river
+earth_science,71,17,19,3,2,earth
+earth_science,71,26,26,1,1,earth
+earth_science,72,10,12,3,2,earth
+earth_science,72,16,16,1,1,water
+earth_science,73,14,14,1,1,earth mountain sand_heap
+earth_science,73,20,20,1,1,earth
+earth_science,76,6,6,1,1,spring_ayn
+earth_science,76,18,18,1,1,spring_ayn
+earth_science,77,10,10,1,1,mountain
+earth_science,77,20,20,1,1,water
+earth_science,77,25,27,3,2,earth firm_mountain sweet_water water
+earth_science,77,41,41,1,1,spring_ayn
+earth_science,78,6,7,2,2,earth mountain peg
+earth_science,78,14,14,1,1,water
+earth_science,78,20,20,1,1,mountain
+earth_science,78,37,37,1,1,earth
+earth_science,78,40,40,1,1,dust
+earth_science,79,16,16,1,1,valley
+earth_science,79,30,32,3,3,earth mountain water
+earth_science,80,25,26,2,2,earth water
+earth_science,81,3,3,1,1,mountain
+earth_science,81,6,6,1,1,sea
+earth_science,82,3,3,1,1,sea
+earth_science,83,28,28,1,1,spring_ayn
+earth_science,84,3,3,1,1,earth
+earth_science,85,9,11,3,2,earth river
+earth_science,86,6,6,1,1,water
+earth_science,86,12,12,1,1,earth
+earth_science,88,5,5,1,1,spring_ayn
+earth_science,88,12,12,1,1,spring_ayn
+earth_science,88,19,20,2,2,earth mountain
+earth_science,89,9,10,2,2,peg rock_sakhr valley
+earth_science,89,21,21,1,1,earth
+earth_science,91,6,6,1,1,earth
+earth_science,98,8,8,1,1,river
+earth_science,99,1,2,2,2,earth earthquake
+earth_science,101,5,5,1,1,mountain
+earth_science,105,4,4,1,1,stone
+human_biology,2,7,7,1,1,hearing heart sight
+human_biology,2,10,10,1,1,heart
+human_biology,2,19,20,2,2,ear hearing sight
+human_biology,2,30,30,1,1,blood
+human_biology,2,74,74,1,1,heart
+human_biology,2,84,84,1,1,blood
+human_biology,2,88,88,1,1,heart
+human_biology,2,93,93,1,1,heart
+human_biology,2,97,97,1,1,heart
+human_biology,2,118,118,1,1,heart
+human_biology,2,173,174,2,2,belly blood flesh
+human_biology,2,204,204,1,1,heart
+human_biology,2,225,225,1,1,heart
+human_biology,2,228,228,1,1,womb
+human_biology,2,259,260,2,2,bones flesh heart
+human_biology,2,283,283,1,1,heart
+human_biology,3,6,8,3,3,heart womb
+human_biology,3,13,13,1,1,eye sight
+human_biology,3,35,35,1,1,belly
+human_biology,3,78,78,1,1,tongue
+human_biology,3,103,103,1,1,heart
+human_biology,3,126,126,1,1,heart
+human_biology,3,151,151,1,1,heart
+human_biology,3,154,156,3,2,heart
+human_biology,3,159,159,1,1,heart
+human_biology,3,167,167,1,1,heart
+human_biology,4,1,1,1,1,womb
+human_biology,4,10,10,1,1,belly
+human_biology,4,23,23,1,1,loins
+human_biology,4,46,46,1,1,tongue
+human_biology,4,56,56,1,1,skin
+human_biology,4,63,63,1,1,heart
+human_biology,4,119,119,1,1,ear
+human_biology,4,155,155,1,1,heart
+human_biology,5,3,3,1,1,blood flesh
+human_biology,5,13,13,1,1,heart
+human_biology,5,41,41,1,1,heart
+human_biology,5,45,45,1,1,ear eye
+human_biology,5,52,52,1,1,heart
+human_biology,5,78,78,1,1,tongue
+human_biology,5,83,83,1,1,eye
+human_biology,5,113,113,1,1,heart
+human_biology,6,25,25,1,1,ear heart
+human_biology,6,43,43,1,1,heart
+human_biology,6,46,46,1,1,hearing heart sight
+human_biology,6,103,103,1,1,sight
+human_biology,6,110,110,1,1,sight
+human_biology,6,139,139,1,1,belly
+human_biology,6,143,146,4,4,blood bones flesh womb
+human_biology,7,47,47,1,1,sight
+human_biology,7,100,101,2,2,heart
+human_biology,7,116,116,1,1,eye
+human_biology,7,133,133,1,1,blood
+human_biology,7,179,179,1,1,ear eye heart
+human_biology,7,195,195,1,1,ear eye
+human_biology,8,2,2,1,1,heart
+human_biology,8,10,12,3,3,heart
+human_biology,8,24,24,1,1,heart
+human_biology,8,44,44,1,1,eye
+human_biology,8,49,49,1,1,heart
+human_biology,8,63,63,1,1,heart
+human_biology,8,70,70,1,1,heart
+human_biology,8,75,75,1,1,womb
+human_biology,9,8,8,1,1,heart
+human_biology,9,15,15,1,1,heart
+human_biology,9,45,45,1,1,heart
+human_biology,9,60,61,2,2,ear heart
+human_biology,9,64,64,1,1,heart
+human_biology,9,77,77,1,1,heart
+human_biology,9,87,87,1,1,heart
+human_biology,9,92,93,2,2,eye heart
+human_biology,9,110,110,1,1,heart
+human_biology,9,117,117,1,1,heart
+human_biology,9,125,127,3,2,heart
+human_biology,10,31,31,1,1,hearing sight
+human_biology,10,74,74,1,1,heart
+human_biology,10,88,88,1,1,heart
+human_biology,11,20,20,1,1,hearing
+human_biology,11,31,31,1,1,eye
+human_biology,11,37,37,1,1,eye
+human_biology,12,18,18,1,1,blood
+human_biology,12,84,84,1,1,eye
+human_biology,13,8,8,1,1,womb
+human_biology,13,28,28,1,1,heart
+human_biology,14,42,42,1,1,sight
+human_biology,15,12,12,1,1,heart
+human_biology,15,15,15,1,1,sight
+human_biology,15,18,18,1,1,hearing
+human_biology,15,88,88,1,1,eye
+human_biology,16,4,4,1,1,sperm_drop
+human_biology,16,14,14,1,1,flesh
+human_biology,16,22,22,1,1,heart
+human_biology,16,62,62,1,1,tongue
+human_biology,16,66,66,1,1,belly blood
+human_biology,16,69,69,1,1,belly
+human_biology,16,77,80,4,3,belly hearing sight skin
+human_biology,16,103,103,1,1,tongue
+human_biology,16,106,108,3,2,hearing heart sight
+human_biology,16,115,116,2,2,blood flesh tongue
+human_biology,17,36,36,1,1,hearing sight
+human_biology,17,46,46,1,1,ear heart
+human_biology,17,49,49,1,1,bones
+human_biology,17,98,98,1,1,bones
+human_biology,18,11,11,1,1,ear
+human_biology,18,14,14,1,1,heart
+human_biology,18,28,28,1,1,eye heart
+human_biology,18,37,37,1,1,sperm_drop
+human_biology,18,57,57,1,1,ear heart
+human_biology,18,101,101,1,1,eye hearing
+human_biology,19,4,4,1,1,bones
+human_biology,19,26,26,1,1,eye
+human_biology,19,97,97,1,1,tongue
+human_biology,20,27,27,1,1,tongue
+human_biology,20,39,40,2,2,eye
+human_biology,20,131,131,1,1,eye
+human_biology,21,3,3,1,1,heart
+human_biology,21,61,61,1,1,eye
+human_biology,21,97,97,1,1,sight
+human_biology,22,5,5,1,1,clinging_clot embryo_lump sperm_drop womb
+human_biology,22,20,20,1,1,belly skin
+human_biology,22,32,32,1,1,heart
+human_biology,22,35,37,3,2,blood flesh heart
+human_biology,22,46,46,1,1,ear heart sight
+human_biology,22,53,54,2,2,heart
+human_biology,23,12,14,3,3,bones clinging_clot embryo_lump extract flesh sperm_drop
+human_biology,23,21,21,1,1,belly
+human_biology,23,27,27,1,1,eye
+human_biology,23,35,35,1,1,bones
+human_biology,23,60,60,1,1,heart
+human_biology,23,63,63,1,1,heart
+human_biology,23,78,78,1,1,hearing sight
+human_biology,23,82,82,1,1,bones
+human_biology,24,15,15,1,1,tongue
+human_biology,24,24,24,1,1,tongue
+human_biology,24,30,31,2,2,sight
+human_biology,24,37,37,1,1,heart sight
+human_biology,24,43,45,3,3,belly sight
+human_biology,24,50,50,1,1,heart
+human_biology,25,74,74,1,1,eye
+human_biology,26,13,13,1,1,tongue
+human_biology,26,89,89,1,1,heart
+human_biology,26,194,194,1,1,heart
+human_biology,26,200,200,1,1,heart
+human_biology,26,212,212,1,1,hearing
+human_biology,26,223,223,1,1,hearing
+human_biology,28,9,10,2,2,eye heart
+human_biology,28,13,13,1,1,eye
+human_biology,30,59,59,1,1,heart
+human_biology,31,7,7,1,1,ear
+human_biology,31,34,34,1,1,womb
+human_biology,32,8,9,2,2,extract hearing sight
+human_biology,32,17,17,1,1,eye
+human_biology,33,4,6,3,3,heart womb
+human_biology,33,10,12,3,2,heart sight
+human_biology,33,19,19,1,1,eye tongue
+human_biology,33,26,26,1,1,heart
+human_biology,33,32,32,1,1,heart
+human_biology,33,51,53,3,2,eye heart
+human_biology,33,60,60,1,1,heart
+human_biology,34,23,23,1,1,heart
+human_biology,35,11,12,2,2,flesh sperm_drop
+human_biology,36,66,66,1,1,eye
+human_biology,36,77,78,2,2,bones sperm_drop
+human_biology,37,16,16,1,1,bones
+human_biology,37,53,53,1,1,bones
+human_biology,37,66,66,1,1,belly
+human_biology,37,84,84,1,1,heart
+human_biology,37,144,144,1,1,belly
+human_biology,38,45,45,1,1,sight
+human_biology,38,63,63,1,1,sight
+human_biology,39,6,6,1,1,belly
+human_biology,39,22,23,2,2,heart skin
+human_biology,39,45,45,1,1,heart
+human_biology,40,18,18,1,1,heart
+human_biology,40,35,35,1,1,heart
+human_biology,40,67,67,1,1,clinging_clot sperm_drop
+human_biology,41,5,5,1,1,ear heart
+human_biology,41,20,22,3,3,hearing sight skin
+human_biology,41,44,44,1,1,ear
+human_biology,42,24,24,1,1,heart
+human_biology,43,71,71,1,1,eye
+human_biology,44,45,45,1,1,belly
+human_biology,44,58,58,1,1,tongue
+human_biology,45,23,23,1,1,hearing heart sight
+human_biology,46,26,26,1,1,hearing sight
+human_biology,47,16,16,1,1,heart
+human_biology,47,20,24,5,4,heart sight womb
+human_biology,47,29,29,1,1,heart
+human_biology,48,4,4,1,1,heart
+human_biology,48,11,12,2,2,heart tongue
+human_biology,48,18,18,1,1,heart
+human_biology,48,24,26,3,2,belly heart
+human_biology,49,3,3,1,1,heart
+human_biology,49,7,7,1,1,heart
+human_biology,49,12,14,3,2,flesh heart
+human_biology,50,16,16,1,1,jugular
+human_biology,50,22,22,1,1,sight
+human_biology,50,33,33,1,1,heart
+human_biology,50,37,37,1,1,hearing heart
+human_biology,52,22,22,1,1,flesh
+human_biology,52,48,48,1,1,eye
+human_biology,53,17,17,1,1,sight
+human_biology,53,32,32,1,1,belly fetus
+human_biology,53,46,46,1,1,semen sperm_drop
+human_biology,54,7,7,1,1,sight
+human_biology,54,14,14,1,1,eye
+human_biology,54,37,37,1,1,eye
+human_biology,54,50,50,1,1,sight
+human_biology,56,21,21,1,1,flesh
+human_biology,56,47,47,1,1,bones
+human_biology,56,53,53,1,1,belly
+human_biology,56,58,58,1,1,semen
+human_biology,57,16,16,1,1,heart
+human_biology,57,27,27,1,1,heart
+human_biology,58,22,22,1,1,heart
+human_biology,59,2,2,1,1,heart sight
+human_biology,59,10,10,1,1,heart
+human_biology,59,14,14,1,1,heart
+human_biology,60,2,3,2,2,tongue womb
+human_biology,61,5,5,1,1,heart
+human_biology,63,3,3,1,1,heart
+human_biology,64,11,11,1,1,heart
+human_biology,66,4,4,1,1,heart
+human_biology,67,3,4,2,2,sight
+human_biology,67,23,23,1,1,hearing sight
+human_biology,68,43,43,1,1,sight
+human_biology,68,51,51,1,1,sight
+human_biology,69,12,12,1,1,ear
+human_biology,69,46,46,1,1,aorta
+human_biology,70,44,44,1,1,sight
+human_biology,71,7,7,1,1,ear
+human_biology,72,9,9,1,1,hearing
+human_biology,74,31,31,1,1,heart
+human_biology,75,3,3,1,1,bones
+human_biology,75,7,7,1,1,sight
+human_biology,75,16,16,1,1,tongue
+human_biology,75,37,38,2,2,clinging_clot semen sperm_drop
+human_biology,76,2,2,1,1,sperm_drop
+human_biology,79,8,11,4,3,bones heart sight
+human_biology,80,19,19,1,1,sperm_drop
+human_biology,83,14,14,1,1,heart
+human_biology,86,7,7,1,1,loins ribs
+human_biology,90,8,9,2,2,eye lips tongue
+human_biology,96,2,2,1,1,clinging_clot
+human_biology,102,7,7,1,1,eye
+materials_chemistry,3,14,14,1,1,gold silver
+materials_chemistry,3,91,91,1,1,gold
+materials_chemistry,9,34,34,1,1,gold silver
+materials_chemistry,14,50,50,1,1,tar
+materials_chemistry,16,66,66,1,1,milk
+materials_chemistry,17,50,50,1,1,iron
+materials_chemistry,18,31,31,1,1,gold
+materials_chemistry,18,96,96,1,1,copper_molten iron
+materials_chemistry,22,21,23,3,2,gold iron
+materials_chemistry,34,10,12,3,2,copper_molten iron
+materials_chemistry,35,33,33,1,1,gold
+materials_chemistry,43,33,33,1,1,silver
+materials_chemistry,43,53,53,1,1,gold
+materials_chemistry,43,71,71,1,1,gold
+materials_chemistry,47,15,15,1,1,honey milk
+materials_chemistry,50,22,22,1,1,iron
+materials_chemistry,55,35,35,1,1,copper_nuhas
+materials_chemistry,57,25,25,1,1,iron
+materials_chemistry,76,15,16,2,2,silver
+materials_chemistry,76,21,21,1,1,silver
+mathematics_number,2,29,29,1,1,number_word
+mathematics_number,2,51,51,1,1,number_word
+mathematics_number,2,60,61,2,2,number_word
+mathematics_number,2,96,96,1,1,number_word
+mathematics_number,2,133,133,1,1,number_word
+mathematics_number,2,163,163,1,1,number_word
+mathematics_number,2,184,185,2,2,counting
+mathematics_number,2,196,196,1,1,number_word
+mathematics_number,2,213,213,1,1,number_word
+mathematics_number,2,226,228,3,2,number_word
+mathematics_number,2,234,234,1,1,number_word
+mathematics_number,2,237,237,1,1,fraction
+mathematics_number,2,243,243,1,1,number_word
+mathematics_number,2,259,261,3,3,number_word
+mathematics_number,3,41,41,1,1,number_word
+mathematics_number,3,124,125,2,2,number_word
+mathematics_number,4,1,3,3,2,number_word
+mathematics_number,4,11,12,2,2,fraction number_word
+mathematics_number,4,15,15,1,1,number_word
+mathematics_number,4,25,25,1,1,fraction
+mathematics_number,4,102,102,1,1,number_word
+mathematics_number,4,171,171,1,1,number_word
+mathematics_number,4,176,176,1,1,fraction
+mathematics_number,5,12,12,1,1,number_word
+mathematics_number,5,26,26,1,1,number_word
+mathematics_number,5,48,48,1,1,number_word
+mathematics_number,5,73,73,1,1,number_word
+mathematics_number,5,89,89,1,1,number_word
+mathematics_number,6,19,19,1,1,number_word
+mathematics_number,6,96,98,3,2,number_word reckoning
+mathematics_number,6,143,143,1,1,number_word
+mathematics_number,6,160,160,1,1,number_word
+mathematics_number,7,54,54,1,1,number_word
+mathematics_number,7,142,142,1,1,number_word
+mathematics_number,7,155,155,1,1,number_word
+mathematics_number,7,160,160,1,1,number_word
+mathematics_number,7,189,189,1,1,number_word
+mathematics_number,8,9,9,1,1,number_word
+mathematics_number,8,41,41,1,1,fraction
+mathematics_number,8,65,66,2,2,number_word
+mathematics_number,9,2,2,1,1,number_word
+mathematics_number,9,31,31,1,1,number_word
+mathematics_number,9,36,37,2,2,counting number_word
+mathematics_number,9,80,80,1,1,number_word
+mathematics_number,9,118,118,1,1,number_word
+mathematics_number,10,3,5,3,2,counting number_word
+mathematics_number,10,19,19,1,1,number_word
+mathematics_number,11,7,7,1,1,number_word
+mathematics_number,11,13,13,1,1,number_word
+mathematics_number,11,65,65,1,1,number_word
+mathematics_number,11,118,118,1,1,number_word
+mathematics_number,12,4,4,1,1,number_word
+mathematics_number,12,31,31,1,1,number_word
+mathematics_number,12,39,39,1,1,number_word
+mathematics_number,12,43,43,1,1,number_word
+mathematics_number,12,46,48,3,3,number_word
+mathematics_number,12,67,67,1,1,number_word
+mathematics_number,13,4,4,1,1,number_word
+mathematics_number,13,16,16,1,1,number_word
+mathematics_number,14,34,34,1,1,counting
+mathematics_number,14,48,48,1,1,number_word
+mathematics_number,14,52,52,1,1,number_word
+mathematics_number,15,44,44,1,1,number_word
+mathematics_number,15,87,87,1,1,number_word
+mathematics_number,16,18,18,1,1,counting
+mathematics_number,16,22,22,1,1,number_word
+mathematics_number,16,51,51,1,1,number_word
+mathematics_number,16,93,93,1,1,number_word
+mathematics_number,17,12,12,1,1,counting
+mathematics_number,17,44,44,1,1,number_word
+mathematics_number,17,101,101,1,1,number_word
+mathematics_number,18,11,11,1,1,counting
+mathematics_number,18,22,22,1,1,counting number_word
+mathematics_number,18,25,25,1,1,number_word
+mathematics_number,18,110,110,1,1,number_word
+mathematics_number,19,10,10,1,1,number_word
+mathematics_number,19,84,84,1,1,counting
+mathematics_number,19,94,94,1,1,counting
+mathematics_number,20,103,103,1,1,number_word
+mathematics_number,21,92,92,1,1,number_word
+mathematics_number,21,108,108,1,1,number_word
+mathematics_number,22,34,34,1,1,number_word
+mathematics_number,22,47,47,1,1,counting number_word
+mathematics_number,23,17,17,1,1,number_word
+mathematics_number,23,52,52,1,1,number_word
+mathematics_number,23,86,86,1,1,number_word
+mathematics_number,23,112,113,2,2,counting
+mathematics_number,24,2,8,7,4,number_word
+mathematics_number,24,13,13,1,1,number_word
+mathematics_number,24,45,45,1,1,number_word
+mathematics_number,24,58,58,1,1,number_word
+mathematics_number,25,14,14,1,1,number_word
+mathematics_number,25,32,32,1,1,number_word
+mathematics_number,25,59,59,1,1,number_word
+mathematics_number,27,12,12,1,1,number_word
+mathematics_number,27,48,48,1,1,number_word
+mathematics_number,28,27,27,1,1,number_word
+mathematics_number,29,14,14,1,1,number_word
+mathematics_number,29,46,46,1,1,number_word
+mathematics_number,31,27,28,2,2,number_word
+mathematics_number,32,4,5,2,2,counting number_word
+mathematics_number,33,49,49,1,1,counting
+mathematics_number,34,45,46,2,2,fraction number_word
+mathematics_number,36,29,29,1,1,number_word
+mathematics_number,36,49,49,1,1,number_word
+mathematics_number,36,53,53,1,1,number_word
+mathematics_number,37,4,4,1,1,number_word
+mathematics_number,37,19,19,1,1,number_word
+mathematics_number,37,147,147,1,1,number_word
+mathematics_number,38,5,5,1,1,number_word
+mathematics_number,38,15,15,1,1,number_word
+mathematics_number,38,23,23,1,1,number_word
+mathematics_number,38,62,62,1,1,counting
+mathematics_number,38,65,65,1,1,number_word
+mathematics_number,39,4,6,3,2,number_word
+mathematics_number,40,16,16,1,1,number_word
+mathematics_number,41,6,6,1,1,number_word
+mathematics_number,41,10,12,3,2,number_word
+mathematics_number,42,8,8,1,1,number_word
+mathematics_number,43,33,33,1,1,number_word
+mathematics_number,46,15,15,1,1,number_word
+mathematics_number,50,38,38,1,1,number_word
+mathematics_number,54,24,24,1,1,number_word
+mathematics_number,54,31,31,1,1,number_word
+mathematics_number,54,50,50,1,1,number_word
+mathematics_number,55,5,5,1,1,reckoning
+mathematics_number,56,7,7,1,1,number_word
+mathematics_number,57,4,4,1,1,number_word
+mathematics_number,58,4,4,1,1,number_word
+mathematics_number,58,7,7,1,1,number_word
+mathematics_number,65,1,1,1,1,counting
+mathematics_number,65,4,4,1,1,counting number_word
+mathematics_number,65,12,12,1,1,number_word
+mathematics_number,67,3,3,1,1,number_word
+mathematics_number,69,7,7,1,1,number_word
+mathematics_number,69,13,14,2,2,number_word
+mathematics_number,69,17,17,1,1,number_word
+mathematics_number,69,32,32,1,1,number_word
+mathematics_number,70,4,4,1,1,number_word
+mathematics_number,71,15,15,1,1,number_word
+mathematics_number,72,24,24,1,1,counting
+mathematics_number,72,28,28,1,1,counting
+mathematics_number,73,3,3,1,1,fraction
+mathematics_number,73,20,20,1,1,fraction
+mathematics_number,74,30,31,2,2,counting number_word
+mathematics_number,77,30,30,1,1,number_word
+mathematics_number,78,12,12,1,1,number_word
+mathematics_number,79,13,13,1,1,number_word
+mathematics_number,89,2,2,1,1,number_word
+mathematics_number,97,3,3,1,1,number_word
+meteorology,2,19,20,2,2,lightning thunder
+meteorology,2,57,57,1,1,cloud_ghamam
+meteorology,2,164,164,1,1,cloud_sahab wind
+meteorology,2,210,210,1,1,cloud_ghamam
+meteorology,2,265,266,2,2,drizzle whirlwind
+meteorology,3,117,117,1,1,wind
+meteorology,4,102,102,1,1,rain_mataar
+meteorology,7,57,57,1,1,cloud_sahab wind
+meteorology,7,84,84,1,1,rain_mataar
+meteorology,7,133,133,1,1,flood
+meteorology,7,160,160,1,1,cloud_ghamam
+meteorology,8,32,32,1,1,rain_mataar
+meteorology,8,46,46,1,1,wind
+meteorology,10,22,22,1,1,wind
+meteorology,11,82,82,1,1,rain_mataar
+meteorology,12,49,49,1,1,rain_ghayth
+meteorology,12,94,94,1,1,wind
+meteorology,13,12,13,2,2,cloud_sahab lightning thunder
+meteorology,13,17,17,1,1,torrent
+meteorology,14,18,18,1,1,wind
+meteorology,15,22,22,1,1,wind
+meteorology,15,74,74,1,1,rain_mataar
+meteorology,17,69,69,1,1,wind
+meteorology,18,45,45,1,1,wind
+meteorology,21,81,81,1,1,wind
+meteorology,22,31,31,1,1,wind
+meteorology,24,40,40,1,1,cloud_sahab
+meteorology,24,43,43,1,1,cloud_sahab hail lightning rain_wadq
+meteorology,25,25,25,1,1,cloud_ghamam
+meteorology,25,40,40,1,1,rain_mataar
+meteorology,25,48,48,1,1,wind
+meteorology,26,173,173,1,1,rain_mataar
+meteorology,27,58,58,1,1,rain_mataar
+meteorology,27,63,63,1,1,wind
+meteorology,27,88,88,1,1,cloud_sahab
+meteorology,29,14,14,1,1,flood
+meteorology,30,24,24,1,1,lightning
+meteorology,30,46,48,3,2,cloud_sahab rain_wadq wind
+meteorology,30,51,51,1,1,wind
+meteorology,31,34,34,1,1,rain_ghayth
+meteorology,33,9,9,1,1,wind
+meteorology,34,12,12,1,1,wind
+meteorology,34,16,16,1,1,torrent
+meteorology,35,9,9,1,1,cloud_sahab wind
+meteorology,38,36,36,1,1,wind
+meteorology,41,16,16,1,1,wind
+meteorology,42,28,28,1,1,rain_ghayth
+meteorology,42,33,33,1,1,wind
+meteorology,45,5,5,1,1,wind
+meteorology,46,24,24,1,1,rain_mataar wind
+meteorology,51,41,41,1,1,wind
+meteorology,52,44,44,1,1,cloud_sahab
+meteorology,54,19,19,1,1,wind
+meteorology,56,69,69,1,1,cloud_muzn
+meteorology,57,20,20,1,1,rain_ghayth
+meteorology,69,6,6,1,1,wind
+meteorology,78,14,14,1,1,cloud_mu'sirat
+physics_matter_energy,2,17,20,4,3,darkness fire illumination kindle light
+physics_matter_energy,2,24,24,1,1,fire kindle
+physics_matter_energy,2,39,39,1,1,fire
+physics_matter_energy,2,57,57,1,1,shade
+physics_matter_energy,2,80,81,2,2,fire
+physics_matter_energy,2,126,126,1,1,fire
+physics_matter_energy,2,167,167,1,1,fire
+physics_matter_energy,2,174,175,2,2,fire
+physics_matter_energy,2,201,201,1,1,fire
+physics_matter_energy,2,210,210,1,1,shade
+physics_matter_energy,2,217,217,1,1,fire
+physics_matter_energy,2,221,221,1,1,fire
+physics_matter_energy,2,257,257,1,1,darkness fire light
+physics_matter_energy,2,266,266,1,1,fire
+physics_matter_energy,2,275,275,1,1,fire
+physics_matter_energy,3,10,10,1,1,fire kindle
+physics_matter_energy,3,16,16,1,1,fire
+physics_matter_energy,3,24,24,1,1,fire
+physics_matter_energy,3,103,103,1,1,fire
+physics_matter_energy,3,116,116,1,1,fire
+physics_matter_energy,3,131,131,1,1,fire
+physics_matter_energy,3,151,151,1,1,fire
+physics_matter_energy,3,183,185,3,3,fire light
+physics_matter_energy,3,191,192,2,2,fire
+physics_matter_energy,4,10,10,1,1,fire
+physics_matter_energy,4,14,14,1,1,fire
+physics_matter_energy,4,30,30,1,1,fire
+physics_matter_energy,4,40,40,1,1,atom weight
+physics_matter_energy,4,56,57,2,2,fire shade
+physics_matter_energy,4,145,145,1,1,fire
+physics_matter_energy,4,174,174,1,1,light
+physics_matter_energy,5,15,16,2,2,darkness light
+physics_matter_energy,5,29,29,1,1,fire
+physics_matter_energy,5,37,37,1,1,fire
+physics_matter_energy,5,44,46,3,2,light
+physics_matter_energy,5,64,64,1,1,fire kindle
+physics_matter_energy,5,72,72,1,1,fire
+physics_matter_energy,6,1,1,1,1,darkness light
+physics_matter_energy,6,27,27,1,1,fire
+physics_matter_energy,6,39,39,1,1,darkness
+physics_matter_energy,6,59,59,1,1,darkness
+physics_matter_energy,6,63,63,1,1,darkness
+physics_matter_energy,6,91,91,1,1,light
+physics_matter_energy,6,97,97,1,1,darkness
+physics_matter_energy,6,122,122,1,1,darkness light
+physics_matter_energy,6,128,128,1,1,fire
+physics_matter_energy,6,152,152,1,1,balance
+physics_matter_energy,7,8,9,2,2,balance
+physics_matter_energy,7,12,12,1,1,fire
+physics_matter_energy,7,36,38,3,2,fire
+physics_matter_energy,7,44,44,1,1,fire
+physics_matter_energy,7,47,47,1,1,fire
+physics_matter_energy,7,50,50,1,1,fire
+physics_matter_energy,7,85,85,1,1,balance
+physics_matter_energy,7,157,157,1,1,light
+physics_matter_energy,7,160,160,1,1,shade
+physics_matter_energy,7,171,171,1,1,shade
+physics_matter_energy,8,14,14,1,1,fire
+physics_matter_energy,9,17,17,1,1,fire
+physics_matter_energy,9,32,32,1,1,light
+physics_matter_energy,9,35,35,1,1,fire
+physics_matter_energy,9,63,63,1,1,fire
+physics_matter_energy,9,68,68,1,1,fire
+physics_matter_energy,9,81,81,1,1,fire heat
+physics_matter_energy,9,109,109,1,1,fire
+physics_matter_energy,10,5,5,1,1,illumination light
+physics_matter_energy,10,8,8,1,1,fire
+physics_matter_energy,10,27,27,1,1,darkness fire
+physics_matter_energy,10,61,61,1,1,atom weight
+physics_matter_energy,11,16,17,2,2,fire
+physics_matter_energy,11,84,85,2,2,balance
+physics_matter_energy,11,98,98,1,1,fire
+physics_matter_energy,11,106,106,1,1,fire
+physics_matter_energy,11,113,113,1,1,fire
+physics_matter_energy,13,5,5,1,1,fire
+physics_matter_energy,13,15,17,3,3,darkness fire kindle light shade
+physics_matter_energy,13,35,35,1,1,fire shade
+physics_matter_energy,14,1,1,1,1,darkness light
+physics_matter_energy,14,5,5,1,1,darkness light
+physics_matter_energy,14,30,30,1,1,fire
+physics_matter_energy,14,50,50,1,1,fire
+physics_matter_energy,15,19,19,1,1,balance
+physics_matter_energy,15,27,27,1,1,fire
+physics_matter_energy,16,48,48,1,1,shade
+physics_matter_energy,16,62,62,1,1,fire
+physics_matter_energy,16,81,81,1,1,heat shade
+physics_matter_energy,18,29,29,1,1,fire
+physics_matter_energy,18,53,53,1,1,fire
+physics_matter_energy,18,96,96,1,1,fire
+physics_matter_energy,18,105,105,1,1,balance
+physics_matter_energy,20,10,10,1,1,fire
+physics_matter_energy,21,39,39,1,1,fire
+physics_matter_energy,21,47,48,2,2,balance illumination weight
+physics_matter_energy,21,69,69,1,1,fire
+physics_matter_energy,21,87,87,1,1,darkness
+physics_matter_energy,22,8,8,1,1,light
+physics_matter_energy,22,19,19,1,1,fire
+physics_matter_energy,22,72,72,1,1,fire
+physics_matter_energy,23,102,104,3,3,balance fire
+physics_matter_energy,24,35,35,1,1,fire illumination kindle light
+physics_matter_energy,24,40,40,1,1,darkness light
+physics_matter_energy,24,57,57,1,1,fire
+physics_matter_energy,25,45,45,1,1,shade
+physics_matter_energy,25,61,61,1,1,light
+physics_matter_energy,26,189,189,1,1,shade
+physics_matter_energy,27,7,8,2,2,fire
+physics_matter_energy,27,63,63,1,1,darkness
+physics_matter_energy,27,90,90,1,1,fire
+physics_matter_energy,28,24,24,1,1,shade
+physics_matter_energy,28,29,29,1,1,fire
+physics_matter_energy,28,38,38,1,1,kindle
+physics_matter_energy,28,41,41,1,1,fire
+physics_matter_energy,28,71,71,1,1,illumination
+physics_matter_energy,29,24,25,2,2,fire
+physics_matter_energy,31,16,16,1,1,weight
+physics_matter_energy,31,20,20,1,1,light
+physics_matter_energy,32,20,20,1,1,fire
+physics_matter_energy,33,43,43,1,1,darkness light
+physics_matter_energy,33,46,46,1,1,light
+physics_matter_energy,33,66,66,1,1,fire
+physics_matter_energy,34,3,3,1,1,atom weight
+physics_matter_energy,34,22,22,1,1,atom weight
+physics_matter_energy,34,42,42,1,1,fire
+physics_matter_energy,35,20,21,2,2,darkness heat light shade
+physics_matter_energy,35,25,25,1,1,light
+physics_matter_energy,35,36,36,1,1,fire
+physics_matter_energy,36,37,37,1,1,darkness
+physics_matter_energy,36,56,56,1,1,shade
+physics_matter_energy,36,80,80,1,1,fire kindle
+physics_matter_energy,38,27,27,1,1,fire
+physics_matter_energy,38,59,61,3,2,fire
+physics_matter_energy,38,64,64,1,1,fire
+physics_matter_energy,38,76,76,1,1,fire
+physics_matter_energy,39,6,8,3,2,darkness fire
+physics_matter_energy,39,16,16,1,1,fire shade
+physics_matter_energy,39,19,19,1,1,fire
+physics_matter_energy,39,22,22,1,1,light
+physics_matter_energy,39,69,69,1,1,light
+physics_matter_energy,40,6,6,1,1,fire
+physics_matter_energy,40,41,43,3,2,fire
+physics_matter_energy,40,46,49,4,3,fire
+physics_matter_energy,40,72,72,1,1,fire
+physics_matter_energy,41,19,19,1,1,fire
+physics_matter_energy,41,24,24,1,1,fire
+physics_matter_energy,41,28,28,1,1,fire
+physics_matter_energy,41,40,40,1,1,fire
+physics_matter_energy,42,17,17,1,1,balance
+physics_matter_energy,42,52,52,1,1,light
+physics_matter_energy,45,34,34,1,1,fire
+physics_matter_energy,46,20,20,1,1,fire
+physics_matter_energy,46,34,34,1,1,fire
+physics_matter_energy,47,12,12,1,1,fire
+physics_matter_energy,47,15,15,1,1,fire
+physics_matter_energy,51,13,13,1,1,fire
+physics_matter_energy,52,13,14,2,2,fire
+physics_matter_energy,54,48,48,1,1,fire
+physics_matter_energy,55,7,9,3,3,balance
+physics_matter_energy,55,15,15,1,1,fire
+physics_matter_energy,55,35,35,1,1,fire flame
+physics_matter_energy,56,30,30,1,1,shade
+physics_matter_energy,56,43,43,1,1,shade
+physics_matter_energy,56,71,71,1,1,fire
+physics_matter_energy,57,9,9,1,1,darkness light
+physics_matter_energy,57,12,15,4,3,fire light
+physics_matter_energy,57,19,19,1,1,light
+physics_matter_energy,57,25,25,1,1,balance
+physics_matter_energy,57,28,28,1,1,light
+physics_matter_energy,58,17,17,1,1,fire
+physics_matter_energy,59,3,3,1,1,fire
+physics_matter_energy,59,17,17,1,1,fire
+physics_matter_energy,59,20,20,1,1,fire
+physics_matter_energy,61,8,8,1,1,light
+physics_matter_energy,64,8,10,3,2,fire light
+physics_matter_energy,65,11,11,1,1,darkness light
+physics_matter_energy,66,6,10,5,3,fire kindle light
+physics_matter_energy,71,16,16,1,1,light
+physics_matter_energy,71,25,25,1,1,fire
+physics_matter_energy,72,23,23,1,1,fire
+physics_matter_energy,74,31,31,1,1,fire
+physics_matter_energy,76,14,14,1,1,shade
+physics_matter_energy,77,30,31,2,2,shade
+physics_matter_energy,77,41,41,1,1,shade
+physics_matter_energy,85,5,5,1,1,fire kindle
+physics_matter_energy,87,12,12,1,1,fire
+physics_matter_energy,88,4,4,1,1,fire
+physics_matter_energy,90,20,20,1,1,fire
+physics_matter_energy,92,14,14,1,1,fire
+physics_matter_energy,98,6,6,1,1,fire
+physics_matter_energy,99,7,8,2,2,atom weight
+physics_matter_energy,101,6,8,3,2,balance
+physics_matter_energy,101,11,11,1,1,fire
+physics_matter_energy,104,6,6,1,1,fire kindle
+physics_matter_energy,111,3,3,1,1,fire
+time_cycles,2,51,51,1,1,night
+time_cycles,2,96,96,1,1,year_sanah
+time_cycles,2,115,115,1,1,east_west
+time_cycles,2,142,142,1,1,east_west
+time_cycles,2,164,164,1,1,day_nahar night
+time_cycles,2,177,177,1,1,east_west
+time_cycles,2,185,187,3,2,dawn month night
+time_cycles,2,194,194,1,1,month
+time_cycles,2,197,197,1,1,month
+time_cycles,2,217,217,1,1,month
+time_cycles,2,226,226,1,1,month
+time_cycles,2,234,234,1,1,month
+time_cycles,2,258,259,2,2,east_west year_am
+time_cycles,2,274,274,1,1,day_nahar night
+time_cycles,3,27,27,1,1,day_nahar night
+time_cycles,3,72,72,1,1,day_nahar
+time_cycles,3,113,113,1,1,night
+time_cycles,3,190,190,1,1,day_nahar night
+time_cycles,4,92,92,1,1,month
+time_cycles,5,2,2,1,1,month
+time_cycles,5,26,26,1,1,year_sanah
+time_cycles,5,97,97,1,1,month
+time_cycles,6,13,13,1,1,day_nahar night
+time_cycles,6,60,60,1,1,day_nahar night
+time_cycles,6,76,76,1,1,night
+time_cycles,6,96,96,1,1,night
+time_cycles,7,54,54,1,1,day_nahar night
+time_cycles,7,130,130,1,1,year_sanah
+time_cycles,7,137,137,1,1,east_west
+time_cycles,7,142,142,1,1,night
+time_cycles,9,2,2,1,1,month
+time_cycles,9,5,5,1,1,month
+time_cycles,9,28,28,1,1,year_am
+time_cycles,9,36,37,2,2,month year_am
+time_cycles,9,126,126,1,1,year_am
+time_cycles,10,5,6,2,2,day_nahar night year_sanah
+time_cycles,10,24,24,1,1,day_nahar night
+time_cycles,10,27,27,1,1,night
+time_cycles,10,45,45,1,1,day_nahar
+time_cycles,10,50,50,1,1,day_nahar
+time_cycles,10,67,67,1,1,day_nahar night
+time_cycles,11,81,81,1,1,night
+time_cycles,11,114,114,1,1,day_nahar night
+time_cycles,12,42,42,1,1,year_sanah
+time_cycles,12,47,49,3,2,year_am year_sanah
+time_cycles,13,3,3,1,1,day_nahar night
+time_cycles,13,10,10,1,1,day_nahar night
+time_cycles,14,33,33,1,1,day_nahar night
+time_cycles,15,65,65,1,1,night
+time_cycles,16,12,12,1,1,day_nahar night
+time_cycles,17,1,1,1,1,night
+time_cycles,17,12,12,1,1,day_nahar night year_sanah
+time_cycles,17,78,79,2,2,dawn night
+time_cycles,18,11,11,1,1,year_sanah
+time_cycles,18,17,17,1,1,sunset
+time_cycles,18,25,25,1,1,year_sanah
+time_cycles,18,86,86,1,1,east_west sunset
+time_cycles,19,10,10,1,1,night
+time_cycles,20,130,130,1,1,day_nahar night sunset
+time_cycles,21,20,20,1,1,day_nahar night
+time_cycles,21,33,33,1,1,day_nahar night
+time_cycles,21,42,42,1,1,day_nahar night
+time_cycles,22,47,47,1,1,year_sanah
+time_cycles,22,61,61,1,1,day_nahar night
+time_cycles,23,80,80,1,1,day_nahar night
+time_cycles,23,112,112,1,1,year_sanah
+time_cycles,24,35,35,1,1,east_west
+time_cycles,24,44,44,1,1,day_nahar night
+time_cycles,24,58,58,1,1,dawn
+time_cycles,25,47,47,1,1,day_nahar night
+time_cycles,25,62,62,1,1,day_nahar night
+time_cycles,26,18,18,1,1,year_sanah
+time_cycles,26,28,28,1,1,east_west
+time_cycles,26,205,205,1,1,year_sanah
+time_cycles,27,86,86,1,1,day_nahar night
+time_cycles,28,44,44,1,1,east_west
+time_cycles,28,71,73,3,3,day_nahar night
+time_cycles,29,14,14,1,1,year_am year_sanah
+time_cycles,30,4,4,1,1,year_sanah
+time_cycles,30,23,23,1,1,day_nahar night
+time_cycles,31,14,14,1,1,year_am
+time_cycles,31,29,29,1,1,day_nahar night
+time_cycles,32,5,5,1,1,year_sanah
+time_cycles,34,12,12,1,1,month
+time_cycles,34,18,18,1,1,night
+time_cycles,34,33,33,1,1,day_nahar night
+time_cycles,35,13,13,1,1,day_nahar night
+time_cycles,36,37,37,1,1,day_nahar night
+time_cycles,36,40,40,1,1,day_nahar night
+time_cycles,37,138,138,1,1,night
+time_cycles,39,5,5,1,1,day_nahar night
+time_cycles,39,9,9,1,1,night
+time_cycles,40,61,61,1,1,day_nahar night
+time_cycles,41,37,38,2,2,day_nahar night
+time_cycles,44,3,3,1,1,night
+time_cycles,44,23,23,1,1,night
+time_cycles,45,5,5,1,1,day_nahar night
+time_cycles,46,15,15,1,1,month year_sanah
+time_cycles,46,35,35,1,1,day_nahar
+time_cycles,50,39,40,2,2,night sunset
+time_cycles,51,17,17,1,1,night
+time_cycles,52,49,49,1,1,night
+time_cycles,55,17,17,1,1,east_west
+time_cycles,57,6,6,1,1,day_nahar night
+time_cycles,58,4,4,1,1,month
+time_cycles,65,4,4,1,1,month
+time_cycles,69,7,7,1,1,night
+time_cycles,70,4,4,1,1,year_sanah
+time_cycles,70,40,40,1,1,east_west
+time_cycles,71,5,5,1,1,day_nahar night
+time_cycles,73,2,2,1,1,night
+time_cycles,73,6,9,4,3,day_nahar east_west night
+time_cycles,73,20,20,1,1,day_nahar night
+time_cycles,74,33,33,1,1,night
+time_cycles,76,26,26,1,1,night
+time_cycles,78,10,11,2,2,day_nahar night
+time_cycles,79,29,29,1,1,night
+time_cycles,81,17,17,1,1,night
+time_cycles,84,16,17,2,2,night twilight
+time_cycles,89,1,4,4,3,dawn night
+time_cycles,91,3,4,2,2,day_nahar night
+time_cycles,92,1,2,2,2,day_nahar night
+time_cycles,93,2,2,1,1,night
+time_cycles,97,1,5,5,4,dawn month night
+zoology,2,26,26,1,1,mosquito
+zoology,2,65,71,7,6,ape cow
+zoology,2,164,164,1,1,creature
+zoology,2,173,173,1,1,swine
+zoology,2,259,260,2,2,bird donkey
+zoology,3,14,14,1,1,cattle horse
+zoology,3,49,49,1,1,bird
+zoology,4,119,119,1,1,cattle
+zoology,5,1,3,3,2,cattle swine
+zoology,5,31,31,1,1,crow
+zoology,5,60,60,1,1,ape swine
+zoology,5,95,95,1,1,cattle
+zoology,5,110,110,1,1,bird
+zoology,6,38,38,1,1,bird creature
+zoology,6,136,139,4,3,cattle
+zoology,6,142,146,5,5,camel_ibil cattle cow goat sheep sheep_dan swine
+zoology,7,40,40,1,1,camel
+zoology,7,107,107,1,1,serpent
+zoology,7,133,133,1,1,frog lice locust
+zoology,7,163,163,1,1,fish
+zoology,7,166,166,1,1,ape
+zoology,7,176,176,1,1,dog
+zoology,7,179,179,1,1,cattle
+zoology,8,22,22,1,1,creature
+zoology,8,55,55,1,1,creature
+zoology,8,60,60,1,1,horse
+zoology,10,24,24,1,1,cattle
+zoology,11,6,6,1,1,creature
+zoology,11,56,56,1,1,creature
+zoology,12,13,14,2,2,wolf
+zoology,12,17,17,1,1,wolf
+zoology,12,36,36,1,1,bird
+zoology,12,41,43,3,2,bird cow
+zoology,12,46,46,1,1,cow
+zoology,16,5,5,1,1,cattle
+zoology,16,8,8,1,1,donkey horse mule
+zoology,16,49,49,1,1,creature
+zoology,16,61,61,1,1,creature
+zoology,16,66,68,3,2,bee cattle
+zoology,16,79,80,2,2,bird cattle
+zoology,16,115,115,1,1,swine
+zoology,17,64,64,1,1,horse
+zoology,18,18,18,1,1,dog
+zoology,18,22,22,1,1,dog
+zoology,18,61,63,3,2,fish
+zoology,20,18,20,3,2,sheep snake
+zoology,20,54,54,1,1,cattle
+zoology,21,78,79,2,2,bird sheep
+zoology,22,18,18,1,1,creature
+zoology,22,28,31,4,3,bird cattle
+zoology,22,34,34,1,1,cattle
+zoology,22,73,73,1,1,fly
+zoology,23,21,21,1,1,cattle
+zoology,24,41,41,1,1,bird
+zoology,24,45,45,1,1,creature
+zoology,25,44,44,1,1,cattle
+zoology,25,49,49,1,1,cattle
+zoology,26,32,32,1,1,serpent
+zoology,26,133,133,1,1,cattle
+zoology,27,16,20,5,4,ant bird hoopoe
+zoology,27,82,82,1,1,creature
+zoology,29,41,41,1,1,spider
+zoology,29,60,60,1,1,creature
+zoology,31,10,10,1,1,creature
+zoology,31,19,19,1,1,donkey
+zoology,32,27,27,1,1,cattle
+zoology,34,10,10,1,1,bird
+zoology,34,14,14,1,1,creature
+zoology,35,28,28,1,1,cattle creature
+zoology,35,45,45,1,1,creature
+zoology,36,71,71,1,1,cattle
+zoology,37,142,142,1,1,fish
+zoology,38,19,19,1,1,bird
+zoology,39,6,6,1,1,cattle
+zoology,40,79,79,1,1,cattle
+zoology,42,11,11,1,1,cattle
+zoology,42,29,29,1,1,creature
+zoology,43,12,12,1,1,cattle
+zoology,45,4,4,1,1,creature
+zoology,47,12,12,1,1,cattle
+zoology,54,7,7,1,1,locust
+zoology,59,6,6,1,1,horse
+zoology,62,5,5,1,1,donkey
+zoology,67,19,19,1,1,bird
+zoology,68,48,48,1,1,fish
+zoology,74,50,50,1,1,donkey
+zoology,77,33,33,1,1,camel
+zoology,79,33,33,1,1,cattle
+zoology,80,32,32,1,1,cattle
+zoology,88,17,17,1,1,camel_ibil
+zoology,105,1,3,3,2,bird elephant
