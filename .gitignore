@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .ipynb_checkpoints/
+
+# Cloned third-party repositories (2 GB); provenance is recorded in data/processed/atlas manifests
+data/raw/github/

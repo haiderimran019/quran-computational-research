@@ -1,0 +1,82 @@
+{
+  "dataset_name": "ayah_rhyme_features.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_angles.py",
+  "built_at_utc": "2026-11-26T07:44:06+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "5e760462d709bd330d863acddf1542838d59f2567924c5e3a51bbb68dd35884d",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Derived from the unmodified master text; Kufi ayah boundaries. Re-run under other counting systems before claiming boundary-dependent results.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "final_word_skeleton": {
+      "dtype": "str",
+      "description": "skeleton_v1 of the ayah-final word."
+    },
+    "final_letter": {
+      "dtype": "str",
+      "description": "Last letters_v1 letter of the final word."
+    },
+    "final_skeleton_letter": {
+      "dtype": "str",
+      "description": "Last skeleton_v1 letter."
+    },
+    "final_two_skeleton": {
+      "dtype": "str",
+      "description": "Last two skeleton_v1 letters."
+    },
+    "rhyme_consonant": {
+      "dtype": "str",
+      "description": "Last skeleton letter after stripping trailing alif."
+    },
+    "rhyme_pre_vowel": {
+      "dtype": "str",
+      "description": "Long-vowel letter (ا/و/ي) immediately before the rhyme consonant, else empty."
+    },
+    "rhyme_class": {
+      "dtype": "str",
+      "description": "rhyme_pre_vowel + rhyme_consonant (e.g. ين, ون, يم, ر)."
+    },
+    "rhyme_change_from_previous": {
+      "dtype": "bool",
+      "description": "rhyme_class differs from the previous ayah in the same surah."
+    },
+    "rhyme_run_length": {
+      "dtype": "int64",
+      "description": "Length of the maximal same-rhyme run containing the ayah."
+    },
+    "rhyme_run_position": {
+      "dtype": "int64",
+      "description": "1-based position within that run."
+    },
+    "surah_dominant_rhyme_share": {
+      "dtype": "float64",
+      "description": "Share of the surah's ayahs with its most common rhyme_class."
+    },
+    "surah_rhyme_class_count": {
+      "dtype": "int64",
+      "description": "Distinct rhyme classes in the surah."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+test,p_raw,p_holm,reject_0.05
+Q1 ruku vs rhyme (circular null),0.0001999600079984003,0.0007998400319936012,True
+"Q2 Meccan chronology, lexical, length-partial",0.9330753114312901,0.9330753114312901,False
+"Q2 Medinan chronology, lexical, length-partial",0.08850397058640003,0.17700794117280005,False
+Q3 qiraat Meccan vs Medinan,0.015196960607878424,0.04559088182363527,True
+"Q4 mushaf adjacency, length-residual",9.999000099990002e-05,0.0005999400059994001,True
+"Q4 chronological adjacency, length-residual",9.999000099990002e-05,0.0005999400059994001,True

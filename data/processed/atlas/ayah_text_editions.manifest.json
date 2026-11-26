@@ -1,0 +1,103 @@
+{
+  "dataset_name": "ayah_text_editions.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_edition_concordance.py",
+  "built_at_utc": "2026-11-26T07:35:24+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    },
+    {
+      "path": "data/raw/quran-simple.xml",
+      "sha256": "c86caf99a53658ae389d8e6684cfe011a98f899bdf70b52e58a5e24d46342080"
+    },
+    {
+      "path": "data/raw/github/corpus_coranicum_variants_dataset/data/cairo_quran.json",
+      "sha256": "ba0a3b9739dd7626c2cfcf3397d479cc07d9b6b47562113fa019dc9ae7a370bb"
+    },
+    {
+      "path": "data/raw/github/ousmaan-quran-dataset/data/quran.json",
+      "sha256": "bd74e2cefe800e2600baa4a6056d1e83a83c771f6ff525064cb08bdccbf128bf"
+    },
+    {
+      "path": "data/raw/github/ousmaan-quran-dataset/data/kemenag/quran.json",
+      "sha256": "7a08902c0591c0774df916fb2e969e58a7ab95e2ff6743ca894122db6be98a94"
+    },
+    {
+      "path": "data/raw/github/quran-json/data/digitalkhatt/quran.json",
+      "sha256": "cd4901ed2b9d47038379a3b0e81e767988663ee6d4516a9832eb98335927b85d"
+    },
+    {
+      "path": "data/raw/github/nafiskabbo-quran-dataset/data/quran.db",
+      "sha256": "c416b7cd40d0ab9a35f4ddf90ca31e53117c6a41e87325d0fa04c5d8e5b8b2ee"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/quran/quran.csv",
+      "sha256": "ee6085878b6b828cf0512ac6912c11e00e2e7c9f6e82df0d844d4ad4c9c12fbe"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/verses_text.json",
+      "sha256": "8a3b0a2c0f3f31f081194432b480ed52a230718f1df3cd9c27560d466c1a63c5"
+    }
+  ],
+  "output_sha256": "4bffd8d06456429e5c203a2567d10f7520a87627ffde7d368359832478538618",
+  "row_count": 56124,
+  "key_columns": [
+    "edition",
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "edition": {
+      "dtype": "str",
+      "description": "Edition identifier (see edition_concordance_summary.csv)."
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number in the edition's own numbering."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number in the edition's own numbering."
+    },
+    "text": {
+      "dtype": "str",
+      "description": "Unmodified source text of the ayah."
+    },
+    "raw_whitespace_token_count": {
+      "dtype": "int64",
+      "description": "Whitespace-delimited tokens, any content."
+    },
+    "word_token_count": {
+      "dtype": "int64",
+      "description": "word_tokens_v1 count including any leading basmala."
+    },
+    "leading_basmala_present": {
+      "dtype": "bool",
+      "description": "Surah-initial basmala prefixed to ayah 1 (surahs != 1, 9) and removed from comparison."
+    },
+    "word_token_count_ex_basmala": {
+      "dtype": "int64",
+      "description": "word_tokens_v1 count after removing a leading basmala."
+    },
+    "letter_count_v1": {
+      "dtype": "int64",
+      "description": "letters_v1 characters, basmala excluded; orthography-dependent."
+    },
+    "skeleton_letter_count_v1": {
+      "dtype": "int64",
+      "description": "skeleton_v1 characters, basmala excluded."
+    },
+    "skeleton_tokens": {
+      "dtype": "str",
+      "description": "Space-joined skeleton_v1 tokens used for alignment."
+    }
+  }
+}
