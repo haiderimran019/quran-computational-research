@@ -341,6 +341,19 @@ OUTPUT_SCRIPT_RULES = [
         re.compile(r"results/surah_\d+_sequential_detail\.csv"),
         "src/investigate_recurring_sequential_patterns.py",
     ),
+    # Exploratory runs write dynamically named CSVs into their own directory.
+    (
+        re.compile(r"results/exploratory/atlas_discovery/[a-z0-9_]+\.csv"),
+        "src/exploratory/discover_atlas.py",
+    ),
+    (
+        re.compile(r"results/exploratory/nature_engine/[a-z0-9_]+\.csv"),
+        "src/exploratory/explore_nature.py",
+    ),
+    (
+        re.compile(r"results/exploratory/atmosphere_pilot/[a-z0-9_]+\.csv"),
+        "src/exploratory/atmosphere_pilot.py",
+    ),
 ]
 
 INPUT_DATASETS_BY_SCRIPT = {

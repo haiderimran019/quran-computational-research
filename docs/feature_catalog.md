@@ -11,9 +11,9 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 45 |
-| `raw` | 2 |
-| `results` | 98 |
+| `processed` | 75 |
+| `raw` | 10 |
+| `results` | 111 |
 | `validated` | 2 |
 
 ## Datasets
@@ -187,6 +187,927 @@ this catalog is not a clean-release lockfile.
 | `letter_diversity_ratio` | `float64` | distinct_letter_forms divided by ayah letter_count. | curated |
 | `word_count_per_letter` | `float64` | Letter-bearing word_count divided by ayah letter_count. | curated |
 | `letter_count_per_word` | `float64` | Ayah letter_count divided by letter-bearing word_count. | curated |
+
+### `ayah_atlas.csv`
+
+- **Path:** `data/processed/atlas/ayah_atlas.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 439
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_ayah_atlas.py`
+- **Builder code SHA-256:** `src/atlas/build_ayah_atlas.py`: `6ed5268e4195ae84e7a4b281d571eba46619ec509015170e7d63b04f62a8a5eb`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_atlas.py`
+- **Source datasets:** `data/processed/atlas/ayah_counting_system_features.csv`, `data/processed/atlas/ayah_edition_concordance.csv`, `data/processed/atlas/ayah_lemma_lsa.csv`, `data/processed/atlas/ayah_qiraat_features.csv`, `data/processed/atlas/ayah_rhyme_features.csv`, `data/processed/atlas/ayah_structure.csv`, `data/processed/ayah_word_trigram_features.csv`, `data/processed/master_ayah_dataset.csv`, `data/validated/ayah_morphology_composition_features.csv`, `data/validated/ayah_morphology_features.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Join of documented families; no values are imputed. Missing values mean the family does not define the feature for that ayah.
+- **SHA-256:** `128567508892e04b9ae38b7215c0745e74e5b1f9cb385d200b2cea8e3523d543`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah number. | manifest |
+| `ayah` | `int64` | Ayah number (Kufi/Hafs). | manifest |
+| `global_ayah_index` | `int64` | [structure] 1..6236 position in mushaf order. | manifest |
+| `juz` | `int64` | [structure] Juz (1-30), Tanzil. | manifest |
+| `juz_start` | `bool` | [structure] Ayah begins a juz. | manifest |
+| `hizb_quarter` | `int64` | [structure] Rub' al-hizb (1-240), Tanzil. | manifest |
+| `hizb_quarter_start` | `bool` | [structure] Ayah begins a hizb quarter. | manifest |
+| `hizb` | `int64` | [structure] Hizb (1-60) derived as ceil(quarter/4). | manifest |
+| `manzil` | `int64` | [structure] Manzil (1-7), Tanzil. | manifest |
+| `manzil_start` | `bool` | [structure] Ayah begins a manzil. | manifest |
+| `ruku_global` | `int64` | [structure] Ruku index (1-556), Tanzil. | manifest |
+| `ruku_global_start` | `bool` | [structure] Ayah begins a ruku. | manifest |
+| `page` | `int64` | [structure] Madina mushaf page (1-604), Tanzil. | manifest |
+| `page_start` | `bool` | [structure] Ayah begins a page. | manifest |
+| `ruku_in_surah` | `int64` | [structure] Ruku index within the surah. | manifest |
+| `sajda_type` | `float64` | [structure] Tanzil sajda type (recommended/obligatory) or empty. | manifest |
+| `revelation_type` | `str` | [structure] Surah-level Meccan/Medinan label (Tanzil). A traditional surah label, not an ayah-level dating. | manifest |
+| `revelation_order` | `int64` | [structure] Surah-level traditional chronological order (Tanzil; one tradition among several). No independent cross-check available: quran.db surahs.order is mushaf order. | manifest |
+| `surah_ruku_count_tanzil` | `int64` | [structure] Rukus per surah declared in Tanzil sura attributes. | manifest |
+| `xc_qdb_juz_agrees` | `bool` | [structure] Cross-source agreement flag: qdb_juz_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_page_agrees` | `bool` | [structure] Cross-source agreement flag: qdb_page_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_quarter_agrees` | `bool` | [structure] Cross-source agreement flag: qdb_quarter_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_sajda_agrees` | `bool` | [structure] Cross-source agreement flag: qdb_sajda_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_revelation_type_agrees` | `bool` | [structure] Cross-source agreement flag: qdb_revelation_type_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_juz_agrees` | `bool` | [structure] Cross-source agreement flag: qnlp_juz_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_ruku_agrees` | `bool` | [structure] Cross-source agreement flag: qnlp_ruku_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_sajda_agrees` | `bool` | [structure] Cross-source agreement flag: qnlp_sajda_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_revelation_type_agrees` | `bool` | [structure] Cross-source agreement flag: qnlp_revelation_type_agrees. Disagreement is reported, not resolved. | manifest |
+| `len_raw_whitespace_token_count` | `int64` | [length] Column raw_whitespace_token_count from data/processed/master_ayah_dataset.csv. | manifest |
+| `len_letter_bearing_word_count` | `int64` | [length] Column letter_bearing_word_count from data/processed/master_ayah_dataset.csv. | manifest |
+| `len_letter_count` | `int64` | [length] Column letter_count from data/processed/master_ayah_dataset.csv. | manifest |
+| `len_average_letters_per_letter_bearing_word` | `float64` | [length] Column average_letters_per_letter_bearing_word from data/processed/master_ayah_dataset.csv. | manifest |
+| `len_relative_position` | `float64` | [length] Column relative_position from data/processed/master_ayah_dataset.csv. | manifest |
+| `len_surah_ayah_count` | `int64` | [length] Column surah_ayah_count from data/processed/master_ayah_dataset.csv. | manifest |
+| `master_word_count` | `int64` | [morphology] Orthographic master-word tokens in the ayah. | manifest |
+| `morphology_annotated_word_count` | `int64` | [morphology] Master tokens with strict one-to-one source morphology. | manifest |
+| `morphology_unannotated_master_word_count` | `int64` | [morphology] Tokens deliberately excluded from morphology aggregation. | manifest |
+| `morphology_basmala_source_omission_count` | `int64` | [morphology] Tokens omitted by the source's surah-initial basmalah convention. | manifest |
+| `morphology_tokenization_difference_count` | `int64` | [morphology] Master tokens in known many-to-one source tokenization cases. | manifest |
+| `morphology_annotation_coverage` | `float64` | [morphology] Strict annotated tokens divided by master-word tokens. | manifest |
+| `morphology_segment_count` | `int64` | [morphology] Source morphological segments on strictly aligned tokens. | manifest |
+| `morphology_surface_segment_count` | `int64` | [morphology] Source segments with non-empty surface forms. | manifest |
+| `morphology_empty_form_segment_count` | `int64` | [morphology] Preserved zero-surface-form source annotations. | manifest |
+| `morphology_root_annotated_word_count` | `int64` | [morphology] Strictly aligned tokens with a root annotation. | manifest |
+| `morphology_lemma_annotated_word_count` | `int64` | [morphology] Strictly aligned tokens with a lemma annotation. | manifest |
+| `morphology_pos_annotated_word_count` | `int64` | [morphology] Strictly aligned tokens with a part-of-speech annotation. | manifest |
+| `morphology_prefix_word_count` | `int64` | [morphology] Strictly aligned tokens with source prefix segments. | manifest |
+| `morphology_stem_word_count` | `int64` | [morphology] Strictly aligned tokens with source stem segments. | manifest |
+| `morphology_suffix_word_count` | `int64` | [morphology] Strictly aligned tokens with source suffix segments. | manifest |
+| `morphology_multiple_root_word_count` | `int64` | [morphology] Aligned tokens carrying multiple distinct roots. | manifest |
+| `morphology_multiple_lemma_word_count` | `int64` | [morphology] Aligned tokens carrying multiple distinct lemmas. | manifest |
+| `morphology_multiple_pos_word_count` | `int64` | [morphology] Aligned tokens carrying multiple distinct POS tags. | manifest |
+| `morphology_distinct_root_count` | `int64` | [morphology] Distinct source roots among strictly aligned tokens. | manifest |
+| `morphology_distinct_lemma_count` | `int64` | [morphology] Distinct source lemmas among strictly aligned tokens. | manifest |
+| `morphology_distinct_pos_count` | `int64` | [morphology] Distinct source POS tags among strictly aligned tokens. | manifest |
+| `comp_master_word_count` | `int64` | [composition] Orthographic master-word tokens from the validated ayah layer. | manifest |
+| `comp_morphology_annotated_word_count` | `int64` | [composition] Strict one-to-one source morphology annotations. | manifest |
+| `comp_morphology_unannotated_master_word_count` | `int64` | [composition] Tokens with non-one-to-one source alignment; not linguistic zeroes. | manifest |
+| `comp_morphology_annotation_coverage` | `float64` | [composition] Strict annotations divided by master-word tokens. | manifest |
+| `comp_morphology_segment_count` | `int64` | [composition] Morphological source segments on strict one-to-one annotations. | manifest |
+| `comp_morphology_surface_segment_count` | `int64` | [composition] Source segments with non-empty surface forms on strict annotations. | manifest |
+| `comp_morphology_empty_form_segment_count` | `int64` | [composition] Preserved zero-surface-form source annotations. | manifest |
+| `comp_morphology_prefix_word_count` | `int64` | [composition] Strictly annotated words containing a source prefix. | manifest |
+| `comp_morphology_stem_word_count` | `int64` | [composition] Strictly annotated words containing a source stem. | manifest |
+| `comp_morphology_suffix_word_count` | `int64` | [composition] Strictly annotated words containing a source suffix. | manifest |
+| `comp_root_occurrence_count` | `int64` | [composition] Source root occurrences after splitting distinct word-level values. | manifest |
+| `comp_root_unique_count` | `int64` | [composition] Distinct source root values. | manifest |
+| `comp_root_entropy` | `float64` | [composition] Base-2 Shannon entropy of source root occurrences. | manifest |
+| `comp_root_gini_simpson` | `float64` | [composition] Gini-Simpson diversity of source root occurrences. | manifest |
+| `comp_lemma_occurrence_count` | `int64` | [composition] Source lemma occurrences after splitting distinct word-level values. | manifest |
+| `comp_lemma_unique_count` | `int64` | [composition] Distinct source lemma values. | manifest |
+| `comp_lemma_entropy` | `float64` | [composition] Base-2 Shannon entropy of source lemma occurrences. | manifest |
+| `comp_lemma_gini_simpson` | `float64` | [composition] Gini-Simpson diversity of source lemma occurrences. | manifest |
+| `comp_pos_occurrence_count` | `int64` | [composition] Source POS occurrences after splitting distinct word-level values. | manifest |
+| `comp_pos_unique_count` | `int64` | [composition] Distinct source POS values. | manifest |
+| `comp_pos_entropy` | `float64` | [composition] Base-2 Shannon entropy of source POS occurrences. | manifest |
+| `comp_pos_gini_simpson` | `float64` | [composition] Gini-Simpson diversity of source POS occurrences. | manifest |
+| `comp_grammatical_feature_occurrence_count` | `int64` | [composition] Source grammatical feature occurrences after splitting distinct word-level values. | manifest |
+| `comp_grammatical_feature_unique_count` | `int64` | [composition] Distinct source grammatical feature values. | manifest |
+| `comp_grammatical_feature_entropy` | `float64` | [composition] Base-2 Shannon entropy of source grammatical feature occurrences. | manifest |
+| `comp_grammatical_feature_gini_simpson` | `float64` | [composition] Gini-Simpson diversity of source grammatical feature occurrences. | manifest |
+| `comp_prefix_occurrence_count` | `int64` | [composition] Source prefix occurrences after splitting distinct word-level values. | manifest |
+| `comp_prefix_unique_count` | `int64` | [composition] Distinct source prefix values. | manifest |
+| `comp_prefix_entropy` | `float64` | [composition] Base-2 Shannon entropy of source prefix occurrences. | manifest |
+| `comp_prefix_gini_simpson` | `float64` | [composition] Gini-Simpson diversity of source prefix occurrences. | manifest |
+| `comp_stem_occurrence_count` | `int64` | [composition] Source stem occurrences after splitting distinct word-level values. | manifest |
+| `comp_stem_unique_count` | `int64` | [composition] Distinct source stem values. | manifest |
+| `comp_stem_entropy` | `float64` | [composition] Base-2 Shannon entropy of source stem occurrences. | manifest |
+| `comp_stem_gini_simpson` | `float64` | [composition] Gini-Simpson diversity of source stem occurrences. | manifest |
+| `comp_suffix_occurrence_count` | `int64` | [composition] Source suffix occurrences after splitting distinct word-level values. | manifest |
+| `comp_suffix_unique_count` | `int64` | [composition] Distinct source suffix values. | manifest |
+| `comp_suffix_entropy` | `float64` | [composition] Base-2 Shannon entropy of source suffix occurrences. | manifest |
+| `comp_suffix_gini_simpson` | `float64` | [composition] Gini-Simpson diversity of source suffix occurrences. | manifest |
+| `comp_pos_acc_count` | `int64` | [composition] Count of POS 'ACC'. | manifest |
+| `comp_pos_acc_proportion` | `float64` | [composition] POS 'ACC' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_adj_count` | `int64` | [composition] Count of POS 'ADJ'. | manifest |
+| `comp_pos_adj_proportion` | `float64` | [composition] POS 'ADJ' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_amd_count` | `int64` | [composition] Count of POS 'AMD'. | manifest |
+| `comp_pos_amd_proportion` | `float64` | [composition] POS 'AMD' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_ans_count` | `int64` | [composition] Count of POS 'ANS'. | manifest |
+| `comp_pos_ans_proportion` | `float64` | [composition] POS 'ANS' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_avr_count` | `int64` | [composition] Count of POS 'AVR'. | manifest |
+| `comp_pos_avr_proportion` | `float64` | [composition] POS 'AVR' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_cert_count` | `int64` | [composition] Count of POS 'CERT'. | manifest |
+| `comp_pos_cert_proportion` | `float64` | [composition] POS 'CERT' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_cond_count` | `int64` | [composition] Count of POS 'COND'. | manifest |
+| `comp_pos_cond_proportion` | `float64` | [composition] POS 'COND' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_conj_count` | `int64` | [composition] Count of POS 'CONJ'. | manifest |
+| `comp_pos_conj_proportion` | `float64` | [composition] POS 'CONJ' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_dem_count` | `int64` | [composition] Count of POS 'DEM'. | manifest |
+| `comp_pos_dem_proportion` | `float64` | [composition] POS 'DEM' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_exh_count` | `int64` | [composition] Count of POS 'EXH'. | manifest |
+| `comp_pos_exh_proportion` | `float64` | [composition] POS 'EXH' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_exl_count` | `int64` | [composition] Count of POS 'EXL'. | manifest |
+| `comp_pos_exl_proportion` | `float64` | [composition] POS 'EXL' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_exp_count` | `int64` | [composition] Count of POS 'EXP'. | manifest |
+| `comp_pos_exp_proportion` | `float64` | [composition] POS 'EXP' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_fut_count` | `int64` | [composition] Count of POS 'FUT'. | manifest |
+| `comp_pos_fut_proportion` | `float64` | [composition] POS 'FUT' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_impn_count` | `int64` | [composition] Count of POS 'IMPN'. | manifest |
+| `comp_pos_impn_proportion` | `float64` | [composition] POS 'IMPN' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_inc_count` | `int64` | [composition] Count of POS 'INC'. | manifest |
+| `comp_pos_inc_proportion` | `float64` | [composition] POS 'INC' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_inl_count` | `int64` | [composition] Count of POS 'INL'. | manifest |
+| `comp_pos_inl_proportion` | `float64` | [composition] POS 'INL' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_int_count` | `int64` | [composition] Count of POS 'INT'. | manifest |
+| `comp_pos_int_proportion` | `float64` | [composition] POS 'INT' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_intg_count` | `int64` | [composition] Count of POS 'INTG'. | manifest |
+| `comp_pos_intg_proportion` | `float64` | [composition] POS 'INTG' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_loc_count` | `int64` | [composition] Count of POS 'LOC'. | manifest |
+| `comp_pos_loc_proportion` | `float64` | [composition] POS 'LOC' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_n_count` | `int64` | [composition] Count of POS 'N'. | manifest |
+| `comp_pos_n_proportion` | `float64` | [composition] POS 'N' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_neg_count` | `int64` | [composition] Count of POS 'NEG'. | manifest |
+| `comp_pos_neg_proportion` | `float64` | [composition] POS 'NEG' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_p_count` | `int64` | [composition] Count of POS 'P'. | manifest |
+| `comp_pos_p_proportion` | `float64` | [composition] POS 'P' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_pn_count` | `int64` | [composition] Count of POS 'PN'. | manifest |
+| `comp_pos_pn_proportion` | `float64` | [composition] POS 'PN' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_prev_count` | `int64` | [composition] Count of POS 'PREV'. | manifest |
+| `comp_pos_prev_proportion` | `float64` | [composition] POS 'PREV' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_pro_count` | `int64` | [composition] Count of POS 'PRO'. | manifest |
+| `comp_pos_pro_proportion` | `float64` | [composition] POS 'PRO' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_pron_count` | `int64` | [composition] Count of POS 'PRON'. | manifest |
+| `comp_pos_pron_proportion` | `float64` | [composition] POS 'PRON' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_rel_count` | `int64` | [composition] Count of POS 'REL'. | manifest |
+| `comp_pos_rel_proportion` | `float64` | [composition] POS 'REL' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_res_count` | `int64` | [composition] Count of POS 'RES'. | manifest |
+| `comp_pos_res_proportion` | `float64` | [composition] POS 'RES' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_ret_count` | `int64` | [composition] Count of POS 'RET'. | manifest |
+| `comp_pos_ret_proportion` | `float64` | [composition] POS 'RET' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_sub_count` | `int64` | [composition] Count of POS 'SUB'. | manifest |
+| `comp_pos_sub_proportion` | `float64` | [composition] POS 'SUB' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_sup_count` | `int64` | [composition] Count of POS 'SUP'. | manifest |
+| `comp_pos_sup_proportion` | `float64` | [composition] POS 'SUP' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_sur_count` | `int64` | [composition] Count of POS 'SUR'. | manifest |
+| `comp_pos_sur_proportion` | `float64` | [composition] POS 'SUR' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_t_count` | `int64` | [composition] Count of POS 'T'. | manifest |
+| `comp_pos_t_proportion` | `float64` | [composition] POS 'T' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_pos_v_count` | `int64` | [composition] Count of POS 'V'. | manifest |
+| `comp_pos_v_proportion` | `float64` | [composition] POS 'V' count divided by all POS occurrences in the ayah. | manifest |
+| `comp_grammatical_feature_ii_count` | `int64` | [composition] Count of grammatical feature '(II)'. | manifest |
+| `comp_grammatical_feature_ii_rate_per_annotated_word` | `float64` | [composition] Feature '(II)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_iii_count` | `int64` | [composition] Count of grammatical feature '(III)'. | manifest |
+| `comp_grammatical_feature_iii_rate_per_annotated_word` | `float64` | [composition] Feature '(III)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_iv_count` | `int64` | [composition] Count of grammatical feature '(IV)'. | manifest |
+| `comp_grammatical_feature_iv_rate_per_annotated_word` | `float64` | [composition] Feature '(IV)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_ix_count` | `int64` | [composition] Count of grammatical feature '(IX)'. | manifest |
+| `comp_grammatical_feature_ix_rate_per_annotated_word` | `float64` | [composition] Feature '(IX)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_v_count` | `int64` | [composition] Count of grammatical feature '(V)'. | manifest |
+| `comp_grammatical_feature_v_rate_per_annotated_word` | `float64` | [composition] Feature '(V)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_vi_count` | `int64` | [composition] Count of grammatical feature '(VI)'. | manifest |
+| `comp_grammatical_feature_vi_rate_per_annotated_word` | `float64` | [composition] Feature '(VI)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_vii_count` | `int64` | [composition] Count of grammatical feature '(VII)'. | manifest |
+| `comp_grammatical_feature_vii_rate_per_annotated_word` | `float64` | [composition] Feature '(VII)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_viii_count` | `int64` | [composition] Count of grammatical feature '(VIII)'. | manifest |
+| `comp_grammatical_feature_viii_rate_per_annotated_word` | `float64` | [composition] Feature '(VIII)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_x_count` | `int64` | [composition] Count of grammatical feature '(X)'. | manifest |
+| `comp_grammatical_feature_x_rate_per_annotated_word` | `float64` | [composition] Feature '(X)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_xi_count` | `int64` | [composition] Count of grammatical feature '(XI)'. | manifest |
+| `comp_grammatical_feature_xi_rate_per_annotated_word` | `float64` | [composition] Feature '(XI)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_xii_count` | `int64` | [composition] Count of grammatical feature '(XII)'. | manifest |
+| `comp_grammatical_feature_xii_rate_per_annotated_word` | `float64` | [composition] Feature '(XII)' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_voc_count` | `int64` | [composition] Count of grammatical feature '+VOC'. | manifest |
+| `comp_grammatical_feature_voc_rate_per_annotated_word` | `float64` | [composition] Feature '+VOC' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_n_emph_count` | `int64` | [composition] Count of grammatical feature '+n:EMPH'. | manifest |
+| `comp_grammatical_feature_n_emph_rate_per_annotated_word` | `float64` | [composition] Feature '+n:EMPH' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_1p_count` | `int64` | [composition] Count of grammatical feature '1P'. | manifest |
+| `comp_grammatical_feature_1p_rate_per_annotated_word` | `float64` | [composition] Feature '1P' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_1s_count` | `int64` | [composition] Count of grammatical feature '1S'. | manifest |
+| `comp_grammatical_feature_1s_rate_per_annotated_word` | `float64` | [composition] Feature '1S' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_2d_count` | `int64` | [composition] Count of grammatical feature '2D'. | manifest |
+| `comp_grammatical_feature_2d_rate_per_annotated_word` | `float64` | [composition] Feature '2D' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_2fd_count` | `int64` | [composition] Count of grammatical feature '2FD'. | manifest |
+| `comp_grammatical_feature_2fd_rate_per_annotated_word` | `float64` | [composition] Feature '2FD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_2fp_count` | `int64` | [composition] Count of grammatical feature '2FP'. | manifest |
+| `comp_grammatical_feature_2fp_rate_per_annotated_word` | `float64` | [composition] Feature '2FP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_2fs_count` | `int64` | [composition] Count of grammatical feature '2FS'. | manifest |
+| `comp_grammatical_feature_2fs_rate_per_annotated_word` | `float64` | [composition] Feature '2FS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_2md_count` | `int64` | [composition] Count of grammatical feature '2MD'. | manifest |
+| `comp_grammatical_feature_2md_rate_per_annotated_word` | `float64` | [composition] Feature '2MD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_2mp_count` | `int64` | [composition] Count of grammatical feature '2MP'. | manifest |
+| `comp_grammatical_feature_2mp_rate_per_annotated_word` | `float64` | [composition] Feature '2MP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_2ms_count` | `int64` | [composition] Count of grammatical feature '2MS'. | manifest |
+| `comp_grammatical_feature_2ms_rate_per_annotated_word` | `float64` | [composition] Feature '2MS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_3d_count` | `int64` | [composition] Count of grammatical feature '3D'. | manifest |
+| `comp_grammatical_feature_3d_rate_per_annotated_word` | `float64` | [composition] Feature '3D' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_3fd_count` | `int64` | [composition] Count of grammatical feature '3FD'. | manifest |
+| `comp_grammatical_feature_3fd_rate_per_annotated_word` | `float64` | [composition] Feature '3FD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_3fp_count` | `int64` | [composition] Count of grammatical feature '3FP'. | manifest |
+| `comp_grammatical_feature_3fp_rate_per_annotated_word` | `float64` | [composition] Feature '3FP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_3fs_count` | `int64` | [composition] Count of grammatical feature '3FS'. | manifest |
+| `comp_grammatical_feature_3fs_rate_per_annotated_word` | `float64` | [composition] Feature '3FS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_3md_count` | `int64` | [composition] Count of grammatical feature '3MD'. | manifest |
+| `comp_grammatical_feature_3md_rate_per_annotated_word` | `float64` | [composition] Feature '3MD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_3mp_count` | `int64` | [composition] Count of grammatical feature '3MP'. | manifest |
+| `comp_grammatical_feature_3mp_rate_per_annotated_word` | `float64` | [composition] Feature '3MP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_3ms_count` | `int64` | [composition] Count of grammatical feature '3MS'. | manifest |
+| `comp_grammatical_feature_3ms_rate_per_annotated_word` | `float64` | [composition] Feature '3MS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_a_eq_count` | `int64` | [composition] Count of grammatical feature 'A:EQ+'. | manifest |
+| `comp_grammatical_feature_a_eq_rate_per_annotated_word` | `float64` | [composition] Feature 'A:EQ+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_a_intg_count` | `int64` | [composition] Count of grammatical feature 'A:INTG+'. | manifest |
+| `comp_grammatical_feature_a_intg_rate_per_annotated_word` | `float64` | [composition] Feature 'A:INTG+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_acc_count` | `int64` | [composition] Count of grammatical feature 'ACC'. | manifest |
+| `comp_grammatical_feature_acc_rate_per_annotated_word` | `float64` | [composition] Feature 'ACC' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_act_count` | `int64` | [composition] Count of grammatical feature 'ACT'. | manifest |
+| `comp_grammatical_feature_act_rate_per_annotated_word` | `float64` | [composition] Feature 'ACT' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_al_count` | `int64` | [composition] Count of grammatical feature 'Al+'. | manifest |
+| `comp_grammatical_feature_al_rate_per_annotated_word` | `float64` | [composition] Feature 'Al+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_f_count` | `int64` | [composition] Count of grammatical feature 'F'. | manifest |
+| `comp_grammatical_feature_f_rate_per_annotated_word` | `float64` | [composition] Feature 'F' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_fd_count` | `int64` | [composition] Count of grammatical feature 'FD'. | manifest |
+| `comp_grammatical_feature_fd_rate_per_annotated_word` | `float64` | [composition] Feature 'FD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_fp_count` | `int64` | [composition] Count of grammatical feature 'FP'. | manifest |
+| `comp_grammatical_feature_fp_rate_per_annotated_word` | `float64` | [composition] Feature 'FP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_fs_count` | `int64` | [composition] Count of grammatical feature 'FS'. | manifest |
+| `comp_grammatical_feature_fs_rate_per_annotated_word` | `float64` | [composition] Feature 'FS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_gen_count` | `int64` | [composition] Count of grammatical feature 'GEN'. | manifest |
+| `comp_grammatical_feature_gen_rate_per_annotated_word` | `float64` | [composition] Feature 'GEN' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_impf_count` | `int64` | [composition] Count of grammatical feature 'IMPF'. | manifest |
+| `comp_grammatical_feature_impf_rate_per_annotated_word` | `float64` | [composition] Feature 'IMPF' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_impv_count` | `int64` | [composition] Count of grammatical feature 'IMPV'. | manifest |
+| `comp_grammatical_feature_impv_rate_per_annotated_word` | `float64` | [composition] Feature 'IMPV' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_indef_count` | `int64` | [composition] Count of grammatical feature 'INDEF'. | manifest |
+| `comp_grammatical_feature_indef_rate_per_annotated_word` | `float64` | [composition] Feature 'INDEF' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_m_count` | `int64` | [composition] Count of grammatical feature 'M'. | manifest |
+| `comp_grammatical_feature_m_rate_per_annotated_word` | `float64` | [composition] Feature 'M' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_md_count` | `int64` | [composition] Count of grammatical feature 'MD'. | manifest |
+| `comp_grammatical_feature_md_rate_per_annotated_word` | `float64` | [composition] Feature 'MD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_mood_jus_count` | `int64` | [composition] Count of grammatical feature 'MOOD:JUS'. | manifest |
+| `comp_grammatical_feature_mood_jus_rate_per_annotated_word` | `float64` | [composition] Feature 'MOOD:JUS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_mood_subj_count` | `int64` | [composition] Count of grammatical feature 'MOOD:SUBJ'. | manifest |
+| `comp_grammatical_feature_mood_subj_rate_per_annotated_word` | `float64` | [composition] Feature 'MOOD:SUBJ' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_mp_count` | `int64` | [composition] Count of grammatical feature 'MP'. | manifest |
+| `comp_grammatical_feature_mp_rate_per_annotated_word` | `float64` | [composition] Feature 'MP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_ms_count` | `int64` | [composition] Count of grammatical feature 'MS'. | manifest |
+| `comp_grammatical_feature_ms_rate_per_annotated_word` | `float64` | [composition] Feature 'MS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_nom_count` | `int64` | [composition] Count of grammatical feature 'NOM'. | manifest |
+| `comp_grammatical_feature_nom_rate_per_annotated_word` | `float64` | [composition] Feature 'NOM' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_p_count` | `int64` | [composition] Count of grammatical feature 'P'. | manifest |
+| `comp_grammatical_feature_p_rate_per_annotated_word` | `float64` | [composition] Feature 'P' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pass_count` | `int64` | [composition] Count of grammatical feature 'PASS'. | manifest |
+| `comp_grammatical_feature_pass_rate_per_annotated_word` | `float64` | [composition] Feature 'PASS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pcpl_count` | `int64` | [composition] Count of grammatical feature 'PCPL'. | manifest |
+| `comp_grammatical_feature_pcpl_rate_per_annotated_word` | `float64` | [composition] Feature 'PCPL' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_perf_count` | `int64` | [composition] Count of grammatical feature 'PERF'. | manifest |
+| `comp_grammatical_feature_perf_rate_per_annotated_word` | `float64` | [composition] Feature 'PERF' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_1p_count` | `int64` | [composition] Count of grammatical feature 'PRON:1P'. | manifest |
+| `comp_grammatical_feature_pron_1p_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:1P' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_1s_count` | `int64` | [composition] Count of grammatical feature 'PRON:1S'. | manifest |
+| `comp_grammatical_feature_pron_1s_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:1S' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_2d_count` | `int64` | [composition] Count of grammatical feature 'PRON:2D'. | manifest |
+| `comp_grammatical_feature_pron_2d_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:2D' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_2fd_count` | `int64` | [composition] Count of grammatical feature 'PRON:2FD'. | manifest |
+| `comp_grammatical_feature_pron_2fd_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:2FD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_2fp_count` | `int64` | [composition] Count of grammatical feature 'PRON:2FP'. | manifest |
+| `comp_grammatical_feature_pron_2fp_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:2FP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_2fs_count` | `int64` | [composition] Count of grammatical feature 'PRON:2FS'. | manifest |
+| `comp_grammatical_feature_pron_2fs_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:2FS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_2md_count` | `int64` | [composition] Count of grammatical feature 'PRON:2MD'. | manifest |
+| `comp_grammatical_feature_pron_2md_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:2MD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_2mp_count` | `int64` | [composition] Count of grammatical feature 'PRON:2MP'. | manifest |
+| `comp_grammatical_feature_pron_2mp_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:2MP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_2ms_count` | `int64` | [composition] Count of grammatical feature 'PRON:2MS'. | manifest |
+| `comp_grammatical_feature_pron_2ms_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:2MS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_3d_count` | `int64` | [composition] Count of grammatical feature 'PRON:3D'. | manifest |
+| `comp_grammatical_feature_pron_3d_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:3D' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_3fd_count` | `int64` | [composition] Count of grammatical feature 'PRON:3FD'. | manifest |
+| `comp_grammatical_feature_pron_3fd_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:3FD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_3fp_count` | `int64` | [composition] Count of grammatical feature 'PRON:3FP'. | manifest |
+| `comp_grammatical_feature_pron_3fp_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:3FP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_3fs_count` | `int64` | [composition] Count of grammatical feature 'PRON:3FS'. | manifest |
+| `comp_grammatical_feature_pron_3fs_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:3FS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_3md_count` | `int64` | [composition] Count of grammatical feature 'PRON:3MD'. | manifest |
+| `comp_grammatical_feature_pron_3md_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:3MD' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_3mp_count` | `int64` | [composition] Count of grammatical feature 'PRON:3MP'. | manifest |
+| `comp_grammatical_feature_pron_3mp_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:3MP' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_pron_3ms_count` | `int64` | [composition] Count of grammatical feature 'PRON:3MS'. | manifest |
+| `comp_grammatical_feature_pron_3ms_rate_per_annotated_word` | `float64` | [composition] Feature 'PRON:3MS' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_sp_in_count` | `int64` | [composition] Count of grammatical feature 'SP:<in~'. | manifest |
+| `comp_grammatical_feature_sp_in_rate_per_annotated_word` | `float64` | [composition] Feature 'SP:<in~' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_sp_kaad_count` | `int64` | [composition] Count of grammatical feature 'SP:kaAd'. | manifest |
+| `comp_grammatical_feature_sp_kaad_rate_per_annotated_word` | `float64` | [composition] Feature 'SP:kaAd' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_sp_kaan_count` | `int64` | [composition] Count of grammatical feature 'SP:kaAn'. | manifest |
+| `comp_grammatical_feature_sp_kaan_rate_per_annotated_word` | `float64` | [composition] Feature 'SP:kaAn' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_vn_count` | `int64` | [composition] Count of grammatical feature 'VN'. | manifest |
+| `comp_grammatical_feature_vn_rate_per_annotated_word` | `float64` | [composition] Feature 'VN' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_bi_count` | `int64` | [composition] Count of grammatical feature 'bi+'. | manifest |
+| `comp_grammatical_feature_bi_rate_per_annotated_word` | `float64` | [composition] Feature 'bi+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_f_caus_count` | `int64` | [composition] Count of grammatical feature 'f:CAUS+'. | manifest |
+| `comp_grammatical_feature_f_caus_rate_per_annotated_word` | `float64` | [composition] Feature 'f:CAUS+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_f_conj_count` | `int64` | [composition] Count of grammatical feature 'f:CONJ+'. | manifest |
+| `comp_grammatical_feature_f_conj_rate_per_annotated_word` | `float64` | [composition] Feature 'f:CONJ+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_f_rem_count` | `int64` | [composition] Count of grammatical feature 'f:REM+'. | manifest |
+| `comp_grammatical_feature_f_rem_rate_per_annotated_word` | `float64` | [composition] Feature 'f:REM+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_f_rslt_count` | `int64` | [composition] Count of grammatical feature 'f:RSLT+'. | manifest |
+| `comp_grammatical_feature_f_rslt_rate_per_annotated_word` | `float64` | [composition] Feature 'f:RSLT+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_f_sup_count` | `int64` | [composition] Count of grammatical feature 'f:SUP+'. | manifest |
+| `comp_grammatical_feature_f_sup_rate_per_annotated_word` | `float64` | [composition] Feature 'f:SUP+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_ha_count` | `int64` | [composition] Count of grammatical feature 'ha+'. | manifest |
+| `comp_grammatical_feature_ha_rate_per_annotated_word` | `float64` | [composition] Feature 'ha+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_ka_count` | `int64` | [composition] Count of grammatical feature 'ka+'. | manifest |
+| `comp_grammatical_feature_ka_rate_per_annotated_word` | `float64` | [composition] Feature 'ka+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_l_emph_count` | `int64` | [composition] Count of grammatical feature 'l:EMPH+'. | manifest |
+| `comp_grammatical_feature_l_emph_rate_per_annotated_word` | `float64` | [composition] Feature 'l:EMPH+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_l_impv_count` | `int64` | [composition] Count of grammatical feature 'l:IMPV+'. | manifest |
+| `comp_grammatical_feature_l_impv_rate_per_annotated_word` | `float64` | [composition] Feature 'l:IMPV+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_l_p_count` | `int64` | [composition] Count of grammatical feature 'l:P+'. | manifest |
+| `comp_grammatical_feature_l_p_rate_per_annotated_word` | `float64` | [composition] Feature 'l:P+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_l_prp_count` | `int64` | [composition] Count of grammatical feature 'l:PRP+'. | manifest |
+| `comp_grammatical_feature_l_prp_rate_per_annotated_word` | `float64` | [composition] Feature 'l:PRP+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_sa_count` | `int64` | [composition] Count of grammatical feature 'sa+'. | manifest |
+| `comp_grammatical_feature_sa_rate_per_annotated_word` | `float64` | [composition] Feature 'sa+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_ta_count` | `int64` | [composition] Count of grammatical feature 'ta+'. | manifest |
+| `comp_grammatical_feature_ta_rate_per_annotated_word` | `float64` | [composition] Feature 'ta+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_w_circ_count` | `int64` | [composition] Count of grammatical feature 'w:CIRC+'. | manifest |
+| `comp_grammatical_feature_w_circ_rate_per_annotated_word` | `float64` | [composition] Feature 'w:CIRC+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_w_com_count` | `int64` | [composition] Count of grammatical feature 'w:COM+'. | manifest |
+| `comp_grammatical_feature_w_com_rate_per_annotated_word` | `float64` | [composition] Feature 'w:COM+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_w_conj_count` | `int64` | [composition] Count of grammatical feature 'w:CONJ+'. | manifest |
+| `comp_grammatical_feature_w_conj_rate_per_annotated_word` | `float64` | [composition] Feature 'w:CONJ+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_w_p_count` | `int64` | [composition] Count of grammatical feature 'w:P+'. | manifest |
+| `comp_grammatical_feature_w_p_rate_per_annotated_word` | `float64` | [composition] Feature 'w:P+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_w_rem_count` | `int64` | [composition] Count of grammatical feature 'w:REM+'. | manifest |
+| `comp_grammatical_feature_w_rem_rate_per_annotated_word` | `float64` | [composition] Feature 'w:REM+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_w_sup_count` | `int64` | [composition] Count of grammatical feature 'w:SUP+'. | manifest |
+| `comp_grammatical_feature_w_sup_rate_per_annotated_word` | `float64` | [composition] Feature 'w:SUP+' count divided by strict annotated words. | manifest |
+| `comp_grammatical_feature_ya_count` | `int64` | [composition] Count of grammatical feature 'ya+'. | manifest |
+| `comp_grammatical_feature_ya_rate_per_annotated_word` | `float64` | [composition] Feature 'ya+' count divided by strict annotated words. | manifest |
+| `tri_trigram_window_count` | `int64` | [trigram] Column trigram_window_count from data/processed/ayah_word_trigram_features.csv. | manifest |
+| `tri_unique_trigram_count` | `int64` | [trigram] Column unique_trigram_count from data/processed/ayah_word_trigram_features.csv. | manifest |
+| `tri_trigram_entropy_bits` | `float64` | [trigram] Column trigram_entropy_bits from data/processed/ayah_word_trigram_features.csv. | manifest |
+| `tri_trigram_entropy_normalized` | `float64` | [trigram] Column trigram_entropy_normalized from data/processed/ayah_word_trigram_features.csv. | manifest |
+| `tri_has_trigram_windows` | `bool` | [trigram] Column has_trigram_windows from data/processed/ayah_word_trigram_features.csv. | manifest |
+| `cnt_counting_variant_at_end` | `bool` | [counting] Some system disputes the break at the end of this ayah. | manifest |
+| `cnt_n_systems_breaking_at_end` | `int64` | [counting] Systems (of 7) that end a verse here. | manifest |
+| `cnt_n_internal_variant_breaks` | `int64` | [counting] Positions inside this Kufi ayah where some system breaks. | manifest |
+| `cnt_max_systems_breaking_internally` | `int64` | [counting] Max systems agreeing on any internal break. | manifest |
+| `cnt_boundary_unanimous` | `bool` | [counting] All 7 systems end here and none break inside. | manifest |
+| `rhy_final_word_skeleton` | `str` | [rhyme] skeleton_v1 of the ayah-final word. | manifest |
+| `rhy_final_letter` | `str` | [rhyme] Last letters_v1 letter of the final word. | manifest |
+| `rhy_final_skeleton_letter` | `str` | [rhyme] Last skeleton_v1 letter. | manifest |
+| `rhy_final_two_skeleton` | `str` | [rhyme] Last two skeleton_v1 letters. | manifest |
+| `rhy_rhyme_consonant` | `str` | [rhyme] Last skeleton letter after stripping trailing alif. | manifest |
+| `rhy_rhyme_pre_vowel` | `str` | [rhyme] Long-vowel letter (ا/و/ي) immediately before the rhyme consonant, else empty. | manifest |
+| `rhy_rhyme_class` | `str` | [rhyme] rhyme_pre_vowel + rhyme_consonant (e.g. ين, ون, يم, ر). | manifest |
+| `rhy_rhyme_change_from_previous` | `bool` | [rhyme] rhyme_class differs from the previous ayah in the same surah. | manifest |
+| `rhy_rhyme_run_length` | `int64` | [rhyme] Length of the maximal same-rhyme run containing the ayah. | manifest |
+| `rhy_rhyme_run_position` | `int64` | [rhyme] 1-based position within that run. | manifest |
+| `rhy_surah_dominant_rhyme_share` | `float64` | [rhyme] Share of the surah's ayahs with its most common rhyme_class. | manifest |
+| `rhy_surah_rhyme_class_count` | `int64` | [rhyme] Distinct rhyme classes in the surah. | manifest |
+| `cairo_word_count` | `int64` | [qiraat] Cairo words listed for the ayah in the Taisir table. | manifest |
+| `qiraat_variant_word_count` | `int64` | [qiraat] Words where any reader/transmitter differs from Hafs. | manifest |
+| `qiraat_variant_cell_count` | `int64` | [qiraat] Non-empty reader/transmitter variant cells. | manifest |
+| `qiraat_words_differing_1` | `int64` | [qiraat] Words where 1 Nāfiʿ (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_2` | `int64` | [qiraat] Words where 2 Ibn Kaṯīr (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_3` | `int64` | [qiraat] Words where 3 Abū ʿAmr (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_4` | `int64` | [qiraat] Words where 4 Ibn ʿĀmir (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_5` | `int64` | [qiraat] Words where 5 ʿĀṣim (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_6` | `int64` | [qiraat] Words where 6 Ḥamza (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_7` | `int64` | [qiraat] Words where 7 al-Kisāʾī (either transmitter) differs from Hafs. | manifest |
+| `qiraat_variant_word_share` | `float64` | [qiraat] variant words / Cairo words. | manifest |
+| `qiraat_readers_differing` | `int64` | [qiraat] Readers (of 7, incl. Asim via Shu'ba) with >=1 differing word. | manifest |
+| `ed_wc_cairo1924_cc` | `int64` | [concordance] Ex-basmala word tokens in cairo1924_cc at the same verse number (numbering may differ). | manifest |
+| `ed_wc_digitalkhatt_indopak` | `int64` | [concordance] Ex-basmala word tokens in digitalkhatt_indopak at the same verse number (numbering may differ). | manifest |
+| `ed_wc_kemenag` | `int64` | [concordance] Ex-basmala word tokens in kemenag at the same verse number (numbering may differ). | manifest |
+| `ed_wc_quran_bil_quran` | `int64` | [concordance] Ex-basmala word tokens in quran_bil_quran at the same verse number (numbering may differ). | manifest |
+| `ed_wc_quran_nlp` | `int64` | [concordance] Ex-basmala word tokens in quran_nlp at the same verse number (numbering may differ). | manifest |
+| `ed_wc_qurancom_db` | `int64` | [concordance] Ex-basmala word tokens in qurancom_db at the same verse number (numbering may differ). | manifest |
+| `ed_wc_quranenc_kfgqpc` | `int64` | [concordance] Ex-basmala word tokens in quranenc_kfgqpc at the same verse number (numbering may differ). | manifest |
+| `ed_wc_tanzil_simple` | `int64` | [concordance] Ex-basmala word tokens in tanzil_simple at the same verse number (numbering may differ). | manifest |
+| `ed_wc_tanzil_uthmani` | `int64` | [concordance] Ex-basmala word tokens in tanzil_uthmani at the same verse number (numbering may differ). | manifest |
+| `ed_wc_modal` | `int64` | [concordance] Modal ex-basmala word-token count across editions (same verse number). | manifest |
+| `ed_wc_n_editions_equal_modal` | `int64` | [concordance] Editions whose count equals the modal value. | manifest |
+| `ed_wc_range` | `float64` | [concordance] Max minus min ex-basmala word count across editions. | manifest |
+| `ed_master_wc_equals_modal` | `bool` | [concordance] Master count equals the modal count. | manifest |
+| `ed_diffops_tanzil_uthmani` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs tanzil_uthmani (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_tanzil_simple` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs tanzil_simple (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_cairo1924_cc` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs cairo1924_cc (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_quranenc_kfgqpc` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs quranenc_kfgqpc (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_kemenag` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs kemenag (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_digitalkhatt_indopak` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs digitalkhatt_indopak (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_qurancom_db` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs qurancom_db (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_quran_nlp` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs quran_nlp (0 = identical skeleton tokens). | manifest |
+| `ed_diffops_quran_bil_quran` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs quran_bil_quran (0 = identical skeleton tokens). | manifest |
+| `ed_n_independent_editions_token_identical` | `int64` | [concordance] Of the 4 non-Tanzil lineages (Cairo, KFGQPC, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah. | manifest |
+| `lsa_00` | `float64` | [lexical] LSA component 0 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_01` | `float64` | [lexical] LSA component 1 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_02` | `float64` | [lexical] LSA component 2 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_03` | `float64` | [lexical] LSA component 3 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_04` | `float64` | [lexical] LSA component 4 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_05` | `float64` | [lexical] LSA component 5 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_06` | `float64` | [lexical] LSA component 6 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_07` | `float64` | [lexical] LSA component 7 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_08` | `float64` | [lexical] LSA component 8 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_09` | `float64` | [lexical] LSA component 9 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_10` | `float64` | [lexical] LSA component 10 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_11` | `float64` | [lexical] LSA component 11 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_12` | `float64` | [lexical] LSA component 12 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_13` | `float64` | [lexical] LSA component 13 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_14` | `float64` | [lexical] LSA component 14 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_15` | `float64` | [lexical] LSA component 15 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_16` | `float64` | [lexical] LSA component 16 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_17` | `float64` | [lexical] LSA component 17 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_18` | `float64` | [lexical] LSA component 18 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_19` | `float64` | [lexical] LSA component 19 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_20` | `float64` | [lexical] LSA component 20 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_21` | `float64` | [lexical] LSA component 21 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_22` | `float64` | [lexical] LSA component 22 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_23` | `float64` | [lexical] LSA component 23 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_24` | `float64` | [lexical] LSA component 24 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_25` | `float64` | [lexical] LSA component 25 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_26` | `float64` | [lexical] LSA component 26 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_27` | `float64` | [lexical] LSA component 27 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_28` | `float64` | [lexical] LSA component 28 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_29` | `float64` | [lexical] LSA component 29 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_30` | `float64` | [lexical] LSA component 30 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_31` | `float64` | [lexical] LSA component 31 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lemma_token_count` | `int64` | [lexical] Aligned lemma tokens used. | manifest |
+
+### `ayah_counting_system_features.csv`
+
+- **Path:** `data/processed/atlas/ayah_counting_system_features.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 7
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_counting_systems.py`
+- **Builder code SHA-256:** `src/atlas/build_counting_systems.py`: `87c881819e5ca1d53149af35d10cbd36d1f7e28d0861e4556cc0849948ea98a5`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Source values copied verbatim; totals validated against documented system totals.
+- **SHA-256:** `84be59fd3395eb7c7b42f2415b0eba63a374ab335c4845f195a2e3bb8a864404`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Kufi ayah. | manifest |
+| `counting_variant_at_end` | `bool` | Some system disputes the break at the end of this ayah. | manifest |
+| `n_systems_breaking_at_end` | `int64` | Systems (of 7) that end a verse here. | manifest |
+| `n_internal_variant_breaks` | `int64` | Positions inside this Kufi ayah where some system breaks. | manifest |
+| `max_systems_breaking_internally` | `int64` | Max systems agreeing on any internal break. | manifest |
+| `boundary_unanimous` | `bool` | All 7 systems end here and none break inside. | manifest |
+
+### `ayah_edition_concordance.csv`
+
+- **Path:** `data/processed/atlas/ayah_edition_concordance.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 25
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_edition_concordance.py`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
+- **SHA-256:** `fd6689cbadf1e80c678d17d5a6efee8e4af5c70f657a261e3d218b3911bf4b6a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Master surah number. | manifest |
+| `ayah` | `int64` | Master ayah number. | manifest |
+| `wc_cairo1924_cc` | `int64` | Ex-basmala word tokens in cairo1924_cc at the same verse number (numbering may differ). | manifest |
+| `wc_digitalkhatt_indopak` | `int64` | Ex-basmala word tokens in digitalkhatt_indopak at the same verse number (numbering may differ). | manifest |
+| `wc_kemenag` | `int64` | Ex-basmala word tokens in kemenag at the same verse number (numbering may differ). | manifest |
+| `wc_quran_bil_quran` | `int64` | Ex-basmala word tokens in quran_bil_quran at the same verse number (numbering may differ). | manifest |
+| `wc_quran_nlp` | `int64` | Ex-basmala word tokens in quran_nlp at the same verse number (numbering may differ). | manifest |
+| `wc_qurancom_db` | `int64` | Ex-basmala word tokens in qurancom_db at the same verse number (numbering may differ). | manifest |
+| `wc_quranenc_kfgqpc` | `int64` | Ex-basmala word tokens in quranenc_kfgqpc at the same verse number (numbering may differ). | manifest |
+| `wc_tanzil_simple` | `int64` | Ex-basmala word tokens in tanzil_simple at the same verse number (numbering may differ). | manifest |
+| `wc_tanzil_uthmani` | `int64` | Ex-basmala word tokens in tanzil_uthmani at the same verse number (numbering may differ). | manifest |
+| `wc_modal` | `int64` | Modal ex-basmala word-token count across editions (same verse number). | manifest |
+| `wc_n_editions_equal_modal` | `int64` | Editions whose count equals the modal value. | manifest |
+| `wc_range` | `float64` | Max minus min ex-basmala word count across editions. | manifest |
+| `master_wc_equals_modal` | `bool` | Master count equals the modal count. | manifest |
+| `diffops_tanzil_uthmani` | `int64` | Aligned non-equal master tokens in this ayah vs tanzil_uthmani (0 = identical skeleton tokens). | manifest |
+| `diffops_tanzil_simple` | `int64` | Aligned non-equal master tokens in this ayah vs tanzil_simple (0 = identical skeleton tokens). | manifest |
+| `diffops_cairo1924_cc` | `int64` | Aligned non-equal master tokens in this ayah vs cairo1924_cc (0 = identical skeleton tokens). | manifest |
+| `diffops_quranenc_kfgqpc` | `int64` | Aligned non-equal master tokens in this ayah vs quranenc_kfgqpc (0 = identical skeleton tokens). | manifest |
+| `diffops_kemenag` | `int64` | Aligned non-equal master tokens in this ayah vs kemenag (0 = identical skeleton tokens). | manifest |
+| `diffops_digitalkhatt_indopak` | `int64` | Aligned non-equal master tokens in this ayah vs digitalkhatt_indopak (0 = identical skeleton tokens). | manifest |
+| `diffops_qurancom_db` | `int64` | Aligned non-equal master tokens in this ayah vs qurancom_db (0 = identical skeleton tokens). | manifest |
+| `diffops_quran_nlp` | `int64` | Aligned non-equal master tokens in this ayah vs quran_nlp (0 = identical skeleton tokens). | manifest |
+| `diffops_quran_bil_quran` | `int64` | Aligned non-equal master tokens in this ayah vs quran_bil_quran (0 = identical skeleton tokens). | manifest |
+| `n_independent_editions_token_identical` | `int64` | Of the 4 non-Tanzil lineages (Cairo, KFGQPC, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah. | manifest |
+
+### `ayah_lemma_lsa.csv`
+
+- **Path:** `data/processed/atlas/ayah_lemma_lsa.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 35
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_angles.py`
+- **Builder code SHA-256:** `src/atlas/build_angles.py`: `f9b98123258bba27cda3ac10e7430b34dc8a3e64aacf245622d002c25a592fc9`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Unsupervised; fitted on the full corpus. Refit within CV folds for supervised work.
+- **SHA-256:** `a64a44a95794fad24848e5c58ca696bbb219c2e42377df9f0b4d0e0b8b70eab8`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `lsa_00` | `float64` | LSA component 0 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_01` | `float64` | LSA component 1 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_02` | `float64` | LSA component 2 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_03` | `float64` | LSA component 3 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_04` | `float64` | LSA component 4 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_05` | `float64` | LSA component 5 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_06` | `float64` | LSA component 6 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_07` | `float64` | LSA component 7 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_08` | `float64` | LSA component 8 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_09` | `float64` | LSA component 9 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_10` | `float64` | LSA component 10 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_11` | `float64` | LSA component 11 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_12` | `float64` | LSA component 12 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_13` | `float64` | LSA component 13 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_14` | `float64` | LSA component 14 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_15` | `float64` | LSA component 15 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_16` | `float64` | LSA component 16 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_17` | `float64` | LSA component 17 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_18` | `float64` | LSA component 18 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_19` | `float64` | LSA component 19 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_20` | `float64` | LSA component 20 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_21` | `float64` | LSA component 21 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_22` | `float64` | LSA component 22 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_23` | `float64` | LSA component 23 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_24` | `float64` | LSA component 24 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_25` | `float64` | LSA component 25 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_26` | `float64` | LSA component 26 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_27` | `float64` | LSA component 27 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_28` | `float64` | LSA component 28 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_29` | `float64` | LSA component 29 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_30` | `float64` | LSA component 30 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lsa_31` | `float64` | LSA component 31 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
+| `lemma_token_count` | `int64` | Aligned lemma tokens used. | manifest |
+
+### `ayah_qiraat_features.csv`
+
+- **Path:** `data/processed/atlas/ayah_qiraat_features.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 14
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_angles.py`
+- **Builder code SHA-256:** `src/atlas/build_angles.py`: `f9b98123258bba27cda3ac10e7430b34dc8a3e64aacf245622d002c25a592fc9`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Empty source cell = reading identical to Hafs (source documentation). Counts only.
+- **SHA-256:** `6dd2ca4de56f476a630ede5f91b9b51cdefdaa135c4650040dc9f1d7011e7ba5`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Kufi ayah. | manifest |
+| `cairo_word_count` | `int64` | Cairo words listed for the ayah in the Taisir table. | manifest |
+| `qiraat_variant_word_count` | `int64` | Words where any reader/transmitter differs from Hafs. | manifest |
+| `qiraat_variant_cell_count` | `int64` | Non-empty reader/transmitter variant cells. | manifest |
+| `qiraat_words_differing_1` | `int64` | Words where 1 Nāfiʿ (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_2` | `int64` | Words where 2 Ibn Kaṯīr (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_3` | `int64` | Words where 3 Abū ʿAmr (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_4` | `int64` | Words where 4 Ibn ʿĀmir (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_5` | `int64` | Words where 5 ʿĀṣim (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_6` | `int64` | Words where 6 Ḥamza (either transmitter) differs from Hafs. | manifest |
+| `qiraat_words_differing_7` | `int64` | Words where 7 al-Kisāʾī (either transmitter) differs from Hafs. | manifest |
+| `qiraat_variant_word_share` | `float64` | variant words / Cairo words. | manifest |
+| `qiraat_readers_differing` | `int64` | Readers (of 7, incl. Asim via Shu'ba) with >=1 differing word. | manifest |
+
+### `ayah_rhyme_features.csv`
+
+- **Path:** `data/processed/atlas/ayah_rhyme_features.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 14
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_angles.py`
+- **Builder code SHA-256:** `src/atlas/build_angles.py`: `f9b98123258bba27cda3ac10e7430b34dc8a3e64aacf245622d002c25a592fc9`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Derived from the unmodified master text; Kufi ayah boundaries. Re-run under other counting systems before claiming boundary-dependent results.
+- **SHA-256:** `5e760462d709bd330d863acddf1542838d59f2567924c5e3a51bbb68dd35884d`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `final_word_skeleton` | `str` | skeleton_v1 of the ayah-final word. | manifest |
+| `final_letter` | `str` | Last letters_v1 letter of the final word. | manifest |
+| `final_skeleton_letter` | `str` | Last skeleton_v1 letter. | manifest |
+| `final_two_skeleton` | `str` | Last two skeleton_v1 letters. | manifest |
+| `rhyme_consonant` | `str` | Last skeleton letter after stripping trailing alif. | manifest |
+| `rhyme_pre_vowel` | `str` | Long-vowel letter (ا/و/ي) immediately before the rhyme consonant, else empty. | manifest |
+| `rhyme_class` | `str` | rhyme_pre_vowel + rhyme_consonant (e.g. ين, ون, يم, ر). | manifest |
+| `rhyme_change_from_previous` | `bool` | rhyme_class differs from the previous ayah in the same surah. | manifest |
+| `rhyme_run_length` | `int64` | Length of the maximal same-rhyme run containing the ayah. | manifest |
+| `rhyme_run_position` | `int64` | 1-based position within that run. | manifest |
+| `surah_dominant_rhyme_share` | `float64` | Share of the surah's ayahs with its most common rhyme_class. | manifest |
+| `surah_rhyme_class_count` | `int64` | Distinct rhyme classes in the surah. | manifest |
+
+### `ayah_structure.csv`
+
+- **Path:** `data/processed/atlas/ayah_structure.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 28
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_structure.py`
+- **Builder code SHA-256:** `src/atlas/build_structure.py`: `dc100ef17a541fa5e65281e3c8971334f50223c61e2259060f8220326b8f151f`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Tanzil metadata is the primary source; other sources are compared only.
+- **SHA-256:** `8f8313f37671841fd78e1486cc43260aabbc2b2483c8105583962b09cfac5ab6`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah number. | manifest |
+| `ayah` | `int64` | Ayah number (Kufan/Hafs numbering). | manifest |
+| `global_ayah_index` | `int64` | 1..6236 position in mushaf order. | manifest |
+| `juz` | `int64` | Juz (1-30), Tanzil. | manifest |
+| `juz_start` | `bool` | Ayah begins a juz. | manifest |
+| `hizb_quarter` | `int64` | Rub' al-hizb (1-240), Tanzil. | manifest |
+| `hizb_quarter_start` | `bool` | Ayah begins a hizb quarter. | manifest |
+| `hizb` | `int64` | Hizb (1-60) derived as ceil(quarter/4). | manifest |
+| `manzil` | `int64` | Manzil (1-7), Tanzil. | manifest |
+| `manzil_start` | `bool` | Ayah begins a manzil. | manifest |
+| `ruku_global` | `int64` | Ruku index (1-556), Tanzil. | manifest |
+| `ruku_global_start` | `bool` | Ayah begins a ruku. | manifest |
+| `page` | `int64` | Madina mushaf page (1-604), Tanzil. | manifest |
+| `page_start` | `bool` | Ayah begins a page. | manifest |
+| `ruku_in_surah` | `int64` | Ruku index within the surah. | manifest |
+| `sajda_type` | `float64` | Tanzil sajda type (recommended/obligatory) or empty. | manifest |
+| `revelation_type` | `str` | Surah-level Meccan/Medinan label (Tanzil). A traditional surah label, not an ayah-level dating. | manifest |
+| `revelation_order` | `int64` | Surah-level traditional chronological order (Tanzil; one tradition among several). No independent cross-check available: quran.db surahs.order is mushaf order. | manifest |
+| `surah_ruku_count_tanzil` | `int64` | Rukus per surah declared in Tanzil sura attributes. | manifest |
+| `xc_qdb_juz_agrees` | `bool` | Cross-source agreement flag: qdb_juz_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_page_agrees` | `bool` | Cross-source agreement flag: qdb_page_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_quarter_agrees` | `bool` | Cross-source agreement flag: qdb_quarter_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_sajda_agrees` | `bool` | Cross-source agreement flag: qdb_sajda_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qdb_revelation_type_agrees` | `bool` | Cross-source agreement flag: qdb_revelation_type_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_juz_agrees` | `bool` | Cross-source agreement flag: qnlp_juz_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_ruku_agrees` | `bool` | Cross-source agreement flag: qnlp_ruku_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_sajda_agrees` | `bool` | Cross-source agreement flag: qnlp_sajda_agrees. Disagreement is reported, not resolved. | manifest |
+| `xc_qnlp_revelation_type_agrees` | `bool` | Cross-source agreement flag: qnlp_revelation_type_agrees. Disagreement is reported, not resolved. | manifest |
+
+### `ayah_text_editions.csv`
+
+- **Path:** `data/processed/atlas/ayah_text_editions.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 56,124 × 11
+- **Primary key:** `edition`, `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_edition_concordance.py`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
+- **SHA-256:** `4bffd8d06456429e5c203a2567d10f7520a87627ffde7d368359832478538618`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `edition` | `str` | Edition identifier (see edition_concordance_summary.csv). | manifest |
+| `surah` | `int64` | Surah number in the edition's own numbering. | manifest |
+| `ayah` | `int64` | Ayah number in the edition's own numbering. | manifest |
+| `text` | `str` | Unmodified source text of the ayah. | manifest |
+| `raw_whitespace_token_count` | `int64` | Whitespace-delimited tokens, any content. | manifest |
+| `word_token_count` | `int64` | word_tokens_v1 count including any leading basmala. | manifest |
+| `leading_basmala_present` | `bool` | Surah-initial basmala prefixed to ayah 1 (surahs != 1, 9) and removed from comparison. | manifest |
+| `word_token_count_ex_basmala` | `int64` | word_tokens_v1 count after removing a leading basmala. | manifest |
+| `letter_count_v1` | `int64` | letters_v1 characters, basmala excluded; orthography-dependent. | manifest |
+| `skeleton_letter_count_v1` | `int64` | skeleton_v1 characters, basmala excluded. | manifest |
+| `skeleton_tokens` | `str` | Space-joined skeleton_v1 tokens used for alignment. | manifest |
+
+### `counting_system_breaks.csv`
+
+- **Path:** `data/processed/atlas/counting_system_breaks.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 1,904 × 7
+- **Primary key:** `surah`, `kufi_ayah`, `word_position`, `system`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_counting_systems.py`
+- **Builder code SHA-256:** `src/atlas/build_counting_systems.py`: `87c881819e5ca1d53149af35d10cbd36d1f7e28d0861e4556cc0849948ea98a5`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Source values copied verbatim; totals validated against documented system totals.
+- **SHA-256:** `d13913b6e620dcc4087b0fc4a42f86974dc8db129fda01b6ccd3d3eb608851de`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `kufi_ayah` | `int64` | Kufi (Hafs) ayah containing the word. | manifest |
+| `word_position` | `int64` | Cairo word position within the Kufi ayah. | manifest |
+| `is_kufi_ayah_end` | `bool` | Word is the last Cairo word of the Kufi ayah. | manifest |
+| `system` | `str` | Counting system. | manifest |
+| `break_value` | `int64` | Source value: +1 break, -1 no break. | manifest |
+| `has_break` | `bool` | break_value == +1. | manifest |
+
+### `edition_ayah_boundary_differences.csv`
+
+- **Path:** `data/processed/atlas/edition_ayah_boundary_differences.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 23 × 4
+- **Primary key:** `edition`, `surah`, `master_token_offset`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_edition_concordance.py`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
+- **SHA-256:** `b22cae0e7ea3eec3af44be8a465bada24fa8058dca237d96316cab7509d9ad4b`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `edition` | `str` | Edition. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `master_token_offset` | `int64` | Token offset (master stream) of the boundary. | manifest |
+| `type` | `str` | Which side has a boundary the other lacks. | manifest |
+
+### `edition_concordance_summary.csv`
+
+- **Path:** `data/processed/atlas/edition_concordance_summary.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 9 × 22
+- **Primary key:** `edition`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_edition_concordance.py`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_atlas.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
+- **SHA-256:** `898ff95c9bee5648f90426be39e4bae43bbae308e5b6763025793d8470678654`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `edition` | `str` | Edition identifier. | manifest |
+| `lineage` | `str` | Known upstream lineage. | manifest |
+| `orthography` | `str` | Orthographic convention. | manifest |
+| `source_path` | `str` | Raw file. | manifest |
+| `note` | `str` | Loader note. | manifest |
+| `ayah_rows` | `int64` | Ayah rows in the edition. | manifest |
+| `word_tokens_ex_basmala` | `int64` | Total ex-basmala word tokens. | manifest |
+| `master_word_tokens_ex_basmala` | `int64` | Same total for the master text. | manifest |
+| `word_token_difference_vs_master` | `int64` | Edition minus master token total. | manifest |
+| `leading_basmala_ayahs` | `int64` | Ayahs with a stripped surah-initial basmala. | manifest |
+| `letters_v1_total_ex_basmala` | `int64` | Total letters_v1 characters (orthography-dependent). | manifest |
+| `skeleton_letters_total_ex_basmala` | `int64` | Total skeleton_v1 characters. | manifest |
+| `skeleton_token_identity_rate` | `float64` | Share of master tokens inside equal alignment blocks. | manifest |
+| `ops_orthographic_1to1` | `int64` | Count of 1:1 spelling-difference opcodes. | manifest |
+| `ops_spacing_split_merge` | `int64` | Count of word-spacing split/merge opcodes. | manifest |
+| `ops_insertion` | `int64` | Edition tokens absent from master. | manifest |
+| `ops_deletion` | `int64` | Master tokens absent from edition. | manifest |
+| `ops_split_merge_alif_spelling` | `int64` | Split/merge opcodes whose concatenations match after removing alif. | manifest |
+| `ops_unresolved` | `int64` | Opcodes with differing counts and letters. | manifest |
+| `ayah_boundaries_agreeing` | `int64` | Master ayah ends that coincide with an edition ayah end. | manifest |
+| `ayah_boundaries_master` | `int64` | Total master ayah ends (6236). | manifest |
+| `identical_skeleton_ayahs_same_numbering` | `int64` | Ayahs with identical skeleton tokens at the same verse number. | manifest |
+
+### `edition_token_discrepancies.csv`
+
+- **Path:** `data/processed/atlas/edition_token_discrepancies.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 9,758 × 9
+- **Primary key:** `edition`, `surah`, `master_token_start`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_edition_concordance.py`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
+- **SHA-256:** `e97c9ca46a447841d43c2ea87691af115cd2a68f5684d934d9171d91863cdd36`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `edition` | `str` | Edition compared with the master text. | manifest |
+| `surah` | `int64` | Surah number. | manifest |
+| `master_ayah` | `int64` | Master ayah containing the first affected master token. | manifest |
+| `master_token_start` | `int64` | 1-based token offset in the master surah stream (basmala excluded). | manifest |
+| `class` | `str` | orthographic_1to1 \| spacing_split_merge \| split_merge_alif_spelling \| insertion \| deletion \| unresolved. | manifest |
+| `master_tokens` | `str` | Master skeleton tokens in the opcode span. | manifest |
+| `edition_tokens` | `str` | Edition skeleton tokens in the opcode span. | manifest |
+| `master_token_span` | `int64` | Number of master tokens in the span. | manifest |
+| `edition_token_span` | `int64` | Number of edition tokens in the span. | manifest |
+
+### `surah_ayah_counts_by_counting_system.csv`
+
+- **Path:** `data/processed/atlas/surah_ayah_counts_by_counting_system.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 114 × 9
+- **Primary key:** `surah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_counting_systems.py`
+- **Builder code SHA-256:** `src/atlas/build_counting_systems.py`: `87c881819e5ca1d53149af35d10cbd36d1f7e28d0861e4556cc0849948ea98a5`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_atlas.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Source values copied verbatim; totals validated against documented system totals.
+- **SHA-256:** `5ec81ab8787379d79f2513edd6f458ffd0ee6858909fe0556c8fada57e80edf4`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayahs_kufi` | `int64` | Ayah count of the surah under the kufi system. | manifest |
+| `ayahs_madani1` | `int64` | Ayah count of the surah under the madani1 system. | manifest |
+| `ayahs_madani2` | `int64` | Ayah count of the surah under the madani2 system. | manifest |
+| `ayahs_makki` | `int64` | Ayah count of the surah under the makki system. | manifest |
+| `ayahs_basari` | `int64` | Ayah count of the surah under the basari system. | manifest |
+| `ayahs_dimashqi` | `int64` | Ayah count of the surah under the dimashqi system. | manifest |
+| `ayahs_himsi` | `int64` | Ayah count of the surah under the himsi system. | manifest |
+| `n_systems_distinct_counts` | `int64` | Distinct ayah totals across the 7 systems. | manifest |
+
+### `surah_lemma_tfidf_similarity.csv`
+
+- **Path:** `data/processed/atlas/surah_lemma_tfidf_similarity.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,441 × 3
+- **Primary key:** `surah_a`, `surah_b`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/atlas/build_angles.py`
+- **Builder code SHA-256:** `src/atlas/build_angles.py`: `f9b98123258bba27cda3ac10e7430b34dc8a3e64aacf245622d002c25a592fc9`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Descriptive similarity; correlated with surah length.
+- **SHA-256:** `d619525f364af418f1776382978ab417ceb78516026cf658ab8e276d8fac7591`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah_a` | `int64` | Surah (lower number). | manifest |
+| `surah_b` | `int64` | Surah (higher number). | manifest |
+| `cosine_tfidf_lemma` | `float64` | Cosine similarity of surah lemma TF-IDF vectors (sublinear tf). | manifest |
 
 ### `ayah_word_trigram_features.csv`
 
@@ -1984,6 +2905,786 @@ this catalog is not a clean-release lockfile.
 | `word_2` | `str` | normalized_word at trigram_start_word_position_in_ayah plus one. | curated |
 | `word_3` | `str` | normalized_word at trigram_start_word_position_in_ayah plus two. | curated |
 
+### `ayah_hadith_quotation_counts.csv`
+
+- **Path:** `data/processed/world/ayah_hadith_quotation_counts.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 8
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_hadith_layer.py`
+- **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.
+- **SHA-256:** `dbf24edd88de79b0af7b79ddba3742b027b1e7d62d8a44182eeb14f1f40646c7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `hq_spans_all_candidates` | `int64` | Spans starting here, counting every candidate location. | manifest |
+| `hq_spans_unambiguous` | `int64` | Spans pinned to this ayah alone. | manifest |
+| `hq_spans_unambiguous_explicit` | `int64` | Unambiguous, non-formulaic, explicitly cited spans. | manifest |
+| `hq_explicit_sunni` | `int64` | As above, Sunni collections. | manifest |
+| `hq_explicit_shia` | `int64` | As above, Shia collections. | manifest |
+| `hq_reports_unambiguous_explicit` | `int64` | Distinct reports with such a span. | manifest |
+
+### `ayah_nature_concepts.csv`
+
+- **Path:** `data/processed/world/ayah_nature_concepts.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 3,047 × 5
+- **Primary key:** `surah`, `ayah`, `concept_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_nature_index.py`
+- **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
+- **SHA-256:** `38f65c4d0466abd65ff62056a3057e76f94dad391eb35deec5b5bfb7c3143c4a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `domain` | `str` | Domain. | manifest |
+| `concept_id` | `str` | Concept. | manifest |
+| `n` | `int64` | Matched words. | manifest |
+
+### `ayah_nature_domains.csv`
+
+- **Path:** `data/processed/world/ayah_nature_domains.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 73
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_nature_index.py`
+- **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
+- **SHA-256:** `64e3705562574139466d337abd238b26ca4294ef333042cbed7e9a4d8f763d21`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `nat_biology_general` | `int64` | Words tagged with domain biology_general. | manifest |
+| `nat_botany` | `int64` | Words tagged with domain botany. | manifest |
+| `nat_cosmology_astronomy` | `int64` | Words tagged with domain cosmology_astronomy. | manifest |
+| `nat_earth_science` | `int64` | Words tagged with domain earth_science. | manifest |
+| `nat_human_biology` | `int64` | Words tagged with domain human_biology. | manifest |
+| `nat_materials_chemistry` | `int64` | Words tagged with domain materials_chemistry. | manifest |
+| `nat_mathematics_number` | `int64` | Words tagged with domain mathematics_number. | manifest |
+| `nat_meteorology` | `int64` | Words tagged with domain meteorology. | manifest |
+| `nat_physics_matter_energy` | `int64` | Words tagged with domain physics_matter_energy. | manifest |
+| `nat_time_cycles` | `int64` | Words tagged with domain time_cycles. | manifest |
+| `nat_zoology` | `int64` | Words tagged with domain zoology. | manifest |
+| `natsub_amphibian` | `int64` | Words tagged with subdomain amphibian. | manifest |
+| `natsub_anatomy` | `int64` | Words tagged with subdomain anatomy. | manifest |
+| `natsub_animal_general` | `int64` | Words tagged with subdomain animal_general. | manifest |
+| `natsub_aquatic` | `int64` | Words tagged with subdomain aquatic. | manifest |
+| `natsub_arachnid` | `int64` | Words tagged with subdomain arachnid. | manifest |
+| `natsub_biological_substance` | `int64` | Words tagged with subdomain biological_substance. | manifest |
+| `natsub_bird` | `int64` | Words tagged with subdomain bird. | manifest |
+| `natsub_calculation` | `int64` | Words tagged with subdomain calculation. | manifest |
+| `natsub_calendar` | `int64` | Words tagged with subdomain calendar. | manifest |
+| `natsub_cardinal` | `int64` | Words tagged with subdomain cardinal. | manifest |
+| `natsub_celestial_body` | `int64` | Words tagged with subdomain celestial_body. | manifest |
+| `natsub_celestial_motion` | `int64` | Words tagged with subdomain celestial_motion. | manifest |
+| `natsub_celestial_phenomenon` | `int64` | Words tagged with subdomain celestial_phenomenon. | manifest |
+| `natsub_celestial_structure` | `int64` | Words tagged with subdomain celestial_structure. | manifest |
+| `natsub_cloud` | `int64` | Words tagged with subdomain cloud. | manifest |
+| `natsub_cosmic_origin` | `int64` | Words tagged with subdomain cosmic_origin. | manifest |
+| `natsub_counting` | `int64` | Words tagged with subdomain counting. | manifest |
+| `natsub_creation` | `int64` | Words tagged with subdomain creation. | manifest |
+| `natsub_cultivation` | `int64` | Words tagged with subdomain cultivation. | manifest |
+| `natsub_day_night` | `int64` | Words tagged with subdomain day_night. | manifest |
+| `natsub_earth_land` | `int64` | Words tagged with subdomain earth_land. | manifest |
+| `natsub_electrical` | `int64` | Words tagged with subdomain electrical. | manifest |
+| `natsub_embryology` | `int64` | Words tagged with subdomain embryology. | manifest |
+| `natsub_fire_heat` | `int64` | Words tagged with subdomain fire_heat. | manifest |
+| `natsub_flood` | `int64` | Words tagged with subdomain flood. | manifest |
+| `natsub_fraction` | `int64` | Words tagged with subdomain fraction. | manifest |
+| `natsub_fruit` | `int64` | Words tagged with subdomain fruit. | manifest |
+| `natsub_growth` | `int64` | Words tagged with subdomain growth. | manifest |
+| `natsub_insect` | `int64` | Words tagged with subdomain insect. | manifest |
+| `natsub_landform` | `int64` | Words tagged with subdomain landform. | manifest |
+| `natsub_life_death` | `int64` | Words tagged with subdomain life_death. | manifest |
+| `natsub_light_shadow` | `int64` | Words tagged with subdomain light_shadow. | manifest |
+| `natsub_livestock` | `int64` | Words tagged with subdomain livestock. | manifest |
+| `natsub_mammal` | `int64` | Words tagged with subdomain mammal. | manifest |
+| `natsub_measure` | `int64` | Words tagged with subdomain measure. | manifest |
+| `natsub_metal` | `int64` | Words tagged with subdomain metal. | manifest |
+| `natsub_mountain` | `int64` | Words tagged with subdomain mountain. | manifest |
+| `natsub_orientation` | `int64` | Words tagged with subdomain orientation. | manifest |
+| `natsub_pairs` | `int64` | Words tagged with subdomain pairs. | manifest |
+| `natsub_plant` | `int64` | Words tagged with subdomain plant. | manifest |
+| `natsub_plant_part` | `int64` | Words tagged with subdomain plant_part. | manifest |
+| `natsub_precipitation` | `int64` | Words tagged with subdomain precipitation. | manifest |
+| `natsub_reptile` | `int64` | Words tagged with subdomain reptile. | manifest |
+| `natsub_rock` | `int64` | Words tagged with subdomain rock. | manifest |
+| `natsub_seed` | `int64` | Words tagged with subdomain seed. | manifest |
+| `natsub_seismic` | `int64` | Words tagged with subdomain seismic. | manifest |
+| `natsub_sense_function` | `int64` | Words tagged with subdomain sense_function. | manifest |
+| `natsub_sense_organ` | `int64` | Words tagged with subdomain sense_organ. | manifest |
+| `natsub_sky_heavens` | `int64` | Words tagged with subdomain sky_heavens. | manifest |
+| `natsub_smallest_quantity` | `int64` | Words tagged with subdomain smallest_quantity. | manifest |
+| `natsub_soil` | `int64` | Words tagged with subdomain soil. | manifest |
+| `natsub_substance` | `int64` | Words tagged with subdomain substance. | manifest |
+| `natsub_tree` | `int64` | Words tagged with subdomain tree. | manifest |
+| `natsub_universe` | `int64` | Words tagged with subdomain universe. | manifest |
+| `natsub_water` | `int64` | Words tagged with subdomain water. | manifest |
+| `natsub_water_body` | `int64` | Words tagged with subdomain water_body. | manifest |
+| `natsub_water_chemistry` | `int64` | Words tagged with subdomain water_chemistry. | manifest |
+| `natsub_wind` | `int64` | Words tagged with subdomain wind. | manifest |
+| `nat_concepts_distinct` | `int64` | Distinct lexicon concepts in the ayah. | manifest |
+| `nat_domains_distinct` | `int64` | Distinct natural-world domains (mathematics excluded). | manifest |
+
+### `ayah_semantic_domains.csv`
+
+- **Path:** `data/processed/world/ayah_semantic_domains.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 62
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_semantic_domains.py`
+- **Builder code SHA-256:** `src/world/build_semantic_domains.py`: `8012357a964e1646ebc490ab7ba3a03b847d13849c70311da9ef252847d685ea`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** WordNet senses are assigned automatically; filter by method. gloss_overlap = gloss-confirmed; awn_first_sense / gloss_direct = low confidence.
+- **SHA-256:** `cd870079662061edc152a8c9a9099c838dbd400c69168bcbede79ffac9920a94`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `dom_adj_all` | `int64` | Words in WordNet lexicographer file adj.all. | manifest |
+| `dom_adj_pert` | `int64` | Words in WordNet lexicographer file adj.pert. | manifest |
+| `dom_noun_Tops` | `int64` | Words in WordNet lexicographer file noun.Tops. | manifest |
+| `dom_noun_act` | `int64` | Words in WordNet lexicographer file noun.act. | manifest |
+| `dom_noun_animal` | `int64` | Words in WordNet lexicographer file noun.animal. | manifest |
+| `dom_noun_artifact` | `int64` | Words in WordNet lexicographer file noun.artifact. | manifest |
+| `dom_noun_attribute` | `int64` | Words in WordNet lexicographer file noun.attribute. | manifest |
+| `dom_noun_body` | `int64` | Words in WordNet lexicographer file noun.body. | manifest |
+| `dom_noun_cognition` | `int64` | Words in WordNet lexicographer file noun.cognition. | manifest |
+| `dom_noun_communication` | `int64` | Words in WordNet lexicographer file noun.communication. | manifest |
+| `dom_noun_event` | `int64` | Words in WordNet lexicographer file noun.event. | manifest |
+| `dom_noun_feeling` | `int64` | Words in WordNet lexicographer file noun.feeling. | manifest |
+| `dom_noun_food` | `int64` | Words in WordNet lexicographer file noun.food. | manifest |
+| `dom_noun_group` | `int64` | Words in WordNet lexicographer file noun.group. | manifest |
+| `dom_noun_location` | `int64` | Words in WordNet lexicographer file noun.location. | manifest |
+| `dom_noun_motive` | `int64` | Words in WordNet lexicographer file noun.motive. | manifest |
+| `dom_noun_object` | `int64` | Words in WordNet lexicographer file noun.object. | manifest |
+| `dom_noun_person` | `int64` | Words in WordNet lexicographer file noun.person. | manifest |
+| `dom_noun_phenomenon` | `int64` | Words in WordNet lexicographer file noun.phenomenon. | manifest |
+| `dom_noun_plant` | `int64` | Words in WordNet lexicographer file noun.plant. | manifest |
+| `dom_noun_possession` | `int64` | Words in WordNet lexicographer file noun.possession. | manifest |
+| `dom_noun_process` | `int64` | Words in WordNet lexicographer file noun.process. | manifest |
+| `dom_noun_quantity` | `int64` | Words in WordNet lexicographer file noun.quantity. | manifest |
+| `dom_noun_relation` | `int64` | Words in WordNet lexicographer file noun.relation. | manifest |
+| `dom_noun_shape` | `int64` | Words in WordNet lexicographer file noun.shape. | manifest |
+| `dom_noun_state` | `int64` | Words in WordNet lexicographer file noun.state. | manifest |
+| `dom_noun_substance` | `int64` | Words in WordNet lexicographer file noun.substance. | manifest |
+| `dom_noun_time` | `int64` | Words in WordNet lexicographer file noun.time. | manifest |
+| `dom_verb_body` | `int64` | Words in WordNet lexicographer file verb.body. | manifest |
+| `dom_verb_change` | `int64` | Words in WordNet lexicographer file verb.change. | manifest |
+| `dom_verb_cognition` | `int64` | Words in WordNet lexicographer file verb.cognition. | manifest |
+| `dom_verb_communication` | `int64` | Words in WordNet lexicographer file verb.communication. | manifest |
+| `dom_verb_competition` | `int64` | Words in WordNet lexicographer file verb.competition. | manifest |
+| `dom_verb_consumption` | `int64` | Words in WordNet lexicographer file verb.consumption. | manifest |
+| `dom_verb_contact` | `int64` | Words in WordNet lexicographer file verb.contact. | manifest |
+| `dom_verb_creation` | `int64` | Words in WordNet lexicographer file verb.creation. | manifest |
+| `dom_verb_emotion` | `int64` | Words in WordNet lexicographer file verb.emotion. | manifest |
+| `dom_verb_motion` | `int64` | Words in WordNet lexicographer file verb.motion. | manifest |
+| `dom_verb_perception` | `int64` | Words in WordNet lexicographer file verb.perception. | manifest |
+| `dom_verb_possession` | `int64` | Words in WordNet lexicographer file verb.possession. | manifest |
+| `dom_verb_social` | `int64` | Words in WordNet lexicographer file verb.social. | manifest |
+| `dom_verb_stative` | `int64` | Words in WordNet lexicographer file verb.stative. | manifest |
+| `dom_verb_weather` | `int64` | Words in WordNet lexicographer file verb.weather. | manifest |
+| `n_is_person` | `int64` | Words whose synset falls under person.n.01. | manifest |
+| `n_is_animal` | `int64` | Words whose synset falls under animal.n.01. | manifest |
+| `n_is_plant` | `int64` | Words whose synset falls under plant.n.02. | manifest |
+| `n_is_body_part` | `int64` | Words whose synset falls under body_part.n.01. | manifest |
+| `n_is_location` | `int64` | Words whose synset falls under location.n.01. | manifest |
+| `n_is_body_of_water` | `int64` | Words whose synset falls under body_of_water.n.01. | manifest |
+| `n_is_celestial_body` | `int64` | Words whose synset falls under celestial_body.n.01. | manifest |
+| `n_is_natural_phenomenon` | `int64` | Words whose synset falls under natural_phenomenon.n.01. | manifest |
+| `n_is_food` | `int64` | Words whose synset falls under food.n.01. | manifest |
+| `n_is_time_period` | `int64` | Words whose synset falls under time_period.n.01. | manifest |
+| `n_is_artifact` | `int64` | Words whose synset falls under artifact.n.01. | manifest |
+| `n_is_substance` | `int64` | Words whose synset falls under substance.n.01. | manifest |
+| `n_is_social_group` | `int64` | Words whose synset falls under social_group.n.01. | manifest |
+| `n_is_feeling` | `int64` | Words whose synset falls under feeling.n.01. | manifest |
+| `n_is_color` | `int64` | Words whose synset falls under color.n.01. | manifest |
+| `semantic_tagged_words` | `int64` | Words with any assigned synset. | manifest |
+| `semantic_tagged_words_high_conf` | `int64` | Words tagged by gloss_overlap. | manifest |
+
+### `hadith_collections.csv`
+
+- **Path:** `data/processed/world/hadith_collections.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 36 × 11
+- **Primary key:** `collection`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_hadith_layer.py`
+- **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.
+- **SHA-256:** `65ce78932b534b130109ac65527877612e026eece3a1207ca45738dd31faca81`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `collection` | `str` | Registry field: collection. | manifest |
+| `title` | `str` | Registry field: title. | manifest |
+| `compiler` | `str` | Registry field: compiler. | manifest |
+| `tradition` | `str` | Registry field: tradition. | manifest |
+| `collection_status` | `str` | Registry field: collection_status. | manifest |
+| `language` | `str` | Registry field: language. | manifest |
+| `translator` | `str` | Registry field: translator. | manifest |
+| `isnad_structured` | `bool` | Registry field: isnad_structured. | manifest |
+| `report_grading_available` | `bool` | Registry field: report_grading_available. | manifest |
+| `source_path` | `str` | Registry field: source_path. | manifest |
+| `n_reports` | `int64` | Registry field: n_reports. | manifest |
+
+### `hadith_isnad_profiles.csv`
+
+- **Path:** `data/processed/world/hadith_isnad_profiles.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 34,441 × 10
+- **Primary key:** `collection`, `source_row`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_hadith_layer.py`
+- **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity. Tier = tabaqa (generation), not a reliability grade.
+- **SHA-256:** `81def728ef8c1d520140998f801861a200b53d787eb479a9d08361bdba79c8e1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `collection` | `str` | Collection. | manifest |
+| `source_row` | `int64` | 0-based physical data row in kaggle_hadiths_clean.csv (source id column is not unique). | manifest |
+| `hadith_no` | `int64` | Hadith number. | manifest |
+| `chain_length` | `int64` | Narrator ids listed. | manifest |
+| `narrators_resolved` | `int64` | Ids found in kaggle_rawis.csv. | manifest |
+| `reaches_companion` | `bool` | A Companion-tier narrator is in the chain. | manifest |
+| `reaches_prophet` | `bool` | The Prophet is listed as the chain's source. | manifest |
+| `tiers_compiler_to_source` | `str` | Generation tiers in listed order (GENERATION labels, not reliability). | manifest |
+| `generations_monotone` | `object` | Numbered generations never increase along the chain (NaN if <2 numbered). | manifest |
+| `narrator_names` | `str` | Resolved narrator names. | manifest |
+
+### `hadith_quran_quotations.csv`
+
+- **Path:** `data/processed/world/hadith_quran_quotations.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 10,921 × 19
+- **Primary key:** `collection`, `source_row`, `hadith_token_start`, `surah`, `ayah_start`, `ayah_token_start`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_hadith_layer.py`
+- **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.
+- **SHA-256:** `464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `collection` | `str` | Collection slug (hadith_collections.csv). | manifest |
+| `source_row` | `int64` | 0-based row in the source file. | manifest |
+| `hadith_no` | `int64` | Hadith number as given in the source. | manifest |
+| `chapter` | `str` | Chapter as given in the source. | manifest |
+| `hadith_id` | `int64` | Source hadith_id (six books only). | manifest |
+| `span_tokens` | `int64` | Matched span length in tokens. | manifest |
+| `hadith_token_start` | `int64` | 1-based token offset of the span in the report. | manifest |
+| `surah` | `int64` | Quran surah. | manifest |
+| `ayah_start` | `int64` | Ayah where the span starts. | manifest |
+| `ayah_token_start` | `int64` | Token offset in ayah_start (Tanzil Simple, basmala excluded). | manifest |
+| `ayah_end` | `int64` | Ayah where the span ends. | manifest |
+| `ayah_token_end` | `int64` | Token offset in ayah_end. | manifest |
+| `n_candidate_locations` | `int64` | Distinct Quran locations matching the same report tokens. | manifest |
+| `formulaic` | `bool` | Every 5-gram of the span occurs >= 3 times in the Quran. | manifest |
+| `citation_marker` | `str` | Citation marker found within 8 tokens before the span ('' = none). | manifest |
+| `quoted_skeleton` | `str` | Matched Quran text (skeleton_v1). | manifest |
+| `grade` | `str` | Report grade: not_available in any source. | manifest |
+| `unambiguous_explicit` | `bool` | Single location, not formulaic, and explicitly cited. | manifest |
+| `tradition` | `str` | Sunni or Shia (Imami). | manifest |
+
+### `nature_lexicon_coverage.csv`
+
+- **Path:** `data/processed/world/nature_lexicon_coverage.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 162 × 5
+- **Primary key:** `concept_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_nature_index.py`
+- **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
+- **SHA-256:** `3be39345695c501c9adffe841d6a93db11d377df4b80b733f4677022f952c48e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `concept_id` | `str` | Concept. | manifest |
+| `domain` | `str` | Domain. | manifest |
+| `lemma` | `str` | Lexicon lemma pattern. | manifest |
+| `matched_words` | `int64` | Words matched. | manifest |
+| `matched_ayahs` | `int64` | Ayahs matched. | manifest |
+
+### `nature_passage_dossiers.csv`
+
+- **Path:** `data/processed/world/nature_passage_dossiers.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 2,032 × 19
+- **Primary key:** `domain`, `surah`, `ayah_start`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_passage_dossiers.py`
+- **Builder code SHA-256:** `src/world/build_passage_dossiers.py`: `2df9a5f69827638d9b4f544ceae6337bbc05c68cd8e6c6807986a4fbbe8995db`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/world/hadith_collections.csv`, `data/processed/world/hadith_quran_quotations.csv`, `data/processed/world/nature_passages.csv`, `data/processed/world/tafsir_entries.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Bridge table. Tafsir and hadith are interpretive/transmission history, not scientific validation.
+- **SHA-256:** `0951ecf017d37357784800a365cf8458ef01362329e37166b74fada8aedefa0a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `domain` | `str` | Nature domain. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah_start` | `int64` | Passage start. | manifest |
+| `ayah_end` | `int64` | Passage end. | manifest |
+| `passage_ref` | `str` | surah:start-end. | manifest |
+| `concepts` | `str` | Lexicon concepts (lexical fact, not interpretation). | manifest |
+| `tafsir_jalalayn_usable` | `int64` | Usable jalalayn entries in the passage. | manifest |
+| `tafsir_ibn_abbas_usable` | `int64` | Usable ibn_abbas entries in the passage. | manifest |
+| `tafsir_kashani_usable` | `int64` | Usable kashani entries in the passage. | manifest |
+| `tafsir_qushairi_usable` | `int64` | Usable qushairi entries in the passage. | manifest |
+| `hadith_reports_explicit` | `int64` | Distinct reports explicitly and unambiguously quoting an ayah in the passage. | manifest |
+| `hadith_reports_sunni` | `int64` | Of which Sunni collections. | manifest |
+| `hadith_reports_shia` | `int64` | Of which Shia collections. | manifest |
+| `hadith_pointers` | `str` | collection#source_row pointers into the raw files. | manifest |
+| `hadith_collection_status` | `str` | Collection-level status of the quoting collections. | manifest |
+| `hadith_grade` | `str` | Report grading: not available in any loaded source. | manifest |
+| `science_literature_status` | `str` | Stage of the scientific-literature review (manual, reviewed). | manifest |
+| `science_literature_refs` | `float64` | Citations added by reviewed research only. | manifest |
+| `review_status` | `str` | Overall status of the dossier. | manifest |
+
+### `nature_passages.csv`
+
+- **Path:** `data/processed/world/nature_passages.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 2,032 × 7
+- **Primary key:** `domain`, `surah`, `ayah_start`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_nature_index.py`
+- **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
+- **SHA-256:** `fff5dd85b86f1493b1a352a3cb2185c5df748dfc3f736a66dc6510dc25d0eec0`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `domain` | `str` | Domain. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah_start` | `int64` | First ayah of the run. | manifest |
+| `ayah_end` | `int64` | Last ayah of the run. | manifest |
+| `n_ayahs_span` | `int64` | Ayahs spanned. | manifest |
+| `n_ayahs_with_domain` | `int64` | Ayahs in the span with the domain. | manifest |
+| `concepts` | `str` | Concepts in the span. | manifest |
+
+### `nature_word_matches.csv`
+
+- **Path:** `data/processed/world/nature_word_matches.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 3,316 × 11
+- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `concept_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_nature_index.py`
+- **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
+- **SHA-256:** `6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `word_position_in_ayah` | `int64` | Master word position. | manifest |
+| `lemma` | `str` | QAC lemma. | manifest |
+| `root` | `str` | QAC root. | manifest |
+| `part_of_speech` | `str` | QAC POS. | manifest |
+| `gloss_en` | `str` | Word-by-word English gloss of this token. | manifest |
+| `concept_id` | `str` | Lexicon concept. | manifest |
+| `domain` | `str` | Lexicon domain. | manifest |
+| `subdomain` | `str` | Lexicon subdomain. | manifest |
+| `concept_en` | `str` | English concept label. | manifest |
+
+### `tafsir_alignment_summary.csv`
+
+- **Path:** `data/processed/world/tafsir_alignment_summary.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 4 × 8
+- **Primary key:** `work`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_tafsir_layer.py`
+- **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/world/nature_passages.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
+- **SHA-256:** `e53d3041f3cfd5616786e0a67d262f843987ba9a14a92515ee5fbd7972f9ab34`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | Count per work: work. | manifest |
+| `aligned_verified` | `int64` | Count per work: aligned_verified. | manifest |
+| `empty` | `int64` | Count per work: empty. | manifest |
+| `repeat` | `int64` | Count per work: repeat. | manifest |
+| `review_offset` | `int64` | Count per work: review_offset. | manifest |
+| `unverified` | `int64` | Count per work: unverified. | manifest |
+| `contaminated` | `int64` | Count per work: contaminated. | manifest |
+| `usable_for_ayah` | `int64` | Count per work: usable_for_ayah. | manifest |
+
+### `tafsir_entries.csv`
+
+- **Path:** `data/processed/world/tafsir_entries.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 24,944 × 12
+- **Primary key:** `work`, `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_tafsir_layer.py`
+- **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/world/nature_passages.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
+- **SHA-256:** `ed47c0b2e2fe4a95616f6c3b16a6734700fa01dcdd7729c185e072f6fb591e38`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | Work slug (see tafsir_works.csv). | manifest |
+| `ayah_no_quran` | `int64` | Global ayah index. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `text` | `str` | English tafsir text as in source. | manifest |
+| `word_count` | `int64` | Whitespace words. | manifest |
+| `align_score_own` | `float64` | TF-IDF cosine with this ayah's translations. | manifest |
+| `align_score_best` | `float64` | Best cosine over offsets -3..+3. | manifest |
+| `align_best_offset` | `int64` | Offset achieving the best score. | manifest |
+| `align_status` | `str` | empty \| repeat \| review_offset \| aligned_verified \| unverified. | manifest |
+| `contamination_with` | `str` | Other work@offset whose entry is near-identical (cosine>=0.9). | manifest |
+| `usable_for_ayah` | `bool` | No contamination; status aligned_verified/repeat, or any non-empty status for positional works (jalalayn, ibn_abbas). | manifest |
+
+### `tafsir_nature_passages.csv`
+
+- **Path:** `data/processed/world/tafsir_nature_passages.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 8,128 × 10
+- **Primary key:** `domain`, `surah`, `ayah_start`, `work`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_tafsir_layer.py`
+- **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/world/nature_passages.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
+- **SHA-256:** `9d12f1ca49fee1c7fd06a23e23374a3bb52329362413dd422c0279f40af495ff`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `domain` | `str` | Nature domain of the passage. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah_start` | `int64` | Passage start. | manifest |
+| `ayah_end` | `int64` | Passage end. | manifest |
+| `concepts` | `str` | Lexicon concepts in the passage. | manifest |
+| `work` | `str` | Tafsir work. | manifest |
+| `entries` | `int64` | Non-empty entries in span. | manifest |
+| `entries_usable` | `int64` | Usable entries. | manifest |
+| `statuses` | `str` | Alignment statuses in span. | manifest |
+| `text` | `str` | Unique entries, each prefixed [surah:ayah\|status]. | manifest |
+
+### `tafsir_works.csv`
+
+- **Path:** `data/processed/world/tafsir_works.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 4 × 10
+- **Primary key:** `work`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_tafsir_layer.py`
+- **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/world/nature_passages.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
+- **SHA-256:** `581d17cd89b28852234bb6bc3a9813f86aa17190e949630db6fb29595918ab6e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | Attribution field: work. | manifest |
+| `title` | `str` | Attribution field: title. | manifest |
+| `authors` | `str` | Attribution field: authors. | manifest |
+| `tradition` | `str` | Attribution field: tradition. | manifest |
+| `genre` | `str` | Attribution field: genre. | manifest |
+| `english_translator` | `str` | Attribution field: english_translator. | manifest |
+| `publisher` | `str` | Attribution field: publisher. | manifest |
+| `attribution_note` | `str` | Attribution field: attribution_note. | manifest |
+| `attribution_confidence` | `str` | Attribution field: attribution_confidence. | manifest |
+| `source_alignment_claim` | `str` | Attribution field: source_alignment_claim. | manifest |
+
+### `word_semantic_domains.csv`
+
+- **Path:** `data/processed/world/word_semantic_domains.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 77,881 × 27
+- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/world/build_semantic_domains.py`
+- **Builder code SHA-256:** `src/world/build_semantic_domains.py`: `8012357a964e1646ebc490ab7ba3a03b847d13849c70311da9ef252847d685ea`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** WordNet senses are assigned automatically; filter by method. gloss_overlap = gloss-confirmed; awn_first_sense / gloss_direct = low confidence.
+- **SHA-256:** `d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `word_position_in_ayah` | `int64` | Master word position (basmala included in ayah 1). | manifest |
+| `lemma` | `str` | QAC lemma (Buckwalter). | manifest |
+| `root` | `str` | QAC root. | manifest |
+| `part_of_speech` | `str` | QAC POS tag(s). | manifest |
+| `gloss_en` | `str` | Word-by-word English gloss (quran.com via quran-bil-quran); empty if not position-alignable. | manifest |
+| `method` | `str` | Sense selection method (see module docstring). | manifest |
+| `n_awn_candidates` | `int64` | AWN synsets matching lemma skeleton and POS. | manifest |
+| `synset` | `str` | Chosen PWN 3.0 synset name. | manifest |
+| `lexname` | `str` | PWN lexicographer file of the chosen synset. | manifest |
+| `synset_definition` | `str` | PWN gloss of the chosen synset. | manifest |
+| `is_person` | `bool` | Chosen synset is (an instance/hyponym of) person.n.01. | manifest |
+| `is_animal` | `bool` | Chosen synset is (an instance/hyponym of) animal.n.01. | manifest |
+| `is_plant` | `bool` | Chosen synset is (an instance/hyponym of) plant.n.02. | manifest |
+| `is_body_part` | `bool` | Chosen synset is (an instance/hyponym of) body_part.n.01. | manifest |
+| `is_location` | `bool` | Chosen synset is (an instance/hyponym of) location.n.01. | manifest |
+| `is_body_of_water` | `bool` | Chosen synset is (an instance/hyponym of) body_of_water.n.01. | manifest |
+| `is_celestial_body` | `bool` | Chosen synset is (an instance/hyponym of) celestial_body.n.01. | manifest |
+| `is_natural_phenomenon` | `bool` | Chosen synset is (an instance/hyponym of) natural_phenomenon.n.01. | manifest |
+| `is_food` | `bool` | Chosen synset is (an instance/hyponym of) food.n.01. | manifest |
+| `is_time_period` | `bool` | Chosen synset is (an instance/hyponym of) time_period.n.01. | manifest |
+| `is_artifact` | `bool` | Chosen synset is (an instance/hyponym of) artifact.n.01. | manifest |
+| `is_substance` | `bool` | Chosen synset is (an instance/hyponym of) substance.n.01. | manifest |
+| `is_social_group` | `bool` | Chosen synset is (an instance/hyponym of) social_group.n.01. | manifest |
+| `is_feeling` | `bool` | Chosen synset is (an instance/hyponym of) feeling.n.01. | manifest |
+| `is_color` | `bool` | Chosen synset is (an instance/hyponym of) color.n.01. | manifest |
+
+### `.DS_Store`
+
+- **Path:** `data/raw/.DS_Store`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `687ce404eff7ed25a003c5a5f7d75bd1f06bc043afe1bd084f38c89c0be70c85`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `awn4 (1).xml.gz`
+
+- **Path:** `data/raw/awn4 (1).xml.gz`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `bd24bee99026ecc773cf51f3dc58979d8424092a49dc80f90b938fb44d32a085`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `LICENSE`
+
+- **Path:** `data/raw/cili/LICENSE`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `5f30ad52fef805c967d3b14e7eaa3f5c6e9b8311963edb0799b86f1d7cf3bd76`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `ili-map-pwn30.tab`
+
+- **Path:** `data/raw/cili/ili-map-pwn30.tab`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `13b6741395a8bdf20e5a19686ffa49167653696d4f523db17a79dce3211a6627`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `wordnet.zip`
+
+- **Path:** `data/raw/pwn30/corpora/wordnet.zip`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `quran-simple-clean.txt`
+
+- **Path:** `data/raw/quran-simple-clean.txt`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `1e524c2fdf2cdea8cfbf315a108d8590d2de73ab0eedb8194dfab065ac820e2b`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `quran-simple.xml`
+
+- **Path:** `data/raw/quran-simple.xml`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `c86caf99a53658ae389d8e6684cfe011a98f899bdf70b52e58a5e24d46342080`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
 ### `quran-uthmani.txt`
 
 - **Path:** `data/raw/quran-uthmani.txt`
@@ -2022,6 +3723,27 @@ this catalog is not a clean-release lockfile.
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
 - **SHA-256:** `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `quran-data.xml`
+
+- **Path:** `data/raw/tanzil_metadata/quran-data.xml`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -2827,6 +4549,399 @@ this catalog is not a clean-release lockfile.
 | `significant_fdr_05` | `bool` | No curated definition is available for `significant_fdr_05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `feature`, `raw_adjacent_correlation`, `detrended_adjacent_correlation`, `null_mean`, `null_sd`, `significant_fdr_05`
+
+### `primary_tests_holm.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/primary_tests_holm.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 6 × 4
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/discover_atlas.py`
+- **Builder code SHA-256:** `src/exploratory/discover_atlas.py`: `01460da4582e7a1d8b695950c6714be23fc05af20e9a6a7723e9a2bfba0f9fbf`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/atlas/surah_lemma_tfidf_similarity.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `b4d46beea1858622c8ccb4bc113d353d864278dd5784ddd55f7a12a916ee4613`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | No curated definition is available for `test`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_raw` | `float64` | No curated definition is available for `p_raw`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_holm` | `float64` | No curated definition is available for `p_holm`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `reject_0.05` | `bool` | No curated definition is available for `reject_0.05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `test`, `p_raw`, `p_holm`, `reject_0.05`
+
+### `q1_rhyme_vs_boundaries.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/q1_rhyme_vs_boundaries.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 3 × 12
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `ba00f4f648420f4e0618850c18e0a7dcf284154d76008539aed081bbd97a95a9`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `boundary` | `str` | No curated definition is available for `boundary`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `surahs` | `int64` | No curated definition is available for `surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `boundaries` | `int64` | No curated definition is available for `boundaries`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `observed_coincidences` | `int64` | No curated definition is available for `observed_coincidences`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `rhyme_change_rate_at_boundary` | `float64` | No curated definition is available for `rhyme_change_rate_at_boundary`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `rhyme_change_rate_elsewhere` | `float64` | No curated definition is available for `rhyme_change_rate_elsewhere`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `null_uniform_mean` | `float64` | No curated definition is available for `null_uniform_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_uniform` | `float64` | No curated definition is available for `p_uniform`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `z_uniform` | `float64` | No curated definition is available for `z_uniform`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `null_circular_mean` | `float64` | No curated definition is available for `null_circular_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_circular` | `float64` | No curated definition is available for `p_circular`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `z_circular` | `float64` | No curated definition is available for `z_circular`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `boundary`, `surahs`, `boundaries`, `observed_coincidences`, `rhyme_change_rate_at_boundary`, `rhyme_change_rate_elsewhere`, `null_uniform_mean`, `p_uniform`, `z_uniform`, `null_circular_mean`, `p_circular`, `z_circular`
+
+### `q2_chronology_within_class.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/q2_chronology_within_class.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 4 × 7
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `eff0921195e1462a481da81868fdc1120fb51535852dd0b2679f4a5828e4d63a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `class` | `str` | No curated definition is available for `class`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `model` | `str` | No curated definition is available for `model`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_surahs` | `int64` | No curated definition is available for `n_surahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spearman_rho` | `float64` | No curated definition is available for `spearman_rho`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p` | `float64` | No curated definition is available for `p`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `partial_rho_length_controlled` | `float64` | No curated definition is available for `partial_rho_length_controlled`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `partial_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+
+**Definition gaps:** `class`, `model`, `n_surahs`, `spearman_rho`, `p`, `partial_rho_length_controlled`
+
+### `q2_model_performance.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/q2_model_performance.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 3 × 3
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `105764e5eaeb6dbe2a782ad3cb1a6316e439d52003ef2349f9d19f1331e34c81`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `model` | `str` | No curated definition is available for `model`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ayah_auc` | `float64` | No curated definition is available for `ayah_auc`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `surah_auc` | `float64` | No curated definition is available for `surah_auc`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `model`, `ayah_auc`, `surah_auc`
+
+### `q2_surah_scores.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/q2_surah_scores.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 114 × 10
+- **Primary key:** `surah`
+- **Key declaration / uniqueness:** inferred-unique-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `e6f43e69b2f4ab4702b8c257642bc5dd41e20cc7ca04dc5b79e3c002e918d716`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `revelation_type` | `str` | No curated definition is available for `revelation_type`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `revelation_order` | `int64` | No curated definition is available for `revelation_order`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_stylometric` | `float64` | No curated definition is available for `p_stylometric`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_lexical` | `float64` | No curated definition is available for `p_lexical`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_length_only` | `float64` | No curated definition is available for `p_length_only`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `mean_log_ayah_letters` | `float64` | No curated definition is available for `mean_log_ayah_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ayahs` | `int64` | No curated definition is available for `ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `misfit_lexical` | `float64` | No curated definition is available for `misfit_lexical`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `misfit_stylometric` | `float64` | No curated definition is available for `misfit_stylometric`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `revelation_type`, `revelation_order`, `p_stylometric`, `p_lexical`, `p_length_only`, `mean_log_ayah_letters`, `ayahs`, `misfit_lexical`, `misfit_stylometric`
+
+### `q3_qiraat_density.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/q3_qiraat_density.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 1 × 8
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `8bbf0f50ae76a307f3c0e61fd775d02f7f0ddf0fda5e25de5e56c581eb35caa1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `meccan_mean_surah_rate` | `float64` | Normalized measure for meccan mean surah; denominator must be checked in the builder. | name-inferred |
+| `medinan_mean_surah_rate` | `float64` | Normalized measure for medinan mean surah; denominator must be checked in the builder. | name-inferred |
+| `pooled_rate_meccan` | `float64` | No curated definition is available for `pooled_rate_meccan`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `pooled_rate_medinan` | `float64` | No curated definition is available for `pooled_rate_medinan`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `diff_medinan_minus_meccan` | `float64` | No curated definition is available for `diff_medinan_minus_meccan`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_perm_two_sided` | `float64` | No curated definition is available for `p_perm_two_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spearman_rate_vs_revelation_order` | `float64` | No curated definition is available for `spearman_rate_vs_revelation_order`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spearman_p` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
+
+**Definition gaps:** `pooled_rate_meccan`, `pooled_rate_medinan`, `diff_medinan_minus_meccan`, `p_perm_two_sided`, `spearman_rate_vs_revelation_order`
+
+### `q3_surah_qiraat_rates.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/q3_surah_qiraat_rates.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 114 × 6
+- **Primary key:** `surah`
+- **Key declaration / uniqueness:** inferred-unique-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `8b5d8205dd7dfeff69b0afabec9d2d1079a5409ecef27353325e5cf99e6983ff`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `variant_words` | `int64` | No curated definition is available for `variant_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `words` | `int64` | No curated definition is available for `words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `revelation_type` | `str` | No curated definition is available for `revelation_type`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `revelation_order` | `int64` | No curated definition is available for `revelation_order`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `rate` | `float64` | No curated definition is available for `rate`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `variant_words`, `words`, `revelation_type`, `revelation_order`, `rate`
+
+### `q4_lexical_adjacency.csv`
+
+- **Path:** `results/exploratory/atlas_discovery/q4_lexical_adjacency.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 4 × 7
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `2b544a84aa1e599d222ca9fabde7f5bbb8f31b3b12f1fd9c96ff59133d7c6fe3`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `similarity` | `str` | No curated definition is available for `similarity`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ordering` | `str` | No curated definition is available for `ordering`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `observed_mean_adjacent` | `float64` | No curated definition is available for `observed_mean_adjacent`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `null_mean` | `float64` | No curated definition is available for `null_mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `null_sd` | `float64` | No curated definition is available for `null_sd`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `z` | `float64` | No curated definition is available for `z`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_one_sided` | `float64` | No curated definition is available for `p_one_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `similarity`, `ordering`, `observed_mean_adjacent`, `null_mean`, `null_sd`, `z`, `p_one_sided`
+
+### `n1_concept_association.csv`
+
+- **Path:** `results/exploratory/nature_engine/n1_concept_association.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 1,830 × 10
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `90923c7833d0d496a38ac5a7d2db19b00fb8b661d144ab9e573ff3954c12af13`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `concept_a` | `str` | No curated definition is available for `concept_a`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `concept_b` | `str` | No curated definition is available for `concept_b`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ayahs_a` | `int64` | No curated definition is available for `ayahs_a`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ayahs_b` | `int64` | No curated definition is available for `ayahs_b`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `cooccur_ayahs` | `int64` | No curated definition is available for `cooccur_ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `expected_within_surah` | `float64` | No curated definition is available for `expected_within_surah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `lift_within_surah` | `float64` | No curated definition is available for `lift_within_surah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `expected_global` | `float64` | No curated definition is available for `expected_global`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_upper` | `float64` | No curated definition is available for `p_upper`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `q_bh` | `float64` | No curated definition is available for `q_bh`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `concept_a`, `concept_b`, `ayahs_a`, `ayahs_b`, `cooccur_ayahs`, `expected_within_surah`, `lift_within_surah`, `expected_global`, `p_upper`, `q_bh`
+
+### `n2_motifs.csv`
+
+- **Path:** `results/exploratory/nature_engine/n2_motifs.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2 × 5
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `298179291694c34e3ac2fa8a375d90e376d5e4cd9113a35963f4b0a77d362ceb`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `motif_size` | `int64` | No curated definition is available for `motif_size`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_edges` | `int64` | No curated definition is available for `n_edges`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `domains` | `str` | No curated definition is available for `domains`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `concepts` | `str` | No curated definition is available for `concepts`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `strongest_edge` | `str` | No curated definition is available for `strongest_edge`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `motif_size`, `n_edges`, `domains`, `concepts`, `strongest_edge`
+
+### `n3_order.csv`
+
+- **Path:** `results/exploratory/nature_engine/n3_order.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 86 × 7
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `dd9446f64c627cc543962dc91d2e2489538c00420b8c15d6bfc85bb75bb3bb64`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `concept_a` | `str` | No curated definition is available for `concept_a`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `concept_b` | `str` | No curated definition is available for `concept_b`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `a_first` | `int64` | No curated definition is available for `a_first`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `b_first` | `int64` | No curated definition is available for `b_first`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `share_a_first` | `float64` | No curated definition is available for `share_a_first`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_sign` | `float64` | No curated definition is available for `p_sign`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `q_bh` | `float64` | No curated definition is available for `q_bh`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `concept_a`, `concept_b`, `a_first`, `b_first`, `share_a_first`, `p_sign`, `q_bh`
+
+### `n4_domain_rates.csv`
+
+- **Path:** `results/exploratory/nature_engine/n4_domain_rates.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 11 × 10
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `fdc5711842756576797cf239c94058fd4fae37360d24263849356c2201e3ce14`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `domain` | `str` | No curated definition is available for `domain`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `rate_meccan_per1000` | `float64` | No curated definition is available for `rate_meccan_per1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `rate_medinan_per1000` | `float64` | No curated definition is available for `rate_medinan_per1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `pooled_meccan_per1000` | `float64` | No curated definition is available for `pooled_meccan_per1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `pooled_medinan_per1000` | `float64` | No curated definition is available for `pooled_medinan_per1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_perm_label` | `float64` | No curated definition is available for `p_perm_label`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spearman_vs_revelation_order` | `float64` | No curated definition is available for `spearman_vs_revelation_order`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `p_spearman` | `float64` | No curated definition is available for `p_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `q_label` | `float64` | No curated definition is available for `q_label`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `q_spearman` | `float64` | No curated definition is available for `q_spearman`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `domain`, `rate_meccan_per1000`, `rate_medinan_per1000`, `pooled_meccan_per1000`, `pooled_medinan_per1000`, `p_perm_label`, `spearman_vs_revelation_order`, `p_spearman`, `q_label`, `q_spearman`
+
+### `n5_dense_ayahs.csv`
+
+- **Path:** `results/exploratory/nature_engine/n5_dense_ayahs.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 60 × 5
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** inferred-unique-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `86428828a682868e332b26e1242f2701020e205fbcbc949383d7b10acd0f92d8`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `nat_domains_distinct` | `int64` | No curated definition is available for `nat_domains_distinct`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `nat_concepts_distinct` | `int64` | No curated definition is available for `nat_concepts_distinct`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `concepts` | `str` | No curated definition is available for `concepts`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `nat_domains_distinct`, `nat_concepts_distinct`, `concepts`
 
 ### `global_numerical_totals.csv`
 

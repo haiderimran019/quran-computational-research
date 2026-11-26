@@ -1214,13 +1214,22 @@ def _classify(
     return layer, status, research_class
 
 
+# Git-ignored third-party clones are not project datasets; each file actually
+# used from them is recorded with path + sha256 in the atlas/world manifests.
+EXCLUDED_RAW = ROOT / "data" / "raw" / "github"
+
+
+def _excluded(path):
+    return EXCLUDED_RAW in path.parents
+
+
 def build_catalog():
     scripts = _scripts()
     all_csvs = sorted(
         path
         for root in DATASET_ROOTS
         for path in root.rglob("*.csv")
-        if path.is_file()
+        if path.is_file() and not _excluded(path)
     )
     known_sources = sorted(
         [
@@ -1228,6 +1237,7 @@ def build_catalog():
             for root in [ROOT / "data", ROOT / "results"]
             for path in root.rglob("*")
             if path.is_file()
+            and not _excluded(path)
             and path.suffix.lower() in {".csv", ".txt", ".json"}
             and not path.name.endswith(".manifest.json")
         ]
@@ -1363,7 +1373,7 @@ def build_catalog():
             }
         )
     for path in sorted((ROOT / "data" / "raw").rglob("*")):
-        if not path.is_file() or path.name == "SHA256SUMS.txt":
+        if not path.is_file() or path.name == "SHA256SUMS.txt" or _excluded(path):
             continue
         records.append(
             {

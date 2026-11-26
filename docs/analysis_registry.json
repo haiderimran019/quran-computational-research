@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 98,
-  "analysis_family_count": 37,
+  "dataset_count": 111,
+  "analysis_family_count": 39,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -729,6 +729,82 @@
           "sha256": "7e52e138e088f2fa77d48817df11c35c4cbe145865082d35245d9404d058f491"
         }
       ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/discover_atlas.py",
+          "sha256": "01460da4582e7a1d8b695950c6714be23fc05af20e9a6a7723e9a2bfba0f9fbf"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/atlas_discovery/primary_tests_holm.csv",
+        "results/exploratory/atlas_discovery/q1_rhyme_vs_boundaries.csv",
+        "results/exploratory/atlas_discovery/q2_chronology_within_class.csv",
+        "results/exploratory/atlas_discovery/q2_model_performance.csv",
+        "results/exploratory/atlas_discovery/q2_surah_scores.csv",
+        "results/exploratory/atlas_discovery/q3_qiraat_density.csv",
+        "results/exploratory/atlas_discovery/q3_surah_qiraat_rates.csv",
+        "results/exploratory/atlas_discovery/q4_lexical_adjacency.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "128567508892e04b9ae38b7215c0745e74e5b1f9cb385d200b2cea8e3523d543"
+        },
+        {
+          "file_path": "data/processed/atlas/surah_lemma_tfidf_similarity.csv",
+          "sha256": "d619525f364af418f1776382978ab417ceb78516026cf658ab8e276d8fac7591"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/explore_nature.py",
+          "sha256": "0403b77bb4b68434f497e98c205d0a44fc157200f5aca870cf3d426100abc046"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/nature_engine/n1_concept_association.csv",
+        "results/exploratory/nature_engine/n2_motifs.csv",
+        "results/exploratory/nature_engine/n3_order.csv",
+        "results/exploratory/nature_engine/n4_domain_rates.csv",
+        "results/exploratory/nature_engine/n5_dense_ayahs.csv"
+      ],
+      "input_datasets": [],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
       "metadata_review_status": "catalog-only; method review needed",
       "design": {
@@ -1857,6 +1933,302 @@
         "detrended_adjacent_correlation",
         "raw_adjacent_correlation"
       ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "primary_tests_holm.csv",
+      "file_path": "results/exploratory/atlas_discovery/primary_tests_holm.csv",
+      "sha256": "b4d46beea1858622c8ccb4bc113d353d864278dd5784ddd55f7a12a916ee4613",
+      "row_count": 6,
+      "column_count": 4,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "128567508892e04b9ae38b7215c0745e74e5b1f9cb385d200b2cea8e3523d543"
+        },
+        {
+          "file_path": "data/processed/atlas/surah_lemma_tfidf_similarity.csv",
+          "sha256": "d619525f364af418f1776382978ab417ceb78516026cf658ab8e276d8fac7591"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q1_rhyme_vs_boundaries.csv",
+      "file_path": "results/exploratory/atlas_discovery/q1_rhyme_vs_boundaries.csv",
+      "sha256": "ba00f4f648420f4e0618850c18e0a7dcf284154d76008539aed081bbd97a95a9",
+      "row_count": 3,
+      "column_count": 12,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q2_chronology_within_class.csv",
+      "file_path": "results/exploratory/atlas_discovery/q2_chronology_within_class.csv",
+      "sha256": "eff0921195e1462a481da81868fdc1120fb51535852dd0b2679f4a5828e4d63a",
+      "row_count": 4,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [
+        "partial_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "partial_rho_length_controlled",
+        "spearman_rho"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q2_model_performance.csv",
+      "file_path": "results/exploratory/atlas_discovery/q2_model_performance.csv",
+      "sha256": "105764e5eaeb6dbe2a782ad3cb1a6316e439d52003ef2349f9d19f1331e34c81",
+      "row_count": 3,
+      "column_count": 3,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q2_surah_scores.csv",
+      "file_path": "results/exploratory/atlas_discovery/q2_surah_scores.csv",
+      "sha256": "e6f43e69b2f4ab4702b8c257642bc5dd41e20cc7ca04dc5b79e3c002e918d716",
+      "row_count": 114,
+      "column_count": 10,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q3_qiraat_density.csv",
+      "file_path": "results/exploratory/atlas_discovery/q3_qiraat_density.csv",
+      "sha256": "8bbf0f50ae76a307f3c0e61fd775d02f7f0ddf0fda5e25de5e56c581eb35caa1",
+      "row_count": 1,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [
+        "spearman_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "spearman_p",
+        "spearman_rate_vs_revelation_order"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q3_surah_qiraat_rates.csv",
+      "file_path": "results/exploratory/atlas_discovery/q3_surah_qiraat_rates.csv",
+      "sha256": "8b5d8205dd7dfeff69b0afabec9d2d1079a5409ecef27353325e5cf99e6983ff",
+      "row_count": 114,
+      "column_count": 6,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q4_lexical_adjacency.csv",
+      "file_path": "results/exploratory/atlas_discovery/q4_lexical_adjacency.csv",
+      "sha256": "2b544a84aa1e599d222ca9fabde7f5bbb8f31b3b12f1fd9c96ff59133d7c6fe3",
+      "row_count": 4,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n1_concept_association.csv",
+      "file_path": "results/exploratory/nature_engine/n1_concept_association.csv",
+      "sha256": "90923c7833d0d496a38ac5a7d2db19b00fb8b661d144ab9e573ff3954c12af13",
+      "row_count": 1830,
+      "column_count": 10,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "p_upper"
+      ]
+    },
+    {
+      "dataset_name": "n2_motifs.csv",
+      "file_path": "results/exploratory/nature_engine/n2_motifs.csv",
+      "sha256": "298179291694c34e3ac2fa8a375d90e376d5e4cd9113a35963f4b0a77d362ceb",
+      "row_count": 2,
+      "column_count": 5,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n3_order.csv",
+      "file_path": "results/exploratory/nature_engine/n3_order.csv",
+      "sha256": "dd9446f64c627cc543962dc91d2e2489538c00420b8c15d6bfc85bb75bb3bb64",
+      "row_count": 86,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n4_domain_rates.csv",
+      "file_path": "results/exploratory/nature_engine/n4_domain_rates.csv",
+      "sha256": "fdc5711842756576797cf239c94058fd4fae37360d24263849356c2201e3ce14",
+      "row_count": 11,
+      "column_count": 10,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "p_spearman",
+        "q_spearman",
+        "spearman_vs_revelation_order"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n5_dense_ayahs.csv",
+      "file_path": "results/exploratory/nature_engine/n5_dense_ayahs.csv",
+      "sha256": "86428828a682868e332b26e1242f2701020e205fbcbc949383d7b10acd0f92d8",
+      "row_count": 60,
+      "column_count": 5,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
       "interval_columns": []
     },
     {

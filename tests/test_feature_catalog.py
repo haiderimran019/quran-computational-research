@@ -28,6 +28,8 @@ class FeatureCatalogTests(unittest.TestCase):
             str(path.relative_to(ROOT))
             for path in (ROOT / "data" / "raw").rglob("*")
             if path.is_file() and path.name != "SHA256SUMS.txt"
+            # git-ignored third-party clones (provenance kept in atlas/world manifests)
+            and (ROOT / "data" / "raw" / "github") not in path.parents
         )
         self.assertEqual(set(self.datasets), expected)
         self.assertEqual(self.catalog["dataset_count"], len(expected))
