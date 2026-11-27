@@ -3,6 +3,7 @@
 import unicodedata
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -16,6 +17,30 @@ EXPECTED_NON_LETTER_TOKENS = 4578
 EXPECTED_LETTER_BEARING_TOKENS = 77881
 WORD_KEY = [*AYAH_KEY, "word_position_in_ayah"]
 LETTER_KEY = [*WORD_KEY, "word_letter_position"]
+
+
+# Coverage ratios are stored in CSV and re-parsed. pandas' default CSV float
+# parser changed in 3.1: up to 3.0.x some stored ratios parse one unit in the
+# last place (~1.1e-16) away from numerator / denominator, so exact float
+# equality is version-dependent. This check is strict but version-robust: the
+# ratio must match within RATIO_ABS_TOLERANCE (far below the smallest real
+# difference between ratios, ~1 / max denominator) AND ratio * denominator must
+# round back to the exact integer numerator.
+RATIO_ABS_TOLERANCE = 1e-12
+
+
+def _ratio_matches(ratio, numerator, denominator):
+    r = pd.Series(ratio).to_numpy(dtype=float, na_value=np.nan)
+    n = pd.Series(numerator).to_numpy(dtype=float, na_value=np.nan)
+    d = pd.Series(denominator).to_numpy(dtype=float, na_value=np.nan)
+    if not (r.shape == n.shape == d.shape):
+        return False
+    if np.isnan(r).any() or np.isnan(n).any() or np.isnan(d).any() or (d <= 0).any():
+        return False
+    return bool(
+        np.all(np.abs(r - n / d) <= RATIO_ABS_TOLERANCE)
+        and np.array_equal(np.rint(r * d), n)
+    )
 
 
 def _letter_sequence(word):
@@ -304,11 +329,11 @@ def run_checks():
             and surah_morphology["surah"].nunique() == 114
             and set(surah_morphology["surah"]) == set(range(1, 115))
         ),
-        "Morphology rates use explicit word denominators": (
-            ayah_morphology["morphology_annotation_coverage"]
-            == ayah_morphology["morphology_annotated_word_count"]
-            / ayah_morphology["master_word_count"]
-        ).all(),
+        "Morphology rates use explicit word denominators": _ratio_matches(
+            ayah_morphology["morphology_annotation_coverage"],
+            ayah_morphology["morphology_annotated_word_count"],
+            ayah_morphology["master_word_count"],
+        ),
         "Required join identifiers are non-null and integer typed": all(
             dataframe[key].notna().all()
             and pd.api.types.is_integer_dtype(dataframe[key])
