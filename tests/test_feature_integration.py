@@ -8,7 +8,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from audit.audit_feature_integration import run_checks  # noqa: E402
+from audit.audit_feature_integration import (  # noqa: E402
+    RAW_UTHMANI,
+    _letter_sequence,
+    run_checks,
+)
+from build_master_word_dataset import extract_letters  # noqa: E402
 from build_ayah_morphology_composition import (  # noqa: E402
     build_features as build_ayah_composition,
 )
@@ -24,6 +29,28 @@ class FeatureIntegrationTests(unittest.TestCase):
     def test_cross_scale_integrity_audit_passes(self):
         checks = run_checks()
         self.assertTrue(all(checks.values()), checks)
+
+    def test_audit_letter_rule_matches_master_builder(self):
+        # The audit keeps its own copy of the Arabic-letter rule so that it stays
+        # independent of the builder; this test fails if the two ever diverge.
+        arabic_blocks = [
+            (0x0600, 0x06FF), (0x0750, 0x077F), (0x08A0, 0x08FF),
+            (0xFB50, 0xFDFF), (0xFE70, 0xFEFF),
+        ]
+        for start, end in arabic_blocks:
+            for code_point in range(start, end + 1):
+                character = chr(code_point)
+                self.assertEqual(
+                    _letter_sequence(character), extract_letters(character),
+                    f"U+{code_point:04X}",
+                )
+        with open(RAW_UTHMANI, encoding="utf-8") as handle:
+            for line in handle:
+                parts = line.rstrip("\n").split("|", 2)
+                if len(parts) != 3:
+                    continue
+                for token in parts[2].split():
+                    self.assertEqual(_letter_sequence(token), extract_letters(token), token)
 
     def test_validated_ayah_output_rebuilds_identically(self):
         words = pd.read_csv(ROOT / "data" / "processed" / "morphology_word_dataset.csv")
