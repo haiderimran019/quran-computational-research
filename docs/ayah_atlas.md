@@ -46,7 +46,10 @@ from ayah 1 of surahs ≠ 1, 9.
 
 ¹ Inferred from token identity with Tanzil Uthmani; upstream provenance of these files is
 undocumented, so the label is an inference, not a recorded lineage (code label
-`likely_tanzil_derived`).
+`likely_tanzil_derived`). quran.db writes *baʿda mā* as one word at exactly 2:181, 8:6 and
+13:37, the same locations where QAC combines it into one token; it keeps QAC's fourth combined
+location (37:130 *Il Yāsīn*) as two words, like Tanzil. This suggests a possible shared spacing
+convention or source; it is **unverified**.
 
 * The master's 77,881 = 77,433 + 448 basmala tokens (112 × 4). Confirmed.
 * **Letters are ex-basmala here.** Tanzil's 325,386 is not a different count from the
