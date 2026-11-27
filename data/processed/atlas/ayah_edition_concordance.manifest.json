@@ -2,7 +2,7 @@
   "dataset_name": "ayah_edition_concordance.csv",
   "dataset_layer": "processed/atlas",
   "builder": "src/atlas/build_edition_concordance.py",
-  "built_at_utc": "2026-11-27T05:37:42+00:00",
+  "built_at_utc": "2026-11-27T05:43:29+00:00",
   "inputs": [
     {
       "path": "data/raw/quran-uthmani.txt",

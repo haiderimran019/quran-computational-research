@@ -41,8 +41,12 @@ from ayah 1 of surahs ≠ 1, 9.
 | QuranEnc (id `quranenc_kfgqpc`) | Tanzil-derived (re-encoded) | 77,429 | 325,386 | 6,236 |
 | Kemenag (Indonesia) | independent | 77,415 | 325,813 | 6,235 |
 | DigitalKhatt Indo-Pak | independent | 77,429 | 325,730 | 6,235 (Fātiḥa numbering) |
-| quran.db / QURAN-NLP | Tanzil-derived | 77,430 | 325,665 | 6,236 |
-| quran-bil-quran | Tanzil copy (identical) | 77,433 | 325,386 | 6,236 |
+| quran.db / QURAN-NLP | likely Tanzil-derived¹ | 77,430 | 325,665 | 6,236 |
+| quran-bil-quran | likely Tanzil-derived¹ (identical tokens and letters) | 77,433 | 325,386 | 6,236 |
+
+¹ Inferred from token identity with Tanzil Uthmani; upstream provenance of these files is
+undocumented, so the label is an inference, not a recorded lineage (code label
+`likely_tanzil_derived`).
 
 * The master's 77,881 = 77,433 + 448 basmala tokens (112 × 4). Confirmed.
 * **Letters are ex-basmala here.** Tanzil's 325,386 is not a different count from the

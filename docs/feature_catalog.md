@@ -998,7 +998,7 @@ this catalog is not a clean-release lockfile.
 - **Source datasets:** Not discovered
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
-- **SHA-256:** `ef00e7253013fde1c7cc10f82f575125890652aeeb77738a8bd0d0b97ce7ccb9`
+- **SHA-256:** `0903bda9022fb83ca5fafcade1f448e1358d65bb819c497d6dc1d4e9540280c9`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |

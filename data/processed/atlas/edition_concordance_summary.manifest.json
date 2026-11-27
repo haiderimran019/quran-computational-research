@@ -2,7 +2,7 @@
   "dataset_name": "edition_concordance_summary.csv",
   "dataset_layer": "processed/atlas",
   "builder": "src/atlas/build_edition_concordance.py",
-  "built_at_utc": "2026-11-27T05:37:42+00:00",
+  "built_at_utc": "2026-11-27T05:43:30+00:00",
   "inputs": [
     {
       "path": "data/raw/quran-uthmani.txt",
@@ -41,7 +41,7 @@
       "sha256": "8a3b0a2c0f3f31f081194432b480ed52a230718f1df3cd9c27560d466c1a63c5"
     }
   ],
-  "output_sha256": "ef00e7253013fde1c7cc10f82f575125890652aeeb77738a8bd0d0b97ce7ccb9",
+  "output_sha256": "0903bda9022fb83ca5fafcade1f448e1358d65bb819c497d6dc1d4e9540280c9",
   "row_count": 9,
   "key_columns": [
     "edition"

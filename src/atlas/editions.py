@@ -135,15 +135,22 @@ EDITIONS = {
     "digitalkhatt_indopak": (load_digitalkhatt, "digitalkhatt", "indopak",
                              "data/raw/github/quran-json/data/digitalkhatt/quran.json",
                              "Indo-Pak 15-line text; check numbering."),
-    "qurancom_db": (load_qurancom_db, "unknown_qurancom", "uthmani",
+    # "likely_tanzil_derived": an inference from token identity with Tanzil Uthmani
+    # (edition_concordance_summary.csv). The upstream provenance of these files is
+    # not documented, so the label is a hypothesis, not a recorded lineage.
+    "qurancom_db": (load_qurancom_db, "likely_tanzil_derived", "uthmani",
                     "data/raw/github/nafiskabbo-quran-dataset/data/quran.db",
-                    "verses.text_uthmani; upstream not documented in repo."),
-    "quran_nlp": (load_quran_nlp, "unknown", "uthmani",
+                    "verses.text_uthmani; likely Tanzil-derived from token identity; upstream "
+                    "provenance undocumented. Skeleton tokens differ from Tanzil only at baEda maA "
+                    "(2:181, 8:6, 13:37, one word) and 12:39/41; letter encoding differs (+279 letters_v1)."),
+    "quran_nlp": (load_quran_nlp, "likely_tanzil_derived", "uthmani",
                   "data/raw/github/QURAN-NLP/data/quran/quran.csv",
-                  "Upstream not documented."),
-    "quran_bil_quran": (load_quran_bil_quran, "unknown", "uthmani",
+                  "Likely Tanzil-derived from token identity; upstream provenance undocumented. "
+                  "Token-identical to qurancom_db."),
+    "quran_bil_quran": (load_quran_bil_quran, "likely_tanzil_derived", "uthmani",
                         "data/raw/github/quran-bil-quran/app/data/verses_text.json",
-                        "Upstream not documented."),
+                        "Likely Tanzil-derived from token identity; upstream provenance undocumented. "
+                        "Identical skeleton tokens and letters_v1 total to Tanzil (likely a verbatim copy)."),
 }
 
 

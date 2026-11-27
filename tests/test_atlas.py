@@ -53,7 +53,12 @@ class TestAtlasOutputs(unittest.TestCase):
         # QuranEnc text is Tanzil-derived (source metadata); 3 independent lineages remain.
         lineage = self.summary.lineage
         self.assertEqual(lineage["quranenc_kfgqpc"], "tanzil_derived")
-        independent = {e for e, l in lineage.items() if not str(l).startswith(("tanzil", "unknown"))}
+        not_independent = {"tanzil", "tanzil_derived", "likely_tanzil_derived"}
+        self.assertEqual(
+            {e for e, l in lineage.items() if l == "likely_tanzil_derived"},
+            {"qurancom_db", "quran_nlp", "quran_bil_quran"},
+        )
+        independent = {e for e, l in lineage.items() if l not in not_independent}
         self.assertEqual(independent, {"cairo1924_cc", "kemenag", "digitalkhatt_indopak"})
         self.assertLessEqual(self.atlas.ed_n_independent_editions_token_identical.max(), 3)
 
