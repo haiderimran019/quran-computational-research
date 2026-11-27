@@ -59,7 +59,6 @@ class FeatureCatalogTests(unittest.TestCase):
     def test_blank_exported_headers_are_explicitly_labeled(self):
         for path in [
             "results/long_cluster_letter_differences.csv",
-            "results/surah_numeric_spearman_matrix.csv",
         ]:
             with self.subTest(path=path):
                 entry = self.datasets[path]
@@ -162,9 +161,6 @@ class FeatureCatalogTests(unittest.TestCase):
             ),
             "data/processed/unified_morphology_word_dataset.csv": (
                 "src/build_unified_morphology_features.py"
-            ),
-            "results/surah_remainder_distributions.csv": (
-                "src/analyze_global_numerical_architecture.py"
             ),
             "results/surah_2_sequential_detail.csv": (
                 "src/investigate_recurring_sequential_patterns.py"

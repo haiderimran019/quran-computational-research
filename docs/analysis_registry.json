@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 117,
-  "analysis_family_count": 41,
+  "dataset_count": 106,
+  "analysis_family_count": 40,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -137,51 +137,6 @@
         {
           "file_path": "results/ayah_length_statistics.csv",
           "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
-        }
-      ],
-      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
-      "metadata_review_status": "catalog-only; method review needed",
-      "design": {
-        "analysis_question": "Not registered in the curated analysis metadata.",
-        "tested_variants": "Not reviewed; inspect the producer before use.",
-        "null_model": "Not reviewed; not inferred from output column names.",
-        "dependence_assumption": "Not reviewed.",
-        "effect_estimates": "Not reviewed.",
-        "confidence_intervals": "Not reviewed.",
-        "multiplicity_scope": "Not reviewed.",
-        "selection_and_normalization": "Not reviewed.",
-        "review_status": "catalog-only; method review needed"
-      }
-    },
-    {
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "producer_scripts": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "output_datasets": [
-        "results/ayah_feature_arithmetic.csv",
-        "results/global_numerical_totals.csv",
-        "results/surah_digit_analysis.csv",
-        "results/surah_feature_arithmetic.csv",
-        "results/surah_feature_prime_summary.csv",
-        "results/surah_number_properties.csv",
-        "results/surah_number_relationships.csv",
-        "results/surah_numeric_correlation_pairs.csv",
-        "results/surah_numeric_feature_distributions.csv",
-        "results/surah_numeric_spearman_matrix.csv",
-        "results/surah_remainder_distributions.csv"
-      ],
-      "input_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
         }
       ],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
@@ -1711,37 +1666,6 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "ayah_feature_arithmetic.csv",
-      "file_path": "results/ayah_feature_arithmetic.csv",
-      "sha256": "1fb50f2368f2dd4ba858a84e0cce83b00f4c13eaf8da9b67caafb13ead9977f6",
-      "row_count": 121677,
-      "column_count": 8,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": false,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
       "dataset_name": "ayah_length_statistics.csv",
       "file_path": "results/ayah_length_statistics.csv",
       "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c",
@@ -2497,37 +2421,6 @@
       ],
       "source_datasets": [],
       "analysis_family_id": "src/exploratory/explore_nature",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "global_numerical_totals.csv",
-      "file_path": "results/global_numerical_totals.csv",
-      "sha256": "7c5eab4bdf19046e0d7276e34406b8a7daf9c90dc55db339338b2cdfa4190a98",
-      "row_count": 4,
-      "column_count": 2,
-      "primary_key": [
-        "metric"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
       "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
@@ -4521,101 +4414,6 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "surah_digit_analysis.csv",
-      "file_path": "results/surah_digit_analysis.csv",
-      "sha256": "4bd4d268d0bf603dd54ba759418715c5adbdfc648f957d93f897a7ef0fa3da79",
-      "row_count": 2716,
-      "column_count": 7,
-      "primary_key": [
-        "feature",
-        "surah"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_feature_arithmetic.csv",
-      "file_path": "results/surah_feature_arithmetic.csv",
-      "sha256": "8690a2e2122b4fb326f8559690cdc539fe0aa692e6ed7da235b28a15cff5549f",
-      "row_count": 2716,
-      "column_count": 12,
-      "primary_key": [
-        "feature",
-        "surah"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_feature_prime_summary.csv",
-      "file_path": "results/surah_feature_prime_summary.csv",
-      "sha256": "d2eb906b36b1a554b1a1dd92512bf75c05bfcda912e922340628551284eca648",
-      "row_count": 41,
-      "column_count": 6,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
       "dataset_name": "surah_length_bootstrap_confidence_intervals.csv",
       "file_path": "results/surah_length_bootstrap_confidence_intervals.csv",
       "sha256": "233907301b93e6a50c0cd6037091fb88c0a9ba6d6e150ae2b90fb83a54a7cbd7",
@@ -4776,170 +4574,6 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "surah_number_properties.csv",
-      "file_path": "results/surah_number_properties.csv",
-      "sha256": "c07382b9d01b632403956471c01e6e0bf10953d6a295ac83b85c951453a197c7",
-      "row_count": 114,
-      "column_count": 10,
-      "primary_key": [
-        "surah_number"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_number_relationships.csv",
-      "file_path": "results/surah_number_relationships.csv",
-      "sha256": "a9c8beb0f51f23a1354ad2b4a56b4b0f5d3f502fcf7e30d9f04d3966f42b0717",
-      "row_count": 45,
-      "column_count": 4,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": true,
-      "research_class": "inferential",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [
-        "p_value"
-      ],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [
-        "spearman_rho_with_surah_number"
-      ],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_numeric_correlation_pairs.csv",
-      "file_path": "results/surah_numeric_correlation_pairs.csv",
-      "sha256": "8463d6f04d2deb8d4dec15da52da78f277f0f0f1dc3c31b82d9e777d42a632be",
-      "row_count": 990,
-      "column_count": 5,
-      "primary_key": [
-        "feature_1",
-        "feature_2"
-      ],
-      "primary_key_unique": true,
-      "research_class": "inferential",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [
-        "p_value"
-      ],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [
-        "spearman_rho"
-      ],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_numeric_feature_distributions.csv",
-      "file_path": "results/surah_numeric_feature_distributions.csv",
-      "sha256": "b2b86e508da0bf25bff9ed22aba16ff61b12392f38459ad38180a3ccc0534f8a",
-      "row_count": 45,
-      "column_count": 9,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_numeric_spearman_matrix.csv",
-      "file_path": "results/surah_numeric_spearman_matrix.csv",
-      "sha256": "aa98106ae7f5be88757aa55f9876cd40e112aecf46160eb8c5c4bd6474eaf095",
-      "row_count": 45,
-      "column_count": 46,
-      "primary_key": [
-        "Unnamed: 0"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
       "dataset_name": "surah_order_permutation_tests.csv",
       "file_path": "results/surah_order_permutation_tests.csv",
       "sha256": "644435f57f95cad2bf03907a1b2489d42a41fc7bbd7207b2f97402f8af9a2fc6",
@@ -4972,39 +4606,6 @@
       "possible_effect_summary_columns": [
         "observed_spearman"
       ],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_remainder_distributions.csv",
-      "file_path": "results/surah_remainder_distributions.csv",
-      "sha256": "9ab9d42149018131df43c115dcc308eefd78c09d12979e753feb8da7c8a8b451",
-      "row_count": 4424,
-      "column_count": 4,
-      "primary_key": [
-        "feature",
-        "divisor",
-        "remainder"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
       "interval_columns": []
     },
     {

@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 204,
+  "dataset_count": 193,
   "datasets": [
     {
       "file_type": "csv",
@@ -786,7 +786,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -795,7 +795,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         }
       ],
       "validation_status": "processed and audited",
@@ -4657,7 +4657,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -4790,7 +4790,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -4800,11 +4800,11 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         }
       ],
       "validation_status": "processed and audited",
@@ -4892,7 +4892,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -4989,7 +4989,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -5218,7 +5218,7 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -5227,7 +5227,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         }
       ],
       "validation_status": "processed and audited",
@@ -5358,7 +5358,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         },
         {
           "file_path": "src/audit/audit_letter_bigram_features.py",
@@ -5371,7 +5371,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         }
       ],
       "validation_status": "processed and audited",
@@ -5716,7 +5716,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -5725,7 +5725,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         }
       ],
       "validation_status": "processed and audited",
@@ -5892,7 +5892,7 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         },
         {
           "file_path": "src/audit/audit_letter_bigram_features.py",
@@ -5914,7 +5914,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -6253,7 +6253,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -6452,7 +6452,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -7272,7 +7272,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_ayah_morphology_composition.py",
-          "sha256": "b12d8ccc7efe5218f730120c982af95ebab602af2453639778d0c4c4c1205a75"
+          "sha256": "83380a30903c7d6cfd621d9aa763cea05a5a304e089a458171b27e6351bcb2a0"
         },
         {
           "file_path": "src/audit/audit_ayah_morphology_features.py",
@@ -7284,11 +7284,11 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         },
         {
           "file_path": "src/audit/audit_surah_morphology.py",
-          "sha256": "bf80d5237bbd96390341b724bf390f106a88600ec28360b5083b856dc387f736"
+          "sha256": "e5000dcb50a9d7e7d4a5efc6d8ca22566cb7f2243894d75bef2218aa786e1a1e"
         },
         {
           "file_path": "src/audit_morphology_text_alignment.py",
@@ -7317,11 +7317,11 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
@@ -7639,7 +7639,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -7649,11 +7649,11 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         }
       ],
       "validation_status": "processed and audited",
@@ -9212,11 +9212,11 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         },
         {
           "file_path": "src/audit/audit_surah_morphology.py",
-          "sha256": "bf80d5237bbd96390341b724bf390f106a88600ec28360b5083b856dc387f736"
+          "sha256": "e5000dcb50a9d7e7d4a5efc6d8ca22566cb7f2243894d75bef2218aa786e1a1e"
         }
       ],
       "test_coverage": [
@@ -9227,11 +9227,11 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
@@ -9600,7 +9600,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -9610,11 +9610,11 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         }
       ],
       "validation_status": "processed and audited",
@@ -9880,7 +9880,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         },
         {
           "file_path": "src/audit_unified_morphology_quality.py",
@@ -9894,11 +9894,11 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         }
       ],
       "validation_status": "processed and audited",
@@ -10252,7 +10252,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -10262,11 +10262,11 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         }
       ],
       "validation_status": "processed and audited",
@@ -10432,7 +10432,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -10607,7 +10607,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -11052,7 +11052,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -11149,7 +11149,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -15221,11 +15221,11 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_ayah_morphology_composition.py",
-          "sha256": "b12d8ccc7efe5218f730120c982af95ebab602af2453639778d0c4c4c1205a75"
+          "sha256": "83380a30903c7d6cfd621d9aa763cea05a5a304e089a458171b27e6351bcb2a0"
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         }
       ],
       "test_coverage": [
@@ -15240,11 +15240,11 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         }
       ],
       "validation_status": "validated-artifact",
@@ -15410,7 +15410,7 @@
       "audit_script_hashes": [
         {
           "file_path": "src/audit/audit_ayah_morphology_composition.py",
-          "sha256": "b12d8ccc7efe5218f730120c982af95ebab602af2453639778d0c4c4c1205a75"
+          "sha256": "83380a30903c7d6cfd621d9aa763cea05a5a304e089a458171b27e6351bcb2a0"
         },
         {
           "file_path": "src/audit/audit_ayah_morphology_features.py",
@@ -15418,11 +15418,11 @@
         },
         {
           "file_path": "src/audit/audit_feature_integration.py",
-          "sha256": "652d192b1240b09150b2d2071c67769749ef56a125124fca11cf12165cbd8da5"
+          "sha256": "53e7554c13852670ddde02890e22924d82cb2da1cc08d301d460148f823620c2"
         },
         {
           "file_path": "src/audit/audit_surah_morphology.py",
-          "sha256": "bf80d5237bbd96390341b724bf390f106a88600ec28360b5083b856dc387f736"
+          "sha256": "e5000dcb50a9d7e7d4a5efc6d8ca22566cb7f2243894d75bef2218aa786e1a1e"
         }
       ],
       "test_coverage": [
@@ -15443,11 +15443,11 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         },
         {
           "file_path": "tests/test_feature_integration.py",
-          "sha256": "4ce5e00111b09e607efa9e5bb4d82b7d44a6789007eced3f9bc271c2c3878f73"
+          "sha256": "e456b23d6e4aeff74577b5a9869598d2ca5e39e09e36b090a3d88a12c8753172"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
@@ -15865,97 +15865,6 @@
       "research_class": "exploratory",
       "undocumented_columns": [
         "direction_sequence"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "ayah_feature_arithmetic.csv",
-      "file_path": "results/ayah_feature_arithmetic.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_source": "inferred-nonunique-candidate",
-      "primary_key_unique": false,
-      "row_count": 121677,
-      "column_count": 8,
-      "empty_header_columns": [],
-      "sha256": "1fb50f2368f2dd4ba858a84e0cce83b00f4c13eaf8da9b67caafb13ead9977f6",
-      "column_definitions": {
-        "feature": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "value": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `value`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "is_prime": {
-          "dtype": "bool",
-          "definition": "Boolean indicator for prime.",
-          "definition_source": "name-inferred"
-        },
-        "remainder_7": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_7`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_19": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_19`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_23": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_23`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_97": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_97`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "digit_sum": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `digit_sum`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "feature",
-        "value",
-        "remainder_7",
-        "remainder_19",
-        "remainder_23",
-        "remainder_97",
-        "digit_sum"
       ]
     },
     {
@@ -18289,62 +18198,6 @@
     },
     {
       "file_type": "csv",
-      "dataset_name": "global_numerical_totals.csv",
-      "file_path": "results/global_numerical_totals.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "metric"
-      ],
-      "primary_key_source": "catalog-curated-candidate",
-      "primary_key_unique": true,
-      "row_count": 4,
-      "column_count": 2,
-      "empty_header_columns": [],
-      "sha256": "7c5eab4bdf19046e0d7276e34406b8a7daf9c90dc55db339338b2cdfa4190a98",
-      "column_definitions": {
-        "metric": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `metric`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "value": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `value`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "metric",
-        "value"
-      ]
-    },
-    {
-      "file_type": "csv",
       "dataset_name": "global_sequential_trend_tests.csv",
       "file_path": "results/global_sequential_trend_tests.csv",
       "dataset_layer": "results",
@@ -18771,7 +18624,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -25274,7 +25127,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
+          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -26494,283 +26347,6 @@
     },
     {
       "file_type": "csv",
-      "dataset_name": "surah_digit_analysis.csv",
-      "file_path": "results/surah_digit_analysis.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature",
-        "surah"
-      ],
-      "primary_key_source": "inferred-unique-candidate",
-      "primary_key_unique": true,
-      "row_count": 2716,
-      "column_count": 7,
-      "empty_header_columns": [],
-      "sha256": "4bd4d268d0bf603dd54ba759418715c5adbdfc648f957d93f897a7ef0fa3da79",
-      "column_definitions": {
-        "surah": {
-          "dtype": "int64",
-          "definition": "Canonical surah number (1 through 114).",
-          "definition_source": "curated"
-        },
-        "feature": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "value": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `value`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "digit_sum": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `digit_sum`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "digit_product": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `digit_product`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "digits_reversed": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `digits_reversed`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "digit_count": {
-          "dtype": "int64",
-          "definition": "Count or frequency of digit; confirm unit and denominator in its builder.",
-          "definition_source": "name-inferred"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "feature",
-        "value",
-        "digit_sum",
-        "digit_product",
-        "digits_reversed"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "surah_feature_arithmetic.csv",
-      "file_path": "results/surah_feature_arithmetic.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature",
-        "surah"
-      ],
-      "primary_key_source": "inferred-unique-candidate",
-      "primary_key_unique": true,
-      "row_count": 2716,
-      "column_count": 12,
-      "empty_header_columns": [],
-      "sha256": "8690a2e2122b4fb326f8559690cdc539fe0aa692e6ed7da235b28a15cff5549f",
-      "column_definitions": {
-        "surah": {
-          "dtype": "int64",
-          "definition": "Canonical surah number (1 through 114).",
-          "definition_source": "curated"
-        },
-        "feature": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "value": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `value`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "is_prime": {
-          "dtype": "bool",
-          "definition": "Boolean indicator for prime.",
-          "definition_source": "name-inferred"
-        },
-        "is_even": {
-          "dtype": "bool",
-          "definition": "Boolean indicator for even.",
-          "definition_source": "name-inferred"
-        },
-        "is_odd": {
-          "dtype": "bool",
-          "definition": "Boolean indicator for odd.",
-          "definition_source": "name-inferred"
-        },
-        "digit_sum": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `digit_sum`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "digit_count": {
-          "dtype": "int64",
-          "definition": "Count or frequency of digit; confirm unit and denominator in its builder.",
-          "definition_source": "name-inferred"
-        },
-        "remainder_7": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_7`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_19": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_19`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_23": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_23`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_97": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_97`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "feature",
-        "value",
-        "digit_sum",
-        "remainder_7",
-        "remainder_19",
-        "remainder_23",
-        "remainder_97"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "surah_feature_prime_summary.csv",
-      "file_path": "results/surah_feature_prime_summary.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_source": "inferred-unique-candidate",
-      "primary_key_unique": true,
-      "row_count": 41,
-      "column_count": 6,
-      "empty_header_columns": [],
-      "sha256": "d2eb906b36b1a554b1a1dd92512bf75c05bfcda912e922340628551284eca648",
-      "column_definitions": {
-        "feature": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "total_values": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `total_values`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "prime_values": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `prime_values`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "even_values": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `even_values`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "odd_values": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `odd_values`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "prime_percent": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `prime_percent`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "feature",
-        "total_values",
-        "prime_values",
-        "even_values",
-        "odd_values",
-        "prime_percent"
-      ]
-    },
-    {
-      "file_type": "csv",
       "dataset_name": "surah_length_bootstrap_confidence_intervals.csv",
       "file_path": "results/surah_length_bootstrap_confidence_intervals.csv",
       "dataset_layer": "results",
@@ -27713,665 +27289,6 @@
     },
     {
       "file_type": "csv",
-      "dataset_name": "surah_number_properties.csv",
-      "file_path": "results/surah_number_properties.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "surah_number"
-      ],
-      "primary_key_source": "catalog-curated-candidate",
-      "primary_key_unique": true,
-      "row_count": 114,
-      "column_count": 10,
-      "empty_header_columns": [],
-      "sha256": "c07382b9d01b632403956471c01e6e0bf10953d6a295ac83b85c951453a197c7",
-      "column_definitions": {
-        "surah_number": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `surah_number`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "is_prime": {
-          "dtype": "bool",
-          "definition": "Boolean indicator for prime.",
-          "definition_source": "name-inferred"
-        },
-        "is_even": {
-          "dtype": "bool",
-          "definition": "Boolean indicator for even.",
-          "definition_source": "name-inferred"
-        },
-        "is_odd": {
-          "dtype": "bool",
-          "definition": "Boolean indicator for odd.",
-          "definition_source": "name-inferred"
-        },
-        "digit_sum": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `digit_sum`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "digit_count": {
-          "dtype": "int64",
-          "definition": "Count or frequency of digit; confirm unit and denominator in its builder.",
-          "definition_source": "name-inferred"
-        },
-        "remainder_7": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_7`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_19": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_19`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_23": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_23`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder_97": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder_97`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "surah_number",
-        "digit_sum",
-        "remainder_7",
-        "remainder_19",
-        "remainder_23",
-        "remainder_97"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "surah_number_relationships.csv",
-      "file_path": "results/surah_number_relationships.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_source": "inferred-unique-candidate",
-      "primary_key_unique": true,
-      "row_count": 45,
-      "column_count": 4,
-      "empty_header_columns": [],
-      "sha256": "a9c8beb0f51f23a1354ad2b4a56b4b0f5d3f502fcf7e30d9f04d3966f42b0717",
-      "column_definitions": {
-        "feature": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "spearman_rho_with_surah_number": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `spearman_rho_with_surah_number`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "p_value": {
-          "dtype": "float64",
-          "definition": "Statistical p-value column; test family and assumptions require review in its analysis metadata.",
-          "definition_source": "name-inferred"
-        },
-        "sample_size": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `sample_size`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "inferential",
-      "undocumented_columns": [
-        "feature",
-        "spearman_rho_with_surah_number",
-        "sample_size"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "surah_numeric_correlation_pairs.csv",
-      "file_path": "results/surah_numeric_correlation_pairs.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature_1",
-        "feature_2"
-      ],
-      "primary_key_source": "inferred-unique-candidate",
-      "primary_key_unique": true,
-      "row_count": 990,
-      "column_count": 5,
-      "empty_header_columns": [],
-      "sha256": "8463d6f04d2deb8d4dec15da52da78f277f0f0f1dc3c31b82d9e777d42a632be",
-      "column_definitions": {
-        "feature_1": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature_1`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "feature_2": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature_2`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "sample_size": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `sample_size`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "spearman_rho": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `spearman_rho`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "p_value": {
-          "dtype": "float64",
-          "definition": "Statistical p-value column; test family and assumptions require review in its analysis metadata.",
-          "definition_source": "name-inferred"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "inferential",
-      "undocumented_columns": [
-        "feature_1",
-        "feature_2",
-        "sample_size",
-        "spearman_rho"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "surah_numeric_feature_distributions.csv",
-      "file_path": "results/surah_numeric_feature_distributions.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_source": "inferred-unique-candidate",
-      "primary_key_unique": true,
-      "row_count": 45,
-      "column_count": 9,
-      "empty_header_columns": [],
-      "sha256": "b2b86e508da0bf25bff9ed22aba16ff61b12392f38459ad38180a3ccc0534f8a",
-      "column_definitions": {
-        "feature": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "count": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `count`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "sum": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `sum`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "mean": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `mean`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "median": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `median`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "std": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `std`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "min": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `min`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "max": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `max`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "range": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `range`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "feature",
-        "count",
-        "sum",
-        "mean",
-        "median",
-        "std",
-        "min",
-        "max",
-        "range"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "surah_numeric_spearman_matrix.csv",
-      "file_path": "results/surah_numeric_spearman_matrix.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "Unnamed: 0"
-      ],
-      "primary_key_source": "catalog-curated-candidate",
-      "primary_key_unique": true,
-      "row_count": 45,
-      "column_count": 46,
-      "empty_header_columns": [
-        "Unnamed: 0"
-      ],
-      "sha256": "aa98106ae7f5be88757aa55f9876cd40e112aecf46160eb8c5c4bd6474eaf095",
-      "column_definitions": {
-        "Unnamed: 0": {
-          "dtype": "str",
-          "definition": "Feature name identifying the correlation-matrix row; exported without a header.",
-          "definition_source": "curated"
-        },
-        "ayah_count": {
-          "dtype": "float64",
-          "definition": "Count or frequency of ayah; confirm unit and denominator in its builder.",
-          "definition_source": "name-inferred"
-        },
-        "total_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `total_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "total_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `total_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "mean_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `mean_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "median_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `median_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "std_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `std_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "min_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `min_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "max_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `max_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "range_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `range_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "letter_skewness": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `letter_skewness`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "letter_kurtosis": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `letter_kurtosis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "mean_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `mean_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "median_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `median_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "std_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `std_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "min_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `min_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "max_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `max_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "range_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `range_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "word_skewness": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `word_skewness`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "word_kurtosis": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `word_kurtosis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "mean_letters_per_word": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `mean_letters_per_word`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "letters_per_ayah_ratio": {
-          "dtype": "float64",
-          "definition": "Normalized measure for letters per ayah; denominator must be checked in the builder.",
-          "definition_source": "name-inferred"
-        },
-        "letter_increases": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `letter_increases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "letter_decreases": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `letter_decreases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "letter_unchanged": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `letter_unchanged`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "word_increases": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `word_increases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "word_decreases": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `word_decreases`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "word_unchanged": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `word_unchanged`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "mean_absolute_letter_change": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `mean_absolute_letter_change`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "mean_absolute_word_change": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `mean_absolute_word_change`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "local_peaks": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `local_peaks`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "local_valleys": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `local_valleys`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "first_ayah_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `first_ayah_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "last_ayah_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `last_ayah_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "first_ayah_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `first_ayah_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "last_ayah_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `last_ayah_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "first_half_mean_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `first_half_mean_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "second_half_mean_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `second_half_mean_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "first_half_mean_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `first_half_mean_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "second_half_mean_words": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `second_half_mean_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "letter_direction_alternation_rate": {
-          "dtype": "float64",
-          "definition": "Normalized measure for letter direction alternation; denominator must be checked in the builder.",
-          "definition_source": "name-inferred"
-        },
-        "word_direction_alternation_rate": {
-          "dtype": "float64",
-          "definition": "Normalized measure for word direction alternation; denominator must be checked in the builder.",
-          "definition_source": "name-inferred"
-        },
-        "letter_increase_proportion": {
-          "dtype": "float64",
-          "definition": "Normalized measure for letter increase; denominator must be checked in the builder.",
-          "definition_source": "name-inferred"
-        },
-        "letter_decrease_proportion": {
-          "dtype": "float64",
-          "definition": "Normalized measure for letter decrease; denominator must be checked in the builder.",
-          "definition_source": "name-inferred"
-        },
-        "word_increase_proportion": {
-          "dtype": "float64",
-          "definition": "Normalized measure for word increase; denominator must be checked in the builder.",
-          "definition_source": "name-inferred"
-        },
-        "word_decrease_proportion": {
-          "dtype": "float64",
-          "definition": "Normalized measure for word decrease; denominator must be checked in the builder.",
-          "definition_source": "name-inferred"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [
-        "tests/test_feature_catalog.py"
-      ],
-      "test_script_hashes": [
-        {
-          "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
-        }
-      ],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "total_letters",
-        "total_words",
-        "mean_letters",
-        "median_letters",
-        "std_letters",
-        "min_letters",
-        "max_letters",
-        "range_letters",
-        "letter_skewness",
-        "letter_kurtosis",
-        "mean_words",
-        "median_words",
-        "std_words",
-        "min_words",
-        "max_words",
-        "range_words",
-        "word_skewness",
-        "word_kurtosis",
-        "mean_letters_per_word",
-        "letter_increases",
-        "letter_decreases",
-        "letter_unchanged",
-        "word_increases",
-        "word_decreases",
-        "word_unchanged",
-        "mean_absolute_letter_change",
-        "mean_absolute_word_change",
-        "local_peaks",
-        "local_valleys",
-        "first_ayah_letters",
-        "last_ayah_letters",
-        "first_ayah_words",
-        "last_ayah_words",
-        "first_half_mean_letters",
-        "second_half_mean_letters",
-        "first_half_mean_words",
-        "second_half_mean_words"
-      ]
-    },
-    {
-      "file_type": "csv",
       "dataset_name": "surah_order_permutation_tests.csv",
       "file_path": "results/surah_order_permutation_tests.csv",
       "dataset_layer": "results",
@@ -28464,83 +27381,6 @@
         "null_sd",
         "significant_fdr_05",
         "direction"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "surah_remainder_distributions.csv",
-      "file_path": "results/surah_remainder_distributions.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "feature",
-        "divisor",
-        "remainder"
-      ],
-      "primary_key_source": "catalog-curated-candidate",
-      "primary_key_unique": true,
-      "row_count": 4424,
-      "column_count": 4,
-      "empty_header_columns": [],
-      "sha256": "9ab9d42149018131df43c115dcc308eefd78c09d12979e753feb8da7c8a8b451",
-      "column_definitions": {
-        "feature": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `feature`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "divisor": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `divisor`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "remainder": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `remainder`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "count": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `count`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [
-        "data/processed/master_ayah_dataset.csv",
-        "data/processed/master_surah_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [
-        "tests/test_feature_catalog.py"
-      ],
-      "test_script_hashes": [
-        {
-          "file_path": "tests/test_feature_catalog.py",
-          "sha256": "1374f2093d88046eb63d7a695cd9ac2f2ed7b22dd7fcf562afb3fd4c61accccb"
-        }
-      ],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "feature",
-        "divisor",
-        "remainder",
-        "count"
       ]
     },
     {
