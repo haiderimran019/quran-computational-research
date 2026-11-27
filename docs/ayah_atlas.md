@@ -46,7 +46,7 @@ from ayah 1 of surahs ≠ 1, 9.
 
 * The master's 77,881 = 77,433 + 448 basmala tokens (112 × 4). Confirmed.
 * The 4-token gap to QAC (77,429) is **word-spacing convention**, not error:
-  Tanzil writes *baʿda mā* (2:181, 8:6, 13:37) and *Āl Yāsīn* (37:130) as two words;
+  Tanzil writes *baʿda mā* (2:181, 8:6, 13:37) and *Il Yāsīn* (إِلْ يَاسِينَ, 37:130) as two words;
   KFGQPC instead differs at *mā lī / lau mā / mā minnā* (15:7, 27:20, 36:22, 37:164, 41:47).
 * Cairo vs Tanzil rasm differences: 7:137 *kalimat*, 12:39/41, 38:55, 78:22, 73:20 *allan*.
   72:16 *allawi* is written split in Kemenag and DigitalKhatt.
