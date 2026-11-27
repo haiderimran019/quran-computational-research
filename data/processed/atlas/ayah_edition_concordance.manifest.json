@@ -2,7 +2,7 @@
   "dataset_name": "ayah_edition_concordance.csv",
   "dataset_layer": "processed/atlas",
   "builder": "src/atlas/build_edition_concordance.py",
-  "built_at_utc": "2026-11-26T07:35:24+00:00",
+  "built_at_utc": "2026-11-27T05:37:42+00:00",
   "inputs": [
     {
       "path": "data/raw/quran-uthmani.txt",
@@ -41,7 +41,7 @@
       "sha256": "8a3b0a2c0f3f31f081194432b480ed52a230718f1df3cd9c27560d466c1a63c5"
     }
   ],
-  "output_sha256": "fd6689cbadf1e80c678d17d5a6efee8e4af5c70f657a261e3d218b3911bf4b6a",
+  "output_sha256": "c982a7ed862acfae19cc5587d9c72954ea05828b26ba901c61b7b65f6ad08b0b",
   "row_count": 6236,
   "key_columns": [
     "surah",
@@ -152,7 +152,7 @@
     },
     "n_independent_editions_token_identical": {
       "dtype": "int64",
-      "description": "Of the 4 non-Tanzil lineages (Cairo, KFGQPC, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah."
+      "description": "Of the 3 non-Tanzil lineages (Cairo 1924, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah."
     }
   }
 }

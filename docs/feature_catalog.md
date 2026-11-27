@@ -204,7 +204,7 @@ this catalog is not a clean-release lockfile.
 - **Source datasets:** `data/processed/atlas/ayah_counting_system_features.csv`, `data/processed/atlas/ayah_edition_concordance.csv`, `data/processed/atlas/ayah_lemma_lsa.csv`, `data/processed/atlas/ayah_qiraat_features.csv`, `data/processed/atlas/ayah_rhyme_features.csv`, `data/processed/atlas/ayah_structure.csv`, `data/processed/ayah_word_trigram_features.csv`, `data/processed/master_ayah_dataset.csv`, `data/validated/ayah_morphology_composition_features.csv`, `data/validated/ayah_morphology_features.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Join of documented families; no values are imputed. Missing values mean the family does not define the feature for that ayah.
-- **SHA-256:** `128567508892e04b9ae38b7215c0745e74e5b1f9cb385d200b2cea8e3523d543`
+- **SHA-256:** `d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -613,7 +613,7 @@ this catalog is not a clean-release lockfile.
 | `ed_diffops_qurancom_db` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs qurancom_db (0 = identical skeleton tokens). | manifest |
 | `ed_diffops_quran_nlp` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs quran_nlp (0 = identical skeleton tokens). | manifest |
 | `ed_diffops_quran_bil_quran` | `int64` | [concordance] Aligned non-equal master tokens in this ayah vs quran_bil_quran (0 = identical skeleton tokens). | manifest |
-| `ed_n_independent_editions_token_identical` | `int64` | [concordance] Of the 4 non-Tanzil lineages (Cairo, KFGQPC, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah. | manifest |
+| `ed_n_independent_editions_token_identical` | `int64` | [concordance] Of the 3 non-Tanzil lineages (Cairo 1924, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah. | manifest |
 | `lsa_00` | `float64` | [lexical] LSA component 0 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
 | `lsa_01` | `float64` | [lexical] LSA component 1 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
 | `lsa_02` | `float64` | [lexical] LSA component 2 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0). | manifest |
@@ -686,13 +686,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/atlas/build_edition_concordance.py`
-- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
-- **SHA-256:** `fd6689cbadf1e80c678d17d5a6efee8e4af5c70f657a261e3d218b3911bf4b6a`
+- **SHA-256:** `c982a7ed862acfae19cc5587d9c72954ea05828b26ba901c61b7b65f6ad08b0b`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -720,7 +720,7 @@ this catalog is not a clean-release lockfile.
 | `diffops_qurancom_db` | `int64` | Aligned non-equal master tokens in this ayah vs qurancom_db (0 = identical skeleton tokens). | manifest |
 | `diffops_quran_nlp` | `int64` | Aligned non-equal master tokens in this ayah vs quran_nlp (0 = identical skeleton tokens). | manifest |
 | `diffops_quran_bil_quran` | `int64` | Aligned non-equal master tokens in this ayah vs quran_bil_quran (0 = identical skeleton tokens). | manifest |
-| `n_independent_editions_token_identical` | `int64` | Of the 4 non-Tanzil lineages (Cairo, KFGQPC, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah. | manifest |
+| `n_independent_editions_token_identical` | `int64` | Of the 3 non-Tanzil lineages (Cairo 1924, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah. | manifest |
 
 ### `ayah_lemma_lsa.csv`
 
@@ -907,7 +907,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/atlas/build_edition_concordance.py`
-- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
@@ -967,7 +967,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/atlas/build_edition_concordance.py`
-- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered
@@ -992,13 +992,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/atlas/build_edition_concordance.py`
-- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_atlas.py`
 - **Source datasets:** Not discovered
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
-- **SHA-256:** `898ff95c9bee5648f90426be39e4bae43bbae308e5b6763025793d8470678654`
+- **SHA-256:** `ef00e7253013fde1c7cc10f82f575125890652aeeb77738a8bd0d0b97ce7ccb9`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -1035,7 +1035,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** processed legacy output; no matched dataset-specific audit
 - **Builder(s):** `src/atlas/build_edition_concordance.py`
-- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `da03f4d5a1774388393924b449f3f5ffa58d8e3b59a3b584c884976a5177f9dc`
+- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** Not discovered

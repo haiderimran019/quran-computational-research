@@ -1,4 +1,4 @@
-"""Read-only loaders for independent Quran text editions.
+"""Read-only loaders for Quran text editions (several lineages; see EDITIONS).
 
 Each loader returns a DataFrame with columns ``surah, ayah, text`` using the
 edition's OWN verse numbering. No text is altered here; normalization is
@@ -120,9 +120,15 @@ EDITIONS = {
     "cairo1924_cc": (load_cairo1924, "corpus_coranicum", "uthmani",
                      "data/raw/github/corpus_coranicum_variants_dataset/data/cairo_quran.json",
                      "Cairo 1924 via Corpus Coranicum TEI; word-segmented."),
-    "quranenc_kfgqpc": (load_quranenc, "kfgqpc", "uthmani",
+    # The id keeps its historical "kfgqpc" suffix (it is a stable column key), but
+    # the text is NOT an independent KFGQPC lineage: the source metadata
+    # (ousmaan-quran-dataset data/meta/sources.json) states the edition is a
+    # copy of ara-quranacademy, "derived from Tanzil's Uthmani text with
+    # systematic re-encoding". Consistent with that, its ex-basmala letters_v1
+    # total equals Tanzil's exactly (325,386).
+    "quranenc_kfgqpc": (load_quranenc, "tanzil_derived", "uthmani",
                         "data/raw/github/ousmaan-quran-dataset/data/quran.json",
-                        "KFGQPC Uthmani text via QuranEnc / fawazahmed0 API."),
+                        "QuranEnc / fawazahmed0 'ara-quranuthmanienc'; Tanzil-derived re-encoding per source metadata."),
     "kemenag": (load_kemenag, "kemenag", "uthmani_indonesian",
                 "data/raw/github/ousmaan-quran-dataset/data/kemenag/quran.json",
                 "Indonesian standard mushaf (Lajnah Pentashihan)."),

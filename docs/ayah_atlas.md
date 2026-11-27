@@ -33,21 +33,30 @@ $P -m unittest tests.test_atlas
 Alignment is by token sequence within each surah (never by verse number), basmala removed
 from ayah 1 of surahs ≠ 1, 9.
 
-| Edition | Lineage | Words ex-basmala | `letters_v1` | Ayah ends = master |
+| Edition | Lineage | Words ex-basmala | `letters_v1` ex-basmala | Ayah ends = master |
 |---|---|---|---|---|
 | Tanzil Uthmani (master) | Tanzil | **77,433** | 325,386 | 6,236 |
 | Tanzil Simple | Tanzil (imlāʾī) | 77,800 | 330,709 | n/a (orthography) |
 | Cairo 1924 (Corpus Coranicum) | independent | 77,432 | 325,390 | 6,236 |
-| KFGQPC via QuranEnc | independent | 77,429 | 325,386 | 6,236 |
+| QuranEnc (id `quranenc_kfgqpc`) | Tanzil-derived (re-encoded) | 77,429 | 325,386 | 6,236 |
 | Kemenag (Indonesia) | independent | 77,415 | 325,813 | 6,235 |
 | DigitalKhatt Indo-Pak | independent | 77,429 | 325,730 | 6,235 (Fātiḥa numbering) |
 | quran.db / QURAN-NLP | Tanzil-derived | 77,430 | 325,665 | 6,236 |
 | quran-bil-quran | Tanzil copy (identical) | 77,433 | 325,386 | 6,236 |
 
 * The master's 77,881 = 77,433 + 448 basmala tokens (112 × 4). Confirmed.
+* **Letters are ex-basmala here.** Tanzil's 325,386 is not a different count from the
+  canonical 327,514 (`docs/word_count_conventions.md`): 327,514 − 2,128 basmala letters
+  (112 × 19) = 325,386. On Tanzil, `letters_v1` equals the canonical `Lo` rule (its variant map
+  changes 0 Tanzil characters).
+* **Independent lineages: 3** (Cairo 1924, Kemenag, DigitalKhatt). The QuranEnc text is
+  Tanzil-derived per its source metadata ("copy of ara-quranacademy … derived from Tanzil's
+  Uthmani text with systematic re-encoding"), and its letter total equals Tanzil's exactly.
+  Its agreement with QAC's 77,429 is therefore **not** independent confirmation. Corrected
+  2026-11-27; earlier versions of this table listed it as independent.
 * The 4-token gap to QAC (77,429) is **word-spacing convention**, not error:
   Tanzil writes *baʿda mā* (2:181, 8:6, 13:37) and *Il Yāsīn* (إِلْ يَاسِينَ, 37:130) as two words;
-  KFGQPC instead differs at *mā lī / lau mā / mā minnā* (15:7, 27:20, 36:22, 37:164, 41:47).
+  the QuranEnc text instead differs at *mā lī / lau mā / mā minnā* (15:7, 27:20, 36:22, 37:164, 41:47).
 * Cairo vs Tanzil rasm differences: 7:137 *kalimat*, 12:39/41, 38:55, 78:22, 73:20 *allan*.
   72:16 *allawi* is written split in Kemenag and DigitalKhatt.
 * **Consequence:** "the number of words/letters in the Quran" is edition-dependent. Every

@@ -211,7 +211,8 @@ def main():
     for ed in EDITIONS:
         conc[f"diffops_{ed}"] = [ayah_flags.get((s, a), {}).get(ed, 0)
                                  for s, a in zip(conc.surah, conc.ayah)]
-    indep = ["cairo1924_cc", "quranenc_kfgqpc", "kemenag", "digitalkhatt_indopak"]
+    # Non-Tanzil lineages only. quranenc_kfgqpc is Tanzil-derived (see editions.py).
+    indep = ["cairo1924_cc", "kemenag", "digitalkhatt_indopak"]
     conc["n_independent_editions_token_identical"] = sum(
         (conc[f"diffops_{ed}"] == 0).astype(int) for ed in indep)
 
@@ -263,7 +264,7 @@ def main():
             "wc_n_editions_equal_modal": "Editions whose count equals the modal value.",
             "wc_range": "Max minus min ex-basmala word count across editions.",
             "master_wc_equals_modal": "Master count equals the modal count.",
-            "n_independent_editions_token_identical": "Of the 4 non-Tanzil lineages (Cairo, KFGQPC, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah."}
+            "n_independent_editions_token_identical": "Of the 3 non-Tanzil lineages (Cairo 1924, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah."}
     for c in wc_cols:
         desc[c] = f"Ex-basmala word tokens in {c[3:]} at the same verse number (numbering may differ)."
     for ed in EDITIONS:

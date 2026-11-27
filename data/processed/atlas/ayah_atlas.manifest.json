@@ -2,7 +2,7 @@
   "dataset_name": "ayah_atlas.csv",
   "dataset_layer": "processed/atlas",
   "builder": "src/atlas/build_ayah_atlas.py",
-  "built_at_utc": "2026-11-26T07:44:08+00:00",
+  "built_at_utc": "2026-11-27T05:37:43+00:00",
   "inputs": [
     {
       "path": "data/processed/atlas/ayah_structure.csv",
@@ -38,14 +38,14 @@
     },
     {
       "path": "data/processed/atlas/ayah_edition_concordance.csv",
-      "sha256": "fd6689cbadf1e80c678d17d5a6efee8e4af5c70f657a261e3d218b3911bf4b6a"
+      "sha256": "c982a7ed862acfae19cc5587d9c72954ea05828b26ba901c61b7b65f6ad08b0b"
     },
     {
       "path": "data/processed/atlas/ayah_lemma_lsa.csv",
       "sha256": "a64a44a95794fad24848e5c58ca696bbb219c2e42377df9f0b4d0e0b8b70eab8"
     }
   ],
-  "output_sha256": "128567508892e04b9ae38b7215c0745e74e5b1f9cb385d200b2cea8e3523d543",
+  "output_sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28",
   "row_count": 6236,
   "key_columns": [
     "surah",
@@ -1680,7 +1680,7 @@
     },
     "ed_n_independent_editions_token_identical": {
       "dtype": "int64",
-      "description": "[concordance] Of the 4 non-Tanzil lineages (Cairo, KFGQPC, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah."
+      "description": "[concordance] Of the 3 non-Tanzil lineages (Cairo 1924, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah."
     },
     "lsa_00": {
       "dtype": "float64",

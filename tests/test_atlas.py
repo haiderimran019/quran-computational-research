@@ -49,6 +49,18 @@ class TestAtlasOutputs(unittest.TestCase):
         self.assertEqual(self.summary.loc["quranenc_kfgqpc", "word_tokens_ex_basmala"], 77429)
         self.assertEqual(self.summary.loc["cairo1924_cc", "word_tokens_ex_basmala"], 77432)
 
+    def test_lineage_labels_and_independent_count(self):
+        # QuranEnc text is Tanzil-derived (source metadata); 3 independent lineages remain.
+        lineage = self.summary.lineage
+        self.assertEqual(lineage["quranenc_kfgqpc"], "tanzil_derived")
+        independent = {e for e, l in lineage.items() if not str(l).startswith(("tanzil", "unknown"))}
+        self.assertEqual(independent, {"cairo1924_cc", "kemenag", "digitalkhatt_indopak"})
+        self.assertLessEqual(self.atlas.ed_n_independent_editions_token_identical.max(), 3)
+
+    def test_ex_basmala_letters_reconcile_to_canonical(self):
+        # Atlas letters exclude the 112 prefixed basmalas (19 letters each): 327,514 - 2,128.
+        self.assertEqual(self.summary.loc["tanzil_uthmani", "letters_v1_total_ex_basmala"], 327514 - 112 * 19)
+
     def test_uthmani_editions_share_all_ayah_boundaries(self):
         for ed in ["cairo1924_cc", "quranenc_kfgqpc", "qurancom_db"]:
             self.assertEqual(self.summary.loc[ed, "ayah_boundaries_agreeing"], 6236)
