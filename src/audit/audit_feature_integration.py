@@ -9,7 +9,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 VALIDATED = ROOT / "data" / "validated"
+RAW_UTHMANI = ROOT / "data" / "raw" / "quran-uthmani.txt"
 AYAH_KEY = ["surah", "ayah"]
+EXPECTED_RAW_TOKENS = 82459
+EXPECTED_NON_LETTER_TOKENS = 4578
+EXPECTED_LETTER_BEARING_TOKENS = 77881
 WORD_KEY = [*AYAH_KEY, "word_position_in_ayah"]
 LETTER_KEY = [*WORD_KEY, "word_letter_position"]
 
@@ -20,6 +24,26 @@ def _letter_sequence(word):
         for character in str(word)
         if unicodedata.category(character) == "Lo"
     ]
+
+
+def _raw_token_counts():
+    """Count tokens directly from the raw Tanzil Uthmani file, independently of
+    the processed tables. A token is letter-bearing if it contains at least one
+    Unicode ``Lo`` character; the rest are standalone pause, rub' al-hizb and
+    sajdah symbols. Returns totals and per-ayah letter-bearing counts."""
+    raw = non_letter = 0
+    per_ayah = {}
+    with open(RAW_UTHMANI, encoding="utf-8") as handle:
+        for line in handle:
+            parts = line.rstrip("\n").split("|", 2)
+            if len(parts) != 3 or line.startswith("#"):
+                continue
+            tokens = parts[2].split()
+            letter_bearing = sum(bool(_letter_sequence(token)) for token in tokens)
+            raw += len(tokens)
+            non_letter += len(tokens) - letter_bearing
+            per_ayah[(int(parts[0]), int(parts[1]))] = letter_bearing
+    return raw, non_letter, per_ayah
 
 
 def _has_text_value(value):
@@ -44,6 +68,7 @@ def _occurrence_output_reconciles(unified, occurrences, label_column):
 
 def run_checks():
     ayahs = pd.read_csv(PROCESSED / "master_ayah_dataset.csv")
+    raw_tokens, raw_non_letter, raw_letter_bearing_by_ayah = _raw_token_counts()
     advanced_ayahs = pd.read_csv(PROCESSED / "advanced_ayah_features.csv")
     master_surahs = pd.read_csv(PROCESSED / "master_surah_dataset.csv")
     words = pd.read_csv(PROCESSED / "master_word_dataset.csv")
@@ -248,6 +273,16 @@ def run_checks():
                 ).sum()
             )
             == 2719
+        ),
+        "Raw Tanzil tokens reconcile: 82,459 - 4,578 non-letter = 77,881 master words": (
+            raw_tokens == EXPECTED_RAW_TOKENS
+            and raw_non_letter == EXPECTED_NON_LETTER_TOKENS
+            and raw_tokens - raw_non_letter == EXPECTED_LETTER_BEARING_TOKENS
+            and raw_letter_bearing_by_ayah
+            == {
+                (int(s), int(a)): int(n)
+                for s, a, n in ayahs[AYAH_KEY + ["letter_bearing_word_count"]].itertuples(index=False)
+            }
         ),
         "Legacy letter position is labeled and preserved": (
             letters["word_position"].equals(
