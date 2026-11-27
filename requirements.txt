@@ -1,0 +1,18 @@
+# Exact versions from the project .venv (Python 3.12.16), generated 2026-11-27.
+# Only packages imported by src/ and tests/ (found by parsing every .py file's imports).
+# The test suite uses the standard-library unittest; pytest is not required.
+#
+# Tested compatibility (record for README):
+#   pandas 2.2.3 - 3.1.1: all three audits (audit_feature_integration,
+#   audit_ayah_morphology_composition, audit_surah_morphology) pass
+#   (see commit 7493dac). The pins below are what the full test suite was run with.
+#
+# Data, not packages: nltk's WordNet corpus is vendored in data/raw/pwn30/
+# and loaded from there; no nltk.download() is needed.
+matplotlib==3.11.2
+nltk==3.9.1
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+statsmodels==0.15.0
