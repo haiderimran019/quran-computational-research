@@ -1,0 +1,11 @@
+proposed_class,n_lemmas,n_total,n_in_nature_ayahs,n_in_window,perf,impf,impv,share_perf,share_impf,share_1P,share_3MS,n_conf_high,n_conf_medium,n_conf_low,top_lemmas_by_window
+create,12,680,378,310,485,168,27,0.7132352941,0.2470588235,0.3102941177,0.4955882353,3,7,2,jaEala|xalaqa|>an$a>a|bada>a|qad~ara
+send_down,4,447,144,102,357,79,11,0.7986577181,0.1767337808,0.4116331096,0.4944071588,3,1,0,>anzala|>arosala|naz~ala|>awoHaY`^
+bring_forth,4,173,103,89,66,91,16,0.3815028902,0.5260115607,0.1791907514,0.3410404624,2,2,0,>axoraja|xaraja|>an[bata|bav~a
+sustain_provide,11,465,164,102,297,120,48,0.6387096774,0.2580645161,0.3462365591,0.2881720430,3,8,0,A^taY|razaqa|mak~a|faD~ala|>anjaY`
+subjugate,1,22,20,19,22,0,0,1.0000000000,0.0000000000,0.1818181818,0.8181818182,1,0,0,sax~ara
+destroy_punish,8,221,77,57,110,110,1,0.4977375566,0.4977375566,0.3484162896,0.4434389140,4,4,0,>aSaAba|>a*ohaba|>umoTirato|Ea*~aba|>aholaka
+praise_prostrate,6,274,97,58,46,154,74,0.1678832117,0.5620437956,0.0474452555,0.1970802920,3,3,0,sab~aHa|sajada|$akara|Eabada|taEa`laY`
+revive_give_life,5,187,89,64,63,115,9,0.3368983957,0.6149732620,0.1818181818,0.5080213904,3,2,0,>aHoyaA|m~aAta|baEava|>amaAta|tawaf~aY`
+move_flow,6,121,104,102,10,98,13,0.0826446281,0.8099173554,0.0247933884,0.2148760331,2,4,0,jarayo|saAra|m~a$a|yuwliju|salaka
+other,119,10880,3497,1880,5254,4473,1153,0.4829044118,0.4111213235,0.0613970588,0.3329963235,82,27,10,kaAna|qaAla|ra'aA|Ealima|$aA^'a
