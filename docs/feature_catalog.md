@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 77 |
 | `raw` | 12 |
-| `results` | 117 |
+| `results` | 120 |
 | `validated` | 4 |
 
 ## Datasets
@@ -4221,7 +4221,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_surah_revelation.py`
 - **Builder code SHA-256:** `src/build_surah_revelation.py`: `7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_surah_revelation.py`
+- **Test coverage:** `tests/test_ml_scout.py`, `tests/test_surah_revelation.py`
 - **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.
@@ -5439,6 +5439,88 @@ this catalog is not a clean-release lockfile.
 | `lemma_ar` | `str` | Lemma in Arabic script (display) | manifest |
 | `frequency` | `int64` | Occurrences of the root in the QAC word table | manifest |
 | `lexicon_domains_of_root` | `str` | Domains of the lexicon entries that use this root | manifest |
+
+### `style_benchmark_checks.csv`
+
+- **Path:** `results/exploratory/ml_scout/style_benchmark_checks.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 5 × 3
+- **Primary key:** `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_style_benchmark.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.
+- **SHA-256:** `331bdd6fadc8ccc1d4d6c5b5150d183d49fd1eed422cea84bbf72ed489ede803`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `metric` | `str` | Check name | manifest |
+| `value` | `int64` | Value | manifest |
+| `note` | `str` | Meaning | manifest |
+
+### `style_benchmark_coefficients.csv`
+
+- **Path:** `results/exploratory/ml_scout/style_benchmark_coefficients.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 73 × 4
+- **Primary key:** `feature`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_style_benchmark.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.
+- **SHA-256:** `8b107d28207792489bd66d9013286b20acd0f8048dacef27f3c67b7f418fcbf6`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `feature` | `str` | Feature name | manifest |
+| `standardised_coefficient` | `float64` | Logistic coefficient on standardised feature, style_full surah model fit on all 114 surahs (positive = Medinan) | manifest |
+| `abs_rank` | `int64` | Rank by absolute coefficient | manifest |
+| `in_sets` | `str` | Surah feature sets containing it | manifest |
+
+### `style_benchmark_metrics.csv`
+
+- **Path:** `results/exploratory/ml_scout/style_benchmark_metrics.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 6 × 12
+- **Primary key:** `unit`, `feature_set`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_style_benchmark.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.
+- **SHA-256:** `42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `unit` | `str` | surah = one row per surah; ayah_grouped_by_surah = ayah rows, folds grouped by surah, scored as the mean predicted probability per surah | manifest |
+| `feature_set` | `str` | length_only / style_no_length / style_full (see builder docstring) | manifest |
+| `n_features` | `int64` | Number of features | manifest |
+| `surah_auc_mean` | `float64` | Surah-level ROC AUC, mean over 20 repeats of 5-fold CV | manifest |
+| `surah_auc_sd` | `float64` | SD of the same over repeats | manifest |
+| `surah_balanced_accuracy_mean` | `float64` | Surah-level balanced accuracy at threshold 0.5, mean over repeats | manifest |
+| `perm_null_auc_mean` | `float64` | Mean surah AUC with labels shuffled across surahs (one CV run per shuffle) | manifest |
+| `perm_null_auc_p95` | `float64` | 95th percentile of the same | manifest |
+| `perm_p_value` | `float64` | (null >= observed mean + 1)/(N + 1) | manifest |
+| `n_permutations` | `int64` | Shuffles run | manifest |
+| `ayah_auc_mean` | `float64` | Ayah-level ROC AUC (ayah models only), mean over repeats | manifest |
+| `beats_chance_clearly` | `bool` | True if surah_auc_mean > perm_null_auc_p95 and perm_p_value < 0.01 | manifest |
 
 ### `n1_concept_association.csv`
 

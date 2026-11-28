@@ -1,0 +1,6 @@
+metric,value,note
+surahs,114,unit for evaluation
+surahs_medinan,28,from data/validated/surah_revelation.csv
+ayahs,6236,rows in the ayah-level models
+criterion_met_style_full_surah,1,1 = AUC above permutation p95 and p < 0.01; 0 = FLAG A DATA PROBLEM
+criterion_met_style_full_ayah,1,"same, ayah-level model"

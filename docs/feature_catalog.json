@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 210,
+  "dataset_count": 213,
   "datasets": [
     {
       "file_type": "csv",
@@ -7336,7 +7336,7 @@
         },
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
@@ -15786,9 +15786,14 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
+        "tests/test_ml_scout.py",
         "tests/test_surah_revelation.py"
       ],
       "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+        },
         {
           "file_path": "tests/test_surah_revelation.py",
           "sha256": "ec7974d164a959d79de43f359975c24cbe6bf043510fe7e2587d02818b7b62ab"
@@ -18376,7 +18381,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18468,7 +18473,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18579,7 +18584,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19104,7 +19109,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19309,6 +19314,255 @@
       },
       "limitations": "Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.",
       "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "style_benchmark_checks.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_checks.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 5,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "331bdd6fadc8ccc1d4d6c5b5150d183d49fd1eed422cea84bbf72ed489ede803",
+      "column_definitions": {
+        "metric": {
+          "dtype": "str",
+          "definition": "Check name",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "int64",
+          "definition": "Value",
+          "definition_source": "manifest"
+        },
+        "note": {
+          "dtype": "str",
+          "definition": "Meaning",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/validated/surah_revelation.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_style_benchmark.py",
+          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/style_benchmark_checks.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written."
+      },
+      "limitations": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "style_benchmark_coefficients.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_coefficients.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 73,
+      "column_count": 4,
+      "empty_header_columns": [],
+      "sha256": "8b107d28207792489bd66d9013286b20acd0f8048dacef27f3c67b7f418fcbf6",
+      "column_definitions": {
+        "feature": {
+          "dtype": "str",
+          "definition": "Feature name",
+          "definition_source": "manifest"
+        },
+        "standardised_coefficient": {
+          "dtype": "float64",
+          "definition": "Logistic coefficient on standardised feature, style_full surah model fit on all 114 surahs (positive = Medinan)",
+          "definition_source": "manifest"
+        },
+        "abs_rank": {
+          "dtype": "int64",
+          "definition": "Rank by absolute coefficient",
+          "definition_source": "manifest"
+        },
+        "in_sets": {
+          "dtype": "str",
+          "definition": "Surah feature sets containing it",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/validated/surah_revelation.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_style_benchmark.py",
+          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/style_benchmark_coefficients.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written."
+      },
+      "limitations": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "style_benchmark_metrics.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_metrics.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "unit",
+        "feature_set"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 6,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e",
+      "column_definitions": {
+        "unit": {
+          "dtype": "str",
+          "definition": "surah = one row per surah; ayah_grouped_by_surah = ayah rows, folds grouped by surah, scored as the mean predicted probability per surah",
+          "definition_source": "manifest"
+        },
+        "feature_set": {
+          "dtype": "str",
+          "definition": "length_only / style_no_length / style_full (see builder docstring)",
+          "definition_source": "manifest"
+        },
+        "n_features": {
+          "dtype": "int64",
+          "definition": "Number of features",
+          "definition_source": "manifest"
+        },
+        "surah_auc_mean": {
+          "dtype": "float64",
+          "definition": "Surah-level ROC AUC, mean over 20 repeats of 5-fold CV",
+          "definition_source": "manifest"
+        },
+        "surah_auc_sd": {
+          "dtype": "float64",
+          "definition": "SD of the same over repeats",
+          "definition_source": "manifest"
+        },
+        "surah_balanced_accuracy_mean": {
+          "dtype": "float64",
+          "definition": "Surah-level balanced accuracy at threshold 0.5, mean over repeats",
+          "definition_source": "manifest"
+        },
+        "perm_null_auc_mean": {
+          "dtype": "float64",
+          "definition": "Mean surah AUC with labels shuffled across surahs (one CV run per shuffle)",
+          "definition_source": "manifest"
+        },
+        "perm_null_auc_p95": {
+          "dtype": "float64",
+          "definition": "95th percentile of the same",
+          "definition_source": "manifest"
+        },
+        "perm_p_value": {
+          "dtype": "float64",
+          "definition": "(null >= observed mean + 1)/(N + 1)",
+          "definition_source": "manifest"
+        },
+        "n_permutations": {
+          "dtype": "int64",
+          "definition": "Shuffles run",
+          "definition_source": "manifest"
+        },
+        "ayah_auc_mean": {
+          "dtype": "float64",
+          "definition": "Ayah-level ROC AUC (ayah models only), mean over repeats",
+          "definition_source": "manifest"
+        },
+        "beats_chance_clearly": {
+          "dtype": "bool",
+          "definition": "True if surah_auc_mean > perm_null_auc_p95 and perm_p_value < 0.01",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/validated/surah_revelation.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_style_benchmark.py",
+          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/style_benchmark_metrics.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written."
+      },
+      "limitations": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.",
+      "research_class": "inferential",
       "undocumented_columns": []
     },
     {

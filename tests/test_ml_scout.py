@@ -105,5 +105,35 @@ class CategoryDiscoveryTests(unittest.TestCase):
             self.assertEqual(getattr(lab[e.ref], f"cluster_{e.solution}"), e.cluster, e.ref)
 
 
+class StyleBenchmarkTests(unittest.TestCase):
+    FILES = ("style_benchmark_metrics.csv", "style_benchmark_coefficients.csv", "style_benchmark_checks.csv")
+
+    def test_no_per_unit_predictions_written(self):
+        # Nothing keyed by surah or ayah may be written, so it cannot be joined to nature data.
+        for name in self.FILES:
+            cols = [c.lower() for c in pd.read_csv(OUT / name, nrows=0).columns]
+            self.assertFalse({"surah", "ayah"} & set(cols), name)
+
+    def test_features_are_style_only(self):
+        feats = pd.read_csv(OUT / "style_benchmark_coefficients.csv").feature
+        banned = ("lem", "root", "lsa", "tri_", "nature", "cluster", "cue", "order", "page", "juz",
+                  "position", "ayah_count", "qiraat")
+        self.assertEqual([f for f in feats if any(b in f.lower() for b in banned)], [])
+
+    def test_metrics_complete_and_consistent(self):
+        m = pd.read_csv(OUT / "style_benchmark_metrics.csv")
+        self.assertEqual(len(m), 6)
+        self.assertEqual(set(m.feature_set), {"length_only", "style_no_length", "style_full"})
+        self.assertTrue(((m.surah_auc_mean >= 0) & (m.surah_auc_mean <= 1)).all())
+        clear = (m.surah_auc_mean > m.perm_null_auc_p95) & (m.perm_p_value < 0.01)
+        self.assertEqual(list(clear), list(m.beats_chance_clearly))
+
+    def test_label_counts_match_validated_table(self):
+        chk = pd.read_csv(OUT / "style_benchmark_checks.csv").set_index("metric").value
+        lab = pd.read_csv(ROOT / "data/validated/surah_revelation.csv")
+        self.assertEqual(chk["surahs"], len(lab))
+        self.assertEqual(chk["surahs_medinan"], (lab.period == "Medinan").sum())
+
+
 if __name__ == "__main__":
     unittest.main()

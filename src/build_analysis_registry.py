@@ -22,6 +22,33 @@ CONTINUITY_FEATURES = [
 ]
 
 FAMILY_DESIGNS = {
+    "src/exploratory/ml_scout_style_benchmark.py": {
+        "analysis_question": (
+            "EXPLORATORY sanity benchmark: can style-only features (POS shares, verb aspect/voice, "
+            "person/number, rhyme class, ayah length) recover the traditional surah-level "
+            "Meccan/Medinan label clearly above chance? Failure would flag a data problem."
+        ),
+        "tested_variants": {
+            "feature_sets": ["length_only", "style_no_length", "style_full"],
+            "units": ["surah (114 rows)", "ayah rows, StratifiedGroupKFold by surah, scored per surah"],
+            "classifier": "standardised L2 logistic regression, C=0.1, balanced classes",
+            "cv": "5 folds x 20 repeats",
+            "seed": 20261128,
+        },
+        "null_model": (
+            "Labels shuffled across surahs (1000 shuffles for surah models, 200 for ayah models), "
+            "one CV run per shuffle; criterion fixed in advance: AUC > null p95 and p < 0.01."
+        ),
+        "dependence_assumption": "Ayahs within a surah are dependent; folds and shuffles operate on whole surahs.",
+        "effect_estimates": ["surah-level ROC AUC", "balanced accuracy", "ayah-level ROC AUC"],
+        "confidence_intervals": "SD over CV repeats only.",
+        "multiplicity_scope": "Six model rows; descriptive sanity check, no correction.",
+        "selection_and_normalization": (
+            "No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or "
+            "surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions)."
+        ),
+        "review_status": "exploratory (not pre-registered); data-quality sanity check",
+    },
     "src/exploratory/ml_scout_categories.py": {
         "analysis_question": (
             "EXPLORATORY data-gap scouting: cluster nature ayahs by framing tokens (nature-word stems "
@@ -411,6 +438,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/ml_scout/category_[a-z0-9_]+\.csv"),
         "src/exploratory/ml_scout_categories.py",
+    ),
+    (
+        re.compile(r"results/exploratory/ml_scout/style_benchmark_[a-z0-9_]+\.csv"),
+        "src/exploratory/ml_scout_style_benchmark.py",
     ),
 ]
 
