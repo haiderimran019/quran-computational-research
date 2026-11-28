@@ -16,3 +16,6 @@ data/processed/world/tafsir_nature_passages.csv
 data/processed/world/word_semantic_domains.csv
 data/processed/world/nature_word_matches.csv
 data/processed/atlas/ayah_text_editions.csv
+
+# Regenerable exploratory visualisations (rebuild with src/exploratory/ml_scout_*.py)
+results/exploratory/ml_scout/*.html

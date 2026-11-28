@@ -1,0 +1,182 @@
+{
+  "dataset_name": "category_cluster_assignments.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/ml_scout_categories.py",
+  "built_at_utc": "2026-11-28T13:09:03+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4",
+  "row_count": 1733,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number"
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number"
+    },
+    "n_words": {
+      "dtype": "int64",
+      "description": "QAC-analysed words in the ayah"
+    },
+    "n_nature_words": {
+      "dtype": "int64",
+      "description": "Words matched by a strict lexicon entry"
+    },
+    "nature_domains": {
+      "dtype": "str",
+      "description": "Lexicon domains of the matched words (|-separated)"
+    },
+    "cue_sign_ayah": {
+      "dtype": "bool",
+      "description": "Ayah carries a sign_ayah cue (proxy; see CUES in the builder)"
+    },
+    "cue_oath": {
+      "dtype": "bool",
+      "description": "Ayah carries a oath cue (proxy; see CUES in the builder)"
+    },
+    "cue_analogy_parable": {
+      "dtype": "bool",
+      "description": "Ayah carries a analogy_parable cue (proxy; see CUES in the builder)"
+    },
+    "cue_warning_punishment": {
+      "dtype": "bool",
+      "description": "Ayah carries a warning_punishment cue (proxy; see CUES in the builder)"
+    },
+    "cue_blessing_provision": {
+      "dtype": "bool",
+      "description": "Ayah carries a blessing_provision cue (proxy; see CUES in the builder)"
+    },
+    "cue_narrative": {
+      "dtype": "bool",
+      "description": "Ayah carries a narrative cue (proxy; see CUES in the builder)"
+    },
+    "cue_eschatological": {
+      "dtype": "bool",
+      "description": "Ayah carries a eschatological cue (proxy; see CUES in the builder)"
+    },
+    "cluster_primary": {
+      "dtype": "int64",
+      "description": "Cluster id in the primary solution"
+    },
+    "centroid_similarity_primary": {
+      "dtype": "float64",
+      "description": "Cosine similarity to the primary-solution centroid"
+    },
+    "cluster_secondary": {
+      "dtype": "int64",
+      "description": "Cluster id in the secondary solution"
+    },
+    "centroid_similarity_secondary": {
+      "dtype": "float64",
+      "description": "Cosine similarity to the secondary-solution centroid"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261128,
+    "min_df": 5,
+    "dim": 100,
+    "k_range": [
+      4,
+      15
+    ],
+    "n_boot": 20,
+    "boot_frac": 0.8,
+    "n_perm": 1000,
+    "cues": {
+      "sign_ayah": {
+        "lemma": [
+          "'aAyap",
+          "yatafak~aru",
+          "fak~ara",
+          "Eaqalu"
+        ]
+      },
+      "oath": {
+        "prefix": [
+          "w:P"
+        ],
+        "lemma": [
+          ">aqosamu"
+        ]
+      },
+      "analogy_parable": {
+        "lemma": [
+          "maval",
+          "ka>an~",
+          "ka>an~|maA"
+        ],
+        "prefix": [
+          "ka"
+        ]
+      },
+      "warning_punishment": {
+        "lemma": [
+          "Ea*aAb",
+          "Ea*~aba",
+          "na*iyr",
+          ">an*ara",
+          "mun*ir",
+          ">aholaka",
+          "wayol"
+        ]
+      },
+      "blessing_provision": {
+        "lemma": [
+          "niEomap",
+          "niEoma",
+          ">anoEama",
+          "razaqa",
+          "rizoq",
+          "mata`E",
+          "m~at~aEo",
+          "$akara",
+          "$aAkir",
+          "$akuwr"
+        ]
+      },
+      "narrative": {
+        "pn_not_allah": true,
+        "lemma": [
+          "<i*"
+        ]
+      },
+      "eschatological": {
+        "lemma": [
+          "qiya`map",
+          "saAEap",
+          "baEava",
+          "m~aboEuwvuwn",
+          "jahan~am",
+          "jan~ap",
+          "HisaAb",
+          "A^xir"
+        ]
+      }
+    }
+  }
+}

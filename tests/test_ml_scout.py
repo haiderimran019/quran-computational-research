@@ -70,5 +70,70 @@ class LexiconGapTests(unittest.TestCase):
         self.assertTrue((OUT / "embedding_map.html").stat().st_size > 100_000)
 
 
+class CategoryDiscoveryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.assign = pd.read_csv(OUT / "category_cluster_assignments.csv")
+        cls.summ = pd.read_csv(OUT / "category_cluster_summary.csv")
+        cls.ex = pd.read_csv(OUT / "category_cluster_examples.csv")
+
+    def test_nature_ayahs_recompute_from_strict_lexicon(self):
+        # Independent re-match: root + lemma + POS, gloss-dependent entries left out.
+        lex = pd.read_csv(ROOT / "data/reference/nature_science_lexicon_v1.csv", dtype=str).fillna("")
+        lex = lex[lex.gloss_regex == ""]
+        m = pd.read_csv(ROOT / "data/processed/morphology_word_dataset.csv",
+                        usecols=["surah", "ayah", "root", "lemma", "part_of_speech"]).dropna(subset=["root"])
+        hit = set()
+        for e in lex.itertuples():
+            sel = m[m.root.isin(e.root.split("|")) & m.lemma.isin(e.lemma.split("|"))]
+            if e.pos != "any":
+                sel = sel[sel.part_of_speech.astype(str).str.split("|").map(lambda t, pos=e.pos: pos in t).astype(bool)]
+            hit |= set(zip(sel.surah, sel.ayah))
+        self.assertEqual(set(zip(self.assign.surah, self.assign.ayah)), hit)
+
+    def test_cluster_sizes_add_up(self):
+        for sol, g in self.summ.groupby("solution"):
+            self.assertEqual(g.n_ayahs.sum(), len(self.assign), sol)
+            counts = self.assign[f"cluster_{sol}"].value_counts().sort_index()
+            self.assertEqual(list(counts), list(g.sort_values("cluster").n_ayahs), sol)
+        self.assertEqual(set(self.summ.solution), {"primary", "secondary"})
+        self.assertGreaterEqual(self.summ[self.summ.solution == "secondary"].k.iloc[0], 6)
+
+    def test_examples_belong_to_their_cluster(self):
+        lab = {(f"{r.surah}:{r.ayah}"): r for r in self.assign.itertuples()}
+        for e in self.ex.itertuples():
+            self.assertEqual(getattr(lab[e.ref], f"cluster_{e.solution}"), e.cluster, e.ref)
+
+
+class StyleBenchmarkTests(unittest.TestCase):
+    FILES = ("style_benchmark_metrics.csv", "style_benchmark_coefficients.csv", "style_benchmark_checks.csv")
+
+    def test_no_per_unit_predictions_written(self):
+        # Nothing keyed by surah or ayah may be written, so it cannot be joined to nature data.
+        for name in self.FILES:
+            cols = [c.lower() for c in pd.read_csv(OUT / name, nrows=0).columns]
+            self.assertFalse({"surah", "ayah"} & set(cols), name)
+
+    def test_features_are_style_only(self):
+        feats = pd.read_csv(OUT / "style_benchmark_coefficients.csv").feature
+        banned = ("lem", "root", "lsa", "tri_", "nature", "cluster", "cue", "order", "page", "juz",
+                  "position", "ayah_count", "qiraat")
+        self.assertEqual([f for f in feats if any(b in f.lower() for b in banned)], [])
+
+    def test_metrics_complete_and_consistent(self):
+        m = pd.read_csv(OUT / "style_benchmark_metrics.csv")
+        self.assertEqual(len(m), 6)
+        self.assertEqual(set(m.feature_set), {"length_only", "style_no_length", "style_full"})
+        self.assertTrue(((m.surah_auc_mean >= 0) & (m.surah_auc_mean <= 1)).all())
+        clear = (m.surah_auc_mean > m.perm_null_auc_p95) & (m.perm_p_value < 0.01)
+        self.assertEqual(list(clear), list(m.beats_chance_clearly))
+
+    def test_label_counts_match_validated_table(self):
+        chk = pd.read_csv(OUT / "style_benchmark_checks.csv").set_index("metric").value
+        lab = pd.read_csv(ROOT / "data/validated/surah_revelation.csv")
+        self.assertEqual(chk["surahs"], len(lab))
+        self.assertEqual(chk["surahs_medinan"], (lab.period == "Medinan").sum())
+
+
 if __name__ == "__main__":
     unittest.main()

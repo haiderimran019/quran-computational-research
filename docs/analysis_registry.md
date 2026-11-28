@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 111
-- Producer families: 41
+- Result datasets: 120
+- Producer families: 43
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -449,6 +449,28 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
 
+### `src/exploratory/ml_scout_categories`
+
+- **Producer(s):** `src/exploratory/ml_scout_categories.py`
+- **Review:** exploratory (not pre-registered); data-gap scouting
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Outputs:**
+  - `results/exploratory/ml_scout/category_cluster_assignments.csv`
+  - `results/exploratory/ml_scout/category_cluster_examples.csv`
+  - `results/exploratory/ml_scout/category_cluster_summary.csv`
+  - `results/exploratory/ml_scout/category_cue_mapping.csv`
+  - `results/exploratory/ml_scout/category_k_selection.csv`
+  - `results/exploratory/ml_scout/category_mapping_quality.csv`
+- **Question:** EXPLORATORY data-gap scouting: cluster nature ayahs by framing tokens (nature-word stems removed) and compare clusters with cue proxies for the planned rhetorical_function categories, to suggest missing or redundant annotation categories. Not a finding.
+- **Tested variants:** {'unit': 'ayahs with >= 1 strict lexicon match (gloss-dependent entries excluded)', 'features': 'TF-IDF over QAC lemma/POS/aspect/PGN of non-nature words + prefixes/suffixes of all words; LSA 100', 'clustering': 'k-means, k 4..15; primary = most stable k, secondary = most stable k >= 6 (rule added after seeing k=4)', 'seed': 20261128}
+- **Null model:** Diagnostic only: NMI between clusters and single-cue function vs 1000 cluster-label permutations.
+- **Dependence assumptions:** Not an inferential analysis; adjacent ayahs are not independent.
+- **Effect estimates:** ['cue lift per cluster', 'NMI']
+- **Confidence intervals:** None.
+- **Multiplicity scope:** Not applicable (no hypothesis tests about the Quran).
+- **Selection / normalization:** No revelation period/order, restricted data, review labels or gloss text are read. Cue lists are proxies fixed in the builder, not annotations.
+
 ### `src/exploratory/ml_scout_lexicon_gaps`
 
 - **Producer(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
@@ -469,6 +491,25 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** None.
 - **Multiplicity scope:** Not applicable (no hypothesis tests about the Quran).
 - **Selection / normalization:** No revelation period/order, restricted data, review labels or gloss text are read. Roots with < 5 occurrences are excluded and listed as a gap.
+
+### `src/exploratory/ml_scout_style_benchmark`
+
+- **Producer(s):** `src/exploratory/ml_scout_style_benchmark.py`
+- **Review:** exploratory (not pre-registered); data-quality sanity check
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
+- **Outputs:**
+  - `results/exploratory/ml_scout/style_benchmark_checks.csv`
+  - `results/exploratory/ml_scout/style_benchmark_coefficients.csv`
+  - `results/exploratory/ml_scout/style_benchmark_metrics.csv`
+- **Question:** EXPLORATORY sanity benchmark: can style-only features (POS shares, verb aspect/voice, person/number, rhyme class, ayah length) recover the traditional surah-level Meccan/Medinan label clearly above chance? Failure would flag a data problem.
+- **Tested variants:** {'feature_sets': ['length_only', 'style_no_length', 'style_full'], 'units': ['surah (114 rows)', 'ayah rows, StratifiedGroupKFold by surah, scored per surah'], 'classifier': 'standardised L2 logistic regression, C=0.1, balanced classes', 'cv': '5 folds x 20 repeats', 'seed': 20261128}
+- **Null model:** Labels shuffled across surahs (1000 shuffles for surah models, 200 for ayah models), one CV run per shuffle; criterion fixed in advance: AUC > null p95 and p < 0.01.
+- **Dependence assumptions:** Ayahs within a surah are dependent; folds and shuffles operate on whole surahs.
+- **Effect estimates:** ['surah-level ROC AUC', 'balanced accuracy', 'ayah-level ROC AUC']
+- **Confidence intervals:** SD over CV repeats only.
+- **Multiplicity scope:** Six model rows; descriptive sanity check, no correction.
+- **Selection / normalization:** No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).
 
 ### `src/investigate_recurring_sequential_patterns`
 
@@ -1103,6 +1144,78 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
 
+### `results/exploratory/ml_scout/category_cluster_assignments.csv`
+
+- **Family:** `src/exploratory/ml_scout_categories`
+- **Shape:** 1733 rows x 16 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/category_cluster_examples.csv`
+
+- **Family:** `src/exploratory/ml_scout_categories`
+- **Shape:** 40 rows x 8 columns
+- **Primary key candidate:** ['solution', 'cluster', 'example_rank'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `34a51844da96533f9bd60e98e966cae9ca8d22e7a696081d93cedf65e80217ab`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/category_cluster_summary.csv`
+
+- **Family:** `src/exploratory/ml_scout_categories`
+- **Shape:** 10 rows x 12 columns
+- **Primary key candidate:** ['solution', 'cluster'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `66935470e03a6b49275e6fd667ddfa3a0639ebed4a556d72b9db55ecd5576bb7`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/category_cue_mapping.csv`
+
+- **Family:** `src/exploratory/ml_scout_categories`
+- **Shape:** 70 rows x 7 columns
+- **Primary key candidate:** ['solution', 'cluster', 'function'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `7312e18707e84b10f8bd087389e199d45374b319e677aff8af448bd81f805841`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/category_k_selection.csv`
+
+- **Family:** `src/exploratory/ml_scout_categories`
+- **Shape:** 12 rows x 6 columns
+- **Primary key candidate:** ['k'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `9f0d10af1db53d8098e4e2e8c853bbf5c65fdcf947fc35871858ed58a15cd26e`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/category_mapping_quality.csv`
+
+- **Family:** `src/exploratory/ml_scout_categories`
+- **Shape:** 22 rows x 3 columns
+- **Primary key candidate:** ['metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `11f7ab7caf2912c5fd37661305dd85668748157530cf1136a1b0881cc877a006`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
 ### `results/exploratory/ml_scout/embedding_map_points.csv`
 
 - **Family:** `src/exploratory/ml_scout_lexicon_gaps`
@@ -1159,6 +1272,42 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5`
 - **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/style_benchmark_checks.csv`
+
+- **Family:** `src/exploratory/ml_scout_style_benchmark`
+- **Shape:** 5 rows x 3 columns
+- **Primary key candidate:** ['metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `331bdd6fadc8ccc1d4d6c5b5150d183d49fd1eed422cea84bbf72ed489ede803`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/style_benchmark_coefficients.csv`
+
+- **Family:** `src/exploratory/ml_scout_style_benchmark`
+- **Shape:** 73 rows x 4 columns
+- **Primary key candidate:** ['feature'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `8b107d28207792489bd66d9013286b20acd0f8048dacef27f3c67b7f418fcbf6`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/style_benchmark_metrics.csv`
+
+- **Family:** `src/exploratory/ml_scout_style_benchmark`
+- **Shape:** 6 rows x 12 columns
+- **Primary key candidate:** ['unit', 'feature_set'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e`
+- **p-value columns:** ['perm_p_value']
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name

@@ -1,0 +1,55 @@
+{
+  "dataset_name": "style_benchmark_checks.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/ml_scout_style_benchmark.py",
+  "built_at_utc": "2026-11-28T13:46:06+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/atlas/ayah_atlas.csv",
+      "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+    },
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/validated/surah_revelation.csv",
+      "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+    }
+  ],
+  "output_sha256": "331bdd6fadc8ccc1d4d6c5b5150d183d49fd1eed422cea84bbf72ed489ede803",
+  "row_count": 5,
+  "key_columns": [
+    "metric"
+  ],
+  "provenance_policy": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "metric": {
+      "dtype": "str",
+      "description": "Check name"
+    },
+    "value": {
+      "dtype": "int64",
+      "description": "Value"
+    },
+    "note": {
+      "dtype": "str",
+      "description": "Meaning"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261128,
+    "folds": 5,
+    "repeats": 20,
+    "perm_surah": 1000,
+    "perm_ayah": 200,
+    "C": 0.1,
+    "min_rhyme": 30
+  }
+}

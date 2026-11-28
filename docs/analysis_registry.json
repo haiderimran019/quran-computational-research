@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 111,
-  "analysis_family_count": 41,
+  "dataset_count": 120,
+  "analysis_family_count": 43,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -857,6 +857,54 @@
       }
     },
     {
+      "analysis_family_id": "src/exploratory/ml_scout_categories",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/ml_scout_categories.py",
+          "sha256": "aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/ml_scout/category_cluster_assignments.csv",
+        "results/exploratory/ml_scout/category_cluster_examples.csv",
+        "results/exploratory/ml_scout/category_cluster_summary.csv",
+        "results/exploratory/ml_scout/category_cue_mapping.csv",
+        "results/exploratory/ml_scout/category_k_selection.csv",
+        "results/exploratory/ml_scout/category_mapping_quality.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); data-gap scouting",
+      "design": {
+        "analysis_question": "EXPLORATORY data-gap scouting: cluster nature ayahs by framing tokens (nature-word stems removed) and compare clusters with cue proxies for the planned rhetorical_function categories, to suggest missing or redundant annotation categories. Not a finding.",
+        "tested_variants": {
+          "unit": "ayahs with >= 1 strict lexicon match (gloss-dependent entries excluded)",
+          "features": "TF-IDF over QAC lemma/POS/aspect/PGN of non-nature words + prefixes/suffixes of all words; LSA 100",
+          "clustering": "k-means, k 4..15; primary = most stable k, secondary = most stable k >= 6 (rule added after seeing k=4)",
+          "seed": 20261128
+        },
+        "null_model": "Diagnostic only: NMI between clusters and single-cue function vs 1000 cluster-label permutations.",
+        "dependence_assumption": "Not an inferential analysis; adjacent ayahs are not independent.",
+        "effect_estimates": [
+          "cue lift per cluster",
+          "NMI"
+        ],
+        "confidence_intervals": "None.",
+        "multiplicity_scope": "Not applicable (no hypothesis tests about the Quran).",
+        "selection_and_normalization": "No revelation period/order, restricted data, review labels or gloss text are read. Cue lists are proxies fixed in the builder, not annotations.",
+        "review_status": "exploratory (not pre-registered); data-gap scouting"
+      }
+    },
+    {
       "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
       "producer_scripts": [
         {
@@ -906,6 +954,64 @@
         "multiplicity_scope": "Not applicable (no hypothesis tests about the Quran).",
         "selection_and_normalization": "No revelation period/order, restricted data, review labels or gloss text are read. Roots with < 5 occurrences are excluded and listed as a gap.",
         "review_status": "exploratory (not pre-registered); data-gap scouting"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/ml_scout_style_benchmark",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/ml_scout_style_benchmark.py",
+          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/ml_scout/style_benchmark_checks.csv",
+        "results/exploratory/ml_scout/style_benchmark_coefficients.csv",
+        "results/exploratory/ml_scout/style_benchmark_metrics.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); data-quality sanity check",
+      "design": {
+        "analysis_question": "EXPLORATORY sanity benchmark: can style-only features (POS shares, verb aspect/voice, person/number, rhyme class, ayah length) recover the traditional surah-level Meccan/Medinan label clearly above chance? Failure would flag a data problem.",
+        "tested_variants": {
+          "feature_sets": [
+            "length_only",
+            "style_no_length",
+            "style_full"
+          ],
+          "units": [
+            "surah (114 rows)",
+            "ayah rows, StratifiedGroupKFold by surah, scored per surah"
+          ],
+          "classifier": "standardised L2 logistic regression, C=0.1, balanced classes",
+          "cv": "5 folds x 20 repeats",
+          "seed": 20261128
+        },
+        "null_model": "Labels shuffled across surahs (1000 shuffles for surah models, 200 for ayah models), one CV run per shuffle; criterion fixed in advance: AUC > null p95 and p < 0.01.",
+        "dependence_assumption": "Ayahs within a surah are dependent; folds and shuffles operate on whole surahs.",
+        "effect_estimates": [
+          "surah-level ROC AUC",
+          "balanced accuracy",
+          "ayah-level ROC AUC"
+        ],
+        "confidence_intervals": "SD over CV repeats only.",
+        "multiplicity_scope": "Six model rows; descriptive sanity check, no correction.",
+        "selection_and_normalization": "No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).",
+        "review_status": "exploratory (not pre-registered); data-quality sanity check"
       }
     },
     {
@@ -2370,6 +2476,198 @@
       "interval_columns": []
     },
     {
+      "dataset_name": "category_cluster_assignments.csv",
+      "file_path": "results/exploratory/ml_scout/category_cluster_assignments.csv",
+      "sha256": "45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4",
+      "row_count": 1733,
+      "column_count": 16,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_categories",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "category_cluster_examples.csv",
+      "file_path": "results/exploratory/ml_scout/category_cluster_examples.csv",
+      "sha256": "34a51844da96533f9bd60e98e966cae9ca8d22e7a696081d93cedf65e80217ab",
+      "row_count": 40,
+      "column_count": 8,
+      "primary_key": [
+        "solution",
+        "cluster",
+        "example_rank"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_categories",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "category_cluster_summary.csv",
+      "file_path": "results/exploratory/ml_scout/category_cluster_summary.csv",
+      "sha256": "66935470e03a6b49275e6fd667ddfa3a0639ebed4a556d72b9db55ecd5576bb7",
+      "row_count": 10,
+      "column_count": 12,
+      "primary_key": [
+        "solution",
+        "cluster"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_categories",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "category_cue_mapping.csv",
+      "file_path": "results/exploratory/ml_scout/category_cue_mapping.csv",
+      "sha256": "7312e18707e84b10f8bd087389e199d45374b319e677aff8af448bd81f805841",
+      "row_count": 70,
+      "column_count": 7,
+      "primary_key": [
+        "solution",
+        "cluster",
+        "function"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_categories",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "category_k_selection.csv",
+      "file_path": "results/exploratory/ml_scout/category_k_selection.csv",
+      "sha256": "9f0d10af1db53d8098e4e2e8c853bbf5c65fdcf947fc35871858ed58a15cd26e",
+      "row_count": 12,
+      "column_count": 6,
+      "primary_key": [
+        "k"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_categories",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "category_mapping_quality.csv",
+      "file_path": "results/exploratory/ml_scout/category_mapping_quality.csv",
+      "sha256": "11f7ab7caf2912c5fd37661305dd85668748157530cf1136a1b0881cc877a006",
+      "row_count": 22,
+      "column_count": 3,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_categories",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "embedding_map_points.csv",
       "file_path": "results/exploratory/ml_scout/embedding_map_points.csv",
       "sha256": "c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334",
@@ -2545,6 +2843,114 @@
       ],
       "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
       "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "style_benchmark_checks.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_checks.csv",
+      "sha256": "331bdd6fadc8ccc1d4d6c5b5150d183d49fd1eed422cea84bbf72ed489ede803",
+      "row_count": 5,
+      "column_count": 3,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_style_benchmark",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "style_benchmark_coefficients.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_coefficients.csv",
+      "sha256": "8b107d28207792489bd66d9013286b20acd0f8048dacef27f3c67b7f418fcbf6",
+      "row_count": 73,
+      "column_count": 4,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_style_benchmark",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "style_benchmark_metrics.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_metrics.csv",
+      "sha256": "42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e",
+      "row_count": 6,
+      "column_count": 12,
+      "primary_key": [
+        "unit",
+        "feature_set"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_style_benchmark",
+      "p_value_columns": [
+        "perm_p_value"
+      ],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
       "interval_columns": []
