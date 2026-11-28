@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 106
-- Producer families: 40
+- Result datasets: 111
+- Producer families: 41
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -448,6 +448,27 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** Not reviewed.
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
+
+### `src/exploratory/ml_scout_lexicon_gaps`
+
+- **Producer(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
+- **Review:** exploratory (not pre-registered); data-gap scouting
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
+- **Outputs:**
+  - `results/exploratory/ml_scout/embedding_map_points.csv`
+  - `results/exploratory/ml_scout/embedding_validity.csv`
+  - `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
+  - `results/exploratory/ml_scout/lexicon_gap_scores_all.csv`
+  - `results/exploratory/ml_scout/lexicon_lemma_gaps.csv`
+- **Question:** EXPLORATORY data-gap scouting: which QAC roots sit near the nature lexicon in an in-corpus co-occurrence embedding but are missing from it? Produces a review list for lexicon Step 8; not a finding.
+- **Tested variants:** {'embedding': 'PPMI (context smoothing 0.75) + truncated SVD, 100 dims, window +/-5 root-bearing words within a surah', 'min_root_frequency': 5, 'ranking': 'mean CSLS to 5 nearest lexicon roots (raw cosine kept as a column; raw cosine was tried first and dropped for hubness)', 'candidates': 150, 'seed': 20261128}
+- **Null model:** Embedding diagnostic only: leave-one-out 5-NN domain accuracy among lexicon roots vs 1000 domain-label permutations; hold-out recall of lexicon roots vs random ranking.
+- **Dependence assumptions:** Not an inferential analysis; co-occurrences are not independent.
+- **Effect estimates:** ['kNN domain accuracy', 'hold-out recall at 50 and 150']
+- **Confidence intervals:** None.
+- **Multiplicity scope:** Not applicable (no hypothesis tests about the Quran).
+- **Selection / normalization:** No revelation period/order, restricted data, review labels or gloss text are read. Roots with < 5 occurrences are excluded and listed as a gap.
 
 ### `src/investigate_recurring_sequential_patterns`
 
@@ -1077,6 +1098,66 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** [] (unique: False)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/embedding_map_points.csv`
+
+- **Family:** `src/exploratory/ml_scout_lexicon_gaps`
+- **Shape:** 833 rows x 10 columns
+- **Primary key candidate:** ['root_bw'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/embedding_validity.csv`
+
+- **Family:** `src/exploratory/ml_scout_lexicon_gaps`
+- **Shape:** 17 rows x 3 columns
+- **Primary key candidate:** ['metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `ec4a646a82c2172691f061eff893aed79be215b411d02b0822f242d46f89e65e`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
+
+- **Family:** `src/exploratory/ml_scout_lexicon_gaps`
+- **Shape:** 150 rows x 22 columns
+- **Primary key candidate:** ['root_bw'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** ['neighbourhood_lexicon_share']
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/lexicon_gap_scores_all.csv`
+
+- **Family:** `src/exploratory/ml_scout_lexicon_gaps`
+- **Shape:** 721 rows x 15 columns
+- **Primary key candidate:** ['root_bw'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** ['neighbourhood_lexicon_share']
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/lexicon_lemma_gaps.csv`
+
+- **Family:** `src/exploratory/ml_scout_lexicon_gaps`
+- **Shape:** 92 rows x 6 columns
+- **Primary key candidate:** ['root', 'lemma'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name

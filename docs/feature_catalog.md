@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 77 |
 | `raw` | 12 |
-| `results` | 106 |
+| `results` | 111 |
 | `validated` | 4 |
 
 ## Datasets
@@ -1443,7 +1443,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_master_word_dataset.py`
 - **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
 - **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_letter_bigram_features.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
-- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_review_sheets.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_surah_morphology_features.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_surah_morphology_features.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -5100,6 +5100,167 @@ this catalog is not a clean-release lockfile.
 | `p_exact_one_sided` | `float64` | No curated definition is available for `p_exact_one_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `n_passages_verify`, `n_passages_primary`, `passage_sets_identical`, `only_in_primary`, `only_in_verify`, `T_verify`, `p_exact_one_sided`
+
+### `embedding_map_points.csv`
+
+- **Path:** `results/exploratory/ml_scout/embedding_map_points.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 833 × 10
+- **Primary key:** `root_bw`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
+- **SHA-256:** `c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `root_bw` | `str` | QAC root, extended Buckwalter | manifest |
+| `root_ar` | `str` | Root in Arabic script (display) | manifest |
+| `frequency` | `int64` | Occurrences of the root in the QAC word table | manifest |
+| `umap_x` | `float64` | UMAP x (cosine, n_neighbors 15, min_dist 0.1, fixed seed) | manifest |
+| `umap_y` | `float64` | UMAP y | manifest |
+| `status` | `str` | lexicon = root in the lexicon; candidate = in the top-N review list; other = neither | manifest |
+| `category` | `str` | Lexicon domain(s) for lexicon roots; domain_guess for the rest | manifest |
+| `candidate_rank` | `float64` | Rank in the candidate list (blank if not a candidate) | manifest |
+| `similarity_score` | `float64` | Ranking score: mean CSLS (hubness-corrected similarity) to the 5 nearest lexicon roots, PPMI-SVD embedding | manifest |
+| `top_lemmas_ar` | `str` | Same lemmas in Arabic script | manifest |
+
+### `embedding_validity.csv`
+
+- **Path:** `results/exploratory/ml_scout/embedding_validity.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 17 × 3
+- **Primary key:** `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
+- **SHA-256:** `ec4a646a82c2172691f061eff893aed79be215b411d02b0822f242d46f89e65e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `metric` | `str` | Diagnostic name | manifest |
+| `value` | `float64` | Diagnostic value | manifest |
+| `note` | `str` | How the value was computed | manifest |
+
+### `lexicon_gap_candidates.csv`
+
+- **Path:** `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 150 × 22
+- **Primary key:** `root_bw`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
+- **SHA-256:** `c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `rank` | `int64` | Rank by similarity_score (1 = most similar to the lexicon) | manifest |
+| `root_bw` | `str` | QAC root, extended Buckwalter | manifest |
+| `root_ar` | `str` | Root in Arabic script (display) | manifest |
+| `frequency` | `int64` | Occurrences of the root in the QAC word table | manifest |
+| `n_ayahs` | `int64` | Distinct ayahs containing the root | manifest |
+| `top_lemmas_bw` | `str` | Up to 4 most frequent lemmas of the root (Buckwalter, \|-separated) | manifest |
+| `top_lemmas_ar` | `str` | Same lemmas in Arabic script | manifest |
+| `similarity_score` | `float64` | Ranking score: mean CSLS (hubness-corrected similarity) to the 5 nearest lexicon roots, PPMI-SVD embedding | manifest |
+| `raw_cosine_score` | `float64` | Mean raw cosine to the 5 most cosine-similar lexicon roots (not hubness-corrected) | manifest |
+| `neighbourhood_lexicon_share` | `float64` | Share of the root's 10 nearest roots (whole vocabulary) that are lexicon roots | manifest |
+| `hubness_r` | `float64` | r(x): mean cosine to the root's 5 nearest roots in the whole vocabulary (high = hub) | manifest |
+| `nearest_lexicon_roots` | `str` | 3 nearest lexicon roots by CSLS, shown with raw cosine | manifest |
+| `domain_guess` | `str` | Lexicon domain most common among the 5 nearest lexicon roots by CSLS (ties: alphabetical) | manifest |
+| `domain_vote_share` | `float64` | Share of the K neighbours carrying domain_guess | manifest |
+| `ayah_cooccurrence_lift` | `float64` | Share of the root's ayahs containing a lexicon-matched word, divided by that share over all ayahs (gloss rules ignored, so an over-count) | manifest |
+| `example_1_ref` | `str` | Example ayah 1 (surah:ayah): ayahs with the most distinct lexicon roots first, ties by mushaf order | manifest |
+| `example_1_word_position` | `int64` | Word position of the root in example ayah 1 (basmala = words 1-4) | manifest |
+| `example_1_ayah_arabic` | `str` | Example ayah 1, Tanzil Uthmani text | manifest |
+| `example_2_ref` | `str` | Example ayah 2 (surah:ayah): ayahs with the most distinct lexicon roots first, ties by mushaf order | manifest |
+| `example_2_word_position` | `int64` | Word position of the root in example ayah 2 (basmala = words 1-4) | manifest |
+| `example_2_ayah_arabic` | `str` | Example ayah 2, Tanzil Uthmani text | manifest |
+| `review_decision` | `float64` | Blank; for the human reviewer at Step 8 (include / exclude / note) | manifest |
+
+### `lexicon_gap_scores_all.csv`
+
+- **Path:** `results/exploratory/ml_scout/lexicon_gap_scores_all.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 721 × 15
+- **Primary key:** `root_bw`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
+- **SHA-256:** `164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `rank` | `int64` | Rank by similarity_score (1 = most similar to the lexicon) | manifest |
+| `root_bw` | `str` | QAC root, extended Buckwalter | manifest |
+| `root_ar` | `str` | Root in Arabic script (display) | manifest |
+| `frequency` | `int64` | Occurrences of the root in the QAC word table | manifest |
+| `n_ayahs` | `int64` | Distinct ayahs containing the root | manifest |
+| `top_lemmas_bw` | `str` | Up to 4 most frequent lemmas of the root (Buckwalter, \|-separated) | manifest |
+| `top_lemmas_ar` | `str` | Same lemmas in Arabic script | manifest |
+| `similarity_score` | `float64` | Ranking score: mean CSLS (hubness-corrected similarity) to the 5 nearest lexicon roots, PPMI-SVD embedding | manifest |
+| `raw_cosine_score` | `float64` | Mean raw cosine to the 5 most cosine-similar lexicon roots (not hubness-corrected) | manifest |
+| `neighbourhood_lexicon_share` | `float64` | Share of the root's 10 nearest roots (whole vocabulary) that are lexicon roots | manifest |
+| `hubness_r` | `float64` | r(x): mean cosine to the root's 5 nearest roots in the whole vocabulary (high = hub) | manifest |
+| `nearest_lexicon_roots` | `str` | 3 nearest lexicon roots by CSLS, shown with raw cosine | manifest |
+| `domain_guess` | `str` | Lexicon domain most common among the 5 nearest lexicon roots by CSLS (ties: alphabetical) | manifest |
+| `domain_vote_share` | `float64` | Share of the K neighbours carrying domain_guess | manifest |
+| `ayah_cooccurrence_lift` | `float64` | Share of the root's ayahs containing a lexicon-matched word, divided by that share over all ayahs (gloss rules ignored, so an over-count) | manifest |
+
+### `lexicon_lemma_gaps.csv`
+
+- **Path:** `results/exploratory/ml_scout/lexicon_lemma_gaps.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 92 × 6
+- **Primary key:** `root`, `lemma`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
+- **SHA-256:** `7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `root` | `str` | QAC root, extended Buckwalter | manifest |
+| `root_ar` | `str` | Root in Arabic script (display) | manifest |
+| `lemma` | `str` | QAC lemma, extended Buckwalter | manifest |
+| `lemma_ar` | `str` | Lemma in Arabic script (display) | manifest |
+| `frequency` | `int64` | Occurrences of the root in the QAC word table | manifest |
+| `lexicon_domains_of_root` | `str` | Domains of the lexicon entries that use this root | manifest |
 
 ### `n1_concept_association.csv`
 

@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 106,
-  "analysis_family_count": 40,
+  "dataset_count": 111,
+  "analysis_family_count": 41,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -854,6 +854,58 @@
         "multiplicity_scope": "Not reviewed.",
         "selection_and_normalization": "Not reviewed.",
         "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
+          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/ml_scout/embedding_map_points.csv",
+        "results/exploratory/ml_scout/embedding_validity.csv",
+        "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+        "results/exploratory/ml_scout/lexicon_gap_scores_all.csv",
+        "results/exploratory/ml_scout/lexicon_lemma_gaps.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); data-gap scouting",
+      "design": {
+        "analysis_question": "EXPLORATORY data-gap scouting: which QAC roots sit near the nature lexicon in an in-corpus co-occurrence embedding but are missing from it? Produces a review list for lexicon Step 8; not a finding.",
+        "tested_variants": {
+          "embedding": "PPMI (context smoothing 0.75) + truncated SVD, 100 dims, window +/-5 root-bearing words within a surah",
+          "min_root_frequency": 5,
+          "ranking": "mean CSLS to 5 nearest lexicon roots (raw cosine kept as a column; raw cosine was tried first and dropped for hubness)",
+          "candidates": 150,
+          "seed": 20261128
+        },
+        "null_model": "Embedding diagnostic only: leave-one-out 5-NN domain accuracy among lexicon roots vs 1000 domain-label permutations; hold-out recall of lexicon roots vs random ranking.",
+        "dependence_assumption": "Not an inferential analysis; co-occurrences are not independent.",
+        "effect_estimates": [
+          "kNN domain accuracy",
+          "hold-out recall at 50 and 150"
+        ],
+        "confidence_intervals": "None.",
+        "multiplicity_scope": "Not applicable (no hypothesis tests about the Quran).",
+        "selection_and_normalization": "No revelation period/order, restricted data, review labels or gloss text are read. Roots with < 5 occurrences are excluded and listed as a gap.",
+        "review_status": "exploratory (not pre-registered); data-gap scouting"
       }
     },
     {
@@ -2312,6 +2364,186 @@
         }
       ],
       "analysis_family_id": "src/exploratory/atmosphere_pilot+src/exploratory/atmosphere_pilot_verify",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "embedding_map_points.csv",
+      "file_path": "results/exploratory/ml_scout/embedding_map_points.csv",
+      "sha256": "c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334",
+      "row_count": 833,
+      "column_count": 10,
+      "primary_key": [
+        "root_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "embedding_validity.csv",
+      "file_path": "results/exploratory/ml_scout/embedding_validity.csv",
+      "sha256": "ec4a646a82c2172691f061eff893aed79be215b411d02b0822f242d46f89e65e",
+      "row_count": 17,
+      "column_count": 3,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "lexicon_gap_candidates.csv",
+      "file_path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+      "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43",
+      "row_count": 150,
+      "column_count": 22,
+      "primary_key": [
+        "root_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "neighbourhood_lexicon_share"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "lexicon_gap_scores_all.csv",
+      "file_path": "results/exploratory/ml_scout/lexicon_gap_scores_all.csv",
+      "sha256": "164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c",
+      "row_count": 721,
+      "column_count": 15,
+      "primary_key": [
+        "root_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "neighbourhood_lexicon_share"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "lexicon_lemma_gaps.csv",
+      "file_path": "results/exploratory/ml_scout/lexicon_lemma_gaps.csv",
+      "sha256": "7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5",
+      "row_count": 92,
+      "column_count": 6,
+      "primary_key": [
+        "root",
+        "lemma"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
       "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],

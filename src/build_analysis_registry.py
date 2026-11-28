@@ -22,6 +22,33 @@ CONTINUITY_FEATURES = [
 ]
 
 FAMILY_DESIGNS = {
+    "src/exploratory/ml_scout_lexicon_gaps.py": {
+        "analysis_question": (
+            "EXPLORATORY data-gap scouting: which QAC roots sit near the nature lexicon in an "
+            "in-corpus co-occurrence embedding but are missing from it? Produces a review list "
+            "for lexicon Step 8; not a finding."
+        ),
+        "tested_variants": {
+            "embedding": "PPMI (context smoothing 0.75) + truncated SVD, 100 dims, window +/-5 root-bearing words within a surah",
+            "min_root_frequency": 5,
+            "ranking": "mean CSLS to 5 nearest lexicon roots (raw cosine kept as a column; raw cosine was tried first and dropped for hubness)",
+            "candidates": 150,
+            "seed": 20261128,
+        },
+        "null_model": (
+            "Embedding diagnostic only: leave-one-out 5-NN domain accuracy among lexicon roots vs "
+            "1000 domain-label permutations; hold-out recall of lexicon roots vs random ranking."
+        ),
+        "dependence_assumption": "Not an inferential analysis; co-occurrences are not independent.",
+        "effect_estimates": ["kNN domain accuracy", "hold-out recall at 50 and 150"],
+        "confidence_intervals": "None.",
+        "multiplicity_scope": "Not applicable (no hypothesis tests about the Quran).",
+        "selection_and_normalization": (
+            "No revelation period/order, restricted data, review labels or gloss text are read. "
+            "Roots with < 5 occurrences are excluded and listed as a gap."
+        ),
+        "review_status": "exploratory (not pre-registered); data-gap scouting",
+    },
     "src/test_continuity_detrending_robustness.py": {
         "analysis_question": "Assess lag-1 correlation in surah-level feature residuals across polynomial detrending degrees.",
         "tested_variants": {
@@ -353,6 +380,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/atmosphere_pilot/[a-z0-9_]+\.csv"),
         "src/exploratory/atmosphere_pilot.py",
+    ),
+    (
+        re.compile(r"results/exploratory/ml_scout/(lexicon_gap|lexicon_lemma_gaps|embedding)[a-z0-9_]*\.csv"),
+        "src/exploratory/ml_scout_lexicon_gaps.py",
     ),
 ]
 

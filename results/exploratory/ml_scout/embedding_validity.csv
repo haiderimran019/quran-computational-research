@@ -1,0 +1,18 @@
+metric,value,note
+lexicon_roots_with_vector,112.0,lexicon roots with >= 5 occurrences
+loo_knn_domain_accuracy,0.41964285714285715,leave-one-out 5-NN vote; a hit if the voted domain is one of the root's domains
+permutation_null_mean,0.10250892857142856,1000 shuffles of domain labels over the same roots and neighbours
+permutation_null_p95,0.16071428571428573,
+permutation_p_value,0.000999000999000999,(extreme + 1)/(N + 1); diagnostic of embedding quality only
+majority_domain_share,0.16964285714285715,share of roots in the largest domain (human_biology)
+cooccurrence_pairs,131119.0,embedding build statistic
+ppmi_nonzero,100549.0,embedding build statistic
+explained_variance_ratio_sum,0.3806945081777136,embedding build statistic
+vocab_roots_with_vector,833.0,>= 5 occurrences
+roots_total,1642.0,distinct QAC roots
+holdout_recall_at_150,0.625,share of held-out lexicon roots that would rank in the top 150 of 722 roots; estimates how many true nature roots the list catches
+holdout_recall_at_50,0.3125,"same, top 50"
+holdout_median_rank,91.0,median rank of held-out roots
+holdout_expected_recall_at_150_if_random,0.2077562326869806,baseline for random ranking
+lexicon_roots_without_vector,51.0,lexicon roots with < 5 occurrences (or absent): cannot be embedded
+roots_without_vector,809.0,all roots with < 5 occurrences: invisible to this method
