@@ -11,6 +11,8 @@ WORLD = ROOT / "data/processed/world"
 class TestNatureIndex(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not (WORLD / "nature_word_matches.csv").exists():
+            raise unittest.SkipTest("git-ignored nature_word_matches.csv absent (clean clone / CI)")
         cls.m = pd.read_csv(WORLD / "nature_word_matches.csv")
         cls.cov = pd.read_csv(WORLD / "nature_lexicon_coverage.csv")
         cls.ay = pd.read_csv(WORLD / "ayah_nature_domains.csv")
@@ -48,6 +50,8 @@ class TestNatureIndex(unittest.TestCase):
 class TestTafsirLayer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not (WORLD / "tafsir_entries.csv").exists():
+            raise unittest.SkipTest("git-ignored tafsir_entries.csv absent (clean clone / CI)")
         cls.e = pd.read_csv(WORLD / "tafsir_entries.csv")
         cls.w = pd.read_csv(WORLD / "tafsir_works.csv")
 
@@ -77,6 +81,8 @@ class TestHadithLayer(unittest.TestCase):
         self.assertFalse(self.reg.report_grading_available.any())
 
     def test_pointers_resolve_to_one_report(self):
+        if not (ROOT / "data/raw/github/QURAN-NLP/data/hadith/kaggle_hadiths_clean.csv").exists():
+            self.skipTest("git-ignored data/raw/github clone absent (clean clone / CI)")
         k = pd.read_csv(ROOT / "data/raw/github/QURAN-NLP/data/hadith/kaggle_hadiths_clean.csv",
                         usecols=["hadith_no"])
         six = self.q[self.q.collection.isin(["bukhari", "muslim", "nasai", "abu_dawud", "ibn_majah", "tirmidhi"])]
