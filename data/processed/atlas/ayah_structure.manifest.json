@@ -1,0 +1,160 @@
+{
+  "dataset_name": "ayah_structure.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_structure.py",
+  "built_at_utc": "2026-11-26T07:36:25+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/tanzil_metadata/quran-data.xml",
+      "sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a"
+    },
+    {
+      "path": "data/raw/github/nafiskabbo-quran-dataset/data/quran.db",
+      "sha256": "c416b7cd40d0ab9a35f4ddf90ca31e53117c6a41e87325d0fa04c5d8e5b8b2ee"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/canonical/quran_meta.csv",
+      "sha256": "7298127892e8c9bf1942fccb13aa5c856ee33403ea5963b1e82907be1e9dd6fe"
+    }
+  ],
+  "output_sha256": "8f8313f37671841fd78e1486cc43260aabbc2b2483c8105583962b09cfac5ab6",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Tanzil metadata is the primary source; other sources are compared only.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number (Kufan/Hafs numbering)."
+    },
+    "global_ayah_index": {
+      "dtype": "int64",
+      "description": "1..6236 position in mushaf order."
+    },
+    "juz": {
+      "dtype": "int64",
+      "description": "Juz (1-30), Tanzil."
+    },
+    "juz_start": {
+      "dtype": "bool",
+      "description": "Ayah begins a juz."
+    },
+    "hizb_quarter": {
+      "dtype": "int64",
+      "description": "Rub' al-hizb (1-240), Tanzil."
+    },
+    "hizb_quarter_start": {
+      "dtype": "bool",
+      "description": "Ayah begins a hizb quarter."
+    },
+    "hizb": {
+      "dtype": "int64",
+      "description": "Hizb (1-60) derived as ceil(quarter/4)."
+    },
+    "manzil": {
+      "dtype": "int64",
+      "description": "Manzil (1-7), Tanzil."
+    },
+    "manzil_start": {
+      "dtype": "bool",
+      "description": "Ayah begins a manzil."
+    },
+    "ruku_global": {
+      "dtype": "int64",
+      "description": "Ruku index (1-556), Tanzil."
+    },
+    "ruku_global_start": {
+      "dtype": "bool",
+      "description": "Ayah begins a ruku."
+    },
+    "page": {
+      "dtype": "int64",
+      "description": "Madina mushaf page (1-604), Tanzil."
+    },
+    "page_start": {
+      "dtype": "bool",
+      "description": "Ayah begins a page."
+    },
+    "ruku_in_surah": {
+      "dtype": "int64",
+      "description": "Ruku index within the surah."
+    },
+    "sajda_type": {
+      "dtype": "str",
+      "description": "Tanzil sajda type (recommended/obligatory) or empty."
+    },
+    "revelation_type": {
+      "dtype": "str",
+      "description": "Surah-level Meccan/Medinan label (Tanzil). A traditional surah label, not an ayah-level dating."
+    },
+    "revelation_order": {
+      "dtype": "int64",
+      "description": "Surah-level traditional chronological order (Tanzil; one tradition among several). No independent cross-check available: quran.db surahs.order is mushaf order."
+    },
+    "surah_ruku_count_tanzil": {
+      "dtype": "int64",
+      "description": "Rukus per surah declared in Tanzil sura attributes."
+    },
+    "xc_qdb_juz_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qdb_juz_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_page_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qdb_page_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_quarter_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qdb_quarter_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_sajda_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qdb_sajda_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_revelation_type_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qdb_revelation_type_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_juz_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qnlp_juz_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_ruku_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qnlp_ruku_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_sajda_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qnlp_sajda_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_revelation_type_agrees": {
+      "dtype": "bool",
+      "description": "Cross-source agreement flag: qnlp_revelation_type_agrees. Disagreement is reported, not resolved."
+    }
+  },
+  "cross_source_agreement_rates": {
+    "xc_qdb_juz_agrees": 1.0,
+    "xc_qdb_page_agrees": 1.0,
+    "xc_qdb_quarter_agrees": 1.0,
+    "xc_qdb_sajda_agrees": 1.0,
+    "xc_qdb_revelation_type_agrees": 1.0,
+    "xc_qnlp_juz_agrees": 1.0,
+    "xc_qnlp_ruku_agrees": 1.0,
+    "xc_qnlp_sajda_agrees": 1.0,
+    "xc_qnlp_revelation_type_agrees": 1.0
+  },
+  "tanzil_metadata_url": "https://tanzil.net/res/text/metadata/quran-data.xml",
+  "tanzil_metadata_license": "CC-BY 3.0 (copyright attribute in file: (C) 2008-2009 Tanzil.info)",
+  "tanzil_metadata_downloaded": "2026-11-26"
+}

@@ -1,0 +1,104 @@
+{
+  "dataset_name": "lexicon_gap_scores_all.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/ml_scout_lexicon_gaps.py",
+  "built_at_utc": "2026-11-28T12:50:54+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c",
+  "row_count": 721,
+  "key_columns": [
+    "root_bw"
+  ],
+  "provenance_policy": "Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "rank": {
+      "dtype": "int64",
+      "description": "Rank by similarity_score (1 = most similar to the lexicon)"
+    },
+    "root_bw": {
+      "dtype": "str",
+      "description": "QAC root, extended Buckwalter"
+    },
+    "root_ar": {
+      "dtype": "str",
+      "description": "Root in Arabic script (display)"
+    },
+    "frequency": {
+      "dtype": "int64",
+      "description": "Occurrences of the root in the QAC word table"
+    },
+    "n_ayahs": {
+      "dtype": "int64",
+      "description": "Distinct ayahs containing the root"
+    },
+    "top_lemmas_bw": {
+      "dtype": "str",
+      "description": "Up to 4 most frequent lemmas of the root (Buckwalter, |-separated)"
+    },
+    "top_lemmas_ar": {
+      "dtype": "str",
+      "description": "Same lemmas in Arabic script"
+    },
+    "similarity_score": {
+      "dtype": "float64",
+      "description": "Ranking score: mean CSLS (hubness-corrected similarity) to the 5 nearest lexicon roots, PPMI-SVD embedding"
+    },
+    "raw_cosine_score": {
+      "dtype": "float64",
+      "description": "Mean raw cosine to the 5 most cosine-similar lexicon roots (not hubness-corrected)"
+    },
+    "neighbourhood_lexicon_share": {
+      "dtype": "float64",
+      "description": "Share of the root's 10 nearest roots (whole vocabulary) that are lexicon roots"
+    },
+    "hubness_r": {
+      "dtype": "float64",
+      "description": "r(x): mean cosine to the root's 5 nearest roots in the whole vocabulary (high = hub)"
+    },
+    "nearest_lexicon_roots": {
+      "dtype": "str",
+      "description": "3 nearest lexicon roots by CSLS, shown with raw cosine"
+    },
+    "domain_guess": {
+      "dtype": "str",
+      "description": "Lexicon domain most common among the 5 nearest lexicon roots by CSLS (ties: alphabetical)"
+    },
+    "domain_vote_share": {
+      "dtype": "float64",
+      "description": "Share of the K neighbours carrying domain_guess"
+    },
+    "ayah_cooccurrence_lift": {
+      "dtype": "float64",
+      "description": "Share of the root's ayahs containing a lexicon-matched word, divided by that share over all ayahs (gloss rules ignored, so an over-count)"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261128,
+    "window": 5,
+    "min_freq": 5,
+    "dim": 100,
+    "cds_alpha": 0.75,
+    "k": 5,
+    "n_candidates": 150,
+    "n_perm": 1000
+  }
+}

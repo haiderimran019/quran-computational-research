@@ -1,0 +1,51 @@
+{
+  "dataset_name": "ayah_nature_concepts.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_nature_index.py",
+  "built_at_utc": "2026-11-26T08:07:05+00:00",
+  "inputs": [
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/processed/world/word_semantic_domains.csv",
+      "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+    }
+  ],
+  "output_sha256": "38f65c4d0466abd65ff62056a3057e76f94dad391eb35deec5b5bfb7c3143c4a",
+  "row_count": 3047,
+  "key_columns": [
+    "surah",
+    "ayah",
+    "concept_id"
+  ],
+  "provenance_policy": "Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "domain": {
+      "dtype": "str",
+      "description": "Domain."
+    },
+    "concept_id": {
+      "dtype": "str",
+      "description": "Concept."
+    },
+    "n": {
+      "dtype": "int64",
+      "description": "Matched words."
+    }
+  }
+}

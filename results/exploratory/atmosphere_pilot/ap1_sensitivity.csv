@@ -1,0 +1,6 @@
+analysis,n_passages,T,pairs,tau_bar,null_mean,p,note,decision_if_primary_rule
+SA1 exclude 24:43 & 30:48 passages,30,26.0,50.0,0.52,0.00699,0.00047999760001199996,,supported
+SA2 single-ayah units,27,29.0,43.0,0.6744186046511628,-0.03251,2.9999850000749997e-05,,supported
+SA3 drop S4 (atmospheric order only),12,8.0,18.0,0.4444444444444444,0.00328,0.058289708551457244,,not_supported
+SA4 leave-one-surah-out,31,,,0.5795945652159221,,,tau_bar min=0.520 max=0.745,
+SA5 one passage per surah,25,28.0,38.0,0.7368421052631579,0.0101,9.999950000249999e-06,,supported

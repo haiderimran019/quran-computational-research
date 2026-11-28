@@ -1,0 +1,103 @@
+{
+  "dataset_name": "surah_ayah_counts_by_counting_system.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_counting_systems.py",
+  "built_at_utc": "2026-11-26T07:44:03+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/corpus_coranicum_variants_dataset/data/ayah_numbering_variants.csv",
+      "sha256": "a574b04b281e6fcdeaf5027dc3cc6471ea11d3ef1e5913176be8e6a2ab09260a"
+    },
+    {
+      "path": "data/processed/atlas/ayah_structure.csv",
+      "sha256": "8f8313f37671841fd78e1486cc43260aabbc2b2483c8105583962b09cfac5ab6"
+    }
+  ],
+  "output_sha256": "5ec81ab8787379d79f2513edd6f458ffd0ee6858909fe0556c8fada57e80edf4",
+  "row_count": 114,
+  "key_columns": [
+    "surah"
+  ],
+  "provenance_policy": "Source values copied verbatim; totals validated against documented system totals.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayahs_kufi": {
+      "dtype": "int64",
+      "description": "Ayah count of the surah under the kufi system."
+    },
+    "ayahs_madani1": {
+      "dtype": "int64",
+      "description": "Ayah count of the surah under the madani1 system."
+    },
+    "ayahs_madani2": {
+      "dtype": "int64",
+      "description": "Ayah count of the surah under the madani2 system."
+    },
+    "ayahs_makki": {
+      "dtype": "int64",
+      "description": "Ayah count of the surah under the makki system."
+    },
+    "ayahs_basari": {
+      "dtype": "int64",
+      "description": "Ayah count of the surah under the basari system."
+    },
+    "ayahs_dimashqi": {
+      "dtype": "int64",
+      "description": "Ayah count of the surah under the dimashqi system."
+    },
+    "ayahs_himsi": {
+      "dtype": "int64",
+      "description": "Ayah count of the surah under the himsi system."
+    },
+    "n_systems_distinct_counts": {
+      "dtype": "int64",
+      "description": "Distinct ayah totals across the 7 systems."
+    }
+  },
+  "derived_vs_documented_totals": {
+    "kufi": {
+      "derived": 6236,
+      "documented": 6236,
+      "match": true
+    },
+    "madani1": {
+      "derived": 6218,
+      "documented": 6214,
+      "match": false
+    },
+    "madani2": {
+      "derived": 6215,
+      "documented": 6217,
+      "match": false
+    },
+    "makki": {
+      "derived": 6221,
+      "documented": 6210,
+      "match": false
+    },
+    "basari": {
+      "derived": 6205,
+      "documented": 6204,
+      "match": false
+    },
+    "dimashqi": {
+      "derived": 6226,
+      "documented": 6226,
+      "match": true
+    },
+    "himsi": {
+      "derived": 6234,
+      "documented": 6230,
+      "match": false
+    }
+  },
+  "kufi_flag_vs_cairo_ayah_end_inconsistencies": 1
+}

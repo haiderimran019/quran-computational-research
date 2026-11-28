@@ -1,0 +1,322 @@
+{
+  "dataset_name": "ayah_nature_domains.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_nature_index.py",
+  "built_at_utc": "2026-11-26T08:07:05+00:00",
+  "inputs": [
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/processed/world/word_semantic_domains.csv",
+      "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+    }
+  ],
+  "output_sha256": "64e3705562574139466d337abd238b26ca4294ef333042cbed7e9a4d8f763d21",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "nat_biology_general": {
+      "dtype": "int64",
+      "description": "Words tagged with domain biology_general."
+    },
+    "nat_botany": {
+      "dtype": "int64",
+      "description": "Words tagged with domain botany."
+    },
+    "nat_cosmology_astronomy": {
+      "dtype": "int64",
+      "description": "Words tagged with domain cosmology_astronomy."
+    },
+    "nat_earth_science": {
+      "dtype": "int64",
+      "description": "Words tagged with domain earth_science."
+    },
+    "nat_human_biology": {
+      "dtype": "int64",
+      "description": "Words tagged with domain human_biology."
+    },
+    "nat_materials_chemistry": {
+      "dtype": "int64",
+      "description": "Words tagged with domain materials_chemistry."
+    },
+    "nat_mathematics_number": {
+      "dtype": "int64",
+      "description": "Words tagged with domain mathematics_number."
+    },
+    "nat_meteorology": {
+      "dtype": "int64",
+      "description": "Words tagged with domain meteorology."
+    },
+    "nat_physics_matter_energy": {
+      "dtype": "int64",
+      "description": "Words tagged with domain physics_matter_energy."
+    },
+    "nat_time_cycles": {
+      "dtype": "int64",
+      "description": "Words tagged with domain time_cycles."
+    },
+    "nat_zoology": {
+      "dtype": "int64",
+      "description": "Words tagged with domain zoology."
+    },
+    "natsub_amphibian": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain amphibian."
+    },
+    "natsub_anatomy": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain anatomy."
+    },
+    "natsub_animal_general": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain animal_general."
+    },
+    "natsub_aquatic": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain aquatic."
+    },
+    "natsub_arachnid": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain arachnid."
+    },
+    "natsub_biological_substance": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain biological_substance."
+    },
+    "natsub_bird": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain bird."
+    },
+    "natsub_calculation": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain calculation."
+    },
+    "natsub_calendar": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain calendar."
+    },
+    "natsub_cardinal": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain cardinal."
+    },
+    "natsub_celestial_body": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain celestial_body."
+    },
+    "natsub_celestial_motion": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain celestial_motion."
+    },
+    "natsub_celestial_phenomenon": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain celestial_phenomenon."
+    },
+    "natsub_celestial_structure": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain celestial_structure."
+    },
+    "natsub_cloud": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain cloud."
+    },
+    "natsub_cosmic_origin": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain cosmic_origin."
+    },
+    "natsub_counting": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain counting."
+    },
+    "natsub_creation": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain creation."
+    },
+    "natsub_cultivation": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain cultivation."
+    },
+    "natsub_day_night": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain day_night."
+    },
+    "natsub_earth_land": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain earth_land."
+    },
+    "natsub_electrical": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain electrical."
+    },
+    "natsub_embryology": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain embryology."
+    },
+    "natsub_fire_heat": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain fire_heat."
+    },
+    "natsub_flood": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain flood."
+    },
+    "natsub_fraction": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain fraction."
+    },
+    "natsub_fruit": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain fruit."
+    },
+    "natsub_growth": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain growth."
+    },
+    "natsub_insect": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain insect."
+    },
+    "natsub_landform": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain landform."
+    },
+    "natsub_life_death": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain life_death."
+    },
+    "natsub_light_shadow": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain light_shadow."
+    },
+    "natsub_livestock": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain livestock."
+    },
+    "natsub_mammal": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain mammal."
+    },
+    "natsub_measure": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain measure."
+    },
+    "natsub_metal": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain metal."
+    },
+    "natsub_mountain": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain mountain."
+    },
+    "natsub_orientation": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain orientation."
+    },
+    "natsub_pairs": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain pairs."
+    },
+    "natsub_plant": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain plant."
+    },
+    "natsub_plant_part": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain plant_part."
+    },
+    "natsub_precipitation": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain precipitation."
+    },
+    "natsub_reptile": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain reptile."
+    },
+    "natsub_rock": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain rock."
+    },
+    "natsub_seed": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain seed."
+    },
+    "natsub_seismic": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain seismic."
+    },
+    "natsub_sense_function": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain sense_function."
+    },
+    "natsub_sense_organ": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain sense_organ."
+    },
+    "natsub_sky_heavens": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain sky_heavens."
+    },
+    "natsub_smallest_quantity": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain smallest_quantity."
+    },
+    "natsub_soil": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain soil."
+    },
+    "natsub_substance": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain substance."
+    },
+    "natsub_tree": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain tree."
+    },
+    "natsub_universe": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain universe."
+    },
+    "natsub_water": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain water."
+    },
+    "natsub_water_body": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain water_body."
+    },
+    "natsub_water_chemistry": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain water_chemistry."
+    },
+    "natsub_wind": {
+      "dtype": "int64",
+      "description": "Words tagged with subdomain wind."
+    },
+    "nat_concepts_distinct": {
+      "dtype": "int64",
+      "description": "Distinct lexicon concepts in the ayah."
+    },
+    "nat_domains_distinct": {
+      "dtype": "int64",
+      "description": "Distinct natural-world domains (mathematics excluded)."
+    }
+  }
+}

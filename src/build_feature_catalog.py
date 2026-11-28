@@ -244,12 +244,6 @@ DATASET_COLUMN_OVERRIDES = {
     "long_cluster_letter_differences.csv": {
         "Unnamed: 0": "Letter glyph used as the row identifier; exported without a header.",
     },
-    "surah_numeric_spearman_matrix.csv": {
-        "Unnamed: 0": (
-            "Feature name identifying the correlation-matrix row; exported "
-            "without a header."
-        ),
-    },
 }
 
 DATASET_COLUMN_DEFINITIONS = {
@@ -590,12 +584,6 @@ DATASET_BUILDER_OVERRIDES = {
     "surah_length_bootstrap_confidence_intervals.csv": [
         "src/test_surah_length_differences.py"
     ],
-    "surah_numeric_feature_distributions.csv": [
-        "src/analyze_global_numerical_architecture.py"
-    ],
-    "surah_remainder_distributions.csv": [
-        "src/analyze_global_numerical_architecture.py"
-    ],
 }
 
 DATASET_BUILDER_PATH_OVERRIDES = [
@@ -849,11 +837,9 @@ DATASET_KEY_OVERRIDES = {
     "word_cooccurrence_pairs.csv": ["word_a", "word_b"],
     "word_pair_surah_distribution.csv": ["word_a", "word_b", "surah"],
     "word_surah_distribution.csv": ["normalized_word", "surah"],
-    "ayah_feature_arithmetic.csv": ["surah", "ayah", "feature"],
     "ayah_position_pairwise_tests.csv": ["measurement", "group_1", "group_2"],
     "ayah_position_summary.csv": ["position_group"],
     "cross_scale_feature_inventory.csv": ["dataset_name"],
-    "global_numerical_totals.csv": ["metric"],
     "global_sequential_trend_tests.csv": ["sample", "measure"],
     "morphology_pos_quality_statistics.csv": ["part_of_speech"],
     "morphology_alignment_audit.csv": ["morphology_alignment_status"],
@@ -864,11 +850,8 @@ DATASET_KEY_OVERRIDES = {
     "root_coverage_by_pos.csv": ["POS_labels"],
     "root_coverage_by_word_length.csv": ["word_length"],
     "root_coverage_word_type_categories.csv": ["coverage_category"],
-    "surah_number_properties.csv": ["surah_number"],
-    "surah_numeric_spearman_matrix.csv": ["Unnamed: 0"],
     "long_cluster_letter_differences.csv": ["Unnamed: 0"],
     "unified_root_by_surah.csv": ["root", "surah"],
-    "surah_remainder_distributions.csv": ["feature", "divisor", "remainder"],
     "ayah_three_length_sequences.csv": ["surah", "starting_ayah"],
 }
 
@@ -1214,13 +1197,22 @@ def _classify(
     return layer, status, research_class
 
 
+# Git-ignored third-party clones are not project datasets; each file actually
+# used from them is recorded with path + sha256 in the atlas/world manifests.
+EXCLUDED_RAW = ROOT / "data" / "raw" / "github"
+
+
+def _excluded(path):
+    return EXCLUDED_RAW in path.parents
+
+
 def build_catalog():
     scripts = _scripts()
     all_csvs = sorted(
         path
         for root in DATASET_ROOTS
         for path in root.rglob("*.csv")
-        if path.is_file()
+        if path.is_file() and not _excluded(path)
     )
     known_sources = sorted(
         [
@@ -1228,6 +1220,7 @@ def build_catalog():
             for root in [ROOT / "data", ROOT / "results"]
             for path in root.rglob("*")
             if path.is_file()
+            and not _excluded(path)
             and path.suffix.lower() in {".csv", ".txt", ".json"}
             and not path.name.endswith(".manifest.json")
         ]
@@ -1363,7 +1356,7 @@ def build_catalog():
             }
         )
     for path in sorted((ROOT / "data" / "raw").rglob("*")):
-        if not path.is_file() or path.name == "SHA256SUMS.txt":
+        if not path.is_file() or path.name == "SHA256SUMS.txt" or _excluded(path):
             continue
         records.append(
             {

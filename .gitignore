@@ -3,3 +3,16 @@ __pycache__/
 *.pyc
 .DS_Store
 .ipynb_checkpoints/
+
+# Cloned third-party repositories (2 GB); provenance is recorded in data/processed/atlas manifests
+data/raw/github/
+
+# Uncleared third-party text (rights not cleared; see docs/public_release_plan.md).
+# Note: the five files below are already tracked, so these rules take effect only
+# once they are untracked (git rm --cached). New uncleared text goes in data/restricted/.
+data/restricted/
+data/processed/world/tafsir_entries.csv
+data/processed/world/tafsir_nature_passages.csv
+data/processed/world/word_semantic_domains.csv
+data/processed/world/nature_word_matches.csv
+data/processed/atlas/ayah_text_editions.csv

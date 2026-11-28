@@ -1,0 +1,64 @@
+{
+  "dataset_name": "surah_revelation.csv",
+  "dataset_layer": "validated",
+  "builder": "src/build_surah_revelation.py",
+  "built_at_utc": "2026-11-28T03:33:09+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/tanzil_revelation_order/revelation_order.html",
+      "sha256": "f5efdc522335536cb8456ba0d5385a546b80db544f9240bffdd6455819185fa7"
+    },
+    {
+      "path": "data/processed/atlas/ayah_structure.csv",
+      "sha256": "8f8313f37671841fd78e1486cc43260aabbc2b2483c8105583962b09cfac5ab6"
+    }
+  ],
+  "output_sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf",
+  "row_count": 114,
+  "key_columns": [
+    "surah"
+  ],
+  "provenance_policy": "Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "surah_name_tanzil": {
+      "dtype": "str",
+      "description": "Surah name as given by the source."
+    },
+    "period": {
+      "dtype": "str",
+      "description": "Meccan/Medinan as given by the source (surah level)."
+    },
+    "revelation_order": {
+      "dtype": "int64",
+      "description": "Traditional revelation order 1-114 as given by the source."
+    },
+    "has_exception_note": {
+      "dtype": "bool",
+      "description": "The source gives a note for this surah."
+    },
+    "n_exception_claims": {
+      "dtype": "int64",
+      "description": "Claim rows in surah_revelation_exceptions.csv."
+    },
+    "source_id": {
+      "dtype": "str",
+      "description": "Source identifier."
+    },
+    "source_citation": {
+      "dtype": "str",
+      "description": "Full citation of the source."
+    }
+  },
+  "source_url": "https://tanzil.net/docs/revelation_order",
+  "source_retrieved": "2026-11-27",
+  "source_license": "none stated on the page"
+}

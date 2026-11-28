@@ -1,0 +1,33 @@
+surah,ayah_start,ayah_end,k,stage_order,first_mentions,contains_pilot_ayah
+2,22,22,2,3-4,S3:water@22.11; S4:fruit@22.15,False
+2,164,164,4,3-4-1-2,S3:water@164.23; S4:give_life@164.24; S1:wind@164.35; S2:cloud_sahab@164.36,False
+2,265,266,3,3-4-1,S3:drizzle@265.23; S4:fruit@266.18; S1:whirlwind@266.25,False
+6,99,99,2,3-4,S3:water@99.6; S4:plant_growth@99.9,False
+7,57,58,4,1-2-3-4,S1:wind@57.4; S2:cloud_sahab@57.12; S3:water@57.19; S4:fruit@57.24,False
+7,158,160,2,4-2,S4:give_life@158.18; S2:cloud_ghamam@160.28,False
+10,22,24,3,1-3-4,S1:wind@22.14; S3:water@24.5; S4:plant_growth@24.11,False
+12,46,49,2,4-3,S4:green@46.14; S3:rain_ghayth@49.8,False
+14,32,32,2,3-4,S3:water@32.9; S4:fruit@32.13,False
+15,22,22,2,1-3,S1:wind@22.2; S3:water@22.7,False
+16,10,11,2,3-4,S3:water@10.6; S4:plant_growth@11.1,False
+16,65,69,2,3-4,S3:water@65.5; S4:give_life@65.6,False
+18,45,45,3,3-4-1,S3:water@45.6; S4:plant_growth@45.12; S1:wind@45.17,False
+20,53,53,2,3-4,S3:water@53.13; S4:plant_growth@53.18,False
+22,5,5,2,3-4,S3:water@5.62; S4:plant_growth@5.65,False
+22,63,63,2,3-4,S3:water@63.8; S4:green@63.11,False
+23,18,20,2,3-4,S3:water@18.4; S4:plant_growth@20.6,False
+24,43,43,2,2-3,S2:cloud_sahab@43.6; S3:rain_wadq@43.14,True
+25,48,48,2,1-3,S1:wind@48.4; S3:water@48.12,False
+27,58,60,2,3-4,S3:rain_mataar@58.1; S4:plant_growth@60.10,False
+29,63,63,2,3-4,S3:water@63.7; S4:give_life@63.8,False
+30,24,24,2,3-4,S3:water@24.10; S4:give_life@24.11,False
+30,46,51,4,1-2-3-4,S1:wind@46.5; S2:cloud_sahab@48.6; S3:rain_wadq@48.15; S4:give_life@50.7,True
+31,10,10,2,3-4,S3:water@10.21; S4:plant_growth@10.22,False
+35,9,9,3,1-2-4,S1:wind@9.4; S2:cloud_sahab@9.6; S4:give_life@9.11,False
+35,27,27,2,3-4,S3:water@27.8; S4:fruit@27.11,False
+39,21,21,2,3-4,S3:water@21.8; S4:crop@21.16,False
+41,39,39,2,3-4,S3:water@39.10; S4:give_life@39.15,False
+46,24,24,2,3-1,S3:rain_mataar@24.9; S1:wind@24.15,False
+50,7,9,2,4-3,S4:plant_growth@7.6; S3:water@9.4,False
+57,20,20,2,3-4,S3:rain_ghayth@20.15; S4:plant_growth@20.18,False
+78,14,15,3,2-3-4,S2:cloud_mu'sirat@14.3; S3:water@14.4; S4:grain_seed@15.3,False

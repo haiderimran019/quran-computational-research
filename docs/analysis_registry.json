@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 98,
-  "analysis_family_count": 37,
+  "dataset_count": 111,
+  "analysis_family_count": 41,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -137,51 +137,6 @@
         {
           "file_path": "results/ayah_length_statistics.csv",
           "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c"
-        }
-      ],
-      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
-      "metadata_review_status": "catalog-only; method review needed",
-      "design": {
-        "analysis_question": "Not registered in the curated analysis metadata.",
-        "tested_variants": "Not reviewed; inspect the producer before use.",
-        "null_model": "Not reviewed; not inferred from output column names.",
-        "dependence_assumption": "Not reviewed.",
-        "effect_estimates": "Not reviewed.",
-        "confidence_intervals": "Not reviewed.",
-        "multiplicity_scope": "Not reviewed.",
-        "selection_and_normalization": "Not reviewed.",
-        "review_status": "catalog-only; method review needed"
-      }
-    },
-    {
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "producer_scripts": [
-        {
-          "file_path": "src/analyze_global_numerical_architecture.py",
-          "sha256": "b25eada5e811d353a9c81014f84f74a6e90ee48206b8748abdc479f2f6c13200"
-        }
-      ],
-      "output_datasets": [
-        "results/ayah_feature_arithmetic.csv",
-        "results/global_numerical_totals.csv",
-        "results/surah_digit_analysis.csv",
-        "results/surah_feature_arithmetic.csv",
-        "results/surah_feature_prime_summary.csv",
-        "results/surah_number_properties.csv",
-        "results/surah_number_relationships.csv",
-        "results/surah_numeric_correlation_pairs.csv",
-        "results/surah_numeric_feature_distributions.csv",
-        "results/surah_numeric_spearman_matrix.csv",
-        "results/surah_remainder_distributions.csv"
-      ],
-      "input_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
         }
       ],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
@@ -741,6 +696,216 @@
         "multiplicity_scope": "Not reviewed.",
         "selection_and_normalization": "Not reviewed.",
         "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/atmosphere_pilot.py",
+          "sha256": "f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/atmosphere_pilot/ap1_calibration.csv",
+        "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+        "results/exploratory/atmosphere_pilot/ap1_posthoc_formula.csv",
+        "results/exploratory/atmosphere_pilot/ap1_result.csv",
+        "results/exploratory/atmosphere_pilot/ap1_sensitivity.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/atmosphere_pilot+src/exploratory/atmosphere_pilot_verify",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/atmosphere_pilot.py",
+          "sha256": "f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f"
+        },
+        {
+          "file_path": "src/exploratory/atmosphere_pilot_verify.py",
+          "sha256": "a6fa3dc441232a9dc72d9ab5a808eb5b05e472bf0a0d92fdf94a059c08a8ab0c"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/atmosphere_pilot/ap1_verification.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/word_semantic_domains.csv",
+          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+        },
+        {
+          "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+          "sha256": "159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/discover_atlas.py",
+          "sha256": "01460da4582e7a1d8b695950c6714be23fc05af20e9a6a7723e9a2bfba0f9fbf"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/atlas_discovery/primary_tests_holm.csv",
+        "results/exploratory/atlas_discovery/q1_rhyme_vs_boundaries.csv",
+        "results/exploratory/atlas_discovery/q2_chronology_within_class.csv",
+        "results/exploratory/atlas_discovery/q2_model_performance.csv",
+        "results/exploratory/atlas_discovery/q2_surah_scores.csv",
+        "results/exploratory/atlas_discovery/q3_qiraat_density.csv",
+        "results/exploratory/atlas_discovery/q3_surah_qiraat_rates.csv",
+        "results/exploratory/atlas_discovery/q4_lexical_adjacency.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/atlas/surah_lemma_tfidf_similarity.csv",
+          "sha256": "d619525f364af418f1776382978ab417ceb78516026cf658ab8e276d8fac7591"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/explore_nature.py",
+          "sha256": "0403b77bb4b68434f497e98c205d0a44fc157200f5aca870cf3d426100abc046"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/nature_engine/n1_concept_association.csv",
+        "results/exploratory/nature_engine/n2_motifs.csv",
+        "results/exploratory/nature_engine/n3_order.csv",
+        "results/exploratory/nature_engine/n4_domain_rates.csv",
+        "results/exploratory/nature_engine/n5_dense_ayahs.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
+          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/ml_scout/embedding_map_points.csv",
+        "results/exploratory/ml_scout/embedding_validity.csv",
+        "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+        "results/exploratory/ml_scout/lexicon_gap_scores_all.csv",
+        "results/exploratory/ml_scout/lexicon_lemma_gaps.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); data-gap scouting",
+      "design": {
+        "analysis_question": "EXPLORATORY data-gap scouting: which QAC roots sit near the nature lexicon in an in-corpus co-occurrence embedding but are missing from it? Produces a review list for lexicon Step 8; not a finding.",
+        "tested_variants": {
+          "embedding": "PPMI (context smoothing 0.75) + truncated SVD, 100 dims, window +/-5 root-bearing words within a surah",
+          "min_root_frequency": 5,
+          "ranking": "mean CSLS to 5 nearest lexicon roots (raw cosine kept as a column; raw cosine was tried first and dropped for hubness)",
+          "candidates": 150,
+          "seed": 20261128
+        },
+        "null_model": "Embedding diagnostic only: leave-one-out 5-NN domain accuracy among lexicon roots vs 1000 domain-label permutations; hold-out recall of lexicon roots vs random ranking.",
+        "dependence_assumption": "Not an inferential analysis; co-occurrences are not independent.",
+        "effect_estimates": [
+          "kNN domain accuracy",
+          "hold-out recall at 50 and 150"
+        ],
+        "confidence_intervals": "None.",
+        "multiplicity_scope": "Not applicable (no hypothesis tests about the Quran).",
+        "selection_and_normalization": "No revelation period/order, restricted data, review labels or gloss text are read. Roots with < 5 occurrences are excluded and listed as a gap.",
+        "review_status": "exploratory (not pre-registered); data-gap scouting"
       }
     },
     {
@@ -1553,37 +1718,6 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "ayah_feature_arithmetic.csv",
-      "file_path": "results/ayah_feature_arithmetic.csv",
-      "sha256": "1fb50f2368f2dd4ba858a84e0cce83b00f4c13eaf8da9b67caafb13ead9977f6",
-      "row_count": 121677,
-      "column_count": 8,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": false,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
       "dataset_name": "ayah_length_statistics.csv",
       "file_path": "results/ayah_length_statistics.csv",
       "sha256": "da33da14752da9b2470349e02cf627583ed544f43ebf945c29cde4adf0345c7c",
@@ -1860,11 +1994,422 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "global_numerical_totals.csv",
-      "file_path": "results/global_numerical_totals.csv",
-      "sha256": "7c5eab4bdf19046e0d7276e34406b8a7daf9c90dc55db339338b2cdfa4190a98",
+      "dataset_name": "primary_tests_holm.csv",
+      "file_path": "results/exploratory/atlas_discovery/primary_tests_holm.csv",
+      "sha256": "b4d46beea1858622c8ccb4bc113d353d864278dd5784ddd55f7a12a916ee4613",
+      "row_count": 6,
+      "column_count": 4,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/atlas/surah_lemma_tfidf_similarity.csv",
+          "sha256": "d619525f364af418f1776382978ab417ceb78516026cf658ab8e276d8fac7591"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q1_rhyme_vs_boundaries.csv",
+      "file_path": "results/exploratory/atlas_discovery/q1_rhyme_vs_boundaries.csv",
+      "sha256": "ba00f4f648420f4e0618850c18e0a7dcf284154d76008539aed081bbd97a95a9",
+      "row_count": 3,
+      "column_count": 12,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q2_chronology_within_class.csv",
+      "file_path": "results/exploratory/atlas_discovery/q2_chronology_within_class.csv",
+      "sha256": "eff0921195e1462a481da81868fdc1120fb51535852dd0b2679f4a5828e4d63a",
       "row_count": 4,
-      "column_count": 2,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [
+        "partial_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "partial_rho_length_controlled",
+        "spearman_rho"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q2_model_performance.csv",
+      "file_path": "results/exploratory/atlas_discovery/q2_model_performance.csv",
+      "sha256": "105764e5eaeb6dbe2a782ad3cb1a6316e439d52003ef2349f9d19f1331e34c81",
+      "row_count": 3,
+      "column_count": 3,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q2_surah_scores.csv",
+      "file_path": "results/exploratory/atlas_discovery/q2_surah_scores.csv",
+      "sha256": "e6f43e69b2f4ab4702b8c257642bc5dd41e20cc7ca04dc5b79e3c002e918d716",
+      "row_count": 114,
+      "column_count": 10,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q3_qiraat_density.csv",
+      "file_path": "results/exploratory/atlas_discovery/q3_qiraat_density.csv",
+      "sha256": "8bbf0f50ae76a307f3c0e61fd775d02f7f0ddf0fda5e25de5e56c581eb35caa1",
+      "row_count": 1,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [
+        "spearman_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "spearman_p",
+        "spearman_rate_vs_revelation_order"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q3_surah_qiraat_rates.csv",
+      "file_path": "results/exploratory/atlas_discovery/q3_surah_qiraat_rates.csv",
+      "sha256": "8b5d8205dd7dfeff69b0afabec9d2d1079a5409ecef27353325e5cf99e6983ff",
+      "row_count": 114,
+      "column_count": 6,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "q4_lexical_adjacency.csv",
+      "file_path": "results/exploratory/atlas_discovery/q4_lexical_adjacency.csv",
+      "sha256": "2b544a84aa1e599d222ca9fabde7f5bbb8f31b3b12f1fd9c96ff59133d7c6fe3",
+      "row_count": 4,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/discover_atlas.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/discover_atlas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_calibration.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_calibration.csv",
+      "sha256": "93ee78d656acbd1295a530febd2380942f002cf542ae6dcd48ab988e45d31e40",
+      "row_count": 2,
+      "column_count": 5,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_passages.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+      "sha256": "159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47",
+      "row_count": 32,
+      "column_count": 7,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_posthoc_formula.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_posthoc_formula.csv",
+      "sha256": "0f190d3b13f475df90eda44680db4229d851130b2c002521b5b08398348c6bb7",
+      "row_count": 2,
+      "column_count": 6,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_result.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_result.csv",
+      "sha256": "fe07e03d2bb2472bc77a1b46b43c1dc84018e81c5726e7c0a97d636a8a0bc17e",
+      "row_count": 1,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_sensitivity.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_sensitivity.csv",
+      "sha256": "56091d1ec9a50ca5867e465d127fc6d195860d5b796b5222758604c027d87227",
+      "row_count": 5,
+      "column_count": 9,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/nature_word_matches.csv",
+          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "tau_bar"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "ap1_verification.csv",
+      "file_path": "results/exploratory/atmosphere_pilot/ap1_verification.csv",
+      "sha256": "b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732",
+      "row_count": 1,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/atmosphere_pilot.py",
+        "src/exploratory/atmosphere_pilot_verify.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/word_semantic_domains.csv",
+          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+        },
+        {
+          "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
+          "sha256": "159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/atmosphere_pilot+src/exploratory/atmosphere_pilot_verify",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "embedding_map_points.csv",
+      "file_path": "results/exploratory/ml_scout/embedding_map_points.csv",
+      "sha256": "c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334",
+      "row_count": 833,
+      "column_count": 10,
+      "primary_key": [
+        "root_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "embedding_validity.csv",
+      "file_path": "results/exploratory/ml_scout/embedding_validity.csv",
+      "sha256": "ec4a646a82c2172691f061eff893aed79be215b411d02b0822f242d46f89e65e",
+      "row_count": 17,
+      "column_count": 3,
       "primary_key": [
         "metric"
       ],
@@ -1872,19 +2417,242 @@
       "research_class": "exploratory",
       "validation_status": "analysis-output; not a validated feature dataset",
       "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
+        "src/exploratory/ml_scout_lexicon_gaps.py"
       ],
       "source_datasets": [
         {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
         }
       ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "lexicon_gap_candidates.csv",
+      "file_path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+      "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43",
+      "row_count": 150,
+      "column_count": 22,
+      "primary_key": [
+        "root_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "neighbourhood_lexicon_share"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "lexicon_gap_scores_all.csv",
+      "file_path": "results/exploratory/ml_scout/lexicon_gap_scores_all.csv",
+      "sha256": "164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c",
+      "row_count": 721,
+      "column_count": 15,
+      "primary_key": [
+        "root_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "neighbourhood_lexicon_share"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "lexicon_lemma_gaps.csv",
+      "file_path": "results/exploratory/ml_scout/lexicon_lemma_gaps.csv",
+      "sha256": "7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5",
+      "row_count": 92,
+      "column_count": 6,
+      "primary_key": [
+        "root",
+        "lemma"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_lexicon_gaps.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_lexicon_gaps",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n1_concept_association.csv",
+      "file_path": "results/exploratory/nature_engine/n1_concept_association.csv",
+      "sha256": "90923c7833d0d496a38ac5a7d2db19b00fb8b661d144ab9e573ff3954c12af13",
+      "row_count": 1830,
+      "column_count": 10,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "p_upper"
+      ]
+    },
+    {
+      "dataset_name": "n2_motifs.csv",
+      "file_path": "results/exploratory/nature_engine/n2_motifs.csv",
+      "sha256": "298179291694c34e3ac2fa8a375d90e376d5e4cd9113a35963f4b0a77d362ceb",
+      "row_count": 2,
+      "column_count": 5,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n3_order.csv",
+      "file_path": "results/exploratory/nature_engine/n3_order.csv",
+      "sha256": "dd9446f64c627cc543962dc91d2e2489538c00420b8c15d6bfc85bb75bb3bb64",
+      "row_count": 86,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n4_domain_rates.csv",
+      "file_path": "results/exploratory/nature_engine/n4_domain_rates.csv",
+      "sha256": "fdc5711842756576797cf239c94058fd4fae37360d24263849356c2201e3ce14",
+      "row_count": 11,
+      "column_count": 10,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "p_spearman",
+        "q_spearman",
+        "spearman_vs_revelation_order"
+      ],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "n5_dense_ayahs.csv",
+      "file_path": "results/exploratory/nature_engine/n5_dense_ayahs.csv",
+      "sha256": "86428828a682868e332b26e1242f2701020e205fbcbc949383d7b10acd0f92d8",
+      "row_count": 60,
+      "column_count": 5,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/explore_nature.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/explore_nature",
       "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
@@ -3878,101 +4646,6 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "surah_digit_analysis.csv",
-      "file_path": "results/surah_digit_analysis.csv",
-      "sha256": "4bd4d268d0bf603dd54ba759418715c5adbdfc648f957d93f897a7ef0fa3da79",
-      "row_count": 2716,
-      "column_count": 7,
-      "primary_key": [
-        "feature",
-        "surah"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_feature_arithmetic.csv",
-      "file_path": "results/surah_feature_arithmetic.csv",
-      "sha256": "8690a2e2122b4fb326f8559690cdc539fe0aa692e6ed7da235b28a15cff5549f",
-      "row_count": 2716,
-      "column_count": 12,
-      "primary_key": [
-        "feature",
-        "surah"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_feature_prime_summary.csv",
-      "file_path": "results/surah_feature_prime_summary.csv",
-      "sha256": "d2eb906b36b1a554b1a1dd92512bf75c05bfcda912e922340628551284eca648",
-      "row_count": 41,
-      "column_count": 6,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
       "dataset_name": "surah_length_bootstrap_confidence_intervals.csv",
       "file_path": "results/surah_length_bootstrap_confidence_intervals.csv",
       "sha256": "233907301b93e6a50c0cd6037091fb88c0a9ba6d6e150ae2b90fb83a54a7cbd7",
@@ -4133,170 +4806,6 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "surah_number_properties.csv",
-      "file_path": "results/surah_number_properties.csv",
-      "sha256": "c07382b9d01b632403956471c01e6e0bf10953d6a295ac83b85c951453a197c7",
-      "row_count": 114,
-      "column_count": 10,
-      "primary_key": [
-        "surah_number"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_number_relationships.csv",
-      "file_path": "results/surah_number_relationships.csv",
-      "sha256": "a9c8beb0f51f23a1354ad2b4a56b4b0f5d3f502fcf7e30d9f04d3966f42b0717",
-      "row_count": 45,
-      "column_count": 4,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": true,
-      "research_class": "inferential",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [
-        "p_value"
-      ],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [
-        "spearman_rho_with_surah_number"
-      ],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_numeric_correlation_pairs.csv",
-      "file_path": "results/surah_numeric_correlation_pairs.csv",
-      "sha256": "8463d6f04d2deb8d4dec15da52da78f277f0f0f1dc3c31b82d9e777d42a632be",
-      "row_count": 990,
-      "column_count": 5,
-      "primary_key": [
-        "feature_1",
-        "feature_2"
-      ],
-      "primary_key_unique": true,
-      "research_class": "inferential",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [
-        "p_value"
-      ],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [
-        "spearman_rho"
-      ],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_numeric_feature_distributions.csv",
-      "file_path": "results/surah_numeric_feature_distributions.csv",
-      "sha256": "b2b86e508da0bf25bff9ed22aba16ff61b12392f38459ad38180a3ccc0534f8a",
-      "row_count": 45,
-      "column_count": 9,
-      "primary_key": [
-        "feature"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_numeric_spearman_matrix.csv",
-      "file_path": "results/surah_numeric_spearman_matrix.csv",
-      "sha256": "aa98106ae7f5be88757aa55f9876cd40e112aecf46160eb8c5c4bd6474eaf095",
-      "row_count": 45,
-      "column_count": 46,
-      "primary_key": [
-        "Unnamed: 0"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
       "dataset_name": "surah_order_permutation_tests.csv",
       "file_path": "results/surah_order_permutation_tests.csv",
       "sha256": "644435f57f95cad2bf03907a1b2489d42a41fc7bbd7207b2f97402f8af9a2fc6",
@@ -4329,39 +4838,6 @@
       "possible_effect_summary_columns": [
         "observed_spearman"
       ],
-      "interval_columns": []
-    },
-    {
-      "dataset_name": "surah_remainder_distributions.csv",
-      "file_path": "results/surah_remainder_distributions.csv",
-      "sha256": "9ab9d42149018131df43c115dcc308eefd78c09d12979e753feb8da7c8a8b451",
-      "row_count": 4424,
-      "column_count": 4,
-      "primary_key": [
-        "feature",
-        "divisor",
-        "remainder"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/analyze_global_numerical_architecture.py"
-      ],
-      "source_datasets": [
-        {
-          "file_path": "data/processed/master_ayah_dataset.csv",
-          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
-        },
-        {
-          "file_path": "data/processed/master_surah_dataset.csv",
-          "sha256": "10a0569b4e5eb45b81baa7d054ad6f55d07b42a47b9c702d5cbfae4b266fcaff"
-        }
-      ],
-      "analysis_family_id": "src/analyze_global_numerical_architecture",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
       "interval_columns": []
     },
     {

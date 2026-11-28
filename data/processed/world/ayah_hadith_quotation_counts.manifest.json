@@ -1,0 +1,78 @@
+{
+  "dataset_name": "ayah_hadith_quotation_counts.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_hadith_layer.py",
+  "built_at_utc": "2026-11-26T08:18:40+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/kaggle_hadiths_clean.csv",
+      "sha256": "a6800edb54d45a6e6c5228cf0342c0c72d90eca62a857bcbb5c61684e550db15"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/kaggle_rawis.csv",
+      "sha256": "160857eef0dd646b80c068bbbbfa8d61656378a673165adc7f44ffb7d935ea6e"
+    },
+    {
+      "path": "data/processed/atlas/ayah_text_editions.csv",
+      "sha256": "4bffd8d06456429e5c203a2567d10f7520a87627ffde7d368359832478538618"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/arabic_hadith/Maliks Muwatta.csv",
+      "sha256": "53acb6e8d02681bb606452bdf18f6f4f881122527f36e7f230e1818c23cf8e8b"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/arabic_hadith/Musnad Ahmad ibn Hanbal.csv",
+      "sha256": "dcb6cae42c840f0c817a0b12e7f6ec483668833a1a5995d2d7dc89e44182a6af"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/hadith/arabic_hadith/Sunan al Darami.csv",
+      "sha256": "fe4cc4075b9a1c309a3d4632a2f1be75a97238ee75a7f83861653b2dce9e6d4a"
+    }
+  ],
+  "output_sha256": "dbf24edd88de79b0af7b79ddba3742b027b1e7d62d8a44182eeb14f1f40646c7",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "hq_spans_all_candidates": {
+      "dtype": "int64",
+      "description": "Spans starting here, counting every candidate location."
+    },
+    "hq_spans_unambiguous": {
+      "dtype": "int64",
+      "description": "Spans pinned to this ayah alone."
+    },
+    "hq_spans_unambiguous_explicit": {
+      "dtype": "int64",
+      "description": "Unambiguous, non-formulaic, explicitly cited spans."
+    },
+    "hq_explicit_sunni": {
+      "dtype": "int64",
+      "description": "As above, Sunni collections."
+    },
+    "hq_explicit_shia": {
+      "dtype": "int64",
+      "description": "As above, Shia collections."
+    },
+    "hq_reports_unambiguous_explicit": {
+      "dtype": "int64",
+      "description": "Distinct reports with such a span."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "dataset_name": "surah_revelation_exceptions.csv",
+  "dataset_layer": "validated",
+  "builder": "src/build_surah_revelation.py",
+  "built_at_utc": "2026-11-28T03:33:09+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/tanzil_revelation_order/revelation_order.html",
+      "sha256": "f5efdc522335536cb8456ba0d5385a546b80db544f9240bffdd6455819185fa7"
+    },
+    {
+      "path": "data/processed/atlas/ayah_structure.csv",
+      "sha256": "8f8313f37671841fd78e1486cc43260aabbc2b2483c8105583962b09cfac5ab6"
+    }
+  ],
+  "output_sha256": "8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a",
+  "row_count": 77,
+  "key_columns": [
+    "surah",
+    "claim_index"
+  ],
+  "provenance_policy": "Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "claim_index": {
+      "dtype": "int64",
+      "description": "1-based claim number within the surah."
+    },
+    "note_verbatim": {
+      "dtype": "str",
+      "description": "The source's full note for the surah, verbatim."
+    },
+    "ayah_start": {
+      "dtype": "Int64",
+      "description": "First ayah of the claimed range (Kufi numbering); empty for surah-level notes."
+    },
+    "ayah_end": {
+      "dtype": "Int64",
+      "description": "Last ayah of the claimed range."
+    },
+    "claimed_place_verbatim": {
+      "dtype": "str",
+      "description": "Place/occasion text as written in the note."
+    },
+    "claim_scope": {
+      "dtype": "str",
+      "description": "ayah_range | ayah_range_relative | ayah_range_complement | whole_surah_note | unparsed."
+    },
+    "parse_status": {
+      "dtype": "str",
+      "description": "parsed | manual_rule | surah_level_note | unparsed."
+    },
+    "parse_rule": {
+      "dtype": "str",
+      "description": "The rule used to turn the note into this row."
+    },
+    "claimed_place_class": {
+      "dtype": "str",
+      "description": "Medina | Mecca | other_or_journey (mechanical mapping of the verbatim place)."
+    },
+    "source_id": {
+      "dtype": "str",
+      "description": "Source identifier."
+    }
+  }
+}

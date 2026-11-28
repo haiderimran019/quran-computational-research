@@ -1,0 +1,115 @@
+{
+  "dataset_name": "nature_passage_dossiers.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/world/build_passage_dossiers.py",
+  "built_at_utc": "2026-11-26T08:19:24+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/world/nature_passages.csv",
+      "sha256": "fff5dd85b86f1493b1a352a3cb2185c5df748dfc3f736a66dc6510dc25d0eec0"
+    },
+    {
+      "path": "data/processed/world/tafsir_entries.csv",
+      "sha256": "ed47c0b2e2fe4a95616f6c3b16a6734700fa01dcdd7729c185e072f6fb591e38"
+    },
+    {
+      "path": "data/processed/world/hadith_quran_quotations.csv",
+      "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+    },
+    {
+      "path": "data/processed/world/hadith_collections.csv",
+      "sha256": "65ce78932b534b130109ac65527877612e026eece3a1207ca45738dd31faca81"
+    }
+  ],
+  "output_sha256": "0951ecf017d37357784800a365cf8458ef01362329e37166b74fada8aedefa0a",
+  "row_count": 2032,
+  "key_columns": [
+    "domain",
+    "surah",
+    "ayah_start"
+  ],
+  "provenance_policy": "Bridge table. Tafsir and hadith are interpretive/transmission history, not scientific validation.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "domain": {
+      "dtype": "str",
+      "description": "Nature domain."
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah_start": {
+      "dtype": "int64",
+      "description": "Passage start."
+    },
+    "ayah_end": {
+      "dtype": "int64",
+      "description": "Passage end."
+    },
+    "passage_ref": {
+      "dtype": "str",
+      "description": "surah:start-end."
+    },
+    "concepts": {
+      "dtype": "str",
+      "description": "Lexicon concepts (lexical fact, not interpretation)."
+    },
+    "tafsir_jalalayn_usable": {
+      "dtype": "int64",
+      "description": "Usable jalalayn entries in the passage."
+    },
+    "tafsir_ibn_abbas_usable": {
+      "dtype": "int64",
+      "description": "Usable ibn_abbas entries in the passage."
+    },
+    "tafsir_kashani_usable": {
+      "dtype": "int64",
+      "description": "Usable kashani entries in the passage."
+    },
+    "tafsir_qushairi_usable": {
+      "dtype": "int64",
+      "description": "Usable qushairi entries in the passage."
+    },
+    "hadith_reports_explicit": {
+      "dtype": "int64",
+      "description": "Distinct reports explicitly and unambiguously quoting an ayah in the passage."
+    },
+    "hadith_reports_sunni": {
+      "dtype": "int64",
+      "description": "Of which Sunni collections."
+    },
+    "hadith_reports_shia": {
+      "dtype": "int64",
+      "description": "Of which Shia collections."
+    },
+    "hadith_pointers": {
+      "dtype": "str",
+      "description": "collection#source_row pointers into the raw files."
+    },
+    "hadith_collection_status": {
+      "dtype": "str",
+      "description": "Collection-level status of the quoting collections."
+    },
+    "hadith_grade": {
+      "dtype": "str",
+      "description": "Report grading: not available in any loaded source."
+    },
+    "science_literature_status": {
+      "dtype": "str",
+      "description": "Stage of the scientific-literature review (manual, reviewed)."
+    },
+    "science_literature_refs": {
+      "dtype": "str",
+      "description": "Citations added by reviewed research only."
+    },
+    "review_status": {
+      "dtype": "str",
+      "description": "Overall status of the dossier."
+    }
+  }
+}

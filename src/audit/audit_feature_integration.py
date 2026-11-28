@@ -3,15 +3,44 @@
 import unicodedata
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "processed"
 VALIDATED = ROOT / "data" / "validated"
+RAW_UTHMANI = ROOT / "data" / "raw" / "quran-uthmani.txt"
 AYAH_KEY = ["surah", "ayah"]
+EXPECTED_RAW_TOKENS = 82459
+EXPECTED_NON_LETTER_TOKENS = 4578
+EXPECTED_LETTER_BEARING_TOKENS = 77881
 WORD_KEY = [*AYAH_KEY, "word_position_in_ayah"]
 LETTER_KEY = [*WORD_KEY, "word_letter_position"]
+
+
+# Coverage ratios are stored in CSV and re-parsed. pandas' default CSV float
+# parser changed in 3.1: up to 3.0.x some stored ratios parse one unit in the
+# last place (~1.1e-16) away from numerator / denominator, so exact float
+# equality is version-dependent. This check is strict but version-robust: the
+# ratio must match within RATIO_ABS_TOLERANCE (far below the smallest real
+# difference between ratios, ~1 / max denominator) AND ratio * denominator must
+# round back to the exact integer numerator.
+RATIO_ABS_TOLERANCE = 1e-12
+
+
+def _ratio_matches(ratio, numerator, denominator):
+    r = pd.Series(ratio).to_numpy(dtype=float, na_value=np.nan)
+    n = pd.Series(numerator).to_numpy(dtype=float, na_value=np.nan)
+    d = pd.Series(denominator).to_numpy(dtype=float, na_value=np.nan)
+    if not (r.shape == n.shape == d.shape):
+        return False
+    if np.isnan(r).any() or np.isnan(n).any() or np.isnan(d).any() or (d <= 0).any():
+        return False
+    return bool(
+        np.all(np.abs(r - n / d) <= RATIO_ABS_TOLERANCE)
+        and np.array_equal(np.rint(r * d), n)
+    )
 
 
 def _letter_sequence(word):
@@ -20,6 +49,26 @@ def _letter_sequence(word):
         for character in str(word)
         if unicodedata.category(character) == "Lo"
     ]
+
+
+def _raw_token_counts():
+    """Count tokens directly from the raw Tanzil Uthmani file, independently of
+    the processed tables. A token is letter-bearing if it contains at least one
+    Unicode ``Lo`` character; the rest are standalone pause, rub' al-hizb and
+    sajdah symbols. Returns totals and per-ayah letter-bearing counts."""
+    raw = non_letter = 0
+    per_ayah = {}
+    with open(RAW_UTHMANI, encoding="utf-8") as handle:
+        for line in handle:
+            parts = line.rstrip("\n").split("|", 2)
+            if len(parts) != 3 or line.startswith("#"):
+                continue
+            tokens = parts[2].split()
+            letter_bearing = sum(bool(_letter_sequence(token)) for token in tokens)
+            raw += len(tokens)
+            non_letter += len(tokens) - letter_bearing
+            per_ayah[(int(parts[0]), int(parts[1]))] = letter_bearing
+    return raw, non_letter, per_ayah
 
 
 def _has_text_value(value):
@@ -44,6 +93,7 @@ def _occurrence_output_reconciles(unified, occurrences, label_column):
 
 def run_checks():
     ayahs = pd.read_csv(PROCESSED / "master_ayah_dataset.csv")
+    raw_tokens, raw_non_letter, raw_letter_bearing_by_ayah = _raw_token_counts()
     advanced_ayahs = pd.read_csv(PROCESSED / "advanced_ayah_features.csv")
     master_surahs = pd.read_csv(PROCESSED / "master_surah_dataset.csv")
     words = pd.read_csv(PROCESSED / "master_word_dataset.csv")
@@ -249,6 +299,16 @@ def run_checks():
             )
             == 2719
         ),
+        "Raw Tanzil tokens reconcile: 82,459 - 4,578 non-letter = 77,881 master words": (
+            raw_tokens == EXPECTED_RAW_TOKENS
+            and raw_non_letter == EXPECTED_NON_LETTER_TOKENS
+            and raw_tokens - raw_non_letter == EXPECTED_LETTER_BEARING_TOKENS
+            and raw_letter_bearing_by_ayah
+            == {
+                (int(s), int(a)): int(n)
+                for s, a, n in ayahs[AYAH_KEY + ["letter_bearing_word_count"]].itertuples(index=False)
+            }
+        ),
         "Legacy letter position is labeled and preserved": (
             letters["word_position"].equals(
                 letters["raw_whitespace_word_position"]
@@ -269,11 +329,11 @@ def run_checks():
             and surah_morphology["surah"].nunique() == 114
             and set(surah_morphology["surah"]) == set(range(1, 115))
         ),
-        "Morphology rates use explicit word denominators": (
-            ayah_morphology["morphology_annotation_coverage"]
-            == ayah_morphology["morphology_annotated_word_count"]
-            / ayah_morphology["master_word_count"]
-        ).all(),
+        "Morphology rates use explicit word denominators": _ratio_matches(
+            ayah_morphology["morphology_annotation_coverage"],
+            ayah_morphology["morphology_annotated_word_count"],
+            ayah_morphology["master_word_count"],
+        ),
         "Required join identifiers are non-null and integer typed": all(
             dataframe[key].notna().all()
             and pd.api.types.is_integer_dtype(dataframe[key])

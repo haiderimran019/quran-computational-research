@@ -1,0 +1,38 @@
+{
+  "dataset_name": "surah_lemma_tfidf_similarity.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_angles.py",
+  "built_at_utc": "2026-11-26T07:44:06+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    }
+  ],
+  "output_sha256": "d619525f364af418f1776382978ab417ceb78516026cf658ab8e276d8fac7591",
+  "row_count": 6441,
+  "key_columns": [
+    "surah_a",
+    "surah_b"
+  ],
+  "provenance_policy": "Descriptive similarity; correlated with surah length.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah_a": {
+      "dtype": "int64",
+      "description": "Surah (lower number)."
+    },
+    "surah_b": {
+      "dtype": "int64",
+      "description": "Surah (higher number)."
+    },
+    "cosine_tfidf_lemma": {
+      "dtype": "float64",
+      "description": "Cosine similarity of surah lemma TF-IDF vectors (sublinear tf)."
+    }
+  }
+}

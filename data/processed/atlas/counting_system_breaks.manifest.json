@@ -1,0 +1,94 @@
+{
+  "dataset_name": "counting_system_breaks.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_counting_systems.py",
+  "built_at_utc": "2026-11-26T07:44:03+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/corpus_coranicum_variants_dataset/data/ayah_numbering_variants.csv",
+      "sha256": "a574b04b281e6fcdeaf5027dc3cc6471ea11d3ef1e5913176be8e6a2ab09260a"
+    }
+  ],
+  "output_sha256": "d13913b6e620dcc4087b0fc4a42f86974dc8db129fda01b6ccd3d3eb608851de",
+  "row_count": 1904,
+  "key_columns": [
+    "surah",
+    "kufi_ayah",
+    "word_position",
+    "system"
+  ],
+  "provenance_policy": "Source values copied verbatim; totals validated against documented system totals.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "kufi_ayah": {
+      "dtype": "int64",
+      "description": "Kufi (Hafs) ayah containing the word."
+    },
+    "word_position": {
+      "dtype": "int64",
+      "description": "Cairo word position within the Kufi ayah."
+    },
+    "is_kufi_ayah_end": {
+      "dtype": "bool",
+      "description": "Word is the last Cairo word of the Kufi ayah."
+    },
+    "system": {
+      "dtype": "str",
+      "description": "Counting system."
+    },
+    "break_value": {
+      "dtype": "int64",
+      "description": "Source value: +1 break, -1 no break."
+    },
+    "has_break": {
+      "dtype": "bool",
+      "description": "break_value == +1."
+    }
+  },
+  "derived_vs_documented_totals": {
+    "kufi": {
+      "derived": 6236,
+      "documented": 6236,
+      "match": true
+    },
+    "madani1": {
+      "derived": 6218,
+      "documented": 6214,
+      "match": false
+    },
+    "madani2": {
+      "derived": 6215,
+      "documented": 6217,
+      "match": false
+    },
+    "makki": {
+      "derived": 6221,
+      "documented": 6210,
+      "match": false
+    },
+    "basari": {
+      "derived": 6205,
+      "documented": 6204,
+      "match": false
+    },
+    "dimashqi": {
+      "derived": 6226,
+      "documented": 6226,
+      "match": true
+    },
+    "himsi": {
+      "derived": 6234,
+      "documented": 6230,
+      "match": false
+    }
+  },
+  "kufi_flag_vs_cairo_ayah_end_inconsistencies": 1
+}

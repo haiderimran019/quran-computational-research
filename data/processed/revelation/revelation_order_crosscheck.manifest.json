@@ -1,0 +1,86 @@
+{
+  "dataset_name": "revelation_order_crosscheck.csv",
+  "dataset_layer": "processed/revelation",
+  "builder": "src/build_surah_revelation.py",
+  "built_at_utc": "2026-11-28T03:33:09+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/tanzil_revelation_order/revelation_order.html",
+      "sha256": "f5efdc522335536cb8456ba0d5385a546b80db544f9240bffdd6455819185fa7"
+    },
+    {
+      "path": "data/raw/noldeke_secondary/wikipedia_list_of_chapters_in_the_quran.wikitext",
+      "sha256": "94dcbe5ee87503e2f310d07b4b1d301597837600459fca13fd7ed2d6da51f123"
+    },
+    {
+      "path": "data/processed/atlas/ayah_structure.csv",
+      "sha256": "8f8313f37671841fd78e1486cc43260aabbc2b2483c8105583962b09cfac5ab6"
+    },
+    {
+      "path": "data/restricted/noldeke_secondary/wikiislam_chronological_order_wayback_20260210031856.html",
+      "sha256": "e77650fb409897a4adac1e1cf394ea8ee5b5cca1724aebe2d0ca08a1f9ba4a11"
+    }
+  ],
+  "output_sha256": "9109d173af3ff37633c728c050cfb4da72d40c690a1811a984ab0cbc4b516d4f",
+  "row_count": 114,
+  "key_columns": [
+    "surah"
+  ],
+  "provenance_policy": "Comparison only; disagreements are recorded, not resolved.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "tanzil_period": {
+      "dtype": "str",
+      "description": "Primary-source period."
+    },
+    "tanzil_order": {
+      "dtype": "int64",
+      "description": "Primary-source order."
+    },
+    "wikipedia_place": {
+      "dtype": "str",
+      "description": "Wikipedia 'Place of Revelation'."
+    },
+    "wikipedia_egyptian_order": {
+      "dtype": "int64",
+      "description": "Wikipedia 'Egyptian Standard Chronological Order'."
+    },
+    "wikiislam_traditional_order": {
+      "dtype": "int64",
+      "description": "WikiIslam 'Chronological Order' for this surah (traditional table)."
+    },
+    "wikiislam_location": {
+      "dtype": "str",
+      "description": "WikiIslam 'Location of Revelation'."
+    },
+    "order_agree_wikipedia": {
+      "dtype": "bool",
+      "description": "Tanzil order equals Wikipedia Egyptian order."
+    },
+    "order_agree_wikiislam": {
+      "dtype": "bool",
+      "description": "Tanzil order equals WikiIslam traditional order."
+    },
+    "period_agree_wikipedia": {
+      "dtype": "bool",
+      "description": "Tanzil period equals Wikipedia place."
+    },
+    "period_agree_wikiislam": {
+      "dtype": "bool",
+      "description": "Tanzil period equals WikiIslam location."
+    }
+  },
+  "wikiislam_snapshot": "https://web.archive.org/web/20260210031856/https://wikiislam.net/wiki/Chronological_Order_of_the_Qur%27an",
+  "wikiislam_license": "CC BY-NC 3.0 (page footer)",
+  "wikiislam_local_path": "data/restricted/noldeke_secondary/wikiislam_chronological_order_wayback_20260210031856.html",
+  "wikiislam_sha256": "e77650fb409897a4adac1e1cf394ea8ee5b5cca1724aebe2d0ca08a1f9ba4a11",
+  "wikiislam_available_at_build": true
+}

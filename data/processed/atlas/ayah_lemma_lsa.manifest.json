@@ -1,0 +1,168 @@
+{
+  "dataset_name": "ayah_lemma_lsa.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_angles.py",
+  "built_at_utc": "2026-11-26T07:44:06+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    }
+  ],
+  "output_sha256": "a64a44a95794fad24848e5c58ca696bbb219c2e42377df9f0b4d0e0b8b70eab8",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Unsupervised; fitted on the full corpus. Refit within CV folds for supervised work.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "lsa_00": {
+      "dtype": "float64",
+      "description": "LSA component 0 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_01": {
+      "dtype": "float64",
+      "description": "LSA component 1 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_02": {
+      "dtype": "float64",
+      "description": "LSA component 2 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_03": {
+      "dtype": "float64",
+      "description": "LSA component 3 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_04": {
+      "dtype": "float64",
+      "description": "LSA component 4 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_05": {
+      "dtype": "float64",
+      "description": "LSA component 5 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_06": {
+      "dtype": "float64",
+      "description": "LSA component 6 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_07": {
+      "dtype": "float64",
+      "description": "LSA component 7 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_08": {
+      "dtype": "float64",
+      "description": "LSA component 8 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_09": {
+      "dtype": "float64",
+      "description": "LSA component 9 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_10": {
+      "dtype": "float64",
+      "description": "LSA component 10 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_11": {
+      "dtype": "float64",
+      "description": "LSA component 11 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_12": {
+      "dtype": "float64",
+      "description": "LSA component 12 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_13": {
+      "dtype": "float64",
+      "description": "LSA component 13 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_14": {
+      "dtype": "float64",
+      "description": "LSA component 14 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_15": {
+      "dtype": "float64",
+      "description": "LSA component 15 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_16": {
+      "dtype": "float64",
+      "description": "LSA component 16 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_17": {
+      "dtype": "float64",
+      "description": "LSA component 17 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_18": {
+      "dtype": "float64",
+      "description": "LSA component 18 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_19": {
+      "dtype": "float64",
+      "description": "LSA component 19 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_20": {
+      "dtype": "float64",
+      "description": "LSA component 20 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_21": {
+      "dtype": "float64",
+      "description": "LSA component 21 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_22": {
+      "dtype": "float64",
+      "description": "LSA component 22 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_23": {
+      "dtype": "float64",
+      "description": "LSA component 23 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_24": {
+      "dtype": "float64",
+      "description": "LSA component 24 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_25": {
+      "dtype": "float64",
+      "description": "LSA component 25 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_26": {
+      "dtype": "float64",
+      "description": "LSA component 26 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_27": {
+      "dtype": "float64",
+      "description": "LSA component 27 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_28": {
+      "dtype": "float64",
+      "description": "LSA component 28 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_29": {
+      "dtype": "float64",
+      "description": "LSA component 29 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_30": {
+      "dtype": "float64",
+      "description": "LSA component 30 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_31": {
+      "dtype": "float64",
+      "description": "LSA component 31 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lemma_token_count": {
+      "dtype": "int64",
+      "description": "Aligned lemma tokens used."
+    }
+  },
+  "svd_explained_variance_ratio_sum": 0.1639099696886886,
+  "vocabulary_size": 2790
+}

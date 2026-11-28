@@ -1,0 +1,82 @@
+{
+  "dataset_name": "ayah_qiraat_features.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_angles.py",
+  "built_at_utc": "2026-11-26T07:44:06+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/github/corpus_coranicum_variants_dataset/data/taisir_variants.csv",
+      "sha256": "6c73de85b8dec8cdf41ee59ef7c6ef7baf180dd39aa0d7880c9bd91b3f3af1c2"
+    }
+  ],
+  "output_sha256": "6dd2ca4de56f476a630ede5f91b9b51cdefdaa135c4650040dc9f1d7011e7ba5",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Empty source cell = reading identical to Hafs (source documentation). Counts only.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Kufi ayah."
+    },
+    "cairo_word_count": {
+      "dtype": "int64",
+      "description": "Cairo words listed for the ayah in the Taisir table."
+    },
+    "qiraat_variant_word_count": {
+      "dtype": "int64",
+      "description": "Words where any reader/transmitter differs from Hafs."
+    },
+    "qiraat_variant_cell_count": {
+      "dtype": "int64",
+      "description": "Non-empty reader/transmitter variant cells."
+    },
+    "qiraat_words_differing_1": {
+      "dtype": "int64",
+      "description": "Words where 1 Nāfiʿ (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_2": {
+      "dtype": "int64",
+      "description": "Words where 2 Ibn Kaṯīr (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_3": {
+      "dtype": "int64",
+      "description": "Words where 3 Abū ʿAmr (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_4": {
+      "dtype": "int64",
+      "description": "Words where 4 Ibn ʿĀmir (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_5": {
+      "dtype": "int64",
+      "description": "Words where 5 ʿĀṣim (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_6": {
+      "dtype": "int64",
+      "description": "Words where 6 Ḥamza (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_7": {
+      "dtype": "int64",
+      "description": "Words where 7 al-Kisāʾī (either transmitter) differs from Hafs."
+    },
+    "qiraat_variant_word_share": {
+      "dtype": "float64",
+      "description": "variant words / Cairo words."
+    },
+    "qiraat_readers_differing": {
+      "dtype": "int64",
+      "description": "Readers (of 7, incl. Asim via Shu'ba) with >=1 differing word."
+    }
+  }
+}

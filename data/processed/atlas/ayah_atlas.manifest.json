@@ -1,0 +1,2277 @@
+{
+  "dataset_name": "ayah_atlas.csv",
+  "dataset_layer": "processed/atlas",
+  "builder": "src/atlas/build_ayah_atlas.py",
+  "built_at_utc": "2026-11-27T05:37:43+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/atlas/ayah_structure.csv",
+      "sha256": "8f8313f37671841fd78e1486cc43260aabbc2b2483c8105583962b09cfac5ab6"
+    },
+    {
+      "path": "data/processed/master_ayah_dataset.csv",
+      "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+    },
+    {
+      "path": "data/validated/ayah_morphology_features.csv",
+      "sha256": "094e518a6d637ee07b2d89efa69e48b8bad95614cd6bd39fc121fbed84c418e5"
+    },
+    {
+      "path": "data/validated/ayah_morphology_composition_features.csv",
+      "sha256": "6a1780127088a63c0cb61754f51d9393db9c2bdd0c66b36ae4c91eb7bed65cdf"
+    },
+    {
+      "path": "data/processed/ayah_word_trigram_features.csv",
+      "sha256": "272b3610f8ba50b96f7d23dea42bd3003e6c5e238fc72fd20d45d945e0612ef0"
+    },
+    {
+      "path": "data/processed/atlas/ayah_counting_system_features.csv",
+      "sha256": "84be59fd3395eb7c7b42f2415b0eba63a374ab335c4845f195a2e3bb8a864404"
+    },
+    {
+      "path": "data/processed/atlas/ayah_rhyme_features.csv",
+      "sha256": "5e760462d709bd330d863acddf1542838d59f2567924c5e3a51bbb68dd35884d"
+    },
+    {
+      "path": "data/processed/atlas/ayah_qiraat_features.csv",
+      "sha256": "6dd2ca4de56f476a630ede5f91b9b51cdefdaa135c4650040dc9f1d7011e7ba5"
+    },
+    {
+      "path": "data/processed/atlas/ayah_edition_concordance.csv",
+      "sha256": "c982a7ed862acfae19cc5587d9c72954ea05828b26ba901c61b7b65f6ad08b0b"
+    },
+    {
+      "path": "data/processed/atlas/ayah_lemma_lsa.csv",
+      "sha256": "a64a44a95794fad24848e5c58ca696bbb219c2e42377df9f0b4d0e0b8b70eab8"
+    }
+  ],
+  "output_sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Join of documented families; no values are imputed. Missing values mean the family does not define the feature for that ayah.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number (Kufi/Hafs)."
+    },
+    "global_ayah_index": {
+      "dtype": "int64",
+      "description": "[structure] 1..6236 position in mushaf order."
+    },
+    "juz": {
+      "dtype": "int64",
+      "description": "[structure] Juz (1-30), Tanzil."
+    },
+    "juz_start": {
+      "dtype": "bool",
+      "description": "[structure] Ayah begins a juz."
+    },
+    "hizb_quarter": {
+      "dtype": "int64",
+      "description": "[structure] Rub' al-hizb (1-240), Tanzil."
+    },
+    "hizb_quarter_start": {
+      "dtype": "bool",
+      "description": "[structure] Ayah begins a hizb quarter."
+    },
+    "hizb": {
+      "dtype": "int64",
+      "description": "[structure] Hizb (1-60) derived as ceil(quarter/4)."
+    },
+    "manzil": {
+      "dtype": "int64",
+      "description": "[structure] Manzil (1-7), Tanzil."
+    },
+    "manzil_start": {
+      "dtype": "bool",
+      "description": "[structure] Ayah begins a manzil."
+    },
+    "ruku_global": {
+      "dtype": "int64",
+      "description": "[structure] Ruku index (1-556), Tanzil."
+    },
+    "ruku_global_start": {
+      "dtype": "bool",
+      "description": "[structure] Ayah begins a ruku."
+    },
+    "page": {
+      "dtype": "int64",
+      "description": "[structure] Madina mushaf page (1-604), Tanzil."
+    },
+    "page_start": {
+      "dtype": "bool",
+      "description": "[structure] Ayah begins a page."
+    },
+    "ruku_in_surah": {
+      "dtype": "int64",
+      "description": "[structure] Ruku index within the surah."
+    },
+    "sajda_type": {
+      "dtype": "str",
+      "description": "[structure] Tanzil sajda type (recommended/obligatory) or empty."
+    },
+    "revelation_type": {
+      "dtype": "str",
+      "description": "[structure] Surah-level Meccan/Medinan label (Tanzil). A traditional surah label, not an ayah-level dating."
+    },
+    "revelation_order": {
+      "dtype": "int64",
+      "description": "[structure] Surah-level traditional chronological order (Tanzil; one tradition among several). No independent cross-check available: quran.db surahs.order is mushaf order."
+    },
+    "surah_ruku_count_tanzil": {
+      "dtype": "int64",
+      "description": "[structure] Rukus per surah declared in Tanzil sura attributes."
+    },
+    "xc_qdb_juz_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qdb_juz_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_page_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qdb_page_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_quarter_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qdb_quarter_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_sajda_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qdb_sajda_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qdb_revelation_type_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qdb_revelation_type_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_juz_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qnlp_juz_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_ruku_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qnlp_ruku_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_sajda_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qnlp_sajda_agrees. Disagreement is reported, not resolved."
+    },
+    "xc_qnlp_revelation_type_agrees": {
+      "dtype": "bool",
+      "description": "[structure] Cross-source agreement flag: qnlp_revelation_type_agrees. Disagreement is reported, not resolved."
+    },
+    "len_raw_whitespace_token_count": {
+      "dtype": "int64",
+      "description": "[length] Column raw_whitespace_token_count from data/processed/master_ayah_dataset.csv."
+    },
+    "len_letter_bearing_word_count": {
+      "dtype": "int64",
+      "description": "[length] Column letter_bearing_word_count from data/processed/master_ayah_dataset.csv."
+    },
+    "len_letter_count": {
+      "dtype": "int64",
+      "description": "[length] Column letter_count from data/processed/master_ayah_dataset.csv."
+    },
+    "len_average_letters_per_letter_bearing_word": {
+      "dtype": "float64",
+      "description": "[length] Column average_letters_per_letter_bearing_word from data/processed/master_ayah_dataset.csv."
+    },
+    "len_relative_position": {
+      "dtype": "float64",
+      "description": "[length] Column relative_position from data/processed/master_ayah_dataset.csv."
+    },
+    "len_surah_ayah_count": {
+      "dtype": "int64",
+      "description": "[length] Column surah_ayah_count from data/processed/master_ayah_dataset.csv."
+    },
+    "master_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Orthographic master-word tokens in the ayah."
+    },
+    "morphology_annotated_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Master tokens with strict one-to-one source morphology."
+    },
+    "morphology_unannotated_master_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Tokens deliberately excluded from morphology aggregation."
+    },
+    "morphology_basmala_source_omission_count": {
+      "dtype": "int64",
+      "description": "[morphology] Tokens omitted by the source's surah-initial basmalah convention."
+    },
+    "morphology_tokenization_difference_count": {
+      "dtype": "int64",
+      "description": "[morphology] Master tokens in known many-to-one source tokenization cases."
+    },
+    "morphology_annotation_coverage": {
+      "dtype": "float64",
+      "description": "[morphology] Strict annotated tokens divided by master-word tokens."
+    },
+    "morphology_segment_count": {
+      "dtype": "int64",
+      "description": "[morphology] Source morphological segments on strictly aligned tokens."
+    },
+    "morphology_surface_segment_count": {
+      "dtype": "int64",
+      "description": "[morphology] Source segments with non-empty surface forms."
+    },
+    "morphology_empty_form_segment_count": {
+      "dtype": "int64",
+      "description": "[morphology] Preserved zero-surface-form source annotations."
+    },
+    "morphology_root_annotated_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Strictly aligned tokens with a root annotation."
+    },
+    "morphology_lemma_annotated_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Strictly aligned tokens with a lemma annotation."
+    },
+    "morphology_pos_annotated_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Strictly aligned tokens with a part-of-speech annotation."
+    },
+    "morphology_prefix_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Strictly aligned tokens with source prefix segments."
+    },
+    "morphology_stem_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Strictly aligned tokens with source stem segments."
+    },
+    "morphology_suffix_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Strictly aligned tokens with source suffix segments."
+    },
+    "morphology_multiple_root_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Aligned tokens carrying multiple distinct roots."
+    },
+    "morphology_multiple_lemma_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Aligned tokens carrying multiple distinct lemmas."
+    },
+    "morphology_multiple_pos_word_count": {
+      "dtype": "int64",
+      "description": "[morphology] Aligned tokens carrying multiple distinct POS tags."
+    },
+    "morphology_distinct_root_count": {
+      "dtype": "int64",
+      "description": "[morphology] Distinct source roots among strictly aligned tokens."
+    },
+    "morphology_distinct_lemma_count": {
+      "dtype": "int64",
+      "description": "[morphology] Distinct source lemmas among strictly aligned tokens."
+    },
+    "morphology_distinct_pos_count": {
+      "dtype": "int64",
+      "description": "[morphology] Distinct source POS tags among strictly aligned tokens."
+    },
+    "comp_master_word_count": {
+      "dtype": "int64",
+      "description": "[composition] Orthographic master-word tokens from the validated ayah layer."
+    },
+    "comp_morphology_annotated_word_count": {
+      "dtype": "int64",
+      "description": "[composition] Strict one-to-one source morphology annotations."
+    },
+    "comp_morphology_unannotated_master_word_count": {
+      "dtype": "int64",
+      "description": "[composition] Tokens with non-one-to-one source alignment; not linguistic zeroes."
+    },
+    "comp_morphology_annotation_coverage": {
+      "dtype": "float64",
+      "description": "[composition] Strict annotations divided by master-word tokens."
+    },
+    "comp_morphology_segment_count": {
+      "dtype": "int64",
+      "description": "[composition] Morphological source segments on strict one-to-one annotations."
+    },
+    "comp_morphology_surface_segment_count": {
+      "dtype": "int64",
+      "description": "[composition] Source segments with non-empty surface forms on strict annotations."
+    },
+    "comp_morphology_empty_form_segment_count": {
+      "dtype": "int64",
+      "description": "[composition] Preserved zero-surface-form source annotations."
+    },
+    "comp_morphology_prefix_word_count": {
+      "dtype": "int64",
+      "description": "[composition] Strictly annotated words containing a source prefix."
+    },
+    "comp_morphology_stem_word_count": {
+      "dtype": "int64",
+      "description": "[composition] Strictly annotated words containing a source stem."
+    },
+    "comp_morphology_suffix_word_count": {
+      "dtype": "int64",
+      "description": "[composition] Strictly annotated words containing a source suffix."
+    },
+    "comp_root_occurrence_count": {
+      "dtype": "int64",
+      "description": "[composition] Source root occurrences after splitting distinct word-level values."
+    },
+    "comp_root_unique_count": {
+      "dtype": "int64",
+      "description": "[composition] Distinct source root values."
+    },
+    "comp_root_entropy": {
+      "dtype": "float64",
+      "description": "[composition] Base-2 Shannon entropy of source root occurrences."
+    },
+    "comp_root_gini_simpson": {
+      "dtype": "float64",
+      "description": "[composition] Gini-Simpson diversity of source root occurrences."
+    },
+    "comp_lemma_occurrence_count": {
+      "dtype": "int64",
+      "description": "[composition] Source lemma occurrences after splitting distinct word-level values."
+    },
+    "comp_lemma_unique_count": {
+      "dtype": "int64",
+      "description": "[composition] Distinct source lemma values."
+    },
+    "comp_lemma_entropy": {
+      "dtype": "float64",
+      "description": "[composition] Base-2 Shannon entropy of source lemma occurrences."
+    },
+    "comp_lemma_gini_simpson": {
+      "dtype": "float64",
+      "description": "[composition] Gini-Simpson diversity of source lemma occurrences."
+    },
+    "comp_pos_occurrence_count": {
+      "dtype": "int64",
+      "description": "[composition] Source POS occurrences after splitting distinct word-level values."
+    },
+    "comp_pos_unique_count": {
+      "dtype": "int64",
+      "description": "[composition] Distinct source POS values."
+    },
+    "comp_pos_entropy": {
+      "dtype": "float64",
+      "description": "[composition] Base-2 Shannon entropy of source POS occurrences."
+    },
+    "comp_pos_gini_simpson": {
+      "dtype": "float64",
+      "description": "[composition] Gini-Simpson diversity of source POS occurrences."
+    },
+    "comp_grammatical_feature_occurrence_count": {
+      "dtype": "int64",
+      "description": "[composition] Source grammatical feature occurrences after splitting distinct word-level values."
+    },
+    "comp_grammatical_feature_unique_count": {
+      "dtype": "int64",
+      "description": "[composition] Distinct source grammatical feature values."
+    },
+    "comp_grammatical_feature_entropy": {
+      "dtype": "float64",
+      "description": "[composition] Base-2 Shannon entropy of source grammatical feature occurrences."
+    },
+    "comp_grammatical_feature_gini_simpson": {
+      "dtype": "float64",
+      "description": "[composition] Gini-Simpson diversity of source grammatical feature occurrences."
+    },
+    "comp_prefix_occurrence_count": {
+      "dtype": "int64",
+      "description": "[composition] Source prefix occurrences after splitting distinct word-level values."
+    },
+    "comp_prefix_unique_count": {
+      "dtype": "int64",
+      "description": "[composition] Distinct source prefix values."
+    },
+    "comp_prefix_entropy": {
+      "dtype": "float64",
+      "description": "[composition] Base-2 Shannon entropy of source prefix occurrences."
+    },
+    "comp_prefix_gini_simpson": {
+      "dtype": "float64",
+      "description": "[composition] Gini-Simpson diversity of source prefix occurrences."
+    },
+    "comp_stem_occurrence_count": {
+      "dtype": "int64",
+      "description": "[composition] Source stem occurrences after splitting distinct word-level values."
+    },
+    "comp_stem_unique_count": {
+      "dtype": "int64",
+      "description": "[composition] Distinct source stem values."
+    },
+    "comp_stem_entropy": {
+      "dtype": "float64",
+      "description": "[composition] Base-2 Shannon entropy of source stem occurrences."
+    },
+    "comp_stem_gini_simpson": {
+      "dtype": "float64",
+      "description": "[composition] Gini-Simpson diversity of source stem occurrences."
+    },
+    "comp_suffix_occurrence_count": {
+      "dtype": "int64",
+      "description": "[composition] Source suffix occurrences after splitting distinct word-level values."
+    },
+    "comp_suffix_unique_count": {
+      "dtype": "int64",
+      "description": "[composition] Distinct source suffix values."
+    },
+    "comp_suffix_entropy": {
+      "dtype": "float64",
+      "description": "[composition] Base-2 Shannon entropy of source suffix occurrences."
+    },
+    "comp_suffix_gini_simpson": {
+      "dtype": "float64",
+      "description": "[composition] Gini-Simpson diversity of source suffix occurrences."
+    },
+    "comp_pos_acc_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'ACC'."
+    },
+    "comp_pos_acc_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'ACC' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_adj_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'ADJ'."
+    },
+    "comp_pos_adj_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'ADJ' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_amd_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'AMD'."
+    },
+    "comp_pos_amd_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'AMD' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_ans_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'ANS'."
+    },
+    "comp_pos_ans_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'ANS' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_avr_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'AVR'."
+    },
+    "comp_pos_avr_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'AVR' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_cert_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'CERT'."
+    },
+    "comp_pos_cert_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'CERT' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_cond_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'COND'."
+    },
+    "comp_pos_cond_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'COND' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_conj_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'CONJ'."
+    },
+    "comp_pos_conj_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'CONJ' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_dem_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'DEM'."
+    },
+    "comp_pos_dem_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'DEM' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_exh_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'EXH'."
+    },
+    "comp_pos_exh_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'EXH' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_exl_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'EXL'."
+    },
+    "comp_pos_exl_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'EXL' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_exp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'EXP'."
+    },
+    "comp_pos_exp_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'EXP' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_fut_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'FUT'."
+    },
+    "comp_pos_fut_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'FUT' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_impn_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'IMPN'."
+    },
+    "comp_pos_impn_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'IMPN' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_inc_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'INC'."
+    },
+    "comp_pos_inc_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'INC' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_inl_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'INL'."
+    },
+    "comp_pos_inl_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'INL' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_int_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'INT'."
+    },
+    "comp_pos_int_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'INT' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_intg_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'INTG'."
+    },
+    "comp_pos_intg_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'INTG' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_loc_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'LOC'."
+    },
+    "comp_pos_loc_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'LOC' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_n_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'N'."
+    },
+    "comp_pos_n_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'N' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_neg_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'NEG'."
+    },
+    "comp_pos_neg_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'NEG' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_p_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'P'."
+    },
+    "comp_pos_p_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'P' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_pn_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'PN'."
+    },
+    "comp_pos_pn_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'PN' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_prev_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'PREV'."
+    },
+    "comp_pos_prev_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'PREV' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_pro_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'PRO'."
+    },
+    "comp_pos_pro_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'PRO' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_pron_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'PRON'."
+    },
+    "comp_pos_pron_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'PRON' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_rel_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'REL'."
+    },
+    "comp_pos_rel_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'REL' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_res_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'RES'."
+    },
+    "comp_pos_res_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'RES' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_ret_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'RET'."
+    },
+    "comp_pos_ret_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'RET' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_sub_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'SUB'."
+    },
+    "comp_pos_sub_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'SUB' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_sup_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'SUP'."
+    },
+    "comp_pos_sup_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'SUP' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_sur_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'SUR'."
+    },
+    "comp_pos_sur_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'SUR' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_t_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'T'."
+    },
+    "comp_pos_t_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'T' count divided by all POS occurrences in the ayah."
+    },
+    "comp_pos_v_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of POS 'V'."
+    },
+    "comp_pos_v_proportion": {
+      "dtype": "float64",
+      "description": "[composition] POS 'V' count divided by all POS occurrences in the ayah."
+    },
+    "comp_grammatical_feature_ii_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(II)'."
+    },
+    "comp_grammatical_feature_ii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(II)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_iii_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(III)'."
+    },
+    "comp_grammatical_feature_iii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(III)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_iv_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(IV)'."
+    },
+    "comp_grammatical_feature_iv_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(IV)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_ix_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(IX)'."
+    },
+    "comp_grammatical_feature_ix_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(IX)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_v_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(V)'."
+    },
+    "comp_grammatical_feature_v_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(V)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_vi_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(VI)'."
+    },
+    "comp_grammatical_feature_vi_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(VI)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_vii_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(VII)'."
+    },
+    "comp_grammatical_feature_vii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(VII)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_viii_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(VIII)'."
+    },
+    "comp_grammatical_feature_viii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(VIII)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_x_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(X)'."
+    },
+    "comp_grammatical_feature_x_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(X)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_xi_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(XI)'."
+    },
+    "comp_grammatical_feature_xi_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(XI)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_xii_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '(XII)'."
+    },
+    "comp_grammatical_feature_xii_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '(XII)' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_voc_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '+VOC'."
+    },
+    "comp_grammatical_feature_voc_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '+VOC' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_n_emph_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '+n:EMPH'."
+    },
+    "comp_grammatical_feature_n_emph_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '+n:EMPH' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_1p_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '1P'."
+    },
+    "comp_grammatical_feature_1p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '1P' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_1s_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '1S'."
+    },
+    "comp_grammatical_feature_1s_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '1S' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_2d_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '2D'."
+    },
+    "comp_grammatical_feature_2d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '2D' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_2fd_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '2FD'."
+    },
+    "comp_grammatical_feature_2fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '2FD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_2fp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '2FP'."
+    },
+    "comp_grammatical_feature_2fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '2FP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_2fs_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '2FS'."
+    },
+    "comp_grammatical_feature_2fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '2FS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_2md_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '2MD'."
+    },
+    "comp_grammatical_feature_2md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '2MD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_2mp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '2MP'."
+    },
+    "comp_grammatical_feature_2mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '2MP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_2ms_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '2MS'."
+    },
+    "comp_grammatical_feature_2ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '2MS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_3d_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '3D'."
+    },
+    "comp_grammatical_feature_3d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '3D' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_3fd_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '3FD'."
+    },
+    "comp_grammatical_feature_3fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '3FD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_3fp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '3FP'."
+    },
+    "comp_grammatical_feature_3fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '3FP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_3fs_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '3FS'."
+    },
+    "comp_grammatical_feature_3fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '3FS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_3md_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '3MD'."
+    },
+    "comp_grammatical_feature_3md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '3MD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_3mp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '3MP'."
+    },
+    "comp_grammatical_feature_3mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '3MP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_3ms_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature '3MS'."
+    },
+    "comp_grammatical_feature_3ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature '3MS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_a_eq_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'A:EQ+'."
+    },
+    "comp_grammatical_feature_a_eq_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'A:EQ+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_a_intg_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'A:INTG+'."
+    },
+    "comp_grammatical_feature_a_intg_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'A:INTG+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_acc_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'ACC'."
+    },
+    "comp_grammatical_feature_acc_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'ACC' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_act_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'ACT'."
+    },
+    "comp_grammatical_feature_act_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'ACT' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_al_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'Al+'."
+    },
+    "comp_grammatical_feature_al_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'Al+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_f_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'F'."
+    },
+    "comp_grammatical_feature_f_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'F' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_fd_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'FD'."
+    },
+    "comp_grammatical_feature_fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'FD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_fp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'FP'."
+    },
+    "comp_grammatical_feature_fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'FP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_fs_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'FS'."
+    },
+    "comp_grammatical_feature_fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'FS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_gen_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'GEN'."
+    },
+    "comp_grammatical_feature_gen_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'GEN' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_impf_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'IMPF'."
+    },
+    "comp_grammatical_feature_impf_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'IMPF' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_impv_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'IMPV'."
+    },
+    "comp_grammatical_feature_impv_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'IMPV' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_indef_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'INDEF'."
+    },
+    "comp_grammatical_feature_indef_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'INDEF' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_m_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'M'."
+    },
+    "comp_grammatical_feature_m_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'M' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_md_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'MD'."
+    },
+    "comp_grammatical_feature_md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'MD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_mood_jus_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'MOOD:JUS'."
+    },
+    "comp_grammatical_feature_mood_jus_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'MOOD:JUS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_mood_subj_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'MOOD:SUBJ'."
+    },
+    "comp_grammatical_feature_mood_subj_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'MOOD:SUBJ' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_mp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'MP'."
+    },
+    "comp_grammatical_feature_mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'MP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_ms_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'MS'."
+    },
+    "comp_grammatical_feature_ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'MS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_nom_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'NOM'."
+    },
+    "comp_grammatical_feature_nom_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'NOM' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_p_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'P'."
+    },
+    "comp_grammatical_feature_p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'P' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pass_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PASS'."
+    },
+    "comp_grammatical_feature_pass_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PASS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pcpl_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PCPL'."
+    },
+    "comp_grammatical_feature_pcpl_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PCPL' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_perf_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PERF'."
+    },
+    "comp_grammatical_feature_perf_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PERF' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_1p_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:1P'."
+    },
+    "comp_grammatical_feature_pron_1p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:1P' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_1s_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:1S'."
+    },
+    "comp_grammatical_feature_pron_1s_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:1S' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_2d_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:2D'."
+    },
+    "comp_grammatical_feature_pron_2d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:2D' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_2fd_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:2FD'."
+    },
+    "comp_grammatical_feature_pron_2fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:2FD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_2fp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:2FP'."
+    },
+    "comp_grammatical_feature_pron_2fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:2FP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_2fs_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:2FS'."
+    },
+    "comp_grammatical_feature_pron_2fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:2FS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_2md_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:2MD'."
+    },
+    "comp_grammatical_feature_pron_2md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:2MD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_2mp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:2MP'."
+    },
+    "comp_grammatical_feature_pron_2mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:2MP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_2ms_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:2MS'."
+    },
+    "comp_grammatical_feature_pron_2ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:2MS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_3d_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:3D'."
+    },
+    "comp_grammatical_feature_pron_3d_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:3D' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_3fd_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:3FD'."
+    },
+    "comp_grammatical_feature_pron_3fd_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:3FD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_3fp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:3FP'."
+    },
+    "comp_grammatical_feature_pron_3fp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:3FP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_3fs_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:3FS'."
+    },
+    "comp_grammatical_feature_pron_3fs_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:3FS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_3md_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:3MD'."
+    },
+    "comp_grammatical_feature_pron_3md_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:3MD' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_3mp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:3MP'."
+    },
+    "comp_grammatical_feature_pron_3mp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:3MP' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_pron_3ms_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'PRON:3MS'."
+    },
+    "comp_grammatical_feature_pron_3ms_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'PRON:3MS' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_sp_in_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'SP:<in~'."
+    },
+    "comp_grammatical_feature_sp_in_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'SP:<in~' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_sp_kaad_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'SP:kaAd'."
+    },
+    "comp_grammatical_feature_sp_kaad_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'SP:kaAd' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_sp_kaan_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'SP:kaAn'."
+    },
+    "comp_grammatical_feature_sp_kaan_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'SP:kaAn' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_vn_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'VN'."
+    },
+    "comp_grammatical_feature_vn_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'VN' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_bi_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'bi+'."
+    },
+    "comp_grammatical_feature_bi_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'bi+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_f_caus_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'f:CAUS+'."
+    },
+    "comp_grammatical_feature_f_caus_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'f:CAUS+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_f_conj_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'f:CONJ+'."
+    },
+    "comp_grammatical_feature_f_conj_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'f:CONJ+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_f_rem_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'f:REM+'."
+    },
+    "comp_grammatical_feature_f_rem_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'f:REM+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_f_rslt_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'f:RSLT+'."
+    },
+    "comp_grammatical_feature_f_rslt_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'f:RSLT+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_f_sup_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'f:SUP+'."
+    },
+    "comp_grammatical_feature_f_sup_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'f:SUP+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_ha_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'ha+'."
+    },
+    "comp_grammatical_feature_ha_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'ha+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_ka_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'ka+'."
+    },
+    "comp_grammatical_feature_ka_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'ka+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_l_emph_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'l:EMPH+'."
+    },
+    "comp_grammatical_feature_l_emph_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'l:EMPH+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_l_impv_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'l:IMPV+'."
+    },
+    "comp_grammatical_feature_l_impv_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'l:IMPV+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_l_p_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'l:P+'."
+    },
+    "comp_grammatical_feature_l_p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'l:P+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_l_prp_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'l:PRP+'."
+    },
+    "comp_grammatical_feature_l_prp_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'l:PRP+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_sa_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'sa+'."
+    },
+    "comp_grammatical_feature_sa_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'sa+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_ta_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'ta+'."
+    },
+    "comp_grammatical_feature_ta_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'ta+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_w_circ_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'w:CIRC+'."
+    },
+    "comp_grammatical_feature_w_circ_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'w:CIRC+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_w_com_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'w:COM+'."
+    },
+    "comp_grammatical_feature_w_com_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'w:COM+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_w_conj_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'w:CONJ+'."
+    },
+    "comp_grammatical_feature_w_conj_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'w:CONJ+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_w_p_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'w:P+'."
+    },
+    "comp_grammatical_feature_w_p_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'w:P+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_w_rem_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'w:REM+'."
+    },
+    "comp_grammatical_feature_w_rem_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'w:REM+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_w_sup_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'w:SUP+'."
+    },
+    "comp_grammatical_feature_w_sup_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'w:SUP+' count divided by strict annotated words."
+    },
+    "comp_grammatical_feature_ya_count": {
+      "dtype": "int64",
+      "description": "[composition] Count of grammatical feature 'ya+'."
+    },
+    "comp_grammatical_feature_ya_rate_per_annotated_word": {
+      "dtype": "float64",
+      "description": "[composition] Feature 'ya+' count divided by strict annotated words."
+    },
+    "tri_trigram_window_count": {
+      "dtype": "int64",
+      "description": "[trigram] Column trigram_window_count from data/processed/ayah_word_trigram_features.csv."
+    },
+    "tri_unique_trigram_count": {
+      "dtype": "int64",
+      "description": "[trigram] Column unique_trigram_count from data/processed/ayah_word_trigram_features.csv."
+    },
+    "tri_trigram_entropy_bits": {
+      "dtype": "float64",
+      "description": "[trigram] Column trigram_entropy_bits from data/processed/ayah_word_trigram_features.csv."
+    },
+    "tri_trigram_entropy_normalized": {
+      "dtype": "float64",
+      "description": "[trigram] Column trigram_entropy_normalized from data/processed/ayah_word_trigram_features.csv."
+    },
+    "tri_has_trigram_windows": {
+      "dtype": "bool",
+      "description": "[trigram] Column has_trigram_windows from data/processed/ayah_word_trigram_features.csv."
+    },
+    "cnt_counting_variant_at_end": {
+      "dtype": "bool",
+      "description": "[counting] Some system disputes the break at the end of this ayah."
+    },
+    "cnt_n_systems_breaking_at_end": {
+      "dtype": "int64",
+      "description": "[counting] Systems (of 7) that end a verse here."
+    },
+    "cnt_n_internal_variant_breaks": {
+      "dtype": "int64",
+      "description": "[counting] Positions inside this Kufi ayah where some system breaks."
+    },
+    "cnt_max_systems_breaking_internally": {
+      "dtype": "int64",
+      "description": "[counting] Max systems agreeing on any internal break."
+    },
+    "cnt_boundary_unanimous": {
+      "dtype": "bool",
+      "description": "[counting] All 7 systems end here and none break inside."
+    },
+    "rhy_final_word_skeleton": {
+      "dtype": "str",
+      "description": "[rhyme] skeleton_v1 of the ayah-final word."
+    },
+    "rhy_final_letter": {
+      "dtype": "str",
+      "description": "[rhyme] Last letters_v1 letter of the final word."
+    },
+    "rhy_final_skeleton_letter": {
+      "dtype": "str",
+      "description": "[rhyme] Last skeleton_v1 letter."
+    },
+    "rhy_final_two_skeleton": {
+      "dtype": "str",
+      "description": "[rhyme] Last two skeleton_v1 letters."
+    },
+    "rhy_rhyme_consonant": {
+      "dtype": "str",
+      "description": "[rhyme] Last skeleton letter after stripping trailing alif."
+    },
+    "rhy_rhyme_pre_vowel": {
+      "dtype": "str",
+      "description": "[rhyme] Long-vowel letter (ا/و/ي) immediately before the rhyme consonant, else empty."
+    },
+    "rhy_rhyme_class": {
+      "dtype": "str",
+      "description": "[rhyme] rhyme_pre_vowel + rhyme_consonant (e.g. ين, ون, يم, ر)."
+    },
+    "rhy_rhyme_change_from_previous": {
+      "dtype": "bool",
+      "description": "[rhyme] rhyme_class differs from the previous ayah in the same surah."
+    },
+    "rhy_rhyme_run_length": {
+      "dtype": "int64",
+      "description": "[rhyme] Length of the maximal same-rhyme run containing the ayah."
+    },
+    "rhy_rhyme_run_position": {
+      "dtype": "int64",
+      "description": "[rhyme] 1-based position within that run."
+    },
+    "rhy_surah_dominant_rhyme_share": {
+      "dtype": "float64",
+      "description": "[rhyme] Share of the surah's ayahs with its most common rhyme_class."
+    },
+    "rhy_surah_rhyme_class_count": {
+      "dtype": "int64",
+      "description": "[rhyme] Distinct rhyme classes in the surah."
+    },
+    "cairo_word_count": {
+      "dtype": "int64",
+      "description": "[qiraat] Cairo words listed for the ayah in the Taisir table."
+    },
+    "qiraat_variant_word_count": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where any reader/transmitter differs from Hafs."
+    },
+    "qiraat_variant_cell_count": {
+      "dtype": "int64",
+      "description": "[qiraat] Non-empty reader/transmitter variant cells."
+    },
+    "qiraat_words_differing_1": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where 1 Nāfiʿ (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_2": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where 2 Ibn Kaṯīr (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_3": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where 3 Abū ʿAmr (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_4": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where 4 Ibn ʿĀmir (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_5": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where 5 ʿĀṣim (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_6": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where 6 Ḥamza (either transmitter) differs from Hafs."
+    },
+    "qiraat_words_differing_7": {
+      "dtype": "int64",
+      "description": "[qiraat] Words where 7 al-Kisāʾī (either transmitter) differs from Hafs."
+    },
+    "qiraat_variant_word_share": {
+      "dtype": "float64",
+      "description": "[qiraat] variant words / Cairo words."
+    },
+    "qiraat_readers_differing": {
+      "dtype": "int64",
+      "description": "[qiraat] Readers (of 7, incl. Asim via Shu'ba) with >=1 differing word."
+    },
+    "ed_wc_cairo1924_cc": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in cairo1924_cc at the same verse number (numbering may differ)."
+    },
+    "ed_wc_digitalkhatt_indopak": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in digitalkhatt_indopak at the same verse number (numbering may differ)."
+    },
+    "ed_wc_kemenag": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in kemenag at the same verse number (numbering may differ)."
+    },
+    "ed_wc_quran_bil_quran": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in quran_bil_quran at the same verse number (numbering may differ)."
+    },
+    "ed_wc_quran_nlp": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in quran_nlp at the same verse number (numbering may differ)."
+    },
+    "ed_wc_qurancom_db": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in qurancom_db at the same verse number (numbering may differ)."
+    },
+    "ed_wc_quranenc_kfgqpc": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in quranenc_kfgqpc at the same verse number (numbering may differ)."
+    },
+    "ed_wc_tanzil_simple": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in tanzil_simple at the same verse number (numbering may differ)."
+    },
+    "ed_wc_tanzil_uthmani": {
+      "dtype": "int64",
+      "description": "[concordance] Ex-basmala word tokens in tanzil_uthmani at the same verse number (numbering may differ)."
+    },
+    "ed_wc_modal": {
+      "dtype": "int64",
+      "description": "[concordance] Modal ex-basmala word-token count across editions (same verse number)."
+    },
+    "ed_wc_n_editions_equal_modal": {
+      "dtype": "int64",
+      "description": "[concordance] Editions whose count equals the modal value."
+    },
+    "ed_wc_range": {
+      "dtype": "float64",
+      "description": "[concordance] Max minus min ex-basmala word count across editions."
+    },
+    "ed_master_wc_equals_modal": {
+      "dtype": "bool",
+      "description": "[concordance] Master count equals the modal count."
+    },
+    "ed_diffops_tanzil_uthmani": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs tanzil_uthmani (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_tanzil_simple": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs tanzil_simple (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_cairo1924_cc": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs cairo1924_cc (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_quranenc_kfgqpc": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs quranenc_kfgqpc (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_kemenag": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs kemenag (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_digitalkhatt_indopak": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs digitalkhatt_indopak (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_qurancom_db": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs qurancom_db (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_quran_nlp": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs quran_nlp (0 = identical skeleton tokens)."
+    },
+    "ed_diffops_quran_bil_quran": {
+      "dtype": "int64",
+      "description": "[concordance] Aligned non-equal master tokens in this ayah vs quran_bil_quran (0 = identical skeleton tokens)."
+    },
+    "ed_n_independent_editions_token_identical": {
+      "dtype": "int64",
+      "description": "[concordance] Of the 3 non-Tanzil lineages (Cairo 1924, Kemenag, DigitalKhatt), how many show no aligned skeleton difference in this ayah."
+    },
+    "lsa_00": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 0 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_01": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 1 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_02": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 2 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_03": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 3 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_04": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 4 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_05": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 5 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_06": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 6 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_07": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 7 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_08": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 8 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_09": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 9 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_10": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 10 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_11": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 11 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_12": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 12 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_13": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 13 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_14": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 14 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_15": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 15 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_16": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 16 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_17": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 17 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_18": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 18 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_19": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 19 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_20": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 20 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_21": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 21 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_22": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 22 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_23": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 23 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_24": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 24 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_25": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 25 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_26": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 26 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_27": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 27 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_28": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 28 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_29": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 29 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_30": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 30 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lsa_31": {
+      "dtype": "float64",
+      "description": "[lexical] LSA component 31 (TF-IDF over QAC lemmas, min_df=2, sublinear tf; SVD seed 0)."
+    },
+    "lemma_token_count": {
+      "dtype": "int64",
+      "description": "[lexical] Aligned lemma tokens used."
+    }
+  },
+  "families": {
+    "structure": [
+      "global_ayah_index",
+      "juz",
+      "juz_start",
+      "hizb_quarter",
+      "hizb_quarter_start",
+      "hizb",
+      "manzil",
+      "manzil_start",
+      "ruku_global",
+      "ruku_global_start",
+      "page",
+      "page_start",
+      "ruku_in_surah",
+      "sajda_type",
+      "revelation_type",
+      "revelation_order",
+      "surah_ruku_count_tanzil",
+      "xc_qdb_juz_agrees",
+      "xc_qdb_page_agrees",
+      "xc_qdb_quarter_agrees",
+      "xc_qdb_sajda_agrees",
+      "xc_qdb_revelation_type_agrees",
+      "xc_qnlp_juz_agrees",
+      "xc_qnlp_ruku_agrees",
+      "xc_qnlp_sajda_agrees",
+      "xc_qnlp_revelation_type_agrees"
+    ],
+    "length": [
+      "len_raw_whitespace_token_count",
+      "len_letter_bearing_word_count",
+      "len_letter_count",
+      "len_average_letters_per_letter_bearing_word",
+      "len_relative_position",
+      "len_surah_ayah_count"
+    ],
+    "morphology": [
+      "master_word_count",
+      "morphology_annotated_word_count",
+      "morphology_unannotated_master_word_count",
+      "morphology_basmala_source_omission_count",
+      "morphology_tokenization_difference_count",
+      "morphology_annotation_coverage",
+      "morphology_segment_count",
+      "morphology_surface_segment_count",
+      "morphology_empty_form_segment_count",
+      "morphology_root_annotated_word_count",
+      "morphology_lemma_annotated_word_count",
+      "morphology_pos_annotated_word_count",
+      "morphology_prefix_word_count",
+      "morphology_stem_word_count",
+      "morphology_suffix_word_count",
+      "morphology_multiple_root_word_count",
+      "morphology_multiple_lemma_word_count",
+      "morphology_multiple_pos_word_count",
+      "morphology_distinct_root_count",
+      "morphology_distinct_lemma_count",
+      "morphology_distinct_pos_count"
+    ],
+    "composition": [
+      "comp_master_word_count",
+      "comp_morphology_annotated_word_count",
+      "comp_morphology_unannotated_master_word_count",
+      "comp_morphology_annotation_coverage",
+      "comp_morphology_segment_count",
+      "comp_morphology_surface_segment_count",
+      "comp_morphology_empty_form_segment_count",
+      "comp_morphology_prefix_word_count",
+      "comp_morphology_stem_word_count",
+      "comp_morphology_suffix_word_count",
+      "comp_root_occurrence_count",
+      "comp_root_unique_count",
+      "comp_root_entropy",
+      "comp_root_gini_simpson",
+      "comp_lemma_occurrence_count",
+      "comp_lemma_unique_count",
+      "comp_lemma_entropy",
+      "comp_lemma_gini_simpson",
+      "comp_pos_occurrence_count",
+      "comp_pos_unique_count",
+      "comp_pos_entropy",
+      "comp_pos_gini_simpson",
+      "comp_grammatical_feature_occurrence_count",
+      "comp_grammatical_feature_unique_count",
+      "comp_grammatical_feature_entropy",
+      "comp_grammatical_feature_gini_simpson",
+      "comp_prefix_occurrence_count",
+      "comp_prefix_unique_count",
+      "comp_prefix_entropy",
+      "comp_prefix_gini_simpson",
+      "comp_stem_occurrence_count",
+      "comp_stem_unique_count",
+      "comp_stem_entropy",
+      "comp_stem_gini_simpson",
+      "comp_suffix_occurrence_count",
+      "comp_suffix_unique_count",
+      "comp_suffix_entropy",
+      "comp_suffix_gini_simpson",
+      "comp_pos_acc_count",
+      "comp_pos_acc_proportion",
+      "comp_pos_adj_count",
+      "comp_pos_adj_proportion",
+      "comp_pos_amd_count",
+      "comp_pos_amd_proportion",
+      "comp_pos_ans_count",
+      "comp_pos_ans_proportion",
+      "comp_pos_avr_count",
+      "comp_pos_avr_proportion",
+      "comp_pos_cert_count",
+      "comp_pos_cert_proportion",
+      "comp_pos_cond_count",
+      "comp_pos_cond_proportion",
+      "comp_pos_conj_count",
+      "comp_pos_conj_proportion",
+      "comp_pos_dem_count",
+      "comp_pos_dem_proportion",
+      "comp_pos_exh_count",
+      "comp_pos_exh_proportion",
+      "comp_pos_exl_count",
+      "comp_pos_exl_proportion",
+      "comp_pos_exp_count",
+      "comp_pos_exp_proportion",
+      "comp_pos_fut_count",
+      "comp_pos_fut_proportion",
+      "comp_pos_impn_count",
+      "comp_pos_impn_proportion",
+      "comp_pos_inc_count",
+      "comp_pos_inc_proportion",
+      "comp_pos_inl_count",
+      "comp_pos_inl_proportion",
+      "comp_pos_int_count",
+      "comp_pos_int_proportion",
+      "comp_pos_intg_count",
+      "comp_pos_intg_proportion",
+      "comp_pos_loc_count",
+      "comp_pos_loc_proportion",
+      "comp_pos_n_count",
+      "comp_pos_n_proportion",
+      "comp_pos_neg_count",
+      "comp_pos_neg_proportion",
+      "comp_pos_p_count",
+      "comp_pos_p_proportion",
+      "comp_pos_pn_count",
+      "comp_pos_pn_proportion",
+      "comp_pos_prev_count",
+      "comp_pos_prev_proportion",
+      "comp_pos_pro_count",
+      "comp_pos_pro_proportion",
+      "comp_pos_pron_count",
+      "comp_pos_pron_proportion",
+      "comp_pos_rel_count",
+      "comp_pos_rel_proportion",
+      "comp_pos_res_count",
+      "comp_pos_res_proportion",
+      "comp_pos_ret_count",
+      "comp_pos_ret_proportion",
+      "comp_pos_sub_count",
+      "comp_pos_sub_proportion",
+      "comp_pos_sup_count",
+      "comp_pos_sup_proportion",
+      "comp_pos_sur_count",
+      "comp_pos_sur_proportion",
+      "comp_pos_t_count",
+      "comp_pos_t_proportion",
+      "comp_pos_v_count",
+      "comp_pos_v_proportion",
+      "comp_grammatical_feature_ii_count",
+      "comp_grammatical_feature_ii_rate_per_annotated_word",
+      "comp_grammatical_feature_iii_count",
+      "comp_grammatical_feature_iii_rate_per_annotated_word",
+      "comp_grammatical_feature_iv_count",
+      "comp_grammatical_feature_iv_rate_per_annotated_word",
+      "comp_grammatical_feature_ix_count",
+      "comp_grammatical_feature_ix_rate_per_annotated_word",
+      "comp_grammatical_feature_v_count",
+      "comp_grammatical_feature_v_rate_per_annotated_word",
+      "comp_grammatical_feature_vi_count",
+      "comp_grammatical_feature_vi_rate_per_annotated_word",
+      "comp_grammatical_feature_vii_count",
+      "comp_grammatical_feature_vii_rate_per_annotated_word",
+      "comp_grammatical_feature_viii_count",
+      "comp_grammatical_feature_viii_rate_per_annotated_word",
+      "comp_grammatical_feature_x_count",
+      "comp_grammatical_feature_x_rate_per_annotated_word",
+      "comp_grammatical_feature_xi_count",
+      "comp_grammatical_feature_xi_rate_per_annotated_word",
+      "comp_grammatical_feature_xii_count",
+      "comp_grammatical_feature_xii_rate_per_annotated_word",
+      "comp_grammatical_feature_voc_count",
+      "comp_grammatical_feature_voc_rate_per_annotated_word",
+      "comp_grammatical_feature_n_emph_count",
+      "comp_grammatical_feature_n_emph_rate_per_annotated_word",
+      "comp_grammatical_feature_1p_count",
+      "comp_grammatical_feature_1p_rate_per_annotated_word",
+      "comp_grammatical_feature_1s_count",
+      "comp_grammatical_feature_1s_rate_per_annotated_word",
+      "comp_grammatical_feature_2d_count",
+      "comp_grammatical_feature_2d_rate_per_annotated_word",
+      "comp_grammatical_feature_2fd_count",
+      "comp_grammatical_feature_2fd_rate_per_annotated_word",
+      "comp_grammatical_feature_2fp_count",
+      "comp_grammatical_feature_2fp_rate_per_annotated_word",
+      "comp_grammatical_feature_2fs_count",
+      "comp_grammatical_feature_2fs_rate_per_annotated_word",
+      "comp_grammatical_feature_2md_count",
+      "comp_grammatical_feature_2md_rate_per_annotated_word",
+      "comp_grammatical_feature_2mp_count",
+      "comp_grammatical_feature_2mp_rate_per_annotated_word",
+      "comp_grammatical_feature_2ms_count",
+      "comp_grammatical_feature_2ms_rate_per_annotated_word",
+      "comp_grammatical_feature_3d_count",
+      "comp_grammatical_feature_3d_rate_per_annotated_word",
+      "comp_grammatical_feature_3fd_count",
+      "comp_grammatical_feature_3fd_rate_per_annotated_word",
+      "comp_grammatical_feature_3fp_count",
+      "comp_grammatical_feature_3fp_rate_per_annotated_word",
+      "comp_grammatical_feature_3fs_count",
+      "comp_grammatical_feature_3fs_rate_per_annotated_word",
+      "comp_grammatical_feature_3md_count",
+      "comp_grammatical_feature_3md_rate_per_annotated_word",
+      "comp_grammatical_feature_3mp_count",
+      "comp_grammatical_feature_3mp_rate_per_annotated_word",
+      "comp_grammatical_feature_3ms_count",
+      "comp_grammatical_feature_3ms_rate_per_annotated_word",
+      "comp_grammatical_feature_a_eq_count",
+      "comp_grammatical_feature_a_eq_rate_per_annotated_word",
+      "comp_grammatical_feature_a_intg_count",
+      "comp_grammatical_feature_a_intg_rate_per_annotated_word",
+      "comp_grammatical_feature_acc_count",
+      "comp_grammatical_feature_acc_rate_per_annotated_word",
+      "comp_grammatical_feature_act_count",
+      "comp_grammatical_feature_act_rate_per_annotated_word",
+      "comp_grammatical_feature_al_count",
+      "comp_grammatical_feature_al_rate_per_annotated_word",
+      "comp_grammatical_feature_f_count",
+      "comp_grammatical_feature_f_rate_per_annotated_word",
+      "comp_grammatical_feature_fd_count",
+      "comp_grammatical_feature_fd_rate_per_annotated_word",
+      "comp_grammatical_feature_fp_count",
+      "comp_grammatical_feature_fp_rate_per_annotated_word",
+      "comp_grammatical_feature_fs_count",
+      "comp_grammatical_feature_fs_rate_per_annotated_word",
+      "comp_grammatical_feature_gen_count",
+      "comp_grammatical_feature_gen_rate_per_annotated_word",
+      "comp_grammatical_feature_impf_count",
+      "comp_grammatical_feature_impf_rate_per_annotated_word",
+      "comp_grammatical_feature_impv_count",
+      "comp_grammatical_feature_impv_rate_per_annotated_word",
+      "comp_grammatical_feature_indef_count",
+      "comp_grammatical_feature_indef_rate_per_annotated_word",
+      "comp_grammatical_feature_m_count",
+      "comp_grammatical_feature_m_rate_per_annotated_word",
+      "comp_grammatical_feature_md_count",
+      "comp_grammatical_feature_md_rate_per_annotated_word",
+      "comp_grammatical_feature_mood_jus_count",
+      "comp_grammatical_feature_mood_jus_rate_per_annotated_word",
+      "comp_grammatical_feature_mood_subj_count",
+      "comp_grammatical_feature_mood_subj_rate_per_annotated_word",
+      "comp_grammatical_feature_mp_count",
+      "comp_grammatical_feature_mp_rate_per_annotated_word",
+      "comp_grammatical_feature_ms_count",
+      "comp_grammatical_feature_ms_rate_per_annotated_word",
+      "comp_grammatical_feature_nom_count",
+      "comp_grammatical_feature_nom_rate_per_annotated_word",
+      "comp_grammatical_feature_p_count",
+      "comp_grammatical_feature_p_rate_per_annotated_word",
+      "comp_grammatical_feature_pass_count",
+      "comp_grammatical_feature_pass_rate_per_annotated_word",
+      "comp_grammatical_feature_pcpl_count",
+      "comp_grammatical_feature_pcpl_rate_per_annotated_word",
+      "comp_grammatical_feature_perf_count",
+      "comp_grammatical_feature_perf_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_1p_count",
+      "comp_grammatical_feature_pron_1p_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_1s_count",
+      "comp_grammatical_feature_pron_1s_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_2d_count",
+      "comp_grammatical_feature_pron_2d_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_2fd_count",
+      "comp_grammatical_feature_pron_2fd_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_2fp_count",
+      "comp_grammatical_feature_pron_2fp_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_2fs_count",
+      "comp_grammatical_feature_pron_2fs_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_2md_count",
+      "comp_grammatical_feature_pron_2md_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_2mp_count",
+      "comp_grammatical_feature_pron_2mp_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_2ms_count",
+      "comp_grammatical_feature_pron_2ms_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_3d_count",
+      "comp_grammatical_feature_pron_3d_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_3fd_count",
+      "comp_grammatical_feature_pron_3fd_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_3fp_count",
+      "comp_grammatical_feature_pron_3fp_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_3fs_count",
+      "comp_grammatical_feature_pron_3fs_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_3md_count",
+      "comp_grammatical_feature_pron_3md_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_3mp_count",
+      "comp_grammatical_feature_pron_3mp_rate_per_annotated_word",
+      "comp_grammatical_feature_pron_3ms_count",
+      "comp_grammatical_feature_pron_3ms_rate_per_annotated_word",
+      "comp_grammatical_feature_sp_in_count",
+      "comp_grammatical_feature_sp_in_rate_per_annotated_word",
+      "comp_grammatical_feature_sp_kaad_count",
+      "comp_grammatical_feature_sp_kaad_rate_per_annotated_word",
+      "comp_grammatical_feature_sp_kaan_count",
+      "comp_grammatical_feature_sp_kaan_rate_per_annotated_word",
+      "comp_grammatical_feature_vn_count",
+      "comp_grammatical_feature_vn_rate_per_annotated_word",
+      "comp_grammatical_feature_bi_count",
+      "comp_grammatical_feature_bi_rate_per_annotated_word",
+      "comp_grammatical_feature_f_caus_count",
+      "comp_grammatical_feature_f_caus_rate_per_annotated_word",
+      "comp_grammatical_feature_f_conj_count",
+      "comp_grammatical_feature_f_conj_rate_per_annotated_word",
+      "comp_grammatical_feature_f_rem_count",
+      "comp_grammatical_feature_f_rem_rate_per_annotated_word",
+      "comp_grammatical_feature_f_rslt_count",
+      "comp_grammatical_feature_f_rslt_rate_per_annotated_word",
+      "comp_grammatical_feature_f_sup_count",
+      "comp_grammatical_feature_f_sup_rate_per_annotated_word",
+      "comp_grammatical_feature_ha_count",
+      "comp_grammatical_feature_ha_rate_per_annotated_word",
+      "comp_grammatical_feature_ka_count",
+      "comp_grammatical_feature_ka_rate_per_annotated_word",
+      "comp_grammatical_feature_l_emph_count",
+      "comp_grammatical_feature_l_emph_rate_per_annotated_word",
+      "comp_grammatical_feature_l_impv_count",
+      "comp_grammatical_feature_l_impv_rate_per_annotated_word",
+      "comp_grammatical_feature_l_p_count",
+      "comp_grammatical_feature_l_p_rate_per_annotated_word",
+      "comp_grammatical_feature_l_prp_count",
+      "comp_grammatical_feature_l_prp_rate_per_annotated_word",
+      "comp_grammatical_feature_sa_count",
+      "comp_grammatical_feature_sa_rate_per_annotated_word",
+      "comp_grammatical_feature_ta_count",
+      "comp_grammatical_feature_ta_rate_per_annotated_word",
+      "comp_grammatical_feature_w_circ_count",
+      "comp_grammatical_feature_w_circ_rate_per_annotated_word",
+      "comp_grammatical_feature_w_com_count",
+      "comp_grammatical_feature_w_com_rate_per_annotated_word",
+      "comp_grammatical_feature_w_conj_count",
+      "comp_grammatical_feature_w_conj_rate_per_annotated_word",
+      "comp_grammatical_feature_w_p_count",
+      "comp_grammatical_feature_w_p_rate_per_annotated_word",
+      "comp_grammatical_feature_w_rem_count",
+      "comp_grammatical_feature_w_rem_rate_per_annotated_word",
+      "comp_grammatical_feature_w_sup_count",
+      "comp_grammatical_feature_w_sup_rate_per_annotated_word",
+      "comp_grammatical_feature_ya_count",
+      "comp_grammatical_feature_ya_rate_per_annotated_word"
+    ],
+    "trigram": [
+      "tri_trigram_window_count",
+      "tri_unique_trigram_count",
+      "tri_trigram_entropy_bits",
+      "tri_trigram_entropy_normalized",
+      "tri_has_trigram_windows"
+    ],
+    "counting": [
+      "cnt_counting_variant_at_end",
+      "cnt_n_systems_breaking_at_end",
+      "cnt_n_internal_variant_breaks",
+      "cnt_max_systems_breaking_internally",
+      "cnt_boundary_unanimous"
+    ],
+    "rhyme": [
+      "rhy_final_word_skeleton",
+      "rhy_final_letter",
+      "rhy_final_skeleton_letter",
+      "rhy_final_two_skeleton",
+      "rhy_rhyme_consonant",
+      "rhy_rhyme_pre_vowel",
+      "rhy_rhyme_class",
+      "rhy_rhyme_change_from_previous",
+      "rhy_rhyme_run_length",
+      "rhy_rhyme_run_position",
+      "rhy_surah_dominant_rhyme_share",
+      "rhy_surah_rhyme_class_count"
+    ],
+    "qiraat": [
+      "cairo_word_count",
+      "qiraat_variant_word_count",
+      "qiraat_variant_cell_count",
+      "qiraat_words_differing_1",
+      "qiraat_words_differing_2",
+      "qiraat_words_differing_3",
+      "qiraat_words_differing_4",
+      "qiraat_words_differing_5",
+      "qiraat_words_differing_6",
+      "qiraat_words_differing_7",
+      "qiraat_variant_word_share",
+      "qiraat_readers_differing"
+    ],
+    "concordance": [
+      "ed_wc_cairo1924_cc",
+      "ed_wc_digitalkhatt_indopak",
+      "ed_wc_kemenag",
+      "ed_wc_quran_bil_quran",
+      "ed_wc_quran_nlp",
+      "ed_wc_qurancom_db",
+      "ed_wc_quranenc_kfgqpc",
+      "ed_wc_tanzil_simple",
+      "ed_wc_tanzil_uthmani",
+      "ed_wc_modal",
+      "ed_wc_n_editions_equal_modal",
+      "ed_wc_range",
+      "ed_master_wc_equals_modal",
+      "ed_diffops_tanzil_uthmani",
+      "ed_diffops_tanzil_simple",
+      "ed_diffops_cairo1924_cc",
+      "ed_diffops_quranenc_kfgqpc",
+      "ed_diffops_kemenag",
+      "ed_diffops_digitalkhatt_indopak",
+      "ed_diffops_qurancom_db",
+      "ed_diffops_quran_nlp",
+      "ed_diffops_quran_bil_quran",
+      "ed_n_independent_editions_token_identical"
+    ],
+    "lexical": [
+      "lsa_00",
+      "lsa_01",
+      "lsa_02",
+      "lsa_03",
+      "lsa_04",
+      "lsa_05",
+      "lsa_06",
+      "lsa_07",
+      "lsa_08",
+      "lsa_09",
+      "lsa_10",
+      "lsa_11",
+      "lsa_12",
+      "lsa_13",
+      "lsa_14",
+      "lsa_15",
+      "lsa_16",
+      "lsa_17",
+      "lsa_18",
+      "lsa_19",
+      "lsa_20",
+      "lsa_21",
+      "lsa_22",
+      "lsa_23",
+      "lsa_24",
+      "lsa_25",
+      "lsa_26",
+      "lsa_27",
+      "lsa_28",
+      "lsa_29",
+      "lsa_30",
+      "lsa_31",
+      "lemma_token_count"
+    ]
+  }
+}
