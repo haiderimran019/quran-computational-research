@@ -70,5 +70,40 @@ class LexiconGapTests(unittest.TestCase):
         self.assertTrue((OUT / "embedding_map.html").stat().st_size > 100_000)
 
 
+class CategoryDiscoveryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.assign = pd.read_csv(OUT / "category_cluster_assignments.csv")
+        cls.summ = pd.read_csv(OUT / "category_cluster_summary.csv")
+        cls.ex = pd.read_csv(OUT / "category_cluster_examples.csv")
+
+    def test_nature_ayahs_recompute_from_strict_lexicon(self):
+        # Independent re-match: root + lemma + POS, gloss-dependent entries left out.
+        lex = pd.read_csv(ROOT / "data/reference/nature_science_lexicon_v1.csv", dtype=str).fillna("")
+        lex = lex[lex.gloss_regex == ""]
+        m = pd.read_csv(ROOT / "data/processed/morphology_word_dataset.csv",
+                        usecols=["surah", "ayah", "root", "lemma", "part_of_speech"]).dropna(subset=["root"])
+        hit = set()
+        for e in lex.itertuples():
+            sel = m[m.root.isin(e.root.split("|")) & m.lemma.isin(e.lemma.split("|"))]
+            if e.pos != "any":
+                sel = sel[sel.part_of_speech.astype(str).str.split("|").map(lambda t, pos=e.pos: pos in t).astype(bool)]
+            hit |= set(zip(sel.surah, sel.ayah))
+        self.assertEqual(set(zip(self.assign.surah, self.assign.ayah)), hit)
+
+    def test_cluster_sizes_add_up(self):
+        for sol, g in self.summ.groupby("solution"):
+            self.assertEqual(g.n_ayahs.sum(), len(self.assign), sol)
+            counts = self.assign[f"cluster_{sol}"].value_counts().sort_index()
+            self.assertEqual(list(counts), list(g.sort_values("cluster").n_ayahs), sol)
+        self.assertEqual(set(self.summ.solution), {"primary", "secondary"})
+        self.assertGreaterEqual(self.summ[self.summ.solution == "secondary"].k.iloc[0], 6)
+
+    def test_examples_belong_to_their_cluster(self):
+        lab = {(f"{r.surah}:{r.ayah}"): r for r in self.assign.itertuples()}
+        for e in self.ex.itertuples():
+            self.assertEqual(getattr(lab[e.ref], f"cluster_{e.solution}"), e.cluster, e.ref)
+
+
 if __name__ == "__main__":
     unittest.main()

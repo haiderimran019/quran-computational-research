@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 77 |
 | `raw` | 12 |
-| `results` | 111 |
+| `results` | 117 |
 | `validated` | 4 |
 
 ## Datasets
@@ -5100,6 +5100,184 @@ this catalog is not a clean-release lockfile.
 | `p_exact_one_sided` | `float64` | No curated definition is available for `p_exact_one_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `n_passages_verify`, `n_passages_primary`, `passage_sets_identical`, `only_in_primary`, `only_in_verify`, `T_verify`, `p_exact_one_sided`
+
+### `category_cluster_assignments.csv`
+
+- **Path:** `results/exploratory/ml_scout/category_cluster_assignments.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 1,733 × 16
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_categories.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_categories.py`: `aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.
+- **SHA-256:** `45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah number | manifest |
+| `ayah` | `int64` | Ayah number | manifest |
+| `n_words` | `int64` | QAC-analysed words in the ayah | manifest |
+| `n_nature_words` | `int64` | Words matched by a strict lexicon entry | manifest |
+| `nature_domains` | `str` | Lexicon domains of the matched words (\|-separated) | manifest |
+| `cue_sign_ayah` | `bool` | Ayah carries a sign_ayah cue (proxy; see CUES in the builder) | manifest |
+| `cue_oath` | `bool` | Ayah carries a oath cue (proxy; see CUES in the builder) | manifest |
+| `cue_analogy_parable` | `bool` | Ayah carries a analogy_parable cue (proxy; see CUES in the builder) | manifest |
+| `cue_warning_punishment` | `bool` | Ayah carries a warning_punishment cue (proxy; see CUES in the builder) | manifest |
+| `cue_blessing_provision` | `bool` | Ayah carries a blessing_provision cue (proxy; see CUES in the builder) | manifest |
+| `cue_narrative` | `bool` | Ayah carries a narrative cue (proxy; see CUES in the builder) | manifest |
+| `cue_eschatological` | `bool` | Ayah carries a eschatological cue (proxy; see CUES in the builder) | manifest |
+| `cluster_primary` | `int64` | Cluster id in the primary solution | manifest |
+| `centroid_similarity_primary` | `float64` | Cosine similarity to the primary-solution centroid | manifest |
+| `cluster_secondary` | `int64` | Cluster id in the secondary solution | manifest |
+| `centroid_similarity_secondary` | `float64` | Cosine similarity to the secondary-solution centroid | manifest |
+
+### `category_cluster_examples.csv`
+
+- **Path:** `results/exploratory/ml_scout/category_cluster_examples.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 40 × 8
+- **Primary key:** `solution`, `cluster`, `example_rank`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_categories.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_categories.py`: `aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.
+- **SHA-256:** `34a51844da96533f9bd60e98e966cae9ca8d22e7a696081d93cedf65e80217ab`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `solution` | `str` | primary = most stable k; secondary = most stable k >= 6 | manifest |
+| `k` | `int64` | Number of k-means clusters | manifest |
+| `cluster` | `int64` | Cluster id within its solution (0 = largest) | manifest |
+| `example_rank` | `int64` | 1 = closest to the cluster centroid | manifest |
+| `ref` | `str` | surah:ayah | manifest |
+| `centroid_similarity` | `float64` | Cosine similarity of the ayah's LSA vector to its cluster centroid | manifest |
+| `cues` | `str` | Cues present in the ayah | manifest |
+| `ayah_arabic` | `str` | Tanzil Uthmani text | manifest |
+
+### `category_cluster_summary.csv`
+
+- **Path:** `results/exploratory/ml_scout/category_cluster_summary.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 10 × 12
+- **Primary key:** `solution`, `cluster`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_categories.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_categories.py`: `aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.
+- **SHA-256:** `66935470e03a6b49275e6fd667ddfa3a0639ebed4a556d72b9db55ecd5576bb7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `solution` | `str` | primary = most stable k; secondary = most stable k >= 6 | manifest |
+| `k` | `int64` | Number of k-means clusters | manifest |
+| `cluster` | `int64` | Cluster id within its solution (0 = largest) | manifest |
+| `n_ayahs` | `int64` | Nature ayahs in the cluster | manifest |
+| `share_of_nature_ayahs` | `float64` | n_ayahs / all nature ayahs | manifest |
+| `median_words` | `float64` | Median words per ayah | manifest |
+| `top_frame_tokens` | `str` | 12 frame tokens most over-represented (mean TF-IDF minus overall mean). LEM_ = lemma (Arabic, Buckwalter); PFX_/SFX_ = prefix/suffix tag; POS_/ASP_/PGN_ = QAC part of speech, aspect, person-gender-number | manifest |
+| `top_nature_domains` | `str` | Most frequent lexicon domains of the nature words, share of cluster ayahs | manifest |
+| `share_with_any_cue` | `float64` | Share of cluster ayahs with at least one rhetorical-function cue | manifest |
+| `top_cue` | `str` | Cue with the highest lift in this cluster | manifest |
+| `top_cue_share` | `float64` | Share of cluster ayahs with it | manifest |
+| `top_cue_lift` | `float64` | Its share in the cluster / its share in all nature ayahs | manifest |
+
+### `category_cue_mapping.csv`
+
+- **Path:** `results/exploratory/ml_scout/category_cue_mapping.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 70 × 7
+- **Primary key:** `solution`, `cluster`, `function`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_categories.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_categories.py`: `aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.
+- **SHA-256:** `7312e18707e84b10f8bd087389e199d45374b319e677aff8af448bd81f805841`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `solution` | `str` | primary = most stable k; secondary = most stable k >= 6 | manifest |
+| `k` | `int64` | Number of k-means clusters | manifest |
+| `cluster` | `int64` | Cluster id within its solution (0 = largest) | manifest |
+| `function` | `str` | Planned rhetorical_function category (cue proxy) | manifest |
+| `cue_share` | `float64` | Share of cluster ayahs carrying the cue | manifest |
+| `cue_lift` | `float64` | cue_share / share over all nature ayahs | manifest |
+| `n_ayahs` | `int64` | Nature ayahs in the cluster | manifest |
+
+### `category_k_selection.csv`
+
+- **Path:** `results/exploratory/ml_scout/category_k_selection.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 12 × 6
+- **Primary key:** `k`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_categories.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_categories.py`: `aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.
+- **SHA-256:** `9f0d10af1db53d8098e4e2e8c853bbf5c65fdcf947fc35871858ed58a15cd26e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `k` | `int64` | Number of k-means clusters | manifest |
+| `silhouette` | `float64` | Mean silhouette (cosine) on LSA vectors | manifest |
+| `stability_ari_mean` | `float64` | Mean adjusted Rand index of 20 80%-subsample fits vs the full fit | manifest |
+| `stability_ari_sd` | `float64` | SD of the same | manifest |
+| `smallest_cluster` | `int64` | Ayahs in the smallest cluster | manifest |
+| `solution` | `str` | primary = most stable k; secondary = most stable k >= 6 | manifest |
+
+### `category_mapping_quality.csv`
+
+- **Path:** `results/exploratory/ml_scout/category_mapping_quality.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 22 × 3
+- **Primary key:** `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_categories.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_categories.py`: `aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.
+- **SHA-256:** `11f7ab7caf2912c5fd37661305dd85668748157530cf1136a1b0881cc877a006`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `metric` | `str` | Diagnostic name | manifest |
+| `value` | `float64` | Diagnostic value | manifest |
+| `note` | `str` | How the value was computed | manifest |
 
 ### `embedding_map_points.csv`
 

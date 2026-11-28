@@ -1,0 +1,23 @@
+metric,value,note
+nature_ayahs_strict,1733.0,"ayahs with >= 1 lexicon match, gloss-dependent entries excluded"
+extra_ayahs_if_gloss_entries_included,117.0,ayahs that only the 15 gloss-dependent entries would add (all candidate tokens)
+frame_vocabulary,713.0,frame tokens with df >= 5
+lsa_explained_variance,0.5943016059,
+share_with_no_cue,0.5666474322,nature ayahs that none of the 7 cue lists touches
+share_with_one_cue,0.3139065205,
+share_with_2plus_cues,0.1194460473,
+primary_k,4.0,highest bootstrap stability (ties: smaller k)
+primary_nmi_cluster_vs_single_cue_function,0.06927617,"single-cue ayahs only; 0 = unrelated, 1 = identical"
+primary_nmi_permutation_mean,0.0106338294,1000 cluster-label shuffles
+primary_nmi_permutation_p_value,0.000999001,diagnostic only
+secondary_k,6.0,highest stability among k >= 6
+secondary_nmi_cluster_vs_single_cue_function,0.0795284055,"single-cue ayahs only; 0 = unrelated, 1 = identical"
+secondary_nmi_permutation_mean,0.0168055827,1000 cluster-label shuffles
+secondary_nmi_permutation_p_value,0.000999001,diagnostic only
+base_share_sign_ayah,0.0813618003,share of all nature ayahs with this cue
+base_share_oath,0.0086555107,share of all nature ayahs with this cue
+base_share_analogy_parable,0.0842469706,share of all nature ayahs with this cue
+base_share_warning_punishment,0.0669359492,share of all nature ayahs with this cue
+base_share_blessing_provision,0.0663589152,share of all nature ayahs with this cue
+base_share_narrative,0.1557991922,share of all nature ayahs with this cue
+base_share_eschatological,0.1165608771,share of all nature ayahs with this cue

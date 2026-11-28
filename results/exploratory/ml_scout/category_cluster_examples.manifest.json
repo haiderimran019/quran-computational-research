@@ -1,0 +1,151 @@
+{
+  "dataset_name": "category_cluster_examples.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/ml_scout_categories.py",
+  "built_at_utc": "2026-11-28T13:09:03+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "34a51844da96533f9bd60e98e966cae9ca8d22e7a696081d93cedf65e80217ab",
+  "row_count": 40,
+  "key_columns": [
+    "solution",
+    "cluster",
+    "example_rank"
+  ],
+  "provenance_policy": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "solution": {
+      "dtype": "str",
+      "description": "primary = most stable k; secondary = most stable k >= 6"
+    },
+    "k": {
+      "dtype": "int64",
+      "description": "Number of k-means clusters"
+    },
+    "cluster": {
+      "dtype": "int64",
+      "description": "Cluster id within its solution (0 = largest)"
+    },
+    "example_rank": {
+      "dtype": "int64",
+      "description": "1 = closest to the cluster centroid"
+    },
+    "ref": {
+      "dtype": "str",
+      "description": "surah:ayah"
+    },
+    "centroid_similarity": {
+      "dtype": "float64",
+      "description": "Cosine similarity of the ayah's LSA vector to its cluster centroid"
+    },
+    "cues": {
+      "dtype": "str",
+      "description": "Cues present in the ayah"
+    },
+    "ayah_arabic": {
+      "dtype": "str",
+      "description": "Tanzil Uthmani text"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261128,
+    "min_df": 5,
+    "dim": 100,
+    "k_range": [
+      4,
+      15
+    ],
+    "n_boot": 20,
+    "boot_frac": 0.8,
+    "n_perm": 1000,
+    "cues": {
+      "sign_ayah": {
+        "lemma": [
+          "'aAyap",
+          "yatafak~aru",
+          "fak~ara",
+          "Eaqalu"
+        ]
+      },
+      "oath": {
+        "prefix": [
+          "w:P"
+        ],
+        "lemma": [
+          ">aqosamu"
+        ]
+      },
+      "analogy_parable": {
+        "lemma": [
+          "maval",
+          "ka>an~",
+          "ka>an~|maA"
+        ],
+        "prefix": [
+          "ka"
+        ]
+      },
+      "warning_punishment": {
+        "lemma": [
+          "Ea*aAb",
+          "Ea*~aba",
+          "na*iyr",
+          ">an*ara",
+          "mun*ir",
+          ">aholaka",
+          "wayol"
+        ]
+      },
+      "blessing_provision": {
+        "lemma": [
+          "niEomap",
+          "niEoma",
+          ">anoEama",
+          "razaqa",
+          "rizoq",
+          "mata`E",
+          "m~at~aEo",
+          "$akara",
+          "$aAkir",
+          "$akuwr"
+        ]
+      },
+      "narrative": {
+        "pn_not_allah": true,
+        "lemma": [
+          "<i*"
+        ]
+      },
+      "eschatological": {
+        "lemma": [
+          "qiya`map",
+          "saAEap",
+          "baEava",
+          "m~aboEuwvuwn",
+          "jahan~am",
+          "jan~ap",
+          "HisaAb",
+          "A^xir"
+        ]
+      }
+    }
+  }
+}

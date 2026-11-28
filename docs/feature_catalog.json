@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 204,
+  "dataset_count": 210,
   "datasets": [
     {
       "file_type": "csv",
@@ -7336,7 +7336,7 @@
         },
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "ddb53cd1846415e697cb98b9b06db8078192a1439a5802b68bc7f251b2bb5135"
+          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
@@ -18260,6 +18260,551 @@
     },
     {
       "file_type": "csv",
+      "dataset_name": "category_cluster_assignments.csv",
+      "file_path": "results/exploratory/ml_scout/category_cluster_assignments.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 1733,
+      "column_count": 16,
+      "empty_header_columns": [],
+      "sha256": "45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah number",
+          "definition_source": "manifest"
+        },
+        "n_words": {
+          "dtype": "int64",
+          "definition": "QAC-analysed words in the ayah",
+          "definition_source": "manifest"
+        },
+        "n_nature_words": {
+          "dtype": "int64",
+          "definition": "Words matched by a strict lexicon entry",
+          "definition_source": "manifest"
+        },
+        "nature_domains": {
+          "dtype": "str",
+          "definition": "Lexicon domains of the matched words (|-separated)",
+          "definition_source": "manifest"
+        },
+        "cue_sign_ayah": {
+          "dtype": "bool",
+          "definition": "Ayah carries a sign_ayah cue (proxy; see CUES in the builder)",
+          "definition_source": "manifest"
+        },
+        "cue_oath": {
+          "dtype": "bool",
+          "definition": "Ayah carries a oath cue (proxy; see CUES in the builder)",
+          "definition_source": "manifest"
+        },
+        "cue_analogy_parable": {
+          "dtype": "bool",
+          "definition": "Ayah carries a analogy_parable cue (proxy; see CUES in the builder)",
+          "definition_source": "manifest"
+        },
+        "cue_warning_punishment": {
+          "dtype": "bool",
+          "definition": "Ayah carries a warning_punishment cue (proxy; see CUES in the builder)",
+          "definition_source": "manifest"
+        },
+        "cue_blessing_provision": {
+          "dtype": "bool",
+          "definition": "Ayah carries a blessing_provision cue (proxy; see CUES in the builder)",
+          "definition_source": "manifest"
+        },
+        "cue_narrative": {
+          "dtype": "bool",
+          "definition": "Ayah carries a narrative cue (proxy; see CUES in the builder)",
+          "definition_source": "manifest"
+        },
+        "cue_eschatological": {
+          "dtype": "bool",
+          "definition": "Ayah carries a eschatological cue (proxy; see CUES in the builder)",
+          "definition_source": "manifest"
+        },
+        "cluster_primary": {
+          "dtype": "int64",
+          "definition": "Cluster id in the primary solution",
+          "definition_source": "manifest"
+        },
+        "centroid_similarity_primary": {
+          "dtype": "float64",
+          "definition": "Cosine similarity to the primary-solution centroid",
+          "definition_source": "manifest"
+        },
+        "cluster_secondary": {
+          "dtype": "int64",
+          "definition": "Cluster id in the secondary solution",
+          "definition_source": "manifest"
+        },
+        "centroid_similarity_secondary": {
+          "dtype": "float64",
+          "definition": "Cosine similarity to the secondary-solution centroid",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_categories.py",
+          "sha256": "aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/category_cluster_assignments.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding."
+      },
+      "limitations": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "category_cluster_examples.csv",
+      "file_path": "results/exploratory/ml_scout/category_cluster_examples.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "solution",
+        "cluster",
+        "example_rank"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 40,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "34a51844da96533f9bd60e98e966cae9ca8d22e7a696081d93cedf65e80217ab",
+      "column_definitions": {
+        "solution": {
+          "dtype": "str",
+          "definition": "primary = most stable k; secondary = most stable k >= 6",
+          "definition_source": "manifest"
+        },
+        "k": {
+          "dtype": "int64",
+          "definition": "Number of k-means clusters",
+          "definition_source": "manifest"
+        },
+        "cluster": {
+          "dtype": "int64",
+          "definition": "Cluster id within its solution (0 = largest)",
+          "definition_source": "manifest"
+        },
+        "example_rank": {
+          "dtype": "int64",
+          "definition": "1 = closest to the cluster centroid",
+          "definition_source": "manifest"
+        },
+        "ref": {
+          "dtype": "str",
+          "definition": "surah:ayah",
+          "definition_source": "manifest"
+        },
+        "centroid_similarity": {
+          "dtype": "float64",
+          "definition": "Cosine similarity of the ayah's LSA vector to its cluster centroid",
+          "definition_source": "manifest"
+        },
+        "cues": {
+          "dtype": "str",
+          "definition": "Cues present in the ayah",
+          "definition_source": "manifest"
+        },
+        "ayah_arabic": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani text",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_categories.py",
+          "sha256": "aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/category_cluster_examples.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding."
+      },
+      "limitations": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "category_cluster_summary.csv",
+      "file_path": "results/exploratory/ml_scout/category_cluster_summary.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "solution",
+        "cluster"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 10,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "66935470e03a6b49275e6fd667ddfa3a0639ebed4a556d72b9db55ecd5576bb7",
+      "column_definitions": {
+        "solution": {
+          "dtype": "str",
+          "definition": "primary = most stable k; secondary = most stable k >= 6",
+          "definition_source": "manifest"
+        },
+        "k": {
+          "dtype": "int64",
+          "definition": "Number of k-means clusters",
+          "definition_source": "manifest"
+        },
+        "cluster": {
+          "dtype": "int64",
+          "definition": "Cluster id within its solution (0 = largest)",
+          "definition_source": "manifest"
+        },
+        "n_ayahs": {
+          "dtype": "int64",
+          "definition": "Nature ayahs in the cluster",
+          "definition_source": "manifest"
+        },
+        "share_of_nature_ayahs": {
+          "dtype": "float64",
+          "definition": "n_ayahs / all nature ayahs",
+          "definition_source": "manifest"
+        },
+        "median_words": {
+          "dtype": "float64",
+          "definition": "Median words per ayah",
+          "definition_source": "manifest"
+        },
+        "top_frame_tokens": {
+          "dtype": "str",
+          "definition": "12 frame tokens most over-represented (mean TF-IDF minus overall mean). LEM_ = lemma (Arabic, Buckwalter); PFX_/SFX_ = prefix/suffix tag; POS_/ASP_/PGN_ = QAC part of speech, aspect, person-gender-number",
+          "definition_source": "manifest"
+        },
+        "top_nature_domains": {
+          "dtype": "str",
+          "definition": "Most frequent lexicon domains of the nature words, share of cluster ayahs",
+          "definition_source": "manifest"
+        },
+        "share_with_any_cue": {
+          "dtype": "float64",
+          "definition": "Share of cluster ayahs with at least one rhetorical-function cue",
+          "definition_source": "manifest"
+        },
+        "top_cue": {
+          "dtype": "str",
+          "definition": "Cue with the highest lift in this cluster",
+          "definition_source": "manifest"
+        },
+        "top_cue_share": {
+          "dtype": "float64",
+          "definition": "Share of cluster ayahs with it",
+          "definition_source": "manifest"
+        },
+        "top_cue_lift": {
+          "dtype": "float64",
+          "definition": "Its share in the cluster / its share in all nature ayahs",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_categories.py",
+          "sha256": "aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/category_cluster_summary.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding."
+      },
+      "limitations": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "category_cue_mapping.csv",
+      "file_path": "results/exploratory/ml_scout/category_cue_mapping.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "solution",
+        "cluster",
+        "function"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 70,
+      "column_count": 7,
+      "empty_header_columns": [],
+      "sha256": "7312e18707e84b10f8bd087389e199d45374b319e677aff8af448bd81f805841",
+      "column_definitions": {
+        "solution": {
+          "dtype": "str",
+          "definition": "primary = most stable k; secondary = most stable k >= 6",
+          "definition_source": "manifest"
+        },
+        "k": {
+          "dtype": "int64",
+          "definition": "Number of k-means clusters",
+          "definition_source": "manifest"
+        },
+        "cluster": {
+          "dtype": "int64",
+          "definition": "Cluster id within its solution (0 = largest)",
+          "definition_source": "manifest"
+        },
+        "function": {
+          "dtype": "str",
+          "definition": "Planned rhetorical_function category (cue proxy)",
+          "definition_source": "manifest"
+        },
+        "cue_share": {
+          "dtype": "float64",
+          "definition": "Share of cluster ayahs carrying the cue",
+          "definition_source": "manifest"
+        },
+        "cue_lift": {
+          "dtype": "float64",
+          "definition": "cue_share / share over all nature ayahs",
+          "definition_source": "manifest"
+        },
+        "n_ayahs": {
+          "dtype": "int64",
+          "definition": "Nature ayahs in the cluster",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_categories.py",
+          "sha256": "aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/category_cue_mapping.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding."
+      },
+      "limitations": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "category_k_selection.csv",
+      "file_path": "results/exploratory/ml_scout/category_k_selection.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "k"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 12,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "9f0d10af1db53d8098e4e2e8c853bbf5c65fdcf947fc35871858ed58a15cd26e",
+      "column_definitions": {
+        "k": {
+          "dtype": "int64",
+          "definition": "Number of k-means clusters",
+          "definition_source": "manifest"
+        },
+        "silhouette": {
+          "dtype": "float64",
+          "definition": "Mean silhouette (cosine) on LSA vectors",
+          "definition_source": "manifest"
+        },
+        "stability_ari_mean": {
+          "dtype": "float64",
+          "definition": "Mean adjusted Rand index of 20 80%-subsample fits vs the full fit",
+          "definition_source": "manifest"
+        },
+        "stability_ari_sd": {
+          "dtype": "float64",
+          "definition": "SD of the same",
+          "definition_source": "manifest"
+        },
+        "smallest_cluster": {
+          "dtype": "int64",
+          "definition": "Ayahs in the smallest cluster",
+          "definition_source": "manifest"
+        },
+        "solution": {
+          "dtype": "str",
+          "definition": "primary = most stable k; secondary = most stable k >= 6",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_categories.py",
+          "sha256": "aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/category_k_selection.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding."
+      },
+      "limitations": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "category_mapping_quality.csv",
+      "file_path": "results/exploratory/ml_scout/category_mapping_quality.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 22,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "11f7ab7caf2912c5fd37661305dd85668748157530cf1136a1b0881cc877a006",
+      "column_definitions": {
+        "metric": {
+          "dtype": "str",
+          "definition": "Diagnostic name",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "float64",
+          "definition": "Diagnostic value",
+          "definition_source": "manifest"
+        },
+        "note": {
+          "dtype": "str",
+          "definition": "How the value was computed",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_categories.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_categories.py",
+          "sha256": "aee282f78e8176d97c997cbd2a30a56c53f5bd52cb9529c8957a613eccc1aa1a"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/category_mapping_quality.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding."
+      },
+      "limitations": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
       "dataset_name": "embedding_map_points.csv",
       "file_path": "results/exploratory/ml_scout/embedding_map_points.csv",
       "dataset_layer": "results",
@@ -18559,7 +19104,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "ddb53cd1846415e697cb98b9b06db8078192a1439a5802b68bc7f251b2bb5135"
+          "sha256": "f58df4871693d8119fcf09ec6ff64622a5842d488efd7dc7518b14b488a3d23b"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

@@ -22,6 +22,29 @@ CONTINUITY_FEATURES = [
 ]
 
 FAMILY_DESIGNS = {
+    "src/exploratory/ml_scout_categories.py": {
+        "analysis_question": (
+            "EXPLORATORY data-gap scouting: cluster nature ayahs by framing tokens (nature-word stems "
+            "removed) and compare clusters with cue proxies for the planned rhetorical_function "
+            "categories, to suggest missing or redundant annotation categories. Not a finding."
+        ),
+        "tested_variants": {
+            "unit": "ayahs with >= 1 strict lexicon match (gloss-dependent entries excluded)",
+            "features": "TF-IDF over QAC lemma/POS/aspect/PGN of non-nature words + prefixes/suffixes of all words; LSA 100",
+            "clustering": "k-means, k 4..15; primary = most stable k, secondary = most stable k >= 6 (rule added after seeing k=4)",
+            "seed": 20261128,
+        },
+        "null_model": "Diagnostic only: NMI between clusters and single-cue function vs 1000 cluster-label permutations.",
+        "dependence_assumption": "Not an inferential analysis; adjacent ayahs are not independent.",
+        "effect_estimates": ["cue lift per cluster", "NMI"],
+        "confidence_intervals": "None.",
+        "multiplicity_scope": "Not applicable (no hypothesis tests about the Quran).",
+        "selection_and_normalization": (
+            "No revelation period/order, restricted data, review labels or gloss text are read. "
+            "Cue lists are proxies fixed in the builder, not annotations."
+        ),
+        "review_status": "exploratory (not pre-registered); data-gap scouting",
+    },
     "src/exploratory/ml_scout_lexicon_gaps.py": {
         "analysis_question": (
             "EXPLORATORY data-gap scouting: which QAC roots sit near the nature lexicon in an "
@@ -384,6 +407,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/ml_scout/(lexicon_gap|lexicon_lemma_gaps|embedding)[a-z0-9_]*\.csv"),
         "src/exploratory/ml_scout_lexicon_gaps.py",
+    ),
+    (
+        re.compile(r"results/exploratory/ml_scout/category_[a-z0-9_]+\.csv"),
+        "src/exploratory/ml_scout_categories.py",
     ),
 ]
 
