@@ -1,0 +1,46 @@
+{
+  "dataset_name": "noldeke_order_interim.csv",
+  "dataset_layer": "processed/revelation",
+  "builder": "src/build_surah_revelation.py",
+  "built_at_utc": "2026-11-28T03:33:09+00:00",
+  "inputs": [
+    {
+      "path": "data/raw/noldeke_secondary/wikipedia_list_of_chapters_in_the_quran.wikitext",
+      "sha256": "94dcbe5ee87503e2f310d07b4b1d301597837600459fca13fd7ed2d6da51f123"
+    }
+  ],
+  "output_sha256": "0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846",
+  "row_count": 114,
+  "key_columns": [
+    "surah"
+  ],
+  "provenance_policy": "Secondary, unverified. For sensitivity analyses only; never merged into the primary table.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "noldeke_rank": {
+      "dtype": "int64",
+      "description": "Rank in Nöldeke's chronology as given by the secondary source."
+    },
+    "source_status": {
+      "dtype": "str",
+      "description": "interim_unverified_secondary: not checked against Nöldeke-Schwally."
+    },
+    "source": {
+      "dtype": "str",
+      "description": "Exact secondary source and revision."
+    },
+    "crosscheck_status": {
+      "dtype": "str",
+      "description": "Status of the second-source cross-check."
+    }
+  },
+  "source_license": "Wikipedia text CC BY-SA 4.0"
+}

@@ -11,10 +11,10 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 75 |
-| `raw` | 10 |
+| `processed` | 77 |
+| `raw` | 12 |
 | `results` | 106 |
-| `validated` | 2 |
+| `validated` | 4 |
 
 ## Datasets
 
@@ -1256,7 +1256,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_master_ayah_dataset.py`
 - **Builder code SHA-256:** `src/build_master_ayah_dataset.py`: `c124ef20b572ae2ef9f9aac1490be015fac9c996c1480add271afe6ab97db487`
 - **Audit(s):** `src/audit/audit_ayah_alignment.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`
-- **Test coverage:** `tests/test_feature_catalog.py`
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_surah_revelation.py`
 - **Source datasets:** `data/processed/master_letter_dataset.csv`, `data/processed/master_word_dataset.csv`, `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** word_count is retained as the raw whitespace-token count for compatibility; use letter_bearing_word_count for canonical word-occurrence joins.
@@ -1921,6 +1921,64 @@ this catalog is not a clean-release lockfile.
 | `average_gap` | `float64` | No curated definition is available for `average_gap`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `word`, `positions`, `minimum_gap`, `maximum_gap`, `average_gap`
+
+### `noldeke_order_interim.csv`
+
+- **Path:** `data/processed/revelation/noldeke_order_interim.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 114 × 5
+- **Primary key:** `surah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/build_surah_revelation.py`
+- **Builder code SHA-256:** `src/build_surah_revelation.py`: `7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_surah_revelation.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Secondary, unverified. For sensitivity analyses only; never merged into the primary table.
+- **SHA-256:** `0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah number. | manifest |
+| `noldeke_rank` | `int64` | Rank in Nöldeke's chronology as given by the secondary source. | manifest |
+| `source_status` | `str` | interim_unverified_secondary: not checked against Nöldeke-Schwally. | manifest |
+| `source` | `str` | Exact secondary source and revision. | manifest |
+| `crosscheck_status` | `str` | Status of the second-source cross-check. | manifest |
+
+### `revelation_order_crosscheck.csv`
+
+- **Path:** `data/processed/revelation/revelation_order_crosscheck.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 114 × 11
+- **Primary key:** `surah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/build_surah_revelation.py`
+- **Builder code SHA-256:** `src/build_surah_revelation.py`: `7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_surah_revelation.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Comparison only; disagreements are recorded, not resolved.
+- **SHA-256:** `9109d173af3ff37633c728c050cfb4da72d40c690a1811a984ab0cbc4b516d4f`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah number. | manifest |
+| `tanzil_period` | `str` | Primary-source period. | manifest |
+| `tanzil_order` | `int64` | Primary-source order. | manifest |
+| `wikipedia_place` | `str` | Wikipedia 'Place of Revelation'. | manifest |
+| `wikipedia_egyptian_order` | `int64` | Wikipedia 'Egyptian Standard Chronological Order'. | manifest |
+| `wikiislam_traditional_order` | `int64` | WikiIslam 'Chronological Order' for this surah (traditional table). | manifest |
+| `wikiislam_location` | `str` | WikiIslam 'Location of Revelation'. | manifest |
+| `order_agree_wikipedia` | `bool` | Tanzil order equals Wikipedia Egyptian order. | manifest |
+| `order_agree_wikiislam` | `bool` | Tanzil order equals WikiIslam traditional order. | manifest |
+| `period_agree_wikipedia` | `bool` | Tanzil period equals Wikipedia place. | manifest |
+| `period_agree_wikiislam` | `bool` | Tanzil period equals WikiIslam location. | manifest |
 
 ### `root_occurrences.csv`
 
@@ -3622,6 +3680,27 @@ this catalog is not a clean-release lockfile.
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 
+### `wikipedia_list_of_chapters_in_the_quran.wikitext`
+
+- **Path:** `data/raw/noldeke_secondary/wikipedia_list_of_chapters_in_the_quran.wikitext`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `94dcbe5ee87503e2f310d07b4b1d301597837600459fca13fd7ed2d6da51f123`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
 ### `wordnet.zip`
 
 - **Path:** `data/raw/pwn30/corpora/wordnet.zip`
@@ -3744,6 +3823,27 @@ this catalog is not a clean-release lockfile.
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
 - **SHA-256:** `8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+
+### `revelation_order.html`
+
+- **Path:** `data/raw/tanzil_revelation_order/revelation_order.html`
+- **Layer / class:** `raw` / `source`
+- **Rows × columns:** Not tabular source
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-applicable / False
+- **Blank CSV headers:** None
+- **Validation:** source input; immutable
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
+- **SHA-256:** `f5efdc522335536cb8456ba0d5385a546b80db544f9240bffdd6455819185fa7`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -4108,6 +4208,67 @@ this catalog is not a clean-release lockfile.
 | `morphology_distinct_root_count` | `int64` | Distinct source roots among strictly aligned tokens. | manifest |
 | `morphology_distinct_lemma_count` | `int64` | Distinct source lemmas among strictly aligned tokens. | manifest |
 | `morphology_distinct_pos_count` | `int64` | Distinct source POS tags among strictly aligned tokens. | manifest |
+
+### `surah_revelation.csv`
+
+- **Path:** `data/validated/surah_revelation.csv`
+- **Layer / class:** `validated` / `validated`
+- **Rows × columns:** 114 × 8
+- **Primary key:** `surah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** validation-incomplete
+- **Builder(s):** `src/build_surah_revelation.py`
+- **Builder code SHA-256:** `src/build_surah_revelation.py`: `7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_surah_revelation.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.
+- **SHA-256:** `db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah number. | manifest |
+| `surah_name_tanzil` | `str` | Surah name as given by the source. | manifest |
+| `period` | `str` | Meccan/Medinan as given by the source (surah level). | manifest |
+| `revelation_order` | `int64` | Traditional revelation order 1-114 as given by the source. | manifest |
+| `has_exception_note` | `bool` | The source gives a note for this surah. | manifest |
+| `n_exception_claims` | `int64` | Claim rows in surah_revelation_exceptions.csv. | manifest |
+| `source_id` | `str` | Source identifier. | manifest |
+| `source_citation` | `str` | Full citation of the source. | manifest |
+
+### `surah_revelation_exceptions.csv`
+
+- **Path:** `data/validated/surah_revelation_exceptions.csv`
+- **Layer / class:** `validated` / `validated`
+- **Rows × columns:** 77 × 11
+- **Primary key:** `surah`, `claim_index`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** validation-incomplete
+- **Builder(s):** `src/build_surah_revelation.py`
+- **Builder code SHA-256:** `src/build_surah_revelation.py`: `7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_surah_revelation.py`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.
+- **SHA-256:** `8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah number. | manifest |
+| `claim_index` | `int64` | 1-based claim number within the surah. | manifest |
+| `note_verbatim` | `str` | The source's full note for the surah, verbatim. | manifest |
+| `ayah_start` | `float64` | First ayah of the claimed range (Kufi numbering); empty for surah-level notes. | manifest |
+| `ayah_end` | `float64` | Last ayah of the claimed range. | manifest |
+| `claimed_place_verbatim` | `str` | Place/occasion text as written in the note. | manifest |
+| `claim_scope` | `str` | ayah_range \| ayah_range_relative \| ayah_range_complement \| whole_surah_note \| unparsed. | manifest |
+| `parse_status` | `str` | parsed \| manual_rule \| surah_level_note \| unparsed. | manifest |
+| `parse_rule` | `str` | The rule used to turn the note into this row. | manifest |
+| `claimed_place_class` | `str` | Medina \| Mecca \| other_or_journey (mechanical mapping of the verbatim place). | manifest |
+| `source_id` | `str` | Source identifier. | manifest |
 
 ### `all_surah_trend_robustness.csv`
 

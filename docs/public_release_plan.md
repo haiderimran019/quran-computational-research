@@ -34,6 +34,17 @@ Also to resolve before release (decision needed):
 * **QAC v0.4 terms.** The header says "GNU General Public License" and also "verbatim copies
   only". Derived morphology tables are modified forms. Clarify with corpus.quran.com, or ship
   only fetch-and-build scripts for QAC-derived tables.
+* **Revelation sources (added 2026-11-28; see `docs/revelation_sources.md`).**
+  * Tanzil "Revelation Order" page (`data/raw/tanzil_revelation_order/revelation_order.html`):
+    **no license stated** (footer "Tanzil © 2007–2026"). The derived tables hold facts (order,
+    period) plus verbatim exception notes; clarify reuse terms with Tanzil, or ship a fetch script.
+  * Wikipedia wikitext (`data/raw/noldeke_secondary/…wikitext`): CC BY-SA 4.0, so attribution and
+    share-alike apply to redistributed text.
+  * WikiIslam Internet Archive snapshot: **CC BY-NC 3.0 (non-commercial)**. Kept only in
+    git-ignored `data/restricted/noldeke_secondary/` (never committed). A public release must use a
+    fetch script pointing to the archive URL.
+  * Future check: King Fahd (Madinah) mushaf (KFGQPC print) for period labels and any stated
+    exceptions. Terms of use for any digital copy must be reviewed before it is added.
 
 `.gitignore` already excludes these five files and the folder `data/restricted/`. The rules take
 effect for the five files only once they are untracked (§5, step 1).

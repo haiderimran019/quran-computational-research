@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 193,
+  "dataset_count": 199,
   "datasets": [
     {
       "file_type": "csv",
@@ -5222,12 +5222,17 @@
         }
       ],
       "test_coverage": [
-        "tests/test_feature_catalog.py"
+        "tests/test_feature_catalog.py",
+        "tests/test_surah_revelation.py"
       ],
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
           "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+        },
+        {
+          "file_path": "tests/test_surah_revelation.py",
+          "sha256": "ec7974d164a959d79de43f359975c24cbe6bf043510fe7e2587d02818b7b62ab"
         }
       ],
       "validation_status": "processed and audited",
@@ -7576,6 +7581,184 @@
         "maximum_gap",
         "average_gap"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "noldeke_order_interim.csv",
+      "file_path": "data/processed/revelation/noldeke_order_interim.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 114,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "noldeke_rank": {
+          "dtype": "int64",
+          "definition": "Rank in Nöldeke's chronology as given by the secondary source.",
+          "definition_source": "manifest"
+        },
+        "source_status": {
+          "dtype": "str",
+          "definition": "interim_unverified_secondary: not checked against Nöldeke-Schwally.",
+          "definition_source": "manifest"
+        },
+        "source": {
+          "dtype": "str",
+          "definition": "Exact secondary source and revision.",
+          "definition_source": "manifest"
+        },
+        "crosscheck_status": {
+          "dtype": "str",
+          "definition": "Status of the second-source cross-check.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_structure.csv"
+      ],
+      "builder_scripts": [
+        "src/build_surah_revelation.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_surah_revelation.py",
+          "sha256": "7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_surah_revelation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_surah_revelation.py",
+          "sha256": "ec7974d164a959d79de43f359975c24cbe6bf043510fe7e2587d02818b7b62ab"
+        }
+      ],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": "data/processed/revelation/noldeke_order_interim.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Secondary, unverified. For sensitivity analyses only; never merged into the primary table."
+      },
+      "limitations": "Secondary, unverified. For sensitivity analyses only; never merged into the primary table.",
+      "research_class": "processed",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "revelation_order_crosscheck.csv",
+      "file_path": "data/processed/revelation/revelation_order_crosscheck.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 114,
+      "column_count": 11,
+      "empty_header_columns": [],
+      "sha256": "9109d173af3ff37633c728c050cfb4da72d40c690a1811a984ab0cbc4b516d4f",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "tanzil_period": {
+          "dtype": "str",
+          "definition": "Primary-source period.",
+          "definition_source": "manifest"
+        },
+        "tanzil_order": {
+          "dtype": "int64",
+          "definition": "Primary-source order.",
+          "definition_source": "manifest"
+        },
+        "wikipedia_place": {
+          "dtype": "str",
+          "definition": "Wikipedia 'Place of Revelation'.",
+          "definition_source": "manifest"
+        },
+        "wikipedia_egyptian_order": {
+          "dtype": "int64",
+          "definition": "Wikipedia 'Egyptian Standard Chronological Order'.",
+          "definition_source": "manifest"
+        },
+        "wikiislam_traditional_order": {
+          "dtype": "int64",
+          "definition": "WikiIslam 'Chronological Order' for this surah (traditional table).",
+          "definition_source": "manifest"
+        },
+        "wikiislam_location": {
+          "dtype": "str",
+          "definition": "WikiIslam 'Location of Revelation'.",
+          "definition_source": "manifest"
+        },
+        "order_agree_wikipedia": {
+          "dtype": "bool",
+          "definition": "Tanzil order equals Wikipedia Egyptian order.",
+          "definition_source": "manifest"
+        },
+        "order_agree_wikiislam": {
+          "dtype": "bool",
+          "definition": "Tanzil order equals WikiIslam traditional order.",
+          "definition_source": "manifest"
+        },
+        "period_agree_wikipedia": {
+          "dtype": "bool",
+          "definition": "Tanzil period equals Wikipedia place.",
+          "definition_source": "manifest"
+        },
+        "period_agree_wikiislam": {
+          "dtype": "bool",
+          "definition": "Tanzil period equals WikiIslam location.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_structure.csv"
+      ],
+      "builder_scripts": [
+        "src/build_surah_revelation.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_surah_revelation.py",
+          "sha256": "7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_surah_revelation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_surah_revelation.py",
+          "sha256": "ec7974d164a959d79de43f359975c24cbe6bf043510fe7e2587d02818b7b62ab"
+        }
+      ],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": "data/processed/revelation/revelation_order_crosscheck.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Comparison only; disagreements are recorded, not resolved."
+      },
+      "limitations": "Comparison only; disagreements are recorded, not resolved.",
+      "research_class": "processed",
+      "undocumented_columns": []
     },
     {
       "file_type": "csv",
@@ -13531,6 +13714,35 @@
       "undocumented_columns": []
     },
     {
+      "file_type": "wikitext",
+      "dataset_name": "wikipedia_list_of_chapters_in_the_quran.wikitext",
+      "file_path": "data/raw/noldeke_secondary/wikipedia_list_of_chapters_in_the_quran.wikitext",
+      "dataset_layer": "raw",
+      "primary_key": [],
+      "primary_key_source": "not-applicable",
+      "primary_key_unique": false,
+      "row_count": null,
+      "column_count": null,
+      "empty_header_columns": [],
+      "sha256": "94dcbe5ee87503e2f310d07b4b1d301597837600459fca13fd7ed2d6da51f123",
+      "column_definitions": {},
+      "source_datasets": [],
+      "builder_scripts": [],
+      "builder_script_hashes": [],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "source input; immutable",
+      "provenance": {
+        "manifest": null,
+        "manifest_provenance": "Original source input; see data/raw/SHA256SUMS.txt."
+      },
+      "limitations": "Raw source preserved as provided; interpretation and licensing details require source documentation.",
+      "research_class": "source",
+      "undocumented_columns": []
+    },
+    {
       "file_type": "zip",
       "dataset_name": "wordnet.zip",
       "file_path": "data/raw/pwn30/corpora/wordnet.zip",
@@ -13687,6 +13899,35 @@
       "column_count": null,
       "empty_header_columns": [],
       "sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+      "column_definitions": {},
+      "source_datasets": [],
+      "builder_scripts": [],
+      "builder_script_hashes": [],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "source input; immutable",
+      "provenance": {
+        "manifest": null,
+        "manifest_provenance": "Original source input; see data/raw/SHA256SUMS.txt."
+      },
+      "limitations": "Raw source preserved as provided; interpretation and licensing details require source documentation.",
+      "research_class": "source",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "html",
+      "dataset_name": "revelation_order.html",
+      "file_path": "data/raw/tanzil_revelation_order/revelation_order.html",
+      "dataset_layer": "raw",
+      "primary_key": [],
+      "primary_key_source": "not-applicable",
+      "primary_key_unique": false,
+      "row_count": null,
+      "column_count": null,
+      "empty_header_columns": [],
+      "sha256": "f5efdc522335536cb8456ba0d5385a546b80db544f9240bffdd6455819185fa7",
       "column_definitions": {},
       "source_datasets": [],
       "builder_scripts": [],
@@ -15461,6 +15702,200 @@
         "manifest_provenance": "Only strict one-to-one morphology annotations are aggregated. Source-omitted basmalah words and many-to-one tokenization cases are reported separately and never imputed."
       },
       "limitations": "Only strict one-to-one morphology annotations are aggregated. Source-omitted basmalah words and many-to-one tokenization cases are reported separately and never imputed.",
+      "research_class": "validated",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "surah_revelation.csv",
+      "file_path": "data/validated/surah_revelation.csv",
+      "dataset_layer": "validated",
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 114,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "surah_name_tanzil": {
+          "dtype": "str",
+          "definition": "Surah name as given by the source.",
+          "definition_source": "manifest"
+        },
+        "period": {
+          "dtype": "str",
+          "definition": "Meccan/Medinan as given by the source (surah level).",
+          "definition_source": "manifest"
+        },
+        "revelation_order": {
+          "dtype": "int64",
+          "definition": "Traditional revelation order 1-114 as given by the source.",
+          "definition_source": "manifest"
+        },
+        "has_exception_note": {
+          "dtype": "bool",
+          "definition": "The source gives a note for this surah.",
+          "definition_source": "manifest"
+        },
+        "n_exception_claims": {
+          "dtype": "int64",
+          "definition": "Claim rows in surah_revelation_exceptions.csv.",
+          "definition_source": "manifest"
+        },
+        "source_id": {
+          "dtype": "str",
+          "definition": "Source identifier.",
+          "definition_source": "manifest"
+        },
+        "source_citation": {
+          "dtype": "str",
+          "definition": "Full citation of the source.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_structure.csv"
+      ],
+      "builder_scripts": [
+        "src/build_surah_revelation.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_surah_revelation.py",
+          "sha256": "7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_surah_revelation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_surah_revelation.py",
+          "sha256": "ec7974d164a959d79de43f359975c24cbe6bf043510fe7e2587d02818b7b62ab"
+        }
+      ],
+      "validation_status": "validation-incomplete",
+      "provenance": {
+        "manifest": "data/validated/surah_revelation.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved."
+      },
+      "limitations": "Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.",
+      "research_class": "validated",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "surah_revelation_exceptions.csv",
+      "file_path": "data/validated/surah_revelation_exceptions.csv",
+      "dataset_layer": "validated",
+      "primary_key": [
+        "surah",
+        "claim_index"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 77,
+      "column_count": 11,
+      "empty_header_columns": [],
+      "sha256": "8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "claim_index": {
+          "dtype": "int64",
+          "definition": "1-based claim number within the surah.",
+          "definition_source": "manifest"
+        },
+        "note_verbatim": {
+          "dtype": "str",
+          "definition": "The source's full note for the surah, verbatim.",
+          "definition_source": "manifest"
+        },
+        "ayah_start": {
+          "dtype": "float64",
+          "definition": "First ayah of the claimed range (Kufi numbering); empty for surah-level notes.",
+          "definition_source": "manifest"
+        },
+        "ayah_end": {
+          "dtype": "float64",
+          "definition": "Last ayah of the claimed range.",
+          "definition_source": "manifest"
+        },
+        "claimed_place_verbatim": {
+          "dtype": "str",
+          "definition": "Place/occasion text as written in the note.",
+          "definition_source": "manifest"
+        },
+        "claim_scope": {
+          "dtype": "str",
+          "definition": "ayah_range | ayah_range_relative | ayah_range_complement | whole_surah_note | unparsed.",
+          "definition_source": "manifest"
+        },
+        "parse_status": {
+          "dtype": "str",
+          "definition": "parsed | manual_rule | surah_level_note | unparsed.",
+          "definition_source": "manifest"
+        },
+        "parse_rule": {
+          "dtype": "str",
+          "definition": "The rule used to turn the note into this row.",
+          "definition_source": "manifest"
+        },
+        "claimed_place_class": {
+          "dtype": "str",
+          "definition": "Medina | Mecca | other_or_journey (mechanical mapping of the verbatim place).",
+          "definition_source": "manifest"
+        },
+        "source_id": {
+          "dtype": "str",
+          "definition": "Source identifier.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_structure.csv"
+      ],
+      "builder_scripts": [
+        "src/build_surah_revelation.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_surah_revelation.py",
+          "sha256": "7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_surah_revelation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_surah_revelation.py",
+          "sha256": "ec7974d164a959d79de43f359975c24cbe6bf043510fe7e2587d02818b7b62ab"
+        }
+      ],
+      "validation_status": "validation-incomplete",
+      "provenance": {
+        "manifest": "data/validated/surah_revelation_exceptions.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved."
+      },
+      "limitations": "Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.",
       "research_class": "validated",
       "undocumented_columns": []
     },

@@ -1,0 +1,78 @@
+surah,claim_index,note_verbatim,ayah_start,ayah_end,claimed_place_verbatim,claim_scope,parse_status,parse_rule,claimed_place_class,source_id
+2,1,Except 281 from Mina at the time of the Last Hajj,281,281,Mina at the time of the Last Hajj,ayah_range,parsed,generic 'Except X from/revealed Y',other_or_journey,tanzil_revelation_order_al_zanjani
+5,1,"Except 3, revealed at Arafat on Last Hajj",3,3,revealed at Arafat on Last Hajj,ayah_range,parsed,generic 'Except X from/revealed Y',other_or_journey,tanzil_revelation_order_al_zanjani
+6,1,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",20,20,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+6,2,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",23,23,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+6,3,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",91,91,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+6,4,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",93,93,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+6,5,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",114,114,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+6,6,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",151,151,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+6,7,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",152,152,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+6,8,"Except 20, 23, 91, 93, 114, 151, 152, 153, from Medina",153,153,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+7,1,"Except 163-170, from Medina",163,170,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+8,1,Except 30-36 from Mecca,30,36,Mecca,ayah_range,parsed,generic 'Except X from/revealed Y',Mecca,tanzil_revelation_order_al_zanjani
+9,1,Except last two verses from Mecca,128,129,Mecca,ayah_range_relative,manual_rule,'last two verses' resolved against 129 Kufi ayahs,Mecca,tanzil_revelation_order_al_zanjani
+10,1,"Except 40, 94, 95, 96, from Medina",40,40,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+10,2,"Except 40, 94, 95, 96, from Medina",94,94,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+10,3,"Except 40, 94, 95, 96, from Medina",95,95,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+10,4,"Except 40, 94, 95, 96, from Medina",96,96,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+11,1,"Except 12, 17, 114, from Medina",12,12,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+11,2,"Except 12, 17, 114, from Medina",17,17,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+11,3,"Except 12, 17, 114, from Medina",114,114,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+12,1,"Except 1, 2, 3, 7, from Medina",1,1,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+12,2,"Except 1, 2, 3, 7, from Medina",2,2,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+12,3,"Except 1, 2, 3, 7, from Medina",3,3,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+12,4,"Except 1, 2, 3, 7, from Medina",7,7,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+14,1,"Except 28, 29, from Medina",28,28,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+14,2,"Except 28, 29, from Medina",29,29,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+15,1,"Except 87, from Medina",87,87,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+16,1,Except the last three verses from Medina,126,128,Medina,ayah_range_relative,manual_rule,'last three verses' resolved against 128 Kufi ayahs,Medina,tanzil_revelation_order_al_zanjani
+17,1,"Except 26, 32, 33, 57, 73-80, from Medina",26,26,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+17,2,"Except 26, 32, 33, 57, 73-80, from Medina",32,32,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+17,3,"Except 26, 32, 33, 57, 73-80, from Medina",33,33,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+17,4,"Except 26, 32, 33, 57, 73-80, from Medina",57,57,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+17,5,"Except 26, 32, 33, 57, 73-80, from Medina",73,80,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+18,1,"Except 28, 83-101, from Medina",28,28,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+18,2,"Except 28, 83-101, from Medina",83,101,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+19,1,"Except 58 and 71, from Medina",58,58,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+19,2,"Except 58 and 71, from Medina",71,71,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+20,1,"Except 130 and 131, from Medina",130,130,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+20,2,"Except 130 and 131, from Medina",131,131,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+22,1,"Except 52-55, revealed between Mecca and Medina",52,55,revealed between Mecca and Medina,ayah_range,parsed,generic 'Except X from/revealed Y',other_or_journey,tanzil_revelation_order_al_zanjani
+25,1,"Except 68-70, from Medina",68,70,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+26,1,"Except 197 and 224-227, from Medina",197,197,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+26,2,"Except 197 and 224-227, from Medina",224,227,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+28,1,Except 52-55 from Medina and 85 from Juhfa at the time of the Hijra,52,55,Medina,ayah_range,manual_rule,two places in one note: first clause,Medina,tanzil_revelation_order_al_zanjani
+28,2,Except 52-55 from Medina and 85 from Juhfa at the time of the Hijra,85,85,Juhfa at the time of the Hijra,ayah_range,manual_rule,two places in one note: second clause,other_or_journey,tanzil_revelation_order_al_zanjani
+29,1,"Except 1-11, from Medina",1,11,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+30,1,"Except 17, from Medina",17,17,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+31,1,"Except 27-29, from Medina",27,29,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+32,1,"Except 16-20, from Medina",16,20,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+36,1,"Except 45, from Medina",45,45,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+40,1,"Except 56, 57, from Medina",56,56,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+40,2,"Except 56, 57, from Medina",57,57,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+42,1,"Except 23, 24, 25, 27, from Medina",23,23,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+42,2,"Except 23, 24, 25, 27, from Medina",24,24,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+42,3,"Except 23, 24, 25, 27, from Medina",25,25,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+42,4,"Except 23, 24, 25, 27, from Medina",27,27,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+43,1,"Except 54, from Medina",54,54,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+45,1,"Except 14, from Medina",14,14,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+46,1,"Except 10, 15, 35, from Medina",10,10,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+46,2,"Except 10, 15, 35, from Medina",15,15,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+46,3,"Except 10, 15, 35, from Medina",35,35,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+47,1,"Except 13, revealed during the Prophet's Hijrah",13,13,revealed during the Prophet's Hijrah,ayah_range,parsed,generic 'Except X from/revealed Y',other_or_journey,tanzil_revelation_order_al_zanjani
+48,1,Revealed while returning from Hudaybiyya,,,Revealed while returning from Hudaybiyya,whole_surah_note,surah_level_note,note about the whole surah; no ayah range,other_or_journey,tanzil_revelation_order_al_zanjani
+50,1,"Except 38, from Medina",38,38,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+53,1,"Except 32, from Medina",32,32,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+54,1,"Except 44-46, from Medina",44,46,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+56,1,"Except 81 and 82, from Medina",81,81,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+56,2,"Except 81 and 82, from Medina",82,82,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+68,1,"Except 17-33 and 48-50, from Medina",17,33,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+68,2,"Except 17-33 and 48-50, from Medina",48,50,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+73,1,"Except 10, 11 and 20, from Medina",10,10,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+73,2,"Except 10, 11 and 20, from Medina",11,11,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+73,3,"Except 10, 11 and 20, from Medina",20,20,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+77,1,"Except 48, from Medina",48,48,Medina,ayah_range,parsed,generic 'Except X from/revealed Y',Medina,tanzil_revelation_order_al_zanjani
+107,1,Only 1-3 from Mecca; the rest from Medina,1,3,Mecca,ayah_range,manual_rule,'Only 1-3 from Mecca' -> 1-3 Mecca,Mecca,tanzil_revelation_order_al_zanjani
+107,2,Only 1-3 from Mecca; the rest from Medina,4,7,Medina,ayah_range_complement,manual_rule,'the rest from Medina' -> 4-7 (complement of 1-3 within 7 ayahs),Medina,tanzil_revelation_order_al_zanjani
+110,1,"Revealed at Mina on Last Hajj, but regarded as Medinan sura",,,"Revealed at Mina on Last Hajj, but regarded as Medinan sura",whole_surah_note,surah_level_note,note about the whole surah; no ayah range,other_or_journey,tanzil_revelation_order_al_zanjani

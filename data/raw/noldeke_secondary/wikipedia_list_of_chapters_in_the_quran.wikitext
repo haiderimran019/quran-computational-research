@@ -1,0 +1,932 @@
+{{Short description|None}}
+[[File:FirstSurahKoran_(fragment).jpg|thumbnail|[[Al-Fatiha]], the first surah in the Quran]]
+
+The [[Quran]] consists of 114 [[Surah|chapter]]s, called ''surahs'' ({{langx|ar|سُورَة|translit=sūrah}}; {{plural form}} {{langx|ar|سُوَر|suwar|label=none}}) and around 6,200 [[Āyah|verses]] (depending on school of counting) called ''ayahs'' ({{langx|ar|آية}}, {{IPA|ar|ʔaː.ja}}; {{small|plural:}} {{lang|ar|آيات}} {{Transliteration|ar|ʾāyāt}}). Chapters are arranged broadly in descending order of length. For a preliminary discussion about the chronological order of chapters, see [[Surah]].
+
+Each surah except the ninth ([[At-Tawbah|al-Tawba]]) is preceded by a formula known as the ''[[Basmala|basmala or tasmiah]]'', which reads ''{{transliteration|ar|DIN|bismi-llāhi r-raḥmāni r-raḥīm}}'' ("In the name of [[God in Islam|Allah]], [[Rahman (Islamic term)|the Most Gracious]], [[Rahim|the Most Merciful]].").<ref name="Asad-Surah-Intro-S1">{{Harvnb|Asad|1980|loc=Introduction to Sura 1.}}</ref> In twenty-nine surahs, this is followed by a group of letters called  "''[[Muqatta'at|muqaṭṭa'āt]]''" (lit. "abbreviated" or "shortened"), unique combinations of a few letters whose meaning are unknown.
+
+The table in this article follows the [[Kufa|Kufic]] school of counting verses, which is the most popular today and has the total number of verses at 6,236.
+
+== Table of surahs ==
+{| class="wikitable sortable" style="margin: 1em auto 1em auto;"
+|+
+! #
+! Anglicized title(s)
+! Arabic title(s)
+! class="unsortable" | English title(s)
+! <small>Number of verses (Number of [[Ruku (Quran)|Rukū]]ʿs)</small>
+! <small>Place of Revelation</small>
+! <small>Egyptian Standard Chronological Order<ref name="robinson2003">{{cite book|last=Robinson|first=Neal|title=Discovering the Qurʼan: A Contemporary Approach to a Veiled Text|year=2003|publisher=Georgetown University Press|isbn=1589010248|pages=25–97|url=http://www.youquran.com/DISCOVERING-QURAN-Robinson.PDF}}</ref><ref>[http://www.qran.org/q-chrono.htm Qran.org: Quran Verses in Chronological Order]</ref><ref>[http://www.bombaxo.com/chronsurs.html Chronological Order of Quranic Surahs] {{Webarchive|url=https://web.archive.org/web/20180113191410/http://www.bombaxo.com/chronsurs.html |date=2018-01-13 }}, by Kevin P. Edgecomb (2002).</ref></small>
+! <small>Nöldeke's Chronological Order<ref name="robinson2003" /></small>
+! [[Muqatta'at]] (isolated letters)<ref name="Asad-Surah-App2">{{Harvnb|Asad|1980|loc=Appendix II.}}</ref>
+! <small>Title refers to</small>
+! Main theme(s)
+![[Juz']]
+|-
+| 1 || [[Al-Fatiha]]
+''(Al-Hamd)''
+
+''(Al-Asas)''
+
+''(Al-Sab' al-Mathani)''
+|{{lang|ar|ٱلْفَاتِحَة}}
+{{transliteration|ar|al-Fātiḥah}}
+
+{{lang|ar|ٱلْحَمْد}}
+
+{{transliteration|ar|al-Ḥamd}}
+
+{{lang|ar|ٱلْأَسَاس}}
+
+{{transliteration|ar|al-ʾAsās}}
+
+{{lang|ar|ٱلسّبْعُ الْمَثَانِي}}
+
+{{transliteration|ar|al-Sabʿ al-Mathānī}}
+| The Opening, the Opening of the Divine Writ, The Essence of the Divine Writ, ''The Surah of Praise, The Foundation of the Quran, and''
+''The Seven Oft-Repeated [Verses]''<ref name="Asad-Surah-Intro" />
+| 7 (1) || [[Mecca|Makkah]] || 5 || 48 || || Whole Surah<ref name="Asad-Surah-Intro">{{Harvnb|Asad|1980|loc=Introduction to the Sura.}}</ref> ||
+* The fundamental principles of the Quran in a condensed form.<ref name="Asad-Surah-Intro" />
+[https://thequranjourney.com/the-noble-quran-in-english/?language%20id=1&sora%20id=1 It reads]: “(1) In the name of God (Allah), the Compassionate and Merciful. (2) Praise be to God, Lord of the worlds, (3) the Compassionate and Merciful, (4) Master of the Day of Judgement. (5) Thee we worship and from Thee we seek help.
+|1
+|-
+| 2 || [[Al-Baqarah|Al-Baqara]]
+|{{lang|ar|ٱلْبَقَرَة}}<br/>{{transliteration|ar|al-Baqarah}}
+| The Cow, The Female Cow|| 286 (40) || [[Medina|Madinah]] || 87 || 91 || Alif Lam Mim || v. 67-73<ref name="Asad-Surah-Intro" /> ||
+* The necessity of God-consciousness.<ref name="Asad-Surah-Intro" /> 
+* The error(s) committed by followers of earlier revelations.<ref name="Asad-Surah-Intro" /> 
+* Legal ordinances (ethics, social relations, warfare etc.).<ref name="Asad-Surah-Intro" /> 
+* AL-BAQARAH ([https://thequranjourney.com/the-noble-quran-in-english/?language%20id=1&sora%20id=2 the Cow]) has been so named from the story of the Cow occurring in this Surah (vv. 67-73).[https://thequranjourney.com/the-noble-quran-in-english/?language%20id=1&sora%20id=2 [5<nowiki>]</nowiki>]
+* [[Abraham in Islam|Ibrahim]].<ref name="Asad-Surah-Intro" /> 
+* [[Kaaba]].<ref name="Asad-Surah-Intro" /> 
+* [[Ayatul Kursi]]. (v. 255)<ref>{{cite book|last=Peters|first=F.E.|title=A Reader on Classical Islam|year=1993|publisher=Princeton University Press|location=New Jersey|isbn=9781400821181|pages=176–177|url=https://books.google.com/books?id=KnAO36Jh6bMC}}</ref>
+|1-3
+|-
+| 3 || [[Al Imran|Al 'Imran]]
+| {{lang|ar|آلِ عِمْرَان}}<br/>{{transliteration|ar|ʾĀli ʿImrān}}
+| The Family of [[Amram|Imran]], The House of ʿImrān || 200 (20) || Madinah || 89 || 97 || Alif Lam Mim || v. 33, 35<ref name="Asad-Surah-Intro" /> ||
+* The human nature of [[Jesus in Islam|Isa]].<ref name="Asad-Surah-Intro" /> 
+* The oneness of Allah.<ref name="Asad-Surah-Intro" /> 
+* Man's faith and temptations.<ref name="Asad-Surah-Intro" /> 
+* The [[Battle of Uhud]] (3 AH).<ref name="Asad-Surah-Intro" />
+* [https://thequranjourney.com/the-noble-quran-in-english/?language%20id=1&sora%20id=3 Imran] in Islam is regarded as the father of Mary. This chapter is named after the family of Imran, which includes Imran, Saint Anne (wife of Imran), Mary, and Jesus [https://thequranjourney.com/the-noble-quran-in-english/?language%20id=1&sora%20id=3]
+|3-4
+|-
+| 4 ||[[An-Nisa]]
+|{{lang|ar|ٱلنِّسَاء}}<br/>{{transliteration|ar|an-Nisāʾ}}
+| The Women || 176 (24) || Madinah || 92 || 100 || ||Whole Surah<ref name="Asad-Surah-Intro" /> ||
+* Unity of the human race and the mutual obligations of men and women towards one another. (v. 1)<ref name="Asad-Surah-Intro" /> 
+* Rights of women.<ref name="Asad-Surah-Intro" /> 
+* Questions related to family life (including marriage and inheritance).<ref name="Asad-Surah-Intro" /> 
+* Peace and war.<ref name="Asad-Surah-Intro" /> 
+* Relations of believers with unbelievers.<ref name="Asad-Surah-Intro" /> 
+* Striving in the Cause of Allah ([[Jihad]]). (v. 95–97)<ref name="Asad-Surah-Footnote" />
+|4-6
+|-
+| 5 || [[Al-Ma'idah|Al-Ma'ida]]
+''(Al-'Uqud)''
+|{{lang|ar|ٱلْمَائِدَة}}<br/>{{transliteration|ar|al-Māʾidah}}{{lang|ar|ٱلْعُقُود}}<br />{{transliteration|ar|al-ʿUqūd}}
+| The Table, The [[Last Supper]],
+''The Contracts''
+| 120 (16) || Madinah || 112 || 114 || || v. 112-114<ref name="Asad-Surah-Intro" /> ||
+* A series of ordinances (incl. Religious rites and social obligations).<ref name="Asad-Surah-Intro" /> 
+* Corruption of the original message of the Injeel by Jews and Christians. (v. 68–77, 116–118)<ref name="Asad-Surah-Intro" />
+|6-7
+|-
+| 6 || [[Al-An'am]]
+|{{lang|ar|ٱلْأَنْعَام}}<br/>{{transliteration|ar|al-ʾAnʿām}}
+| The Cattle, The Grazing Livestock || 165 (20) || Makkah || 55 || 89 || || v. 136.<ref name="Asad-Surah-Intro" /> ||
+* Human nature of [[Muhammad]]. (v. 50)<ref name="Asad-Surah-Intro" /> 
+* Oneness and uniqueness of Allah. (e.g. v. 100, 103)<ref name="Asad-Surah-Intro" /> 
+* Pre-Islamic superstitions concerning animals. (v. 136)<ref name="Asad-Surah-Intro" />
+|7-8
+|-
+| 7 || [[Al-A'raf]]
+|{{lang|ar|ٱلْأَعْرَاف}}<br/>{{transliteration|ar|al-ʾAʿrāf}}
+| The Heights, The Faculty of Discernment || 206 (24) || Makkah || 39 || 87 || Alif Lam Mim Sad || v. 46, 48<ref name="Asad-Surah-Intro" /> ||
+* The mission of the prophets.<ref name="Asad-Surah-Intro" /> 
+* [[Adam]], [[Hawwa]] and [[Iblis]]. (v. 16–25)<ref name="Asad-Surah-Intro" /> 
+* Stories of [[Noah in Islam|Nuh]], [[Hud (prophet)|Hud]], [[Salih]], [[Lot in Islam|Lut]], [[Shuaib|Shuáyb]] and [[Moses|Musa]]. (v. 59–171)<ref name="Asad-Surah-Intro" />
+* Allah's [[Covenant (religion)|Covenant]] with humanity. (v. 172)<ref>Gwynne, Rosalind Ward (2014). ''[https://books.google.com/books?id=eMtQAwAAQBAJ Logic, Rhetoric and Legal Reasoning in the Qur'an: God's Arguments]''. Routledge Studies in the Qur'an. Routledge, UK. {{ISBN|1134345003}}. pp. 1-2.</ref>
+* What happens to those who discard Allah's message. (v. 175)<ref name="Asad-Surah-Intro" />
+|8-9
+|-
+| 8 || [[Al-Anfal]]
+''(Badr)''
+|{{lang|ar|ٱلْأَنْفَال}}<br/>{{transliteration|ar|al-ʾAnfāl}}{{lang|ar|بَدْر}}<br />{{transliteration|ar|Badr}}
+| The Spoils of War, 
+[[Battle of Badr|''Badr'']]
+| 75 (10) || Madinah || 88 || 95 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The [[Battle of Badr]] (2 A.H.).<ref name="Asad-Surah-Intro" /> 
+* Doctrine of sacrifice through action.<ref name="Asad-Surah-Intro" />
+|9-10
+|-
+| 9 || [[At-Tawbah|At-Tawba]]
+''(Bara'a)''
+|{{lang|ar|ٱلتَّوْبَة}}<br/>{{transliteration|ar|at-Tawbah}}{{lang|ar|بَرَاءَة}}<br />{{transliteration|ar|Barāʾah}}
+| Repentance,
+Dissociation,
+''Immunity''
+| 129 (16) || Madinah || 113 || 113 || || ||
+* Problems of war between believers and their enemies.<ref name="Asad-Surah-Intro" /> 
+* The [[Battle of Tabouk|expedition to Tabuk]] (9 A.H.).<ref name="Asad-Surah-Intro" /> 
+* Prohibition of [[Intercalation (timekeeping)|intercalation]] in the [[Islamic calendar|Islamic lunar calendar]](v. 37)<ref name="Asad-Surah-Footnote" />
+* Those who cannot attain to faith. (v. 124–127)<ref name="Asad-Surah-Intro" />
+|10-11
+|-
+| 10 || [[Yunus (sura)|Yunus]]
+|{{lang|ar|يُونُس}}<br/>{{transliteration|ar|Yūnus}} 
+|[[Jonah#In Islam|Jonah]]|| 109 (11) || Makkah || 51 || 84 || Alif Lam Ra || v. 98<ref name="Asad-Surah-Intro" /> ||
+* The revelation of the Quran to Muhammad (not Muhammad's own work). (v. 15–17, 37–38, 94)<ref name="Asad-Surah-Intro" />
+* References to earlier prophets.<ref name="Asad-Surah-Intro" /> 
+* Fundamental tenets of Islam.<ref name="Asad-Surah-Intro" />
+|11
+|-
+| 11 || [[Hud (sūrah)|Hud]]
+|{{lang|ar|هُود}}<br/>{{transliteration|ar|Hūd}}
+|[[Hud (prophet)|Hud]]|| 123 (10) || Makkah || 52 || 75 || Alif Lam Ra || v. 50-60 ||
+* The revelation of God's will through his prophets.<ref name="Asad-Surah-Intro" /> 
+* More stories of earlier prophets.<ref name="Asad-Surah-Intro" /> 
+* Just dealings between men.<ref name="Asad-Surah-Intro" />
+|11-12
+|-
+| 12 || [[Yusuf (sura)|Yusuf]]
+| {{lang|ar|يُوسُف}}<br/>{{transliteration|ar|Yūsuf}}
+| [[Joseph in Islam|Joseph]] || 111 (12) || Makkah || 53 || 77 || Alif Lam Ra || Whole Surah ||
+* The story of the [[Joseph in Islam|Islamic prophet Joseph]] (as an illustration of God's unfathomable direction of men's affairs).<ref name="Asad-Surah-Intro" />
+|12-13
+|-
+| 13 || [[Ar-Ra'd]]
+| {{lang|ar|ٱلرَّعْد}}<br/>{{transliteration|ar|ar-Raʿd}}
+| The Thunder || 43 (6) || Madinah || 96 || 90 || Alif Lam Mim Ra || v. 13<ref name="Asad-Surah-Intro" /> ||
+* God's revelation, through his prophets, of certain fundamental moral truths, and the consequences of accepting or rejecting them.<ref name="Asad-Surah-Intro" />
+| rowspan="2" |13
+|-
+| 14 || [[Ibrahim (sura)|Ibrahim]]
+|{{lang|ar|إِبْرَاهِيم}}<br/>{{transliteration|ar|ʾIbrāhīm}}
+|[[Abraham#Islam|Abraham]]|| 52 (7) || Makkah || 72 || 76 || Alif Lam Ra || v. 35-41<ref name="Asad-Surah-Intro" /> ||
+* The revelation of God's word to all mankind, destined to lead man from darkness to light.<ref name="Asad-Surah-Intro" />
+
+|-
+| 15 || [[Al-Hijr (sūrah)|Al-Hijr]] 
+|{{lang|ar|ٱلْحِجْر}}<br/>{{transliteration|ar|al-Ḥijr}}
+| The Rocky Tract, The Stoneland, The Rock City, [[Hegra]]|| 99 (6) || Makkah || 54 || 57 || Alif Lam Ra || v. 80<ref name="Asad-Surah-Intro" /> ||
+* God's guidance to man through revelation of the Quran, which will remain uncorrupted for all times. (v. 9)<ref name="Asad-Surah-Intro" />
+| rowspan="2" |14
+|-
+| 16 || [[An-Nahl]] 
+|{{lang|ar|ٱلنَّحْل}}<br/>{{transliteration|ar|an-Naḥl}}
+| The [[Bee]]s|| 128 (16) || Makkah || 70 || 73 || || v. 68-69<ref name="Asad-Surah-Intro" /> ||
+* God's creativeness:<ref name="Asad-Surah-Intro" /> 
+** Manifested in the instincts of the bee.<ref name="Asad-Surah-Intro" /> 
+** Culmination: Guidance through his revealed word.<ref name="Asad-Surah-Intro" />
+
+|-
+| 17 || [[Al-Isra'|Al-Isra]]
+''(Bani Israil)''
+|{{lang|ar|اٌلاِسْرٰاء}}
+{{transliteration|ar|Al-Isrā'}}
+
+{{lang|ar|بَنِي إِسْرَائِيل}}{{transliteration|ar|Banī ʾIsrāʾīl}}
+|[[Isra' and Mi'raj|The Night Journey]], [[Israelites|''Children of Israel'']], The Children of Israel
+| 111 (12) || Makkah || 50 || 67 || || v.1<ref name="Asad-Surah-Intro" />||
+* Muhammad's [[Isra and Mi'raj|Night journey]] from Mecca to Jerusalem.<ref name="Asad-Surah-Intro" /> 
+* The [[Israelites|children of Israel]]. (v. 2–8, 101–104)<ref name="Asad-Surah-Intro" />
+|15
+|-
+| 18 || [[Al-Kahf]] 
+|{{lang|ar|ٱلْكَهْف}}<br/>{{transliteration|ar|al-Kahf}}
+| The Cave || 110 (12) || Makkah || 69 || 69 || || v. 13-20<ref name="Asad-Surah-Intro" /> ||
+* A series of parables or allegories on the theme of faith in God versus excessive attachment to the life of this world. Including:<ref name="Asad-Surah-Intro" /> 
+** The men of the cave. (v. 13–20)<ref name="Asad-Surah-Intro" /> 
+** The rich man and the poor man. (v. 32–44)<ref name="Asad-Surah-Intro" /> 
+** Moses and the unnamed sage. (v. 60–82)<ref name="Asad-Surah-Intro" /> 
+** The allegory of [[Dhu'l-Qarnayn]], the Two-Horned One’. (v. 83–98)<ref name="Asad-Surah-Intro" />
+|15-16
+|-
+| 19 || [[Maryam (sura)|Maryam]] 
+|{{lang|ar|مَرْيَم}}<br/>{{transliteration|ar|Maryam}}
+|[[Mary, mother of Jesus#In Islam|Mary]]|| 98 (6) || Makkah || 44 || 58 || Kaf Ha Ya 'Ayn Sad || v. 16-37<ref name="Asad-Surah-Intro" />||
+* The story of [[Zechariah (priest)|Zachariah]] and his son [[John the Baptist|John]], the precursor of Jesus. (v. 2–15)<ref name="Asad-Surah-Intro" /> 
+* The story of [[Mary in Islam|Mary]] and Jesus. (v. 16–37)<ref name="Asad-Surah-Intro" />
+| rowspan="2" |16
+|-
+| 20 || [[Ta-Ha]]
+''(Al-Kalim)''
+|{{lang|ar|طه}}<br/>{{transliteration|ar|Ṭāʾ Hāʾ}}{{lang|ar|ٱلْكَلِيم}}<br />{{transliteration|ar|al-Kalīm}}
+|[[Teth|Ṭāʾ]] [[He (letter)|Hāʾ]],
+[[Burning bush#Islam|''The Interlocutor'']]
+| 135 (8) || Makkah || 45 || 55 || Ta Ha<ref group=notes>'Ta Ha' has also been interpreted as the invocation 'O man'. In this case, it is not counted as a Muqatta'at. {{Harvnb|Asad|1980|loc=Footnote to the verse}}.</ref> || v. 1<ref name="Asad-Surah-Intro" />||
+* The guidance offered by God through his prophets.<ref name="Asad-Surah-Intro" /> 
+* The fundamental truths inherent in all revealed religions are identical.<ref name="Asad-Surah-Intro" /> 
+** The story of Moses. (v. 9-98)<ref name="Asad-Surah-Intro" />
+
+|-
+| 21 || [[Al-Anbiya]]
+|{{lang|ar|ٱلْأَنْبِيَاء}}<br/>{{transliteration|ar|al-ʾAnbiyāʾ}}
+| The [[Prophets and messengers in Islam|Prophets]]|| 112 (7) || Makkah || 73 || 65 || || v. 48-91<ref name="Asad-Surah-Intro" /> ||
+* The oneness, uniqueness and transcendence of God.<ref name="Asad-Surah-Intro" /> 
+* The continuity and intrinsic unity of all divine revelation.<ref name="Asad-Surah-Intro" /> 
+** Stories of the prophets of old. (v. 48–91)<ref name="Asad-Surah-Intro" /> 
+** The believers of all faiths belong to one single community. (v. 92)<ref name="Asad-Surah-Intro" />
+| rowspan="2" |17
+|-
+| 22 || [[Al-Hajj]] 
+|{{lang|ar|ٱلْحَجّ}}<br/>{{transliteration|ar|al-Ḥajj}}
+| The Pilgrimage, The [[Hajj]]|| 78 (10) || Madinah || 103 || 107 || || v. 25-38<ref name="Asad-Surah-Intro" /> ||
+* The Mecca [[Hajj|pilgrimage]] and some of the rituals connected with it. (v. 25–38)<ref name="Asad-Surah-Intro" />
+
+|-
+| 23 || [[Al-Mu'minun]]
+|{{lang|ar|ٱلْمُؤْمِنُون}}<br/>{{transliteration|ar|al-Muʾminūn}}
+| The [[Muslims|Believers]]|| 118 (6) || Makkah || 74 || 64 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* True faith.<ref name="Asad-Surah-Intro" /> 
+* The evidence of the existence of an almighty Creator, and man's ultimate responsibility before Him.<ref name="Asad-Surah-Intro" /> 
+* The unity of all religious communities, broken by man's egotism, greed and striving after power. (v. 52–53)<ref name="Asad-Surah-Intro" /> 
+* The impossibility to believe in God, without believing in life after death.<ref name="Asad-Surah-Intro" />
+| rowspan="2" |18
+|-
+| 24 || [[An-Nur]]
+|{{lang|ar|ٱلنُّور}}<br/>{{transliteration|ar|an-Nūr}}
+| The Light || 64 (9) || Madinah || 102 || 105 || || v. 35<ref name="Asad-Surah-Intro" />||
+* Mutual relations and ethical rules between men and women.<ref name="Asad-Surah-Intro" /> 
+* The mystic parable of the ‘light of God’ (''"[[Ayat an-Nur|Verse of Light]]"''). (v. 35)<ref name="Asad-Surah-Intro" />
+
+|-
+| 25 || [[Al-Furqan]]
+|{{lang|ar|ٱلْفُرْقَان}}<br/>{{transliteration|ar|al-Furqān}}
+| The Criterion, The Standard, The Standard of True and False || 77 (6) || Makkah || 42 || 66 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The purpose of every divine revelation is to provide a stable criterion of true and false.<ref name="Asad-Surah-Intro" /> 
+* The humanness of every apostle sent by God to man. (v. 20)<ref name="Asad-Surah-Intro" /> 
+* Divine revelation belongs to God's creative activity.<ref name="Asad-Surah-Intro" />
+|18-19
+|-
+| 26 || [[Ash-Shu'ara]]
+|{{lang|ar|ٱلشُّعَرَاء}}<br/>{{transliteration|ar|aš-Šuʿarāʾ}}
+| The Poets || 227 (11) || Makkah || 47 || 56 || Ta Sin Mim || v. 224<ref name="Asad-Surah-Intro" /> ||
+* Man's weakness, which causes him to reject God's message and worship power and wealth etc.<ref name="Asad-Surah-Intro" />
+|19
+|-
+| 27 || [[An-Naml]] 
+''(Sulayman)''
+|{{lang|ar|ٱلنَّمْل}}<br/>{{transliteration|ar|an-Naml}}{{lang|ar|سُلَيْمَان}}<br />{{transliteration|ar|Sulaymān}}
+| The Ant
+| 93 (7) || Makkah || 48 || 68 || Ta Sin || v. 18<ref name="Asad-Surah-Intro" /> ||
+* The king and prophet(Sulayman) [[Solomon in Islam|Solomon]] and [[queen of Sheba]].<ref name="Asad-Surah-Intro" />
+|19-20
+|-
+| 28 || [[Al-Qasas]] 
+|{{lang|ar|ٱلْقَصَص}}<br/>{{transliteration|ar|al-Qaṣaṣ}}
+| The Narrations, The Stories, The Tales || 88 (9) || Makkah || 49 || 79 || Ta Sin Mim || v. 25<ref name="Asad-Surah-Intro" /> ||
+* Human aspects of the life of Moses.<ref name="Asad-Surah-Intro" /> 
+|20
+|-
+| 29 || [[Al-Ankabut]]
+|{{lang|ar|ٱلْعَنْكَبُوت}}<br/>{{transliteration|ar|al-ʿAnkabūt}}
+| The [[Spider]]|| 69 (7) || Makkah || 85 || 81 || Alif Lam Mim || v. 41<ref name="Asad-Surah-Intro" /> ||
+* The parable of ‘the spider house’, a symbol of false beliefs that are destined to be blown away by the winds of truth. (v. 41)<ref name="Asad-Surah-Intro" /> 
+|20-21
+|-
+| 30 || [[Ar-Rum]]
+|{{lang|ar|ٱلرُّوم}}<br/>{{transliteration|ar|ar-Rūm}}
+| [[Ancient Rome|Rome]], [[Byzantine Empire|Byzantium]], The Romans, The Greeks|| 60 (6) || Makkah || 84 || 74 || Alif Lam Mim || v. 2<ref name="Asad-Surah-Intro" /> ||
+* Predictions of the near victory of the [[Byzantine army|east Romans]] [over the Persians] and the [[Battle of Badr]] (2 A.H.). (v. 1–7)<ref name="Asad-Surah-Intro" /> 
+* God's ability to resurrect the dead at the end of time, and the people's ignorance of this.<ref name="Asad-Surah-Intro" />
+| rowspan="3" |21
+|-
+| 31 || [[Luqman (sūrah)|Luqman]]
+|{{lang|ar|لُقْمَان}}<br/>{{transliteration|ar|Luqmān}}
+|[[Luqman]]|| 34 (4) || Makkah || 57 || 82 || Alif Lam Mim || v. 12-19<ref name="Asad-Surah-Intro" /> ||
+* The story of [[Luqman]], a legendary sage, counselling his son. (v. 12–19)<ref name="Asad-Surah-Intro" />
+
+|-
+| 32 || [[As-Sajdah|As-Sajda]]
+''(Al-Madaji')''
+|{{lang|ar|ٱلسَّجْدَة}}<br/>{{transliteration|ar|as-Sajdah}}{{lang|ar|ٱلْمَضَاجِع}}<br />{{transliteration|ar|al-Maḍājiʿ}}
+| The [[Sujud|Prostration]],
+''The Beds''
+| 30 (3) || Makkah || 75 || 70 || Alif Lam Mim || v. 15<ref name="Asad-Surah-Intro" /> ||
+* God's creation.<ref name="Yusuf-Surah-Intro">[[Abdullah Yusuf Ali|Ali, Abdullah Yusuf]] (1934). ''[[The Holy Qur'an: Text, Translation and Commentary]].'' Introduction to the Sura.</ref>
+* God's revelation and man's acceptance or denial.<ref name="Yusuf-Surah-Intro" />
+* The Day of Judgement.<ref name="Yusuf-Surah-Intro" />
+
+|-
+| 33 || [[Al-Aḥzāb|Al-Ahzab]]
+|{{lang|ar|ٱلْأَحْزَاب}}<br/>{{transliteration|ar|al-ʾAḥzāb}}
+| The Clans, The Confederates, The Combined Forces || 73 (9) || Madinah || 90 || 103 || || v. 9-27<ref name="Asad-Surah-Intro" /> ||
+* The [[Battle of the Trench|War of the Confederates]] (5 A.H.). (v. 9-27)<ref name="Asad-Surah-Intro" /> 
+* The relationship between Muhammad and his family.<ref name="Asad-Surah-Intro" />
+|21-22
+|-
+| 34 || [[Saba (surah)|Saba]]
+|{{lang|ar|سَبَأ}}<br/>{{transliteration|ar|Sabaʾ}}
+| [[Sheba]], The City of Sheba|| 54 (6) || Makkah || 58 || 85 || || v. 15-20<ref name="Asad-Surah-Intro" /> ||
+* The insignificance of the knowledge accessible to man. (v. 9)<ref name="Asad-Surah-Intro" /> 
+* The story of the people of [[Sheba]], as an example of the impermanence of human power, wealth and glory. (v. 15–20)<ref name="Asad-Surah-Intro" /> 
+* Always be conscious of God. (v. 46)<ref name="Asad-Surah-Intro" />
+| rowspan="2" |22
+|-
+| 35 || [[Fatir]]
+''(Al-Mala'ika)''
+|{{lang|ar|فَاطِر}}<br/>{{transliteration|ar|Fāṭir}}{{lang|ar|ٱلْمَلَائِكَة}}<br />{{transliteration|ar|al-Malāʾikah}}
+| The Originator, ''The Angels, The Creator of Angels''
+| 45 (5) || Makkah || 43 || 86 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* God's power to create and resurrect.<ref name="Asad-Surah-Intro" /> 
+* God's revelation of his will through his prophets.<ref name="Asad-Surah-Intro" />
+
+|-
+| 36 ||[[Ya-Sin]]
+|{{lang|ar|يس}}<br/>{{transliteration|ar|Yāʾ Sīn}}
+|[[Yodh|Yāʾ]] [[Shin (letter)|Sīn]]|| 83 (5) || Makkah || 41 || 60 || Yaseen<ref group=notes>'Ya Sin' has also been interpreted as the invocation 'O thou human being'. In this case, it is not counted as a Muqatta'at. {{Harvnb|Asad|1980|loc=Footnote to the verse}}.</ref> || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Man's moral responsibility, resurrection and God's judgment.<ref name="Asad-Surah-Intro" /> 
+* To be recited over the dying and in the prayers of the dead.<ref name="Asad-Surah-Intro" />
+|22-23
+|-
+| 37 || [[As-Saaffat|As-Saffat]]
+|{{lang|ar|ٱلصَّافَّات}}<br/>{{transliteration|ar|aṣ-Ṣāffāt}}
+| Those Who Set The Ranks, Drawn Up In Ranks, Those Ranged in Ranks || 182 (5) || Makkah || 56 || 50 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* [[Islamic eschatology|Resurrection]] and the certainty that all human beings will have to answer before God.<ref name="Asad-Surah-Intro" /> 
+* Man's constant need of prophetic guidance.<ref name="Asad-Surah-Intro" /> 
+** Stories of earlier prophets. (v. 75–148)<ref name="Asad-Surah-Intro" />
+| rowspan="2" |23
+|-
+| 38 || [[Ṣād (surah)|Sad]]
+''(Dawud)''
+|{{lang|ar|ص}}<br/>{{transliteration|ar|Ṣād}}{{lang|ar|دَاوُد}}<br />{{transliteration|ar|Dāwūd}}
+|[[Tsade|Ṣād]],
+[[David#Islam|''David'']]
+| 88 (5) || Makkah || 38 || 59 || Sad || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Divine guidance and its rejection by those who are lost in fast pride.<ref name="Asad-Surah-Intro" />
+
+|-
+| 39 || [[Az-Zumar]] 
+''(Al-Ghuraf)''
+|{{lang|ar|ٱلزُّمَر}}<br/>{{transliteration|ar|az-Zumar}}{{lang|ar|ٱلْغُرَف}}<br />{{transliteration|ar|al-Ghuraf}}
+| The Crowds, The Troops, ''The Chambers''
+| 75 (8) || Makkah || 59 || 80 || || v. 71, 73<ref name="Asad-Surah-Intro" /> ||
+* The evidence of the existence and oneness of God in all manifestations of nature.<ref name="Asad-Surah-Intro" /> 
+* God forgives all sins to him who repents before his death.<ref name="Asad-Surah-Intro" /> 
+* Allegories of the Last Hour and the [[Islamic eschatology|Day of Judgment]].<ref name="Asad-Surah-Intro" />
+|23-24
+|-
+|40
+|[[Ghafir]] 
+''(Al-Muʼmin)''
+|{{lang|ar|غَافِر}}<br/>{{transliteration|ar|Ghafir}}{{lang|ar|ٱلْمُؤْمِن}}<br />{{transliteration|ar|al-Muʾmin}}
+|The Forgiver (God), Forgiving,
+''The Believer''
+|85 (9)
+|Makkah
+|60
+|78
+|Ha Mim
+|v. 3<ref name="Asad-Surah-Intro" />
+|
+* Man's false pride, worship of false values (wealth, power etc.) and his denial of divine guidance.<ref name="Asad-Surah-Intro" />
+* Stories of earlier prophets.<ref name="Asad-Surah-Intro" />
+|24
+|-
+|41
+|[[Fussilat]]
+''(Al-Masabih)''
+|{{lang|ar|فُصِّلَت}}<br />{{transliteration|ar|Fuṣṣilat}}{{lang|ar|ٱلْمَصَابِيح}}<br />{{transliteration|ar|al-Maṣābīḥ}}
+|Expounded, Explained In Detail, Clearly Spelled Out,
+''The [[Night sky|Lamps]]''
+|54 (6)
+|Makkah
+|61
+|71
+|Ha Mim
+|v. 3<ref name="Asad-Surah-Intro" />
+|
+* Man's acceptance or rejection of divine revelation.<ref name="Asad-Surah-Intro" />
+|24-25
+|-
+|42
+|[[Ash-Shura]]
+''(Ha Mim 'Ayn Sin Qaf)''
+|{{lang|ar|ٱلشُّورىٰ}}<br />{{transliteration|ar|aš-Šūrā}}{{lang|ar|حم عسق}}<br />{{transliteration|ar|Ḥāʾ Mīm 'Ayn Sīn Qāf}}
+|The Consultation,
+''[[He (letter)|Ḥāʾ]] [[Mem|Mīm]] [[Ayin|ʿAyn]] [[Sin (letter)|Sīn]] [[Qoph|Qāf]]''
+|53 (5)
+|Makkah
+|62
+|83
+|Ha Mim 'Ayn Sin Qaf
+|v. 36<ref name="Asad-Surah-Intro" />
+|
+* God is undefinable and unfathomable. (v. 11, 16)<ref name="Asad-Surah-Intro" /> 
+* All prophets taught the oneness of God, so all believers of all ‘denominations’ should see themselves as ‘one single community’. (v. 13, 15)<ref name="Asad-Surah-Intro" /> 
+* The law of cause and effect: In the life to come man will only harvest ‘what his own hands have wrought’ in this world.<ref name="Asad-Surah-Intro" />
+| rowspan="6" |25
+|-
+| 43 || [[Az-Zukhruf]] 
+|{{lang|ar|ٱلزُّخْرُف}}<br/>{{transliteration|ar|az-Zukhruf}}
+| The Gold Adornments, The Ornaments of Gold, The Luxury || 89 (7) || Makkah || 63 || 61 || Ha Mim || v. 35<ref name="Asad-Surah-Intro" /> ||
+* To equal anyone or anything with God is sprititually destructive and logically unacceptable.<ref name="Asad-Surah-Intro" /> 
+* People's blind adherence to the faith of their forefathers. (v. 22–23)<ref name="Asad-Surah-Intro" />
+
+|-
+| 44 || [[Ad-Dukhan]]
+|{{lang|ar|ٱلدُّخَان}}<br/>{{transliteration|ar|ad-Dukhān}}
+| The Smoke || 59 (3) || Makkah || 64 || 53 || Ha Mim || v. 10<ref name="Asad-Surah-Intro" /> ||
+* Through revelation worldly pride is eventually brought to naught.<ref name="Yusuf-Surah-Intro" />
+
+|-
+| 45 || [[Al-Jathiya]]
+''(Al-Shari'a)''
+|{{lang|ar|ٱلْجَاثِيَة}}<br/>{{transliteration|ar|al-Jāthiyah}}{{lang|ar|ٱلشَّرِيعَة}}<br />{{transliteration|ar|aš-Šarīʿah}}
+| The Kneeling Down, The Crouching,
+''The [[Sharia]]''
+| 37 (4) || Makkah || 65 || 72 || Ha Mim || v. 28<ref name="Asad-Surah-Intro" /> ||
+* The humility with which all human beings will face their final judgment on resurrection. (v. 28)<ref name="Asad-Surah-Intro" />
+
+|-
+| 46 || [[Al-Ahqaf]]
+|{{lang|ar|ٱلْأَحْقَاف}}<br/>{{transliteration|ar|al-ʾAḥqāf}}
+| Winding Sand-tracts, The Dunes, The Sand-Dunes, The Wind-Curved Sand Hills || 35 (4 1/2) || Makkah || 66 || 88 || Ha Mim || v. 21<ref name="Asad-Surah-Intro" /> ||
+* Warning the disbelievers of their miserable fate, and reassuring the believers of their salvation.
+|-
+| 47 || [[Muhammad (sura)|Muhammad]] 
+''(Al-Qital)''
+|{{lang|ar|مُحَمَّد}}<br/>{{transliteration|ar|Muḥammad}}{{lang|ar|ٱلْقِتَال}}<br />{{transliteration|ar|al-Qitāl}}
+|[[Muhammad]],
+''The Combat, The Warfare''
+| 38 (4) || Madinah || 95 || 96 || || v. 2<ref name="Asad-Surah-Intro" /> ||
+* Fighting (qital) in God's cause.
+* Instructions for Muslims to be virtuous to their parents.
+* The Story of Hud and the punishment of that befell his people.
+* Advising Muhammad to be more patient in delivering Islam
+
+|-
+| 48 || [[Al-Fath]] 
+|{{lang|ar|ٱلْفَتْح}}<br/>{{transliteration|ar|al-Fatḥ}}
+| The [[Conquest of Mecca|Victory]]|| 29 (4 1/2) || Madinah || 111 || 108 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The [[Treaty of Hudaybiyyah|Truce of Hudaybiyyah]] (6 A.H.).<ref name="Asad-Surah-Intro" />
+| rowspan="3" |26
+|-
+| 49 || [[Al-Hujurat]]
+|{{lang|ar|ٱلْحُجُرَات}}<br/>{{transliteration|ar|al-Ḥujurāt}}
+| The Private Apartments, The Inner Apartments || 18 (2 1/2) || Madinah || 106 || 112 || || v. 4<ref name="Asad-Surah-Intro" /> ||
+* Social ethics.<ref name="Asad-Surah-Intro" /> 
+** Reverence to Muhammad and the righteous leaders after him.<ref name="Asad-Surah-Intro" /> 
+** The brotherhood of all believers and all mankind. (v. 10, 13)<ref name="Asad-Surah-Intro" /> 
+** The difference between true faith and outward observance of religious formalities. (v. 14 ff.)<ref name="Asad-Surah-Intro" />
+|-
+| 50 || [[Qaf (surah)|Qaf]]
+''(Al-Basiqat)''
+|{{lang|ar|ق}}<br/>{{transliteration|ar|Qāf}}{{lang|ar|ٱلْبَاسِقَات}}<br />{{transliteration|ar|al-Bāsiqāt}}
+|[[Qoph|Qāf]],
+''The [[Arecaceae|Tall Ones]]''
+| 45 (3) || Makkah || 34 || 54 || Qaf || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Death and resurrection.<ref name="Asad-Surah-Intro" /> 
+* God is closer to man than his [[neck-vein]]. (v. 16)<ref name="Yusuf-Surah-Intro" />
+|-
+| 51 || [[Adh-Dhariyat]]
+|{{lang|ar|ٱلذَّارِيَات}}<br/>{{transliteration|ar|aḏ-Ḏāriyāt}}
+| The Wind That Scatter, The Winnowing Winds, The Dust-Scattering Winds || 60 (2 1/2)|| Makkah || 67 || 39 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Destruction of those who denied the messengers, and a warning for those who deny the truth. 
+|26-27
+|-
+| 52 || [[At-Tur]]
+|{{lang|ar|ٱلطُّور}}<br/>{{transliteration|ar|aṭ-Ṭūr}}
+| The Mount, [[Mount Sinai]]|| 49 (2 1/2) || Makkah || 76 || 40 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+| rowspan="6" |27
+|-
+| 53 || [[An-Najm]] 
+|{{lang|ar|ٱلنَّجْم}}<br/>{{transliteration|ar|an-Najm}}
+| The [[Star]], The Piercing Star, The Unfolding || 62 (2 1/2) || Makkah || 23 || 28 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+*Muhammad's experience of an ascension to heaven ([[Mi’raj]], including his vision of the [[Sidrat al-Muntaha]], the Lote-Tree of the Extremity). (v. 13–18)<ref name="Asad-Surah-Intro" />
+
+|-
+| 54 || [[Al-Qamar]] 
+''(Iqtarabat)''
+|{{lang|ar|ٱلْقَمَر}}<br/>{{transliteration|ar|al-Qamar}}{{lang|ar|ٱقْتَرَبَت}}<br />{{transliteration|ar|ʾIqtarabat}}
+| The [[Moon]],
+''Approached''
+| 55 (2 1/2) || Makkah || 37 || 49 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 55 || [[Ar-Rahman]]
+|{{lang|ar|ٱلرَّحْمَٰن}}<br/>{{transliteration|ar|ar-Raḥmān}}
+| The Most Merciful, The Most Gracious, The Beneficent || 78 (3) || Madinah || 97 || 43 || || v. 1<ref name="Asad-Surah-Intro" /> || 
+* Everything will pass away, except the [[Divine countenance|face of God]]. (v. 26–27)<ref name="Yusuf-Surah-Intro" />
+* Description of [[paradise]]. (v. 46–78)<ref name="Asad-Surah-Footnote">{{Harvnb|Asad|1980|loc=Footnote(s) to the verse(s).}}</ref>
+
+|-
+| 56 || [[Al-Waqi'a]]
+|{{lang|ar|ٱلْوَاقِعَة}}<br/>{{transliteration|ar|al-Wāqiʿah}}
+| The Inevitable, The Event, That Which Must Come to Pass || 96 (3 1/2) || Makkah || 46 || 41 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Description of life in the Hereafter for the believers and the disblievers.<ref>{{Cite web |title=Surah Al-Waqi'ah - 1-96 |url=https://quran.com/al-waqiah |access-date=2022-07-10 |website=Quran.com |language=en}}</ref>
+
+|-
+| 57 || [[Al-Hadid]]
+|{{lang|ar|ٱلْحَدِيد}}<br/>{{transliteration|ar|al-Ḥadīd}}
+| [[Iron]] || 29 (4) || Madinah || 94 || 99 || || v. 25<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 58 || [[Al-Mujadila]]
+''(Al-Zihar)''
+|{{lang|ar|ٱلْمُجَادِلَة}}<br/>{{transliteration|ar|al-Mujādilah}}{{lang|ar|ٱلظِّهَار}}<br />{{transliteration|ar|aẓ-Ẓihār}}
+| The [[Khawla bint Tha'labah|Pleading Woman]],
+''The Backs, The [[Zihar]]''
+| 22 (3 1/2) || Madinah || 105 || 106 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Divorce.<ref name="Asad-Surah-Intro" /> 
+* Faith and denial.<ref name="Asad-Surah-Intro" /> 
+* Hypocrisy.<ref name="Asad-Surah-Intro" /> 
+* The attitude believers should have toward non-believers.<ref name="Asad-Surah-Intro" />
+| rowspan="9" |28
+|-
+| 59 || [[Al-Hashr]] 
+|{{lang|ar|ٱلْحَشْر}}<br/>{{transliteration|ar|al-Ḥašr}}
+| The Mustering, The Gathering, Exile, Banishment || 24 (3 1/2) || Madinah || 101 || 102 || || v. 2<ref name="Asad-Surah-Intro" /> ||
+* The conflict between the Muslim coummunity and the Jewish tribe of [[Banu Nadir|Banu’n-Nadir]] of Medina.<ref name="Asad-Surah-Intro" />
+
+|-
+| 60 || [[Al-Mumtahanah|Al-Mumtahana]]
+|{{lang|ar|ٱلْمُمْتَحَنَة}}<br/>{{transliteration|ar|al-Mumtaḥanah}}
+| The Examined One, [[Umm Kulthum bint Uqba|She]] That Is To Be Examined || 13 (2 1/2) || Madinah || 91 || 110 || || v. 10<ref name="Asad-Surah-Intro" /> ||
+* The believers’ relations with unbelievers.<ref name="Asad-Surah-Intro" />
+
+|-
+| 61 || [[As-Saff]] 
+''(Al-Hawariyyin)''
+|{{lang|ar|ٱلصَّفّ}}<br/>{{transliteration|ar|aṣ-Ṣaff}}{{lang|ar|ٱلْحَوَارِيِّين}}<br />{{transliteration|ar|al-Ḥawāriyyīn}}
+| The Ranks, Battle Array,
+''The [[Apostles in the New Testament|Apostles]]''
+| 14 (1 1/2)|| Madinah || 109 || 98 || || v. 4<ref name="Asad-Surah-Intro" />||
+* A call to unity between professed belief and actual behaviour.<ref name="Asad-Surah-Intro" />
+
+|-
+| 62 || [[Al-Jumu'ah|Al-Jumu'a]]
+| {{lang|ar|ٱلْجُمُعَة}}<br/>{{transliteration|ar|al-Jumuʿah}}
+| Congregation, [[Friday]], [[Friday prayer]]|| 11 (1 1/2) || Madinah || 110 || 94 || || v. 9-10<ref name="Asad-Surah-Intro" /> ||
+* Obligatory [[Jumu'ah|congregational prayer]] on Friday.<ref name="Asad-Surah-Intro" />
+
+|-
+| 63 || [[Al-Munafiqun]]
+|{{lang|ar|ٱلْمُنَافِقُون}}<br/>{{transliteration|ar|al-Munāfiqūn}}
+| The [[Munafiq|Hypocrites]]|| 11 (1 1/2) || Madinah || 104 || 104 || || Whole Surah<ref name="Asad-Surah-Intro" /> ||
+* Hypocrisy.<ref name="Asad-Surah-Intro" />
+
+|-
+| 64 || [[At-Taghabun]]
+|{{lang|ar|ٱلتَّغَابُن}}<br/>{{transliteration|ar|at-Taghābun}}
+| The Cheating, The Mutual Disillusion, The Mutual Loss and Gain, Loss and Gain || 18 (2) || Madinah || 108 || 93 || || v. 9<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 65 || [[At-Talaq]]
+|{{lang|ar|ٱلطَّلَاق}}<br/>{{transliteration|ar|aṭ-Ṭalāq}}
+| Divorce || 12 (2) || Madinah || 99 || 101 || || Whole Surah ||
+* Divorce (waiting period, remarriage).<ref name="Asad-Surah-Intro" />
+
+|-
+| 66 || [[At-Tahrim]]
+''(Lima Tuharrim)''
+|{{lang|ar|ٱلتَّحْرِيم}}<br/>{{transliteration|ar|at-Taḥrīm}}{{lang|ar|لِمَ تُحَرِّم}}<br />{{transliteration|ar|Lima tuḥarrim}}
+| The Prohibition,
+''Why do you prohibit?''
+| 12 (2)|| Madinah || 107 || 109 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Certain aspects of Muhammad's personal and family life.<ref name="Asad-Surah-Intro" />
+
+|-
+| 67 || [[Al-Mulk]] 
+''(Tabarak)''
+|{{lang|ar|ٱلْمُلْك}}<br/>{{transliteration|ar|al-Mulk}}{{lang|ar|تَبَارَك}}<br />{{transliteration|ar|Tabārak}}
+| The Dominion, The Sovereignty, The [[Kingship and kingdom of God|Kingship]],
+''Blessed,'' Supreme Power
+| 30 (1 1/2) || Makkah || 77 || 63 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Man's inability to understand the mysteries of the universe, and his dependence on guidance through divine revelation.<ref name="Asad-Surah-Intro" />
+* The manifestation of Gods' absolute perfection in creation through the fine tuning of the universe.
+| rowspan="11" |29
+|-
+| 68 || [[Al-Qalam]] 
+''(Nun)''
+|{{lang|ar|ٱلْقَلَم}}<br/>{{transliteration|ar|al-Qalam}}{{lang|ar|ن}}<br />{{transliteration|ar|Nūn}}
+| The [[Pen]],
+[[Nun (letter)|''Nūn'']]
+| 52 (2) || Makkah || 2 || 18 || Nun || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 69 || [[Al-Haqqa]]
+|{{lang|ar|ٱلْحَاقَّة}}<br/>{{transliteration|ar|al-Ḥāq̈q̈ah}}
+| The Sure Reality, The Laying-Bare of the Truth, The Reality || 52 (2) || Makkah || 78 || 38 || || v. 1 ||
+
+|-
+| 70 || [[Al-Maarij|Al-Ma'arij]]
+''(Sa'ala Sa'il)''
+|{{lang|ar|ٱلْمَعَارِج}}<br/>{{transliteration|ar|al-Maʿārij}}{{lang|ar|سَأَلَ سَائِل}}<br />{{transliteration|ar|Saʾala sāʾil}}
+| The Ways of Ascent, The Ascending Stairways,
+''An asker asked''
+| 44 (1 1/2) || Makkah || 79 || 42 || || v. 3<ref name="Asad-Surah-Intro" /> ||
+* The unwillingness to believe, caused by the restlessness inherent in human nature.<ref name="Asad-Surah-Intro" />
+
+|-
+| 71 || [[Nūḥ|Nuh]]
+|{{lang|ar|نُوح}}<br/>{{transliteration|ar|Nūḥ}}
+|[[Noah]]|| 28 (1 1/2) || Makkah || 71 || 51 || || Whole Surah ||
+* The story of [[Noah in Islam|Noah]].<ref name="Asad-Surah-Intro" /> 
+** The struggle against blind materialism and the lack of spiritual values.<ref name="Asad-Surah-Intro" />
+
+|-
+| 72 || [[Al-Jinn]] 
+''(Al-Wahy)''
+|{{lang|ar|ٱلْجِنّ}}<br/>{{transliteration|ar|al-Jinn}}{{lang|ar|ٱلْوَحْي}}<br />{{transliteration|ar|al-Waḥy}}
+| The [[Jinn]], The Spirits, The Unseen Beings,
+''The [[Waḥy|Revelation]]''
+| 28 (2) || Makkah || 40 || 62 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 73 || [[Al-Muzzammil]] 
+|{{lang|ar|ٱلْمُزَّمِّل}}<br/>{{transliteration|ar|al-Muzzammil}}
+| The Enfolded One, The Enshrouded One, Bundled Up, The Enwrapped One || 20 (1 1/2) || Makkah || 3 || 23 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Loosening the strict regulation on night prayer.<ref name="Asad-Surah-Intro" />
+
+|-
+| 74 || [[Al-Muddaththir|Al-Muddaththir]]
+|{{lang|ar|ٱلْمُدَّثِّر}}<br/>{{transliteration|ar|al-Muddaththir}}
+| The One Wrapped Up, The Cloaked One, The Man Wearing A Cloak, The Enfolded One || 56 (2) || Makkah || 4 || 2 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* This short early surah outlines almost all fundamental Quranic concepts.
+* Gods' promise of eternal damnation for the disbelievers.
+
+|-
+| 75 || [[Al-Qiyama]]
+|{{lang|ar|ٱلْقِيَامَة}}<br/>{{transliteration|ar|al-Q̈iyamah}}
+| Resurrection, The Day of Resurrection, Rising Of The Dead || 40 (1) || Makkah || 31 || 36 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The concept of resurrection.<ref name="Asad-Surah-Intro" />
+
+|-
+| 76 || [[Al-Insan]] 
+''(Ad-Dahr)''
+|{{lang|ar|ٱلْإِنْسَان}}<br/>{{transliteration|ar|al-ʾInsān}}
+| The [[Human]], Man || 31 (2) || Madinah || 98 || 52 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 77 || [[Al-Mursalat]]
+|{{lang|ar|ٱلْمُرْسَلَات}}<br/>{{transliteration|ar|al-Mursalāt}}
+| Those Sent Forth, The Emissaries, Winds Sent Forth || 50 (1 1/2) || Makkah || 33 || 32 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The gradual revelation of the Quran.<ref name="Asad-Surah-Intro" />
+
+|-
+| 78 || [[An-Naba]]
+''('Amma)''
+|{{lang|ar|ٱلنَّبَأ}}<br/>{{transliteration|ar|an-Nabaʾ}}{{lang|ar|عَمَّ}}<br />{{transliteration|ar|ʿAmma}}
+| The Great News, The Announcement, The Tidings,
+''About what?''
+| 40 (1 1/2) || Makkah || 80 || 33 || || v. 2<ref name="Asad-Surah-Intro" /> ||
+* Life after death.<ref name="Asad-Surah-Intro" /> 
+* Resurrection and God's ultimate judgment.<ref name="Asad-Surah-Intro" />
+| rowspan="38" |30
+|-
+| 79 || [[An-Nazi'at]]
+''(As-Sahira)''
+|{{lang|ar|ٱلنَّازِعَات}}<br/>{{transliteration|ar|an-Nāziʿāt}}{{lang|ar|ٱلسَّاهِرَة}}<br />{{transliteration|ar|al-Sāhirah}}
+| Those Who Tear Out, Those Who Drag Forth, Soul-snatchers, Those That Rise,
+''The Watchful, The Sleepless, The Alert''
+| 46 (1 1/2) || Makkah || 81 || 31 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 80 || [[Abasa]]
+''(As-Safara)''
+|{{lang|ar|عَبَسَ}}<br/>{{transliteration|ar|ʿAbasa}}{{lang|ar|ٱلسَّفَرَة}}<br />{{transliteration|ar|as-Safarah}}
+| He Frowned,
+''The Messenger-Angels, The Journeyers''
+| 42 (1) || Makkah || 24 || 17 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 81 || [[At-Takwir]]
+|{{lang|ar|ٱلتَّكْوِير}}<br/>{{transliteration|ar|at-Takwīr}}
+| The Folding Up, The Overthrowing, Shrouding in Darkness || 29 (1) || Makkah || 7 || 27 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The Last Hour and man's resurrection.<ref name="Asad-Surah-Intro" />
+
+|-
+| 82 || [[Al-Infitar]]
+|{{lang|ar|ٱلْإِنْفِطَار}}<br/>{{transliteration|ar|al-ʾInfiṭār}}
+| The Cleaving Asunder, Bursting Apart || 19 (1/2) || Makkah || 82 || 26 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 83 || [[Al-Mutaffifin]]
+|{{lang|ar|ٱلْمُطَفِّفِين}}<br/>{{transliteration|ar|al-Muṭaffifīn}}
+| The Dealers in Fraud, Defrauding, The Cheats, Those Who Give Short Measure || 36 (1) || Makkah || 86 || 37 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 84 || [[Al-Inshiqaq]]
+|{{lang|ar|ٱلْإِنْشِقَاق}}<br/>{{transliteration|ar|al-ʾInšiq̈āq̈}}
+| The Rending Asunder, The Sundering, Splitting Open, The Splitting Asunder || 25 (1) || Makkah || 83 || 29 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 85 || [[Al-Burooj|Al-Buruj]]
+|{{lang|ar|ٱلْبُرُوج}}<br/>{{transliteration|ar|al-Burūj}}
+| The Mansions Of The Stars, The [[Constellation|Constellations]], The Great Constellations || 22 (1) || Makkah || 27 || 22 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 86 || [[At-Tariq]]
+|{{lang|ar|ٱلطَّارِق}}<br/>{{transliteration|ar|aṭ-Ṭāriq̈}}
+| The Night-Visitant, The Morning Star, The Nightcomer, That Which Comes in the Night || 17 (1/2) || Makkah || 36 || 15 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 87 || [[Al-A'la]]
+|{{lang|ar|ٱلْأَعْلَىٰ}}<br/>{{transliteration|ar|al-ʾAʿlā}}
+| The Most High, The Highest, The All-Highest, Glory To Your Lord In The Highest || 19 (1/2) || Makkah || 8 || 19 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 88 || [[Al-Ghashiyah|Al-Ghashiya]]
+|{{lang|ar|ٱلْغَاشِيَة}}<br/>{{transliteration|ar|al-Ghāšiyah}}
+| The Overwhelming, The Overwhelming Event, The Overshadowing, The Pall || 26 (1) || Makkah || 68 || 34 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 89 || [[Al-Fajr (surah)|Al-Fajr]] 
+|{{lang|ar|ٱلْفَجْر}}<br/>{{transliteration|ar|al-Fajr}}
+| The Break of Day, The Daybreak, The Dawn || 30 (1) || Makkah || 10 || 35 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 90 || [[Al-Balad]] 
+|{{lang|ar|ٱلْبَلَد}}<br/>{{transliteration|ar|al-Balad}}
+| The [[Mecca|City]], The Land, The Soil || 20 (1/2) || Makkah || 35 || 11 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 91 || [[Ash-Shams]] 
+|{{lang|ar|ٱلشَّمْس}}<br/>{{transliteration|ar|aš-Šams}}
+| The [[Sun]]|| 15 (1/2) || Makkah || 26 || 16 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 92 || [[Al-Lail|Al-Layl]]
+|{{lang|ar|ٱللَّيْل}}<br/>{{transliteration|ar|al-Layl}}
+| The [[Night]] || 21 (1/2) || Makkah || 9 || 10 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 93 || [[Ad-Dhuha]]
+|{{lang|ar|ٱلضُّحَىٰ}}<br/>{{transliteration|ar|aḍ-Ḍuḥā}}
+| The Morning Hours || 11 (1/2) || Makkah || 11 || 13 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Man's suffering and God's justice.<ref name="Asad-Surah-Intro" /> 
+* A message of hope and consolation is given to man from Allah's past mercies.
+* Man is bidden to pursue the path of goodness and proclaim the bounties of Allah.
+* Prophecy regarding the good future for Muhammad.
+
+|-
+| 94 || [[Ash-Sharh]]
+|{{lang|ar|ٱلشَّرْح}}<br/>{{transliteration|ar|aš-Šarḥ}}
+| The Expansion of Breast, Solace, Consolation, Relief, Patient, The Opening-Up of the Heart || 8 (1/3) || Makkah || 12 || 12 || || v. 1 ||
+
+|-
+| 95 || [[At-Tin]]
+|{{lang|ar|ٱلتِّين}}<br/>{{transliteration|ar|at-Tīn}}
+| The Fig Tree, The [[Fig]]|| 8 (1/3) || Makkah || 28 || 20 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* A fundamental moral verity, common to all true religious teachings.<ref name="Asad-Surah-Intro" />
+
+|-
+| 96 || [[Al-Alaq|Al-'Alaq]]
+|{{lang|ar|ٱلْعَلَق}}<br/>{{transliteration|ar|al-ʿAlaq̈}}
+| The Clinging Clot, Clot of Blood, The Germ-Cell, Thick Blood || 19 (1/2) || Makkah || 1 || 1 || || v. 2<ref name="Asad-Surah-Intro" /> ||
+* The first five verses revealed to Muhammad. (v. 1–5)<ref name="Asad-Surah-Intro" />
+
+|-
+| 97 || [[Al-Qadr (surah)|Al-Qadr]] 
+|{{lang|ar|ٱلْقَدْر}}<br/>{{transliteration|ar|al-Q̈adr}}
+| The Night of Honor, The Night of Decree, Power, Fate, Destiny, The Night of Power || 5 (1/3) || Makkah || 25 || 14 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* [[Qadr Night|The Night of Laylat-ul-Qadr]]
+
+|-
+| 98 || [[Al-Bayyina]]
+''(Ahl al-Kitab)''
+|{{lang|ar|ٱلْبَيِّنَة}}<br/>{{transliteration|ar|al-Bayyinah}}{{lang|ar|أَهْلُ الْكِتَاب}}<br />{{transliteration|ar|ʾAhlu al-Kitāb}}
+| The Clear Evidence, The Evidence of the Truth, The Clear Proof
+''The [[People of the Book]]''
+| 8 (1) || Madinah || 100 || 92 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The Evidence, and the clear truth<ref>{{Cite book |last=Saabin |first=Nasoha Bin |url=https://books.google.com/books?id=duAMEAAAQBAJ&dq=Al-Bayyinah&pg=PP9 |title=The Interpretation of The Meaning of The Holy Quran Volume 84 - Surah Al-Bayyinah to Surah An-Nas |language=en}}</ref>
+
+|-
+| 99 || [[Al-Zalzalah|Az-Zalzala]]
+|{{lang|ar|ٱلزَّلْزَلَة}}<br/>{{transliteration|ar|Az-Zalzalah}}
+| The [[Earthquake]] || 8 (1/3) || Madinah || 93 || 25 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 100 || [[Al-Adiyat|Al-'Adiyat]]
+|{{lang|ar|ٱلْعَادِيَات}}<br/>{{transliteration|ar|al-ʿĀdiyāt}}
+| The Coursers, The Chargers, The War Horse || 11 (1/3) || Makkah || 14 || 30 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 101 || [[Al-Qaria|Al-Qari'a]]
+|{{lang|ar|ٱلْقَارِعَة}}<br/>{{transliteration|ar|al-Q̈āriʿah}}
+| The Striking Hour, The Great Calamity, The Stunning Blow, The Sudden Calamity || 11 (1/3) || Makkah || 30 || 24 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 102 || [[At-Takathur]]
+|{{lang|ar|ٱلتَّكَاثُر}}<br/>{{transliteration|ar|at-Takāthur}}
+| The Piling Up, Rivalry in World Increase, Competition, Greed for More and More || 8 (1/3) || Makkah || 16 || 8 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* Man's greed and tendencies.<ref name="Asad-Surah-Intro" />
+
+|-
+| 103 || [[Al-Asr|Al-'Asr]]
+|{{lang|ar|ٱلْعَصْر}}<br/>{{transliteration|ar|al-ʿAṣr}}
+| The Time, The Declining Day, The Epoch, The Flight of Time, Success Criteria || 3 (1/3) || Makkah || 13 || 21 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 104 || [[Al-Humazah|Al-Humaza]]
+|{{lang|ar|ٱلْهُمَزَة}}<br/>{{transliteration|ar|al-Humazah}}
+| The Scandalmonger, The Traducer, The Gossipmonger, The Slanderer || 9 (1/3) || Makkah || 32 || 6 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+
+|-
+| 105 || [[Al-Fil]]
+|{{lang|ar|ٱلْفِيل}}<br/>{{transliteration|ar|al-Fīl}}
+| The [[Elephant]]|| 5 (1/3) || Makkah || 19 || 9 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The Aksumite attack against Mecca in the year 570 CE, the [[Year of the Elephant]].<ref name="Asad-Surah-Intro" />
+
+|-
+| 106 || [[Quraysh (surah)|Quraysh]]
+| {{lang|ar|قُرَيْش}}<br/>{{transliteration|ar|Q̈urayš}}
+| The [[Quraysh]]|| 4 (1/3) || Makkah || 29 || 4 || || v. 1<ref name="Asad-Surah-Intro" /> || 
+* The [[Quraysh tribe|Quraysh]], custodians of the [[Kaaba]], should be thankful to God for protecting them from hunger and danger.<ref name="Yusuf-Surah-Intro" />
+
+|-">
+| 107 || [[Al-Ma'un]]
+''(Ad-Din)''
+|{{lang|ar|ٱلْمَاعُون}}<br/>{{transliteration|ar|al-Maʿūn}}{{lang|ar|ٱلدِّين}}<br />{{transliteration|ar|ad-Dīn}}
+| The Neighbourly Assistance, Small Kindnesses, Almsgiving, Assistance,
+''The Recompense''
+| 7 (1/3) || Makkah || 17 || 7 || || v. 7<ref name="Asad-Surah-Intro" /> || 
+* The meaning of true worship through sincere devotion and helping those in need.<ref name="Yusuf-Surah-Intro" />
+* The first three verses from Mecca; the rest from Medina
+
+|-
+| 108 || [[Al-Kawthar]] 
+|{{lang|ar|ٱلْكَوْثَر}}<br/>{{transliteration|ar|al-Kawthar}}
+| Abundance, Plenty, Good in Abundance || 3 (1/3) || Makkah || 15 || 5 || || v. 1<ref name="Asad-Surah-Intro" /> || 
+* Spiritual riches through devotion and sacrifice.
+* Hatred results in the cutting off of all hope.<ref name="Yusuf-Surah-Intro" />
+|-
+| 109 || [[Al-Kafirun]]
+''(Al-'Ibada)''
+|{{lang|ar|ٱلْكَافِرُون}}<br/>{{transliteration|ar|al-Kāfirūn}}{{lang|ar|ٱلْعِبَادَة}}<br />{{transliteration|ar|al-ʿIbādah}}
+| The Disbelievers, The [[Kafir]]s,
+''The [[Ibadah|Worship]], The Adoration''
+| 6 (1/3)|| Makkah || 18 || 45 || || v. 1<ref name="Asad-Surah-Intro" /> || 
+* The correct attitude towards those who reject faith.<ref name="Yusuf-Surah-Intro" />
+
+|-
+| 110 || [[An-Nasr]] 
+''(At-Tawdi')''
+|{{lang|ar|ٱلنَّصْر}}<br/>{{transliteration|ar|an-Naṣr}}{{lang|ar|ٱلتَّوْدِيع}}<br />{{transliteration|ar|at-Tawdīʿ}}
+| The Help, The Divine Support,
+''The Farewell''
+| 3 (1/3) || Madinah || 114 || 111 || || v. 1<ref name="Asad-Surah-Intro" /> ||
+* The last complete surah revealed before Muhammad's death.<ref name="Asad-Surah-Intro" />
+
+|-
+| 111 || [[Al-Masad]] 
+''(Tabbat)''
+|{{lang|ar|ٱلْمَسَد}}<br/>{{transliteration|ar|al-Masad}}{{lang|ar|تَبَّت}}<br />{{transliteration|ar|Tabbat}}
+| The Plaited Rope, The Palm Fibre, The Twisted Strands,
+''Ruined''
+| 5 (1/3) || Makkah || 6 || 3 || || v. 5<ref name="Asad-Surah-Intro" /> ||
+* Allah cursing [[Abu Lahab]] and his wife, who was Muhammad's uncle and at the time of the revelation of this verse, Muhammad's brother in law, due to his hostility towards Islam and Muhammad.<ref name="Asad-Surah-Intro" />
+
+|-
+| 112 || [[Al-Ikhlas]]
+''(At-Tawhid)''
+|{{lang|ar|ٱلْإِخْلَاص}}<br/>{{transliteration|ar|al-ʾIkhlāṣ}}{{lang|ar|ٱلتَّوْحِيد}}<br />{{transliteration|ar|at-Tawḥīd}}
+| The Purity of Faith, The Fidelity,
+[[Tawhid|The Oneness and Unification of God]], The Unity
+| 4 (1/3) || Makkah || 22 || 44 || || Whole Surah||
+* The oneness of God.<ref name="Asad-Surah-Intro" />
+
+|-
+| 113 || [[Al-Falaq]] 
+|{{lang|ar|ٱلْفَلَق}}<br/>{{transliteration|ar|al-Falaq̈}}
+| The Daybreak, Dawn, The Rising Dawn || 5 (1/3) || Makkah || 20 || 46 || || v. 1<ref name="Asad-Surah-Intro" /> || 
+* Seek refuge in God from evil of others.<ref name="Yusuf-Surah-Intro" />
+
+|-
+| 114 || [[Al-Nas]]
+|{{lang|ar|ٱلنَّاس}}<br/>{{transliteration|ar|an-Nās}}
+| Mankind, Men, Mass || 6 (1/3) || Makkah || 21 || 47 || || Whole Surah<ref name="Asad-Surah-Intro" /> || 
+* Trust in God's protection from temptations.<ref name="Yusuf-Surah-Intro" />
+|}
+
+== See also ==
+* [[Makkan surah]]
+* [[Medinan surah]]
+
+==Notes==
+{{reflist|group=notes}}
+
+==Citations==
+{{reflist}}
+Read Full Quran and Its [https://www.surahyaseenpdf.com/ Surah Yaseen]
+Read Surah Yaseen [https://faizeislam.net/quran/surah-yasin/ Surah Yasin]
+Surah Yaseen Reading [https://www.dailywellbeings.com/quran/surah-yaseen/ Surah Yaseen]
+
+==References==
+* {{Cite book |last = Asad |first = Muhammad |author-link = Muhammad Asad |year = 1980 |title = The Message of the Qu'rán |publisher = Dar al-Andalus Limited |location = Gibraltar, Spain |isbn = 1904510000 |title-link = The Message of the Qu'rán }}
+
+==External links==
+* [http://www.quran.com Quran.com - The Noble Quran], one of the most massive compilations of translations of the Quran.
+* [https://quran-archive.org/explorer Quran Explorer], listing different titles (and place of revelation) by different translators of the Quran.
+* [http://al-quran.info Al-Quran], open source multi-language Quran project
+* [https://soquran.com/ Quran], your go-to resource for brief description of what your site offers
+
+{{Characters and names in the Quran}}
+{{Islam topics}}
+
+[[Category:Chapters in the Quran|*List]]
+[[Category:Quran-related lists|Chapters]]
