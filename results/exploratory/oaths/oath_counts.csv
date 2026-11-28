@@ -1,0 +1,51 @@
+metric,value,note
+series_total,77,all detected oath series / oath acts
+objects_total,121,sworn-by objects
+series_type_amr,1,
+objects_type_amr,1,
+series_type_human_aqsama,14,
+objects_type_human_aqsama,8,
+series_type_human_halafa,12,
+objects_type_human_halafa,6,
+series_type_kalla_waw,1,
+objects_type_kalla_waw,3,
+series_type_la_uqsimu,7,
+objects_type_la_uqsimu,16,
+series_type_rabb,9,
+objects_type_rabb,9,
+series_type_ta_allah,9,
+objects_type_ta_allah,9,
+series_type_waw_allah,1,
+objects_type_waw_allah,1,
+series_type_waw_series,23,
+objects_type_waw_series,68,
+series_speaker_divine,36,heuristic
+objects_speaker_divine,90,heuristic
+series_speaker_human,39,heuristic
+objects_speaker_human,27,heuristic
+series_speaker_unclear,2,heuristic
+objects_speaker_unclear,4,heuristic
+series_without_object,12,oath verb with no bi- object (reported oaths)
+objects_role_primary,110,
+objects_role_attached,11,
+objects_in_strict_nature_lexicon,29,"strict lexicon, gloss-dependent entries excluded"
+objects_in_strict_nature_lexicon_divine,27,
+series_with_jawab_marker,60,heuristic answer marker found
+qac_wP_tokens,28,QAC prefix w:P
+disagreements_total,61,
+disagreement_attached_object_waw_conj,11,
+disagreement_rabb_oath_untagged,3,
+disagreement_reopened_oath_untagged,1,
+disagreement_series_continuation_fa_no_fa_oath_tag,12,
+disagreement_series_continuation_waw_tagged_conj,32,
+disagreement_surah_opening_oath_untagged,2,
+ai_check_series_ok,75,hand check by AI reader
+ai_check_series_not_ok,2,hand check
+ai_speaker_ok_no,2,hand check
+ai_speaker_ok_uncertain,1,hand check
+ai_speaker_ok_yes,74,hand check
+ai_jawab_ok_na,2,hand check
+ai_jawab_ok_no,5,hand check
+ai_jawab_ok_partly,1,hand check
+ai_jawab_ok_uncertain,5,hand check
+ai_jawab_ok_yes,64,hand check

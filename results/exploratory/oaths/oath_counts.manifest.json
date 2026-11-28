@@ -1,0 +1,48 @@
+{
+  "dataset_name": "oath_counts.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/oath_detector.py",
+  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    }
+  ],
+  "output_sha256": "c5d4441d74302617f81e51a3eae1679131b846b7e4b4593387e215bb4fd973fb",
+  "row_count": 50,
+  "key_columns": [
+    "metric"
+  ],
+  "provenance_policy": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "metric": {
+      "dtype": "str",
+      "description": "Count name"
+    },
+    "value": {
+      "dtype": "int64",
+      "description": "Computed count"
+    },
+    "note": {
+      "dtype": "str",
+      "description": "Definition"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "MAX_GAP": 2,
+    "JAWAB_WINDOW": 3,
+    "REOPEN_WINDOW": 5,
+    "NEAR": 2
+  }
+}
