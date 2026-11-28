@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 121,
-  "analysis_family_count": 44,
+  "dataset_count": 141,
+  "analysis_family_count": 48,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -781,6 +781,59 @@
       }
     },
     {
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/closing_formulas/closing_formula_recall_ai_judgement.csv",
+        "results/exploratory/closing_formulas/closing_formula_recall_sample.csv",
+        "results/exploratory/closing_formulas/closing_formula_span_sensitivity.csv",
+        "results/exploratory/closing_formulas/closing_formula_type_counts.csv",
+        "results/exploratory/closing_formulas/closing_formula_validation_ai_judgement.csv",
+        "results/exploratory/closing_formulas/closing_formula_validation_metrics.csv",
+        "results/exploratory/closing_formulas/closing_formula_validation_sample.csv",
+        "results/exploratory/closing_formulas/closing_formula_verb_counts.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); precision/recall LLM-judged, human check pending",
+      "design": {
+        "analysis_question": "EXPLORATORY (A1, Q1; context for Q3/Q5): rule-based detection of verse/passage-closing formulas from QAC v0.4 tags, with a heuristic range of preceding ayahs each formula plausibly closes.",
+        "tested_variants": {
+          "rule_families": 21,
+          "closing_range": "back to latest of previous formula, ruku start, rhyme-family change; cap 5 ayahs (sensitivity caps 1/3/5/7/10/none)",
+          "validation_seeds": [
+            20261128,
+            20261129
+          ]
+        },
+        "null_model": "None (detection, not inference).",
+        "dependence_assumption": "Not applicable.",
+        "effect_estimates": [
+          "counts by formula type and verb",
+          "LLM-judged precision and in-pool recall with Wilson 95% intervals"
+        ],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": "Detection uses QAC prefixes, lemma, POS, aspect, PGN only. Atlas read with an explicit safe column list. No revelation period or order read.",
+        "review_status": "exploratory (not pre-registered); precision/recall LLM-judged, human check pending"
+      }
+    },
+    {
       "analysis_family_id": "src/exploratory/data_gap_facts",
       "producer_scripts": [
         {
@@ -1080,6 +1133,165 @@
         "multiplicity_scope": "Six model rows plus two sensitivity rows; descriptive sanity check, no correction.",
         "selection_and_normalization": "No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).",
         "review_status": "exploratory (not pre-registered); data-quality sanity check"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/oath_detector",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/oath_detector.py",
+          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/oaths/oath_counts.csv",
+        "results/exploratory/oaths/oath_objects.csv",
+        "results/exploratory/oaths/oath_qac_disagreements.csv",
+        "results/exploratory/oaths/oath_series.csv",
+        "results/exploratory/oaths/oath_series_ai_check.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); every series AI-checked, QAC disagreements await human judgement",
+      "design": {
+        "analysis_question": "EXPLORATORY (A2, Q7; Q8): oath series detection that repairs QAC's first-waw-only w:P tagging, separates oaths in the divine voice from oaths by people, and lists every disagreement with QAC.",
+        "tested_variants": {
+          "openers": "w:P, ta-llahi, (fa-)la uqsimu, wa-rabbi, la-amru, aqsama/halafa verbs, surah-opening wa- + genitive",
+          "MAX_GAP": 2,
+          "REOPEN_WINDOW": 5
+        },
+        "null_model": "None (detection).",
+        "dependence_assumption": "Not applicable.",
+        "effect_estimates": [
+          "series and object counts by type and speaker",
+          "QAC disagreement counts"
+        ],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": "Reads QAC morphology and the strict nature lexicon only. Speaker attribution is heuristic. No revelation period or order read.",
+        "review_status": "exploratory (not pre-registered); every series AI-checked, QAC disagreements await human judgement"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/passage_segmentation",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/passage_segmentation.py",
+          "sha256": "ca3a7476a8f849a29cb03a632fbe90a6e8cdc374d0b504fc36eb6611185c3aa0"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/segmentation/passages.csv",
+        "results/exploratory/segmentation/segmentation_stability.csv",
+        "results/exploratory/segmentation/segmentation_summary.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_series.csv",
+          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory baseline (not pre-registered); k/m conventions need human review",
+      "design": {
+        "analysis_question": "EXPLORATORY BASELINE (A3, Q1/Q8; Q3/Q5/Q9): segmentation of each surah into passages from sustained rhyme changes, ruku starts (Tanzil metadata, editorial), closing-formula ends and oath-series starts.",
+        "tested_variants": {
+          "variants": [
+            "rhyme_only",
+            "ruku_only",
+            "rhyme_plus_ruku",
+            "full"
+          ],
+          "k": [
+            2,
+            3,
+            5
+          ],
+          "m": [
+            2,
+            3,
+            5
+          ]
+        },
+        "null_model": "None; agreement between variants only (no gold standard).",
+        "dependence_assumption": "Boundaries pooled over surahs.",
+        "effect_estimates": [
+          "boundary precision/recall/F1 exact and +-1",
+          "Pk",
+          "WindowDiff"
+        ],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": "Atlas read with surah, ayah, rhy_rhyme_class, ruku_global_start only. No nature words, no revelation period or order.",
+        "review_status": "exploratory baseline (not pre-registered); k/m conventions need human review"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/verb_class_candidates",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/verb_class_candidates.py",
+          "sha256": "7261032e600071e207bac02e34029c885fd5b8a26a8c613dab98e80decd3f400"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/verb_classes/verb_class_candidates.csv",
+        "results/exploratory/verb_classes/verb_class_gap_overlap.csv",
+        "results/exploratory/verb_classes/verb_class_summary.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+          "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "candidate list awaiting human approval (not pre-registered)",
+      "design": {
+        "analysis_question": "EXPLORATORY CANDIDATES (A4, Q2/Q4; feeds Step 8): QAC verbs within a +-5-word window of strict nature-lexicon words, counted per lemma with aspect and person shares, with LLM-proposed verb classes for human approval.",
+        "tested_variants": {
+          "window_k": 5,
+          "min_window_count": 5,
+          "classes": [
+            "create",
+            "send_down",
+            "bring_forth",
+            "sustain_provide",
+            "subjugate",
+            "destroy_punish",
+            "praise_prostrate",
+            "revive_give_life",
+            "move_flow",
+            "other"
+          ]
+        },
+        "null_model": "None (candidate list).",
+        "dependence_assumption": "Not applicable.",
+        "effect_estimates": [
+          "counts per lemma",
+          "aspect and person shares"
+        ],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": "Strict lexicon (gloss-dependent entries excluded). Classes and glosses are LLM proposals; QAC v0.4 has no glosses. No revelation period or order read.",
+        "review_status": "candidate list awaiting human approval (not pre-registered)"
       }
     },
     {
@@ -2522,6 +2734,291 @@
       "interval_columns": []
     },
     {
+      "dataset_name": "closing_formula_recall_ai_judgement.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_recall_ai_judgement.csv",
+      "sha256": "950db0e2db409b43632edf0f26c5bab642c6a8a09ff99026484dfc455f48eeb1",
+      "row_count": 50,
+      "column_count": 3,
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formula_recall_sample.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_recall_sample.csv",
+      "sha256": "4777374e6d4f1f269b75371c29c36691f84433d1c9aca25004ba8535e237bd88",
+      "row_count": 50,
+      "column_count": 7,
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formula_span_sensitivity.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_span_sensitivity.csv",
+      "sha256": "a76a9a8cd5a1e33ea7ecbd96c91a4265ddfb079096aa3f387561e916ec3d1ea9",
+      "row_count": 6,
+      "column_count": 12,
+      "primary_key": [
+        "cap_n"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formula_type_counts.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_type_counts.csv",
+      "sha256": "71350e3aebc69787c2dcaacec2dcc18c360ab489b9af93ab81b6dedb33ad399e",
+      "row_count": 22,
+      "column_count": 8,
+      "primary_key": [
+        "formula_type"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formula_validation_ai_judgement.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_validation_ai_judgement.csv",
+      "sha256": "373272c7ab4e2d87bc4ef48bca72a72adebd730889fccf5ad599ac7f7b4a8aa6",
+      "row_count": 50,
+      "column_count": 3,
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formula_validation_metrics.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_validation_metrics.csv",
+      "sha256": "9bf4333212a17af3c60dc7fa3a69d77836e52279e279d20abc5099976bf5fed6",
+      "row_count": 3,
+      "column_count": 8,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formula_validation_sample.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_validation_sample.csv",
+      "sha256": "b48759baf798bf7ea80ba99ef9df1ebef06b409b84109bf1f444c181c407e3c8",
+      "row_count": 50,
+      "column_count": 13,
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formula_verb_counts.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_verb_counts.csv",
+      "sha256": "f343e1549d66b5d185fa1fde0169e9c1e7653314c412bf4df0394dc79ddf19a9",
+      "row_count": 123,
+      "column_count": 6,
+      "primary_key": [
+        "formula_type",
+        "head_lemma",
+        "verb_person"
+      ],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_formulas.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba",
+      "row_count": 473,
+      "column_count": 23,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_start",
+        "word_end",
+        "formula_type"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "category_cluster_assignments.csv",
       "file_path": "results/exploratory/ml_scout/category_cluster_assignments.csv",
       "sha256": "45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4",
@@ -3203,6 +3700,350 @@
       ],
       "source_datasets": [],
       "analysis_family_id": "src/exploratory/explore_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "oath_counts.csv",
+      "file_path": "results/exploratory/oaths/oath_counts.csv",
+      "sha256": "c5d4441d74302617f81e51a3eae1679131b846b7e4b4593387e215bb4fd973fb",
+      "row_count": 50,
+      "column_count": 3,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_detector",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "oath_objects.csv",
+      "file_path": "results/exploratory/oaths/oath_objects.csv",
+      "sha256": "e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3",
+      "row_count": 121,
+      "column_count": 18,
+      "primary_key": [
+        "series_id",
+        "position_in_series"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_detector",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "oath_qac_disagreements.csv",
+      "file_path": "results/exploratory/oaths/oath_qac_disagreements.csv",
+      "sha256": "359efee2590d2191c775795350aecbd6976f5d8b975390528cf71c75b3066a82",
+      "row_count": 61,
+      "column_count": 9,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_detector",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "oath_series.csv",
+      "file_path": "results/exploratory/oaths/oath_series.csv",
+      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313",
+      "row_count": 77,
+      "column_count": 14,
+      "primary_key": [
+        "series_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_detector",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "oath_series_ai_check.csv",
+      "file_path": "results/exploratory/oaths/oath_series_ai_check.csv",
+      "sha256": "b33e4ad642af29c9f2dbfe6ac913af52a4be21f21b1fe4c43fe9fd2cd0875ad1",
+      "row_count": 77,
+      "column_count": 5,
+      "primary_key": [
+        "series_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_detector",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "passages.csv",
+      "file_path": "results/exploratory/segmentation/passages.csv",
+      "sha256": "e27794e9b2fb9d98fbf4d46ebb94268e5619890050b8b3516f8021247dc92709",
+      "row_count": 10540,
+      "column_count": 8,
+      "primary_key": [
+        "variant",
+        "passage_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/passage_segmentation.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_series.csv",
+          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/passage_segmentation",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "segmentation_stability.csv",
+      "file_path": "results/exploratory/segmentation/segmentation_stability.csv",
+      "sha256": "01f0a5a9b82394286a06c7ebb4d74b49cdf89723fcf62e849a4114145143a4aa",
+      "row_count": 132,
+      "column_count": 13,
+      "primary_key": [
+        "reference_variant",
+        "hypothesis_variant"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/passage_segmentation.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_series.csv",
+          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/passage_segmentation",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "segmentation_summary.csv",
+      "file_path": "results/exploratory/segmentation/segmentation_summary.csv",
+      "sha256": "55fb3d6473548c1b5c12bba9ced226988f1359b93ee735f27b79b759a024f51f",
+      "row_count": 104,
+      "column_count": 4,
+      "primary_key": [
+        "section",
+        "variant",
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/passage_segmentation.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_series.csv",
+          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/passage_segmentation",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "verb_class_candidates.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+      "sha256": "34a3a1d5c09b38e0165ce7497b5afc5312f46a0f9b9d162ebf21f63976764089",
+      "row_count": 176,
+      "column_count": 24,
+      "primary_key": [
+        "lemma_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+          "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/verb_class_candidates",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "confidence"
+      ]
+    },
+    {
+      "dataset_name": "verb_class_gap_overlap.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_gap_overlap.csv",
+      "sha256": "5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd",
+      "row_count": 57,
+      "column_count": 9,
+      "primary_key": [
+        "lemma_bw"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+          "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/verb_class_candidates",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "confidence"
+      ]
+    },
+    {
+      "dataset_name": "verb_class_summary.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_summary.csv",
+      "sha256": "b1d928138b5881b48679fa483fb7f5c887c8baeeabc9551460b921d82001cc0d",
+      "row_count": 10,
+      "column_count": 16,
+      "primary_key": [
+        "proposed_class"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+          "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/verb_class_candidates",
       "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],

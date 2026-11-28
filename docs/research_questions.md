@@ -47,6 +47,7 @@ Does the phenomenon in a nature verse predict its closing formula (*yatafakkarū
   *inna fī dhālika la-āyātin li-qawmin* + verb); per nature mention, its phenomenon/category.
 * **Exists:** word positions and lemmas (QAC); lexicon concepts; Task 2 shows the cognition verb
   *yatafakkaru* and *ʿaqala* sit in the sign cue list.
+* **Now also exists (scout-builds, exploratory):** `results/exploratory/closing_formulas/` (A1, `docs/closing_formulas.md`): 473 closing-formula occurrences in 21 rule families, each with verb lemma/root/person and a heuristic range of the ayahs it closes; precision and recall are LLM-judged estimates awaiting your check. `results/exploratory/segmentation/passages.csv` (A3, baseline) gives passages for linking passage-closing formulas.
 * **Missing:** a closing-formula extractor (final 1–6 words, with the frame); a rule for formulas
   that close a *passage* rather than the ayah holding the nature word (link a formula back to the
   nature ayahs it closes).
@@ -61,6 +62,7 @@ Is creation of nature told in the perfect and its sustaining in the imperfect?
   class (creating vs sustaining vs destroying).
 * **Exists:** aspect (PERF/IMPF/IMPV) for every verb in QAC; Task 2 cluster 3 (secondary
   solution) is built around perfect verbs of divine action (*jaʿala*, *anzala*, *arsala*).
+* **Now also exists (scout-builds, exploratory):** `results/exploratory/verb_classes/verb_class_candidates.csv` (A4, `docs/verb_class_candidates.md`): 176 verb lemmas near strict nature words (±5-word window) with aspect counts and LLM-proposed classes (create, send_down, bring_forth, sustain_provide, subjugate, destroy_punish, praise_prostrate, revive_give_life, move_flow, other). Candidates only; awaiting your approval.
 * **Missing:** the link from a nature word to its governing verb (needs syntax or a validated
   window heuristic); a small verb-class list (creating/sustaining/destroying), reviewed by hand.
 * **Manual labels:** yes, the verb-class list (short) and a validation sample of verb–noun links.
@@ -74,6 +76,7 @@ Which phenomena go with "We" vs "He"?
   3MS "He", 1S "I"); per ayah pair, shifts in divine person (iltifāt).
 * **Exists:** person-gender-number on every verb and pronoun suffix (QAC). Task 2 found voice and
   addressee to be the main axis of variation among nature ayahs (cluster 3 = 1P divine action).
+* **Now also exists (scout-builds, exploratory):** Closing formulas carry the verb person (2MP vs 3MP), a cue for address shifts (A1). Passage segmentation (A3, baseline) gives units within which person shifts can be compared.
 * **Missing:** a speaker column per mention; a rule for when a 1P/3MS verb refers to God (prophets
   and people also say "we"); an iltifāt detector across consecutive ayahs.
 * **Manual labels:** yes, a validation sample for divine vs non-divine referent.
@@ -88,6 +91,7 @@ When is nature the grammatical subject, and what does it do (praise, prostrate, 
 * **Exists:** verb agreement features (QAC), which give a weak cue (e.g. 3FS verbs near
   *samāʾ* or *arḍ*). Task 2 cluster 0 (secondary) includes the prostration/praise ayahs (22:18,
   13:15).
+* **Now also exists (scout-builds, exploratory):** The A4 candidate list includes a praise_prostrate class (e.g. *sabbaḥa*, *sajada*); still no syntax.
 * **Missing:** syntax. No Quranic dependency treebank is in the repository. The QAC syntactic
   treebank is a separate resource with partial coverage; its terms and coverage must be checked
   before use. Fallback: an agreement-based heuristic plus manual checks.
@@ -103,6 +107,7 @@ Rhetorical questions and polemic that use nature.
 * **Exists:** interrogative prefix *a-* (`A:INTG`) and interrogative particles (POS `INTG`) in
   QAC. Task 2: `A:INTG` is among the top tokens of cluster 3, and cluster 1 (secondary) is the
   polemic cluster (3rd-person plural, *kafara*, negation).
+* **Now also exists (scout-builds, exploratory):** A1 detects polemic closings (*akthar … lā*, *bal … lā*, *afalā*, *qawm* + predicate) as context; A3 passages give argument-sized units.
 * **Missing:** the rhetorical-function annotation (Step 10), whose category list should add
   "polemic/refutation" (Task 2 suggestion); a rhetorical-vs-genuine question flag.
 * **Manual labels:** yes (rhetorical function; question type).
@@ -126,6 +131,7 @@ Rhetorical questions and polemic that use nature.
 * **Status:** data partly exists, with a known defect.
 * **Data needed:** every oath, its sworn-by object(s), and the oath series it belongs to.
 * **Exists:** QAC oath tag `w:P` and the verb *uqsimu* (lemma `>aqosamu`).
+* **Now also exists (scout-builds, exploratory):** `results/exploratory/oaths/` (A2, `docs/oath_detector.md`): 77 oath series and 121 sworn-by objects, with type, heuristic speaker (divine / human / unclear) and series id; 61 disagreements with QAC's own tags listed in `oath_qac_disagreements.csv` for your judgement.
 * **Missing:** a corrected oath detector. **QAC tags only the first oath *wāw* of a series**: at
   91:1 *wa-sh-shams* is `w:P`, but 91:2 *wa-l-qamar* is tagged `w:CONJ`, and 51:1
   *wa-dh-dhāriyāt* is not tagged as an oath at all. *lā uqsimu* and human oaths (*aqsamū
@@ -140,6 +146,7 @@ Rhetorical questions and polemic that use nature.
 * **Exists:** Task 1 co-occurrence embeddings (`embedding_map_points.csv`); `nature_engine`
   `n1_concept_association.csv` and `n2_motifs.csv` (strongest edge earth~sky), which use the
   gloss rules.
+* **Now also exists (scout-builds, exploratory):** Oath series (A2) give ordered sequences of sworn-by objects. A3 passage segmentation (baseline; rhyme + rukūʿ + formula + oath boundaries) gives units for sequence counting.
 * **Missing:** passage segmentation; ordered-sequence extraction; rebuild on the strict lexicon.
 * **Manual labels:** no (but the null model must be designed before testing).
 
@@ -150,6 +157,7 @@ Rhetorical questions and polemic that use nature.
 * **Exists:** `ayah_hadith_quotation_counts.csv` (6,236 rows) and `hadith_quran_quotations.csv`:
   5-gram span matching, ambiguity and formula flags, explicit-citation markers; Sunni and Shia
   collections. Per-report grades are not available.
+* **Now also exists (scout-builds, exploratory):** A3 passages can group quotations that span several ayahs.
 * **Missing:** the join to strict nature ayahs; a check of formulaic or repeated phrases; a note
   on collection coverage (collections differ in size, so raw counts are biased).
 * **Manual labels:** a spot-check sample of matches only.

@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 121
-- Producer families: 44
+- Result datasets: 141
+- Producer families: 48
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -404,6 +404,31 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
 
+### `src/exploratory/closing_formulas`
+
+- **Producer(s):** `src/exploratory/closing_formulas.py`
+- **Review:** exploratory (not pre-registered); precision/recall LLM-judged, human check pending
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
+- **Outputs:**
+  - `results/exploratory/closing_formulas/closing_formula_recall_ai_judgement.csv`
+  - `results/exploratory/closing_formulas/closing_formula_recall_sample.csv`
+  - `results/exploratory/closing_formulas/closing_formula_span_sensitivity.csv`
+  - `results/exploratory/closing_formulas/closing_formula_type_counts.csv`
+  - `results/exploratory/closing_formulas/closing_formula_validation_ai_judgement.csv`
+  - `results/exploratory/closing_formulas/closing_formula_validation_metrics.csv`
+  - `results/exploratory/closing_formulas/closing_formula_validation_sample.csv`
+  - `results/exploratory/closing_formulas/closing_formula_verb_counts.csv`
+  - `results/exploratory/closing_formulas/closing_formulas.csv`
+- **Question:** EXPLORATORY (A1, Q1; context for Q3/Q5): rule-based detection of verse/passage-closing formulas from QAC v0.4 tags, with a heuristic range of preceding ayahs each formula plausibly closes.
+- **Tested variants:** {'rule_families': 21, 'closing_range': 'back to latest of previous formula, ruku start, rhyme-family change; cap 5 ayahs (sensitivity caps 1/3/5/7/10/none)', 'validation_seeds': [20261128, 20261129]}
+- **Null model:** None (detection, not inference).
+- **Dependence assumptions:** Not applicable.
+- **Effect estimates:** ['counts by formula type and verb', 'LLM-judged precision and in-pool recall with Wilson 95% intervals']
+- **Confidence intervals:** None, except Wilson intervals where stated.
+- **Multiplicity scope:** None; descriptive, no tests.
+- **Selection / normalization:** Detection uses QAC prefixes, lemma, POS, aspect, PGN only. Atlas read with an explicit safe column list. No revelation period or order read.
+
 ### `src/exploratory/data_gap_facts`
 
 - **Producer(s):** `src/exploratory/data_gap_facts.py`
@@ -527,6 +552,65 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** SD over CV repeats only.
 - **Multiplicity scope:** Six model rows plus two sensitivity rows; descriptive sanity check, no correction.
 - **Selection / normalization:** No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).
+
+### `src/exploratory/oath_detector`
+
+- **Producer(s):** `src/exploratory/oath_detector.py`
+- **Review:** exploratory (not pre-registered); every series AI-checked, QAC disagreements await human judgement
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/morphology_word_dataset.csv`
+- **Outputs:**
+  - `results/exploratory/oaths/oath_counts.csv`
+  - `results/exploratory/oaths/oath_objects.csv`
+  - `results/exploratory/oaths/oath_qac_disagreements.csv`
+  - `results/exploratory/oaths/oath_series.csv`
+  - `results/exploratory/oaths/oath_series_ai_check.csv`
+- **Question:** EXPLORATORY (A2, Q7; Q8): oath series detection that repairs QAC's first-waw-only w:P tagging, separates oaths in the divine voice from oaths by people, and lists every disagreement with QAC.
+- **Tested variants:** {'openers': 'w:P, ta-llahi, (fa-)la uqsimu, wa-rabbi, la-amru, aqsama/halafa verbs, surah-opening wa- + genitive', 'MAX_GAP': 2, 'REOPEN_WINDOW': 5}
+- **Null model:** None (detection).
+- **Dependence assumptions:** Not applicable.
+- **Effect estimates:** ['series and object counts by type and speaker', 'QAC disagreement counts']
+- **Confidence intervals:** None, except Wilson intervals where stated.
+- **Multiplicity scope:** None; descriptive, no tests.
+- **Selection / normalization:** Reads QAC morphology and the strict nature lexicon only. Speaker attribution is heuristic. No revelation period or order read.
+
+### `src/exploratory/passage_segmentation`
+
+- **Producer(s):** `src/exploratory/passage_segmentation.py`
+- **Review:** exploratory baseline (not pre-registered); k/m conventions need human review
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/atlas/ayah_atlas.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/oaths/oath_series.csv`
+- **Outputs:**
+  - `results/exploratory/segmentation/passages.csv`
+  - `results/exploratory/segmentation/segmentation_stability.csv`
+  - `results/exploratory/segmentation/segmentation_summary.csv`
+- **Question:** EXPLORATORY BASELINE (A3, Q1/Q8; Q3/Q5/Q9): segmentation of each surah into passages from sustained rhyme changes, ruku starts (Tanzil metadata, editorial), closing-formula ends and oath-series starts.
+- **Tested variants:** {'variants': ['rhyme_only', 'ruku_only', 'rhyme_plus_ruku', 'full'], 'k': [2, 3, 5], 'm': [2, 3, 5]}
+- **Null model:** None; agreement between variants only (no gold standard).
+- **Dependence assumptions:** Boundaries pooled over surahs.
+- **Effect estimates:** ['boundary precision/recall/F1 exact and +-1', 'Pk', 'WindowDiff']
+- **Confidence intervals:** None, except Wilson intervals where stated.
+- **Multiplicity scope:** None; descriptive, no tests.
+- **Selection / normalization:** Atlas read with surah, ayah, rhy_rhyme_class, ruku_global_start only. No nature words, no revelation period or order.
+
+### `src/exploratory/verb_class_candidates`
+
+- **Producer(s):** `src/exploratory/verb_class_candidates.py`
+- **Review:** candidate list awaiting human approval (not pre-registered)
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
+- **Outputs:**
+  - `results/exploratory/verb_classes/verb_class_candidates.csv`
+  - `results/exploratory/verb_classes/verb_class_gap_overlap.csv`
+  - `results/exploratory/verb_classes/verb_class_summary.csv`
+- **Question:** EXPLORATORY CANDIDATES (A4, Q2/Q4; feeds Step 8): QAC verbs within a +-5-word window of strict nature-lexicon words, counted per lemma with aspect and person shares, with LLM-proposed verb classes for human approval.
+- **Tested variants:** {'window_k': 5, 'min_window_count': 5, 'classes': ['create', 'send_down', 'bring_forth', 'sustain_provide', 'subjugate', 'destroy_punish', 'praise_prostrate', 'revive_give_life', 'move_flow', 'other']}
+- **Null model:** None (candidate list).
+- **Dependence assumptions:** Not applicable.
+- **Effect estimates:** ['counts per lemma', 'aspect and person shares']
+- **Confidence intervals:** None, except Wilson intervals where stated.
+- **Multiplicity scope:** None; descriptive, no tests.
+- **Selection / normalization:** Strict lexicon (gloss-dependent entries excluded). Classes and glosses are LLM proposals; QAC v0.4 has no glosses. No revelation period or order read.
 
 ### `src/investigate_recurring_sequential_patterns`
 
@@ -1149,6 +1233,114 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
 
+### `results/exploratory/closing_formulas/closing_formula_recall_ai_judgement.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 50 rows x 3 columns
+- **Primary key candidate:** ['review_id'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `950db0e2db409b43632edf0f26c5bab642c6a8a09ff99026484dfc455f48eeb1`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formula_recall_sample.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 50 rows x 7 columns
+- **Primary key candidate:** ['review_id'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `4777374e6d4f1f269b75371c29c36691f84433d1c9aca25004ba8535e237bd88`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formula_span_sensitivity.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 6 rows x 12 columns
+- **Primary key candidate:** ['cap_n'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `a76a9a8cd5a1e33ea7ecbd96c91a4265ddfb079096aa3f387561e916ec3d1ea9`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formula_type_counts.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 22 rows x 8 columns
+- **Primary key candidate:** ['formula_type'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `71350e3aebc69787c2dcaacec2dcc18c360ab489b9af93ab81b6dedb33ad399e`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formula_validation_ai_judgement.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 50 rows x 3 columns
+- **Primary key candidate:** ['review_id'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `373272c7ab4e2d87bc4ef48bca72a72adebd730889fccf5ad599ac7f7b4a8aa6`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formula_validation_metrics.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 3 rows x 8 columns
+- **Primary key candidate:** ['metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `9bf4333212a17af3c60dc7fa3a69d77836e52279e279d20abc5099976bf5fed6`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formula_validation_sample.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 50 rows x 13 columns
+- **Primary key candidate:** ['review_id'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b48759baf798bf7ea80ba99ef9df1ebef06b409b84109bf1f444c181c407e3c8`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formula_verb_counts.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 123 rows x 6 columns
+- **Primary key candidate:** ['formula_type', 'head_lemma', 'verb_person'] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `f343e1549d66b5d185fa1fde0169e9c1e7653314c412bf4df0394dc79ddf19a9`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/closing_formulas/closing_formulas.csv`
+
+- **Family:** `src/exploratory/closing_formulas`
+- **Shape:** 473 rows x 23 columns
+- **Primary key candidate:** ['surah', 'ayah', 'word_start', 'word_end', 'formula_type'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
 ### `results/exploratory/ml_scout/category_cluster_assignments.csv`
 
 - **Family:** `src/exploratory/ml_scout_categories`
@@ -1396,6 +1588,138 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** ['surah', 'ayah'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `86428828a682868e332b26e1242f2701020e205fbcbc949383d7b10acd0f92d8`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/oaths/oath_counts.csv`
+
+- **Family:** `src/exploratory/oath_detector`
+- **Shape:** 50 rows x 3 columns
+- **Primary key candidate:** ['metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `c5d4441d74302617f81e51a3eae1679131b846b7e4b4593387e215bb4fd973fb`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/oaths/oath_objects.csv`
+
+- **Family:** `src/exploratory/oath_detector`
+- **Shape:** 121 rows x 18 columns
+- **Primary key candidate:** ['series_id', 'position_in_series'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/oaths/oath_qac_disagreements.csv`
+
+- **Family:** `src/exploratory/oath_detector`
+- **Shape:** 61 rows x 9 columns
+- **Primary key candidate:** ['surah', 'ayah', 'word_position_in_ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `359efee2590d2191c775795350aecbd6976f5d8b975390528cf71c75b3066a82`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/oaths/oath_series.csv`
+
+- **Family:** `src/exploratory/oath_detector`
+- **Shape:** 77 rows x 14 columns
+- **Primary key candidate:** ['series_id'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/oaths/oath_series_ai_check.csv`
+
+- **Family:** `src/exploratory/oath_detector`
+- **Shape:** 77 rows x 5 columns
+- **Primary key candidate:** ['series_id'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b33e4ad642af29c9f2dbfe6ac913af52a4be21f21b1fe4c43fe9fd2cd0875ad1`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/segmentation/passages.csv`
+
+- **Family:** `src/exploratory/passage_segmentation`
+- **Shape:** 10540 rows x 8 columns
+- **Primary key candidate:** ['variant', 'passage_id'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `e27794e9b2fb9d98fbf4d46ebb94268e5619890050b8b3516f8021247dc92709`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/segmentation/segmentation_stability.csv`
+
+- **Family:** `src/exploratory/passage_segmentation`
+- **Shape:** 132 rows x 13 columns
+- **Primary key candidate:** ['reference_variant', 'hypothesis_variant'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `01f0a5a9b82394286a06c7ebb4d74b49cdf89723fcf62e849a4114145143a4aa`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/segmentation/segmentation_summary.csv`
+
+- **Family:** `src/exploratory/passage_segmentation`
+- **Shape:** 104 rows x 4 columns
+- **Primary key candidate:** ['section', 'variant', 'metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `55fb3d6473548c1b5c12bba9ced226988f1359b93ee735f27b79b759a024f51f`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/verb_classes/verb_class_candidates.csv`
+
+- **Family:** `src/exploratory/verb_class_candidates`
+- **Shape:** 176 rows x 24 columns
+- **Primary key candidate:** ['lemma_bw'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `34a3a1d5c09b38e0165ce7497b5afc5312f46a0f9b9d162ebf21f63976764089`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['confidence']
+
+### `results/exploratory/verb_classes/verb_class_gap_overlap.csv`
+
+- **Family:** `src/exploratory/verb_class_candidates`
+- **Shape:** 57 rows x 9 columns
+- **Primary key candidate:** ['lemma_bw'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['confidence']
+
+### `results/exploratory/verb_classes/verb_class_summary.csv`
+
+- **Family:** `src/exploratory/verb_class_candidates`
+- **Shape:** 10 rows x 16 columns
+- **Primary key candidate:** ['proposed_class'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b1d928138b5881b48679fa483fb7f5c887c8baeeabc9551460b921d82001cc0d`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
