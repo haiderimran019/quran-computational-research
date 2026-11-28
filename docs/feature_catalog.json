@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 213,
+  "dataset_count": 214,
   "datasets": [
     {
       "file_type": "csv",
@@ -7336,7 +7336,7 @@
         },
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
@@ -15792,7 +15792,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         },
         {
           "file_path": "tests/test_surah_revelation.py",
@@ -17167,7 +17167,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/discover_atlas.py",
-          "sha256": "01460da4582e7a1d8b695950c6714be23fc05af20e9a6a7723e9a2bfba0f9fbf"
+          "sha256": "ef3b2ae61e529184990a81e59dee08afee303a3366e05e2f5d7eacf8c3d4f8a8"
         }
       ],
       "audit_scripts": [],
@@ -17414,99 +17414,6 @@
         "model",
         "ayah_auc",
         "surah_auc"
-      ]
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "q2_surah_scores.csv",
-      "file_path": "results/exploratory/atlas_discovery/q2_surah_scores.csv",
-      "dataset_layer": "results",
-      "primary_key": [
-        "surah"
-      ],
-      "primary_key_source": "inferred-unique-candidate",
-      "primary_key_unique": true,
-      "row_count": 114,
-      "column_count": 10,
-      "empty_header_columns": [],
-      "sha256": "e6f43e69b2f4ab4702b8c257642bc5dd41e20cc7ca04dc5b79e3c002e918d716",
-      "column_definitions": {
-        "surah": {
-          "dtype": "int64",
-          "definition": "Canonical surah number (1 through 114).",
-          "definition_source": "curated"
-        },
-        "revelation_type": {
-          "dtype": "str",
-          "definition": "No curated definition is available for `revelation_type`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "revelation_order": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `revelation_order`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "p_stylometric": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `p_stylometric`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "p_lexical": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `p_lexical`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "p_length_only": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `p_length_only`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "mean_log_ayah_letters": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `mean_log_ayah_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "ayahs": {
-          "dtype": "int64",
-          "definition": "No curated definition is available for `ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "misfit_lexical": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `misfit_lexical`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        },
-        "misfit_stylometric": {
-          "dtype": "float64",
-          "definition": "No curated definition is available for `misfit_stylometric`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
-          "definition_source": "undocumented"
-        }
-      },
-      "source_datasets": [],
-      "builder_scripts": [],
-      "builder_script_hashes": [],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "provenance": {
-        "manifest": null,
-        "metadata_file": null,
-        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
-      },
-      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
-      "research_class": "exploratory",
-      "undocumented_columns": [
-        "revelation_type",
-        "revelation_order",
-        "p_stylometric",
-        "p_lexical",
-        "p_length_only",
-        "mean_log_ayah_letters",
-        "ayahs",
-        "misfit_lexical",
-        "misfit_stylometric"
       ]
     },
     {
@@ -18381,7 +18288,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18473,7 +18380,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18584,7 +18491,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18805,6 +18712,77 @@
         "manifest_provenance": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding."
       },
       "limitations": "Exploratory data-gap scouting. Clusters nature ayahs by framing tokens; maps clusters to planned rhetorical_function categories via cue proxies. No period/order, restricted data, review labels or gloss text. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "data_gap_facts.csv",
+      "file_path": "results/exploratory/ml_scout/data_gap_facts.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "question",
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 36,
+      "column_count": 4,
+      "empty_header_columns": [],
+      "sha256": "b6f7e3cc921eefb9a02f13975363f342b5bea6c22fc096825011a65a5f2c6e14",
+      "column_definitions": {
+        "question": {
+          "dtype": "str",
+          "definition": "Research question served (docs/research_questions.md) or 'all'",
+          "definition_source": "manifest"
+        },
+        "metric": {
+          "dtype": "str",
+          "definition": "Fact name",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "float64",
+          "definition": "Computed value",
+          "definition_source": "manifest"
+        },
+        "note": {
+          "dtype": "str",
+          "definition": "Definition",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/ayah_hadith_quotation_counts.csv",
+        "data/processed/world/hadith_collections.csv",
+        "data/processed/world/hadith_quran_quotations.csv",
+        "data/processed/world/nature_passages.csv",
+        "data/reference/nature_science_lexicon_v1.csv",
+        "results/exploratory/ml_scout/category_cluster_assignments.csv",
+        "results/exploratory/ml_scout/style_benchmark_metrics.csv",
+        "results/exploratory/ml_scout/style_benchmark_sensitivity.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/data_gap_facts.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/data_gap_facts.py",
+          "sha256": "30c08d309e963d07c42528f26056ef96fae9a91db70902c1c74959859108d6e0"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/data_gap_facts.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Inventory counts for the data-gap report; no period or order data read."
+      },
+      "limitations": "Inventory counts for the data-gap report; no period or order data read.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },
@@ -19109,7 +19087,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19358,7 +19336,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_style_benchmark.py",
-          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+          "sha256": "393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7"
         }
       ],
       "audit_scripts": [],
@@ -19369,7 +19347,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19429,7 +19407,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_style_benchmark.py",
-          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+          "sha256": "393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7"
         }
       ],
       "audit_scripts": [],
@@ -19440,7 +19418,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19541,7 +19519,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_style_benchmark.py",
-          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+          "sha256": "393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7"
         }
       ],
       "audit_scripts": [],
@@ -19552,12 +19530,109 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "2d2b1ec0656b6668e8fade368b6c79e4ba4f289a3723896670e30bd17f5c5cd5"
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
       "provenance": {
         "manifest": "results/exploratory/ml_scout/style_benchmark_metrics.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written."
+      },
+      "limitations": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "style_benchmark_sensitivity.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_sensitivity.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "unit",
+        "variant"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 4,
+      "column_count": 9,
+      "empty_header_columns": [],
+      "sha256": "3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32",
+      "column_definitions": {
+        "unit": {
+          "dtype": "str",
+          "definition": "surah or ayah_grouped_by_surah (as in style_benchmark_metrics.csv)",
+          "definition_source": "manifest"
+        },
+        "variant": {
+          "dtype": "str",
+          "definition": "style_full, or style_full without comp_pos_pn_proportion and comp_pos_inl_proportion",
+          "definition_source": "manifest"
+        },
+        "n_features": {
+          "dtype": "int64",
+          "definition": "Number of features",
+          "definition_source": "manifest"
+        },
+        "surah_auc_mean": {
+          "dtype": "float64",
+          "definition": "Surah-level ROC AUC, mean over 20 repeats",
+          "definition_source": "manifest"
+        },
+        "surah_auc_sd": {
+          "dtype": "float64",
+          "definition": "SD over repeats",
+          "definition_source": "manifest"
+        },
+        "perm_null_auc_p95": {
+          "dtype": "float64",
+          "definition": "95th percentile of the label-shuffle null",
+          "definition_source": "manifest"
+        },
+        "perm_p_value": {
+          "dtype": "float64",
+          "definition": "(null >= observed + 1)/(N + 1)",
+          "definition_source": "manifest"
+        },
+        "beats_chance_clearly": {
+          "dtype": "bool",
+          "definition": "surah_auc_mean > null p95 and p < 0.01",
+          "definition_source": "manifest"
+        },
+        "auc_change_vs_style_full": {
+          "dtype": "float64",
+          "definition": "surah_auc_mean minus the style_full value for the same unit",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/validated/surah_revelation.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/ml_scout_style_benchmark.py",
+          "sha256": "393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/ml_scout/style_benchmark_sensitivity.manifest.json",
         "metadata_file": null,
         "manifest_provenance": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written."
       },

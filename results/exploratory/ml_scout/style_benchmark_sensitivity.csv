@@ -1,0 +1,5 @@
+unit,variant,n_features,surah_auc_mean,surah_auc_sd,perm_null_auc_p95,perm_p_value,beats_chance_clearly,auc_change_vs_style_full
+surah,style_full,73,0.9319559801,0.0180923411,0.6358388704,0.000999001,True,0.0
+surah,style_full_minus_pn_inl,71,0.9145348837,0.0204083306,0.6312915282,0.000999001,True,-0.0174210963
+ayah_grouped_by_surah,style_full,70,0.9343853821,0.0036322375,0.6221968439,0.0049751244,True,0.0
+ayah_grouped_by_surah,style_full_minus_pn_inl,68,0.9186046512,0.0060948969,0.6218023256,0.0049751244,True,-0.0157807309

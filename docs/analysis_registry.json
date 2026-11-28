@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 120,
-  "analysis_family_count": 43,
+  "dataset_count": 121,
+  "analysis_family_count": 44,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -781,11 +781,78 @@
       }
     },
     {
+      "analysis_family_id": "src/exploratory/data_gap_facts",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/data_gap_facts.py",
+          "sha256": "30c08d309e963d07c42528f26056ef96fae9a91db70902c1c74959859108d6e0"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/ml_scout/data_gap_facts.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/ayah_hadith_quotation_counts.csv",
+          "sha256": "dbf24edd88de79b0af7b79ddba3742b027b1e7d62d8a44182eeb14f1f40646c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_collections.csv",
+          "sha256": "65ce78932b534b130109ac65527877612e026eece3a1207ca45738dd31faca81"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        },
+        {
+          "file_path": "data/processed/world/nature_passages.csv",
+          "sha256": "fff5dd85b86f1493b1a352a3cb2185c5df748dfc3f736a66dc6510dc25d0eec0"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/category_cluster_assignments.csv",
+          "sha256": "45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/style_benchmark_metrics.csv",
+          "sha256": "42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/style_benchmark_sensitivity.csv",
+          "sha256": "3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); inventory",
+      "design": {
+        "analysis_question": "EXPLORATORY inventory for docs/data_gap_report.md: counts of what existing data can and cannot support for each of the nine research questions. Not a finding.",
+        "tested_variants": {
+          "unit": "counts over QAC morphology, strict nature ayahs and the hadith layer"
+        },
+        "null_model": "None (inventory counts; no inference).",
+        "dependence_assumption": "Not applicable.",
+        "effect_estimates": [
+          "counts"
+        ],
+        "confidence_intervals": "None.",
+        "multiplicity_scope": "None; no tests.",
+        "selection_and_normalization": "Strict nature ayahs read from Task 2 (surah, ayah only). No revelation period or order is read.",
+        "review_status": "exploratory (not pre-registered); inventory"
+      }
+    },
+    {
       "analysis_family_id": "src/exploratory/discover_atlas",
       "producer_scripts": [
         {
           "file_path": "src/exploratory/discover_atlas.py",
-          "sha256": "01460da4582e7a1d8b695950c6714be23fc05af20e9a6a7723e9a2bfba0f9fbf"
+          "sha256": "ef3b2ae61e529184990a81e59dee08afee303a3366e05e2f5d7eacf8c3d4f8a8"
         }
       ],
       "output_datasets": [
@@ -793,7 +860,6 @@
         "results/exploratory/atlas_discovery/q1_rhyme_vs_boundaries.csv",
         "results/exploratory/atlas_discovery/q2_chronology_within_class.csv",
         "results/exploratory/atlas_discovery/q2_model_performance.csv",
-        "results/exploratory/atlas_discovery/q2_surah_scores.csv",
         "results/exploratory/atlas_discovery/q3_qiraat_density.csv",
         "results/exploratory/atlas_discovery/q3_surah_qiraat_rates.csv",
         "results/exploratory/atlas_discovery/q4_lexical_adjacency.csv"
@@ -961,13 +1027,14 @@
       "producer_scripts": [
         {
           "file_path": "src/exploratory/ml_scout_style_benchmark.py",
-          "sha256": "acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3"
+          "sha256": "393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7"
         }
       ],
       "output_datasets": [
         "results/exploratory/ml_scout/style_benchmark_checks.csv",
         "results/exploratory/ml_scout/style_benchmark_coefficients.csv",
-        "results/exploratory/ml_scout/style_benchmark_metrics.csv"
+        "results/exploratory/ml_scout/style_benchmark_metrics.csv",
+        "results/exploratory/ml_scout/style_benchmark_sensitivity.csv"
       ],
       "input_datasets": [
         {
@@ -993,6 +1060,7 @@
             "style_no_length",
             "style_full"
           ],
+          "sensitivity": "style_full without the PN and INL POS shares (near-lexical), --sensitivity",
           "units": [
             "surah (114 rows)",
             "ayah rows, StratifiedGroupKFold by surah, scored per surah"
@@ -1009,7 +1077,7 @@
           "ayah-level ROC AUC"
         ],
         "confidence_intervals": "SD over CV repeats only.",
-        "multiplicity_scope": "Six model rows; descriptive sanity check, no correction.",
+        "multiplicity_scope": "Six model rows plus two sensitivity rows; descriptive sanity check, no correction.",
         "selection_and_normalization": "No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).",
         "review_status": "exploratory (not pre-registered); data-quality sanity check"
       }
@@ -2198,28 +2266,6 @@
       "interval_columns": []
     },
     {
-      "dataset_name": "q2_surah_scores.csv",
-      "file_path": "results/exploratory/atlas_discovery/q2_surah_scores.csv",
-      "sha256": "e6f43e69b2f4ab4702b8c257642bc5dd41e20cc7ca04dc5b79e3c002e918d716",
-      "row_count": 114,
-      "column_count": 10,
-      "primary_key": [
-        "surah"
-      ],
-      "primary_key_unique": true,
-      "research_class": "exploratory",
-      "validation_status": "analysis-output; not a validated feature dataset",
-      "builder_scripts": [
-        "src/exploratory/discover_atlas.py"
-      ],
-      "source_datasets": [],
-      "analysis_family_id": "src/exploratory/discover_atlas",
-      "p_value_columns": [],
-      "adjustment_columns": [],
-      "possible_effect_summary_columns": [],
-      "interval_columns": []
-    },
-    {
       "dataset_name": "q3_qiraat_density.csv",
       "file_path": "results/exploratory/atlas_discovery/q3_qiraat_density.csv",
       "sha256": "8bbf0f50ae76a307f3c0e61fd775d02f7f0ddf0fda5e25de5e56c581eb35caa1",
@@ -2668,6 +2714,66 @@
       "interval_columns": []
     },
     {
+      "dataset_name": "data_gap_facts.csv",
+      "file_path": "results/exploratory/ml_scout/data_gap_facts.csv",
+      "sha256": "b6f7e3cc921eefb9a02f13975363f342b5bea6c22fc096825011a65a5f2c6e14",
+      "row_count": 36,
+      "column_count": 4,
+      "primary_key": [
+        "question",
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/data_gap_facts.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/world/ayah_hadith_quotation_counts.csv",
+          "sha256": "dbf24edd88de79b0af7b79ddba3742b027b1e7d62d8a44182eeb14f1f40646c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_collections.csv",
+          "sha256": "65ce78932b534b130109ac65527877612e026eece3a1207ca45738dd31faca81"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        },
+        {
+          "file_path": "data/processed/world/nature_passages.csv",
+          "sha256": "fff5dd85b86f1493b1a352a3cb2185c5df748dfc3f736a66dc6510dc25d0eec0"
+        },
+        {
+          "file_path": "data/reference/nature_science_lexicon_v1.csv",
+          "sha256": null
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/category_cluster_assignments.csv",
+          "sha256": "45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/style_benchmark_metrics.csv",
+          "sha256": "42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/style_benchmark_sensitivity.csv",
+          "sha256": "3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/data_gap_facts",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "embedding_map_points.csv",
       "file_path": "results/exploratory/ml_scout/embedding_map_points.csv",
       "sha256": "c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334",
@@ -2926,6 +3032,44 @@
       "primary_key": [
         "unit",
         "feature_set"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/ml_scout_style_benchmark.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/ml_scout_style_benchmark",
+      "p_value_columns": [
+        "perm_p_value"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "style_benchmark_sensitivity.csv",
+      "file_path": "results/exploratory/ml_scout/style_benchmark_sensitivity.csv",
+      "sha256": "3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32",
+      "row_count": 4,
+      "column_count": 9,
+      "primary_key": [
+        "unit",
+        "variant"
       ],
       "primary_key_unique": true,
       "research_class": "inferential",

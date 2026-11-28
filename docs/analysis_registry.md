@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 120
-- Producer families: 43
+- Result datasets: 121
+- Producer families: 44
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -404,6 +404,23 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
 
+### `src/exploratory/data_gap_facts`
+
+- **Producer(s):** `src/exploratory/data_gap_facts.py`
+- **Review:** exploratory (not pre-registered); inventory
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/ayah_hadith_quotation_counts.csv`, `data/processed/world/hadith_collections.csv`, `data/processed/world/hadith_quran_quotations.csv`, `data/processed/world/nature_passages.csv`, `data/reference/nature_science_lexicon_v1.csv`, `results/exploratory/ml_scout/category_cluster_assignments.csv`, `results/exploratory/ml_scout/style_benchmark_metrics.csv`, `results/exploratory/ml_scout/style_benchmark_sensitivity.csv`
+- **Outputs:**
+  - `results/exploratory/ml_scout/data_gap_facts.csv`
+- **Question:** EXPLORATORY inventory for docs/data_gap_report.md: counts of what existing data can and cannot support for each of the nine research questions. Not a finding.
+- **Tested variants:** {'unit': 'counts over QAC morphology, strict nature ayahs and the hadith layer'}
+- **Null model:** None (inventory counts; no inference).
+- **Dependence assumptions:** Not applicable.
+- **Effect estimates:** ['counts']
+- **Confidence intervals:** None.
+- **Multiplicity scope:** None; no tests.
+- **Selection / normalization:** Strict nature ayahs read from Task 2 (surah, ayah only). No revelation period or order is read.
+
 ### `src/exploratory/discover_atlas`
 
 - **Producer(s):** `src/exploratory/discover_atlas.py`
@@ -415,7 +432,6 @@ This registry inventories result CSVs and records reviewed methods; it does not 
   - `results/exploratory/atlas_discovery/q1_rhyme_vs_boundaries.csv`
   - `results/exploratory/atlas_discovery/q2_chronology_within_class.csv`
   - `results/exploratory/atlas_discovery/q2_model_performance.csv`
-  - `results/exploratory/atlas_discovery/q2_surah_scores.csv`
   - `results/exploratory/atlas_discovery/q3_qiraat_density.csv`
   - `results/exploratory/atlas_discovery/q3_surah_qiraat_rates.csv`
   - `results/exploratory/atlas_discovery/q4_lexical_adjacency.csv`
@@ -502,13 +518,14 @@ This registry inventories result CSVs and records reviewed methods; it does not 
   - `results/exploratory/ml_scout/style_benchmark_checks.csv`
   - `results/exploratory/ml_scout/style_benchmark_coefficients.csv`
   - `results/exploratory/ml_scout/style_benchmark_metrics.csv`
+  - `results/exploratory/ml_scout/style_benchmark_sensitivity.csv`
 - **Question:** EXPLORATORY sanity benchmark: can style-only features (POS shares, verb aspect/voice, person/number, rhyme class, ayah length) recover the traditional surah-level Meccan/Medinan label clearly above chance? Failure would flag a data problem.
-- **Tested variants:** {'feature_sets': ['length_only', 'style_no_length', 'style_full'], 'units': ['surah (114 rows)', 'ayah rows, StratifiedGroupKFold by surah, scored per surah'], 'classifier': 'standardised L2 logistic regression, C=0.1, balanced classes', 'cv': '5 folds x 20 repeats', 'seed': 20261128}
+- **Tested variants:** {'feature_sets': ['length_only', 'style_no_length', 'style_full'], 'sensitivity': 'style_full without the PN and INL POS shares (near-lexical), --sensitivity', 'units': ['surah (114 rows)', 'ayah rows, StratifiedGroupKFold by surah, scored per surah'], 'classifier': 'standardised L2 logistic regression, C=0.1, balanced classes', 'cv': '5 folds x 20 repeats', 'seed': 20261128}
 - **Null model:** Labels shuffled across surahs (1000 shuffles for surah models, 200 for ayah models), one CV run per shuffle; criterion fixed in advance: AUC > null p95 and p < 0.01.
 - **Dependence assumptions:** Ayahs within a surah are dependent; folds and shuffles operate on whole surahs.
 - **Effect estimates:** ['surah-level ROC AUC', 'balanced accuracy', 'ayah-level ROC AUC']
 - **Confidence intervals:** SD over CV repeats only.
-- **Multiplicity scope:** Six model rows; descriptive sanity check, no correction.
+- **Multiplicity scope:** Six model rows plus two sensitivity rows; descriptive sanity check, no correction.
 - **Selection / normalization:** No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).
 
 ### `src/investigate_recurring_sequential_patterns`
@@ -1024,18 +1041,6 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
 
-### `results/exploratory/atlas_discovery/q2_surah_scores.csv`
-
-- **Family:** `src/exploratory/discover_atlas`
-- **Shape:** 114 rows x 10 columns
-- **Primary key candidate:** ['surah'] (unique: True)
-- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `e6f43e69b2f4ab4702b8c257642bc5dd41e20cc7ca04dc5b79e3c002e918d716`
-- **p-value columns:** None detected by name
-- **Adjustment columns:** None detected by name
-- **Possible effect-summary columns:** None detected by name
-- **Interval columns:** None detected by name
-
 ### `results/exploratory/atlas_discovery/q3_qiraat_density.csv`
 
 - **Family:** `src/exploratory/discover_atlas`
@@ -1216,6 +1221,18 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
 
+### `results/exploratory/ml_scout/data_gap_facts.csv`
+
+- **Family:** `src/exploratory/data_gap_facts`
+- **Shape:** 36 rows x 4 columns
+- **Primary key candidate:** ['question', 'metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b6f7e3cc921eefb9a02f13975363f342b5bea6c22fc096825011a65a5f2c6e14`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
 ### `results/exploratory/ml_scout/embedding_map_points.csv`
 
 - **Family:** `src/exploratory/ml_scout_lexicon_gaps`
@@ -1307,6 +1324,18 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** ['unit', 'feature_set'] (unique: True)
 - **Research class / validation:** inferential / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e`
+- **p-value columns:** ['perm_p_value']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/ml_scout/style_benchmark_sensitivity.csv`
+
+- **Family:** `src/exploratory/ml_scout_style_benchmark`
+- **Shape:** 4 rows x 9 columns
+- **Primary key candidate:** ['unit', 'variant'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32`
 - **p-value columns:** ['perm_p_value']
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name

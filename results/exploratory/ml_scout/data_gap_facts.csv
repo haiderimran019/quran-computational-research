@@ -1,0 +1,37 @@
+question,metric,value,note
+all,strict_nature_ayahs,1733,Task 2 unit (strict lexicon match)
+all,lexicon_concepts,162,nature_science_lexicon_v1
+all,lexicon_gloss_dependent,15,await the blind gloss review
+Q1,ayahs_ending_in_imperfect_verb,1360,"all 6,236 ayahs; final word is an IMPF verb"
+Q1,nature_ayahs_ending_in_imperfect_verb,412,of the strict nature ayahs
+Q1,ayahs_with_aya_and_qawm,57,lemmas 'aAyap and qawom in one ayah (frame proxy)
+Q1,nature_ayahs_with_aya_and_qawm,37,"same, strict nature ayahs"
+Q3,nature_ayahs_with_1P_verb,401,any referent; divine vs human not resolved
+Q3,nature_ayahs_with_1S_verb,106,any referent; divine vs human not resolved
+Q3,nature_ayahs_with_3MS_verb,1093,any referent; divine vs human not resolved
+Q3,nature_ayahs_with_2MP_verb,448,any referent; divine vs human not resolved
+Q6,riyH_singular_F,19,QAC number feature on lemma riyH
+Q6,riyH_plural_FP,10,same
+Q6,maTar_tokens,7,lemma m~aTar
+Q6,ghayth_tokens,3,lemma gayov
+Q7,oath_waw_tokens,28,QAC prefix w:P
+Q7,oath_waw_surahs,26,surahs with any w:P
+Q7,ayahs_opening_with_oath_waw,20,first non-basmala word has w:P
+Q7,untagged_series_continuations_lower_bound,21,ayahs opening wa-/fa- + al- + noun inside a series begun by a w:P ayah (e.g. 91:2); misses indefinite nouns (52:2)
+Q7,surahs_opening_with_wa_prefix,15,first word of ayah 1 carries wa-
+Q7,of_which_untagged_as_oath,2,"surahs 51, 52"
+Q7,aqsama_tokens,20,"lemma >aqosamu, all persons"
+Q7,la_uqsimu_tokens,8,"1S preceded by laA: 56:75, 69:38, 70:40, 75:1, 75:2, 81:15, 84:16, 90:1"
+Q7,ta_oath_tokens,9,ta-llahi (prefix ta+ on Allah)
+Q8,nature_passages_rows,2032,domain runs (gap<=1 ayah) from gloss-rule matches; not a passage segmentation
+Q9,ayahs_hq_spans_unambiguous_gt0,1979,all ayahs
+Q9,nature_ayahs_hq_spans_unambiguous_gt0,690,strict nature ayahs
+Q9,ayahs_hq_spans_unambiguous_explicit_gt0,1009,all ayahs
+Q9,nature_ayahs_hq_spans_unambiguous_explicit_gt0,349,strict nature ayahs
+Q9,collections_shia,27,26975 reports; size range 45-3075
+Q9,collections_sunni,9,65765 reports; size range 1594-26363
+Q9,collections_with_report_grades,0,of all collections
+Q9,quotation_spans_formulaic_share,0.1026,flagged formulaic
+all,surah_auc_length_only,0.8938,Task 3
+all,surah_auc_style_full,0.932,Task 3
+all,surah_auc_change_without_pn_inl,-0.0174,Task 3 sensitivity
