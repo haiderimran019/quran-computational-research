@@ -1,26 +1,67 @@
 # Quran Computational Research
 
-A reproducible, auditable data infrastructure for studying the text of the Qur'an
-computationally: textual integrity across editions, morphology, structure, and how the text
-refers to the natural world. Every dataset is traceable to raw sources, built by
-deterministic scripts, and checked by independent audits and tests.
+A reproducible, auditable dataset and research programme for studying the Qur'an
+computationally, starting with one question:
+
+> **How does the Qur'an use the natural world, and does that use change across revelation?**
+
+Every dataset traces back to raw sources, is built by deterministic scripts, and is checked by
+independent audits and tests. Results are reported as observations about the text. They are
+never offered as evidence of origin.
+
+## Project status
+
+| Phase | Status |
+|---|---|
+| 1. Foundation: verified counts, counting conventions, audits, licences | Done |
+| 2. Revelation table: Makki/Madani, revelation order, ayah-level exceptions | Done (validated) |
+| 3. Exploratory ML scouting: lexicon gaps, category discovery, style benchmark, data-gap report | Done (exploratory) |
+| 4. Natural-world dataset: lexicon, mention table, annotation guide | In progress |
+| 5. Pre-registration and confirmatory tests | Not started |
+
+## Research questions
+
+The main question has two parts. *How* the Qur'an uses nature is descriptive and is explored
+now. *Whether that changes across revelation* is confirmatory, so it waits for a committed
+pre-registration, and period and order stay out of every analysis until then.
+
+| # | Sub-question |
+|---|---|
+| 1 | **Verse-ending cognition:** does the phenomenon in a nature verse predict its closing formula ("for people who reflect / understand / listen …")? |
+| 2 | **Verb aspect:** is the creation of nature told in the perfect and its sustaining in the imperfect? |
+| 3 | **Divine voice:** which phenomena go with "We" and which with "He" (iltifāt)? |
+| 4 | **Nature as actor:** when is nature the grammatical subject, and what does it do (praise, prostrate, obey, refuse)? |
+| 5 | **Nature in argument:** rhetorical questions and polemic that use nature |
+| 6 | **Near-synonym tone:** rīḥ vs riyāḥ (wind), maṭar vs ghayth (rain) |
+| 7 | **Oaths** by natural phenomena |
+| 8 | **Paired phenomena** and recurring sequences |
+| 9 | **Hadith uptake:** which nature verses the hadith literature quotes |
+
+Status, required data and open gaps for each question are in
+**[docs/research_questions.md](docs/research_questions.md)**. The builds that unlock them are
+ranked in **[docs/data_gap_report.md](docs/data_gap_report.md)**.
 
 ## Research rules
 
 1. **Rigor and reproducibility.** Every result must be reproducible from documented code and
-   data. Raw sources in `data/raw/` are never modified.
-2. **No claims of divine origin, "scientific miracles", or numerical significance.** Patterns
-   are reported as observations about the text, never as evidence of origin. Descriptive
-   frequencies are fine; numerology is not (see "Archive policy").
-3. **Exploratory unless pre-registered.** All results are exploratory unless a pre-registration
-   was committed before the analysis ran. Pre-registered so far: atmosphere pilot test AP-1
-   (`results/exploratory/atmosphere_pilot/PREREGISTRATION.md`, commit `ab71e13`).
-4. **Counting conventions are explicit.** Word and letter counts depend on the edition and the
-   rules used; always cite them (below).
-5. **Audits stay independent of builders.** Audits re-implement the rules they check, and
+   data. Raw sources in `data/raw/` are never modified, and outputs are byte-identical on rerun.
+2. **No claims of divine origin, "scientific miracles" or numerical significance.** Patterns
+   are observations about the text. Descriptive frequencies are fine; numerology is not (see
+   "Archive policy").
+3. **Exploratory unless pre-registered.** A result is confirmatory only if its pre-registration
+   was committed before the analysis ran. Pre-registered so far: atmosphere pilot AP-1
+   (`results/exploratory/atmosphere_pilot/PREREGISTRATION.md`).
+4. **Blindness.** Nature data, clusters, labels and annotations are never joined to revelation
+   period or order before the relevant pre-registration. Annotators label with period and
+   order hidden.
+5. **Length control.** Any comparison across revelation periods controls for ayah length:
+   length alone separates Makki from Madani surahs with AUC 0.89.
+6. **Counting conventions are explicit.** Word and letter counts depend on the edition and
+   the rules used; always cite them (below).
+7. **Audits stay independent of builders.** Audits re-implement the rules they check, and
    identity tests prove the copies match.
-6. **Interpretive sources are context, not validation.** Tafsir and hadith record
-   interpretive and transmission history. They never validate a scientific reading.
+8. **Interpretive sources are context, not validation.** Tafsir and hadith record interpretive
+   and transmission history. They never validate a scientific reading.
 
 ## Canonical counts
 
@@ -30,44 +71,76 @@ deterministic scripts, and checked by independent audits and tests.
 | Words (letter-bearing whitespace tokens of Tanzil Uthmani, basmalah kept as in source) | 77,881 |
 | Letters (Unicode category `Lo` only) | 327,514 |
 
-Raw text has 82,459 whitespace tokens; 4,578 contain no letter (4,364 pause marks, 199 ۞,
-15 ۩). QAC morphology aligns one-to-one for 77,425 words (448 basmalah words absent from QAC;
-8 master words combined into 4 QAC tokens). Definitions, reconciliation tables, sensitivity of
-the letter total to the rule, and the checks that enforce them are in
+The raw text has 82,459 whitespace tokens; 4,578 contain no letter (4,364 pause marks, 199 ۞,
+15 ۩). QAC morphology aligns one-to-one for 77,425 words (448 basmalah words are absent from
+QAC; 8 master words are combined into 4 QAC tokens). Word counts are cross-checked against 3
+independent editions. The letter total changes by up to 12,867 (3.9%) depending on the letter
+rule, so letter-count claims always name the rule. Full definitions, reconciliation tables and
+the checks that enforce them are in
 **[docs/word_count_conventions.md](docs/word_count_conventions.md)**.
 
-## Data sources and license status
+## Validated datasets
+
+| Dataset | Contents |
+|---|---|
+| `data/validated/ayah_morphology_features.csv` | Per-ayah morphology features |
+| `data/validated/ayah_morphology_composition_features.csv` | Per-ayah part-of-speech composition |
+| `data/validated/surah_revelation.csv` | Period (86 Makki / 28 Madani) and revelation order for all 114 surahs, from Tanzil's table citing al-Zanjānī |
+| `data/validated/surah_revelation_exceptions.csv` | 77 ayah-level exception claims, kept verbatim as source claims |
+
+Sources, parsing rules and cross-checks for the revelation tables are in
+[docs/revelation_sources.md](docs/revelation_sources.md). Nöldeke's chronology is kept separately
+as an interim, unverified secondary ordering (`data/processed/revelation/`).
+
+## Exploratory findings so far
+
+All exploratory and not pre-registered. Details in `results/exploratory/ml_scout/`.
+
+- **Nature words group by role, not by science category.** Embeddings built from the Qur'an's
+  own co-occurrences place sun, moon, star, night and day together, and maṭar (rain) near
+  "stones". Parts of the lexicon's "mathematics" domain turn out to be inheritance law.
+- **Nature ayahs cluster by speaker and addressee:** divine "We" acting, direct commands,
+  statements about disbelievers, prophetic dialogue, cosmic-upheaval scenes. Structure is weak
+  (silhouette under 0.1), so these are tendencies.
+- **Style alone recovers the Makki/Madani split** (surah AUC 0.93; 0.92 without proper nouns
+  and the disjoined letters), but ayah length does most of the work.
+
+## Human review
+
+`docs/review/gloss_disambiguation_review.csv` holds 281 word occurrences whose sense (for
+example ʿayn as eye or spring) was previously decided from unlicensed English glosses. They are
+being labelled blind from the Arabic. The rule-based guess is kept out of the repository so it
+cannot bias the labels. Instructions are in [docs/review/README.md](docs/review/README.md).
+
+## Data sources and licence status
 
 > **Repository visibility: private.** Items marked ⚠️ have unclear or restrictive
-> redistribution terms for data **committed in this repository**. They must be resolved
-> (removed, replaced with pointers, or cleared with the rights holder) **before the repository
-> is made public or shared**.
+> redistribution terms. They must be resolved before the repository is made public. The plan
+> for a public release (a fresh repository holding code, pointers and fetch scripts only) is in
+> [docs/public_release_plan.md](docs/public_release_plan.md).
 
 ### Raw sources committed in `data/raw/`
 
-| Source | File(s) | License / terms | Status |
-|---|---|---|---|
-| Tanzil Quran text, Uthmani v1.1 (master text) | `quran-uthmani.txt` | CC BY 3.0 with Tanzil terms: verbatim copies only ("CHANGING IT IS NOT ALLOWED"), source must be credited with a link to tanzil.net, and the notice must be reproduced in files derived from it | ✅ Raw file kept verbatim with its notice. ⚠️ Derived CSVs in `data/processed/` reproduce substantial text without the notice, so the notice requirement must be met before any public release |
-| Tanzil Quran text, Simple v1.1 | `quran-simple.xml`, `quran-simple-clean.txt` | Same Tanzil terms | ✅ Verbatim with notice; same note for derived files |
-| Tanzil metadata (juz, hizb, ruku, page, sajda, revelation order) | `tanzil_metadata/quran-data.xml` | CC BY ("(C) 2008-2009 Tanzil.info", per file attribute) | ✅ Attribution required |
-| Quranic Arabic Corpus morphology v0.4 (Kais Dukes, 2011) | `quranic-corpus-morphology-0.4.txt` | Header states "GNU General Public License" **and** verbatim-copies-only terms with attribution and a link to corpus.quran.com | ✅ Raw file verbatim with notice. ⚠️ The GPL label and the "no changes" rider conflict; derived morphology datasets are redistributed modified forms, so clarify before public release |
-| Princeton WordNet 3.0 (via NLTK data) | `pwn30/corpora/wordnet.zip` | WordNet 3.0 license: use, copy, modify, distribute with the copyright notice on all copies | ✅ Notice is inside the zip |
-| Collaborative Interlingual Index (ILI → PWN 3.0 map) | `cili/ili-map-pwn30.tab` | CC BY 4.0 (`cili/LICENSE`) | ✅ |
-| Arabic WordNet 4.0 (S. Abdo) | `awn4 (1).xml.gz` | CC BY 4.0 (per its repository README) | ✅ Attribution required |
+| Source | Licence / terms | Status |
+|---|---|---|
+| Tanzil Quran text, Uthmani and Simple v1.1 | CC BY 3.0 with Tanzil terms (verbatim copies only, credit with a link to tanzil.net, notice reproduced in derived files) | ✅ Raw files verbatim with notice. ⚠️ Derived CSVs need the notice before public release |
+| Tanzil metadata (juz, hizb, ruku, page, sajda, revelation order) | CC BY | ✅ Attribution required |
+| Tanzil revelation-order page (snapshot) | No licence stated | ⚠️ Review before public release |
+| Quranic Arabic Corpus morphology v0.4 (Kais Dukes, 2011) | Header says GNU GPL and also verbatim copies only | ⚠️ The two terms conflict; clarify before public release |
+| Wikipedia chapter-list wikitext (Nöldeke column) | CC BY-SA 4.0 | ✅ Attribution and share-alike |
+| Princeton WordNet 3.0, CILI, Arabic WordNet 4.0 | WordNet licence; CC BY 4.0; CC BY 4.0 | ✅ Notices kept |
 
-### Third-party repositories (not committed)
+### Kept local only (git-ignored, never committed going forward)
 
-`data/raw/github/` (~2 GB of cloned repositories) is git-ignored. Each file actually used is
-recorded with path and SHA-256 in the dataset manifests (`*.manifest.json`).
+| Content | Why |
+|---|---|
+| English tafsir text (four works), word-by-word English glosses, full text of 9 editions | Redistribution rights not cleared |
+| WikiIslam snapshot used to cross-check the revelation table | CC BY-NC (non-commercial) |
+| Review blind key, per-surah prediction scores | Kept out of sight to protect blind labelling and blind tests |
 
-### Third-party text embedded in committed processed datasets
-
-| Committed file(s) | Embedded content | Upstream terms | Status |
-|---|---|---|---|
-| `data/processed/world/tafsir_entries.csv`, `tafsir_nature_passages.csv` | **Full English text** of four tafsir works (Jalalayn, Tanwir al-Miqbas, al-Kashani, al-Qushayri), translations matching the altafsir.com / Royal Aal al-Bayt Institute series | QURAN-NLP: code is Apache 2.0, but "individual translations and tafaseer retain their own copyrights … Always clear rights before redistributing beyond research use" | ⚠️ **Unclear: rights not cleared.** Before any public release, replace the text with pointers (work, surah, ayah, source row) |
-| `data/processed/world/word_semantic_domains.csv`, `nature_word_matches.csv` | Word-by-word English glosses | From `quran-bil-quran` (`wbw.en.json`, quran.com word-by-word); that repository has **no license file** | ⚠️ **Unclear** |
-| `data/processed/atlas/ayah_text_editions.csv` | Full text of 9 Quran editions | Tanzil (terms above); Cairo 1924 via Corpus Coranicum (CC BY-SA 4.0, share-alike); Kemenag (no copyright on mushaf text under Indonesian regulation, per source metadata); DigitalKhatt (MIT); **QuranEnc text: "modified derivative with no grant", derived from Tanzil**; quran.db and quran-bil-quran: upstream license not documented | ⚠️ **Mixed.** Several editions lack a redistribution grant |
-| `data/processed/world/hadith_*` | Pointers only (collection, row, number) plus matched Quran skeleton text and narrator names; no hadith text | Kaggle hadith/narrator data (license not recorded) | ✅ Pointers; narrator names are low risk |
+These live in `data/restricted/`. Builders read them from there and skip cleanly if they are
+absent. Some of these files exist in earlier commits; the public release plan explains why a
+fresh repository is used instead of rewriting history.
 
 ## Folder map
 
@@ -75,44 +148,42 @@ recorded with path and SHA-256 in the dataset manifests (`*.manifest.json`).
 data/
   raw/          immutable sources + SHA256SUMS.txt (never edited)
   processed/    source-specific parsing and derived tables
-    atlas/      multi-edition concordance, structure, counting systems, Ayah Atlas
+    atlas/      multi-edition concordance, structure, counting systems
+    revelation/ interim Nöldeke ordering
     world/      semantic domains, nature index, tafsir and hadith layers
-  validated/    audited, research-ready feature tables (each with a manifest)
-  reference/    curated reference artefacts (e.g. nature lexicon v1, pending review)
+  validated/    audited, research-ready tables (each with a manifest)
+  reference/    curated references (nature lexicon v1, pending review)
+  restricted/   git-ignored: uncleared text and blind keys
 src/            builders and analysis scripts
-  audit/        independent audits (re-implement the rules they check)
-  atlas/        multi-source atlas builders
-  world/        natural-world, tafsir and hadith layer builders
-  exploratory/  exploratory and pre-registered analyses
+  audit/        independent audits
+  atlas/        multi-edition atlas builders
+  world/        natural-world, tafsir and hadith layers
+  review/       review-sheet builders (with an overwrite guard)
+  exploratory/  exploratory and pre-registered analyses, ML scouting
 tests/          unittest suite
-docs/           conventions, dataset catalog, analysis registry, research documentation
+docs/           conventions, research questions, catalog, registry, review sheets
 results/        analysis outputs (exploratory unless pre-registered)
-  exploratory/  discovery runs and the atmosphere pilot
-archive/exploratory/  archived analyses, not maintained or cited (see below)
+archive/exploratory/  archived analyses, not maintained or cited
 ```
 
 Indexes: [docs/feature_catalog.md](docs/feature_catalog.md) (every dataset, schema and
-provenance) and [docs/analysis_registry.md](docs/analysis_registry.md) (every result and its
-producing script).
+provenance) and [docs/analysis_registry.md](docs/analysis_registry.md) (every result, its
+producing script and whether it was pre-registered).
 
 ## Setup
 
-Requires Python 3.12 (developed on 3.12.16, macOS).
+Requires Python 3.12.
 
 ```sh
 python3.12 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ```
 
-`requirements.txt` pins the exact versions the full test suite was run with. **Tested pandas
-range: 2.2.3 – 3.1.1.** All three audits (`audit_feature_integration`,
-`audit_ayah_morphology_composition`, `audit_surah_morphology`) pass across that range (commit
-`7493dac`); the full suite was run with the pinned versions. WordNet data is committed in
-`data/raw/pwn30/`, so no `nltk.download()` is needed.
+`requirements.txt` pins the exact versions the full test suite was run with. Tested pandas
+range for the audits: 2.2.3 – 3.1.1. WordNet data is committed in `data/raw/pwn30/`, so no
+`nltk.download()` is needed.
 
 ## Running the tests and audits
-
-The suite uses the standard-library `unittest` (pytest is not required):
 
 ```sh
 ./.venv/bin/python -m unittest discover -s tests
@@ -136,15 +207,21 @@ shasum -a 256 -c data/raw/SHA256SUMS.txt
 ## Archive policy
 
 Analyses that fall outside the research rules are moved, never deleted, to
-`archive/exploratory/` with `git mv` (history preserved), together with a README explaining
-why. Archived files are excluded from the feature catalog and analysis registry, are not
-maintained, and must not be cited or used as inputs. Currently archived: the
-"global numerical architecture" family (primality, digit sums, remainders mod 7/19/23/97 of
+`archive/exploratory/` with `git mv`, with a README explaining why. Archived files are excluded
+from the catalog and registry and must not be cited or used as inputs. Currently archived: the
+"global numerical architecture" family (primality, digit sums, and remainders mod 7/19/23/97 of
 surah and count values). See [archive/exploratory/README.md](archive/exploratory/README.md).
 
 ## Key documents
 
+* [docs/research_questions.md](docs/research_questions.md): the main question, nine sub-questions and their status
+* [docs/data_gap_report.md](docs/data_gap_report.md): what to build next, ranked by how many questions it unlocks
 * [docs/word_count_conventions.md](docs/word_count_conventions.md): canonical word and letter definitions
-* [docs/ayah_atlas.md](docs/ayah_atlas.md): multi-edition atlas and first discovery run
-* [docs/nature_science_program.md](docs/nature_science_program.md): natural-world layer, tafsir and hadith layers
-* [results/exploratory/atmosphere_pilot/PILOT_DOSSIER.md](results/exploratory/atmosphere_pilot/PILOT_DOSSIER.md): first pre-registered pilot
+* [docs/revelation_sources.md](docs/revelation_sources.md): revelation table sources and checks
+* [docs/ayah_atlas.md](docs/ayah_atlas.md): multi-edition atlas and edition lineage
+* [docs/nature_science_program.md](docs/nature_science_program.md): natural-world, tafsir and hadith layers
+* [docs/public_release_plan.md](docs/public_release_plan.md): licence review and public release plan
+
+## Author
+
+Haider Imran, BS Data Science, Air University.
