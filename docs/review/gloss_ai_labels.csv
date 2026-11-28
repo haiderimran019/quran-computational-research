@@ -1,0 +1,282 @@
+review_id,ai_label,ai_confidence,ai_rationale,annotation_source
+GD001,A,high,When you have died and become dust and bones; bones.,llm:claude-opus-5-5
+GD002,B,high,"You thought it trivial but with God it is grave; adjective 'great/serious', contrasted with hayyin.",llm:claude-opus-5-5
+GD003,A,high,Who will revive bones when decayed; bones.,llm:claude-opus-5-5
+GD004,A,high,"When we are dead, dust and bones; bones.",llm:claude-opus-5-5
+GD005,A,high,"Look at the bones, how We raise them and clothe them with flesh; bones.",llm:claude-opus-5-5
+GD006,B,high,Indeed it is a great oath if you knew; adjective 'great'.,llm:claude-opus-5-5
+GD007,A,high,When we are bones and fragments; bones.,llm:claude-opus-5-5
+GD008,B,high,God's favour upon you is great; adjective 'great'.,llm:claude-opus-5-5
+GD009,A,high,"When we are dead, dust and bones; bones.",llm:claude-opus-5-5
+GD010,A,high,When we are decayed bones (nakhira); bones.,llm:claude-opus-5-5
+GD011,A,high,Zakariyya: the bone has weakened in me; bone (as a sign of old age).,llm:claude-opus-5-5
+GD012,A,high,Does man think We will not gather his bones; bones.,llm:claude-opus-5-5
+GD013,A,high,Clothed the bones with flesh; bones.,llm:claude-opus-5-5
+GD014,A,high,"When we are dead, dust and bones; bones.",llm:claude-opus-5-5
+GD015,A,high,"When we are dead, dust and bones; bones.",llm:claude-opus-5-5
+GD016,A,high,Made the lump into bones; bones.,llm:claude-opus-5-5
+GD017,A,high,Fat mixed with bone (dietary rule); bone.,llm:claude-opus-5-5
+GD018,A,high,When we are bones and fragments; bones.,llm:claude-opus-5-5
+GD019,A,high,"jannāt wa-ʿuyūn: gardens paired with springs, a landscape of water sources.",llm:claude-opus-5-5
+GD020,C,high,"bi-aʿyuninā: 'you are under Our eyes', an idiom of divine watch and care, not a physical organ.",llm:claude-opus-5-5
+GD021,A,high,ʿaynāni tajriyān: two flowing (tajrī) springs in the gardens.,llm:claude-opus-5-5
+GD022,A,high,tusqā min ʿaynin āniya: given drink from a boiling spring; the verb of drinking fixes a water source.,llm:claude-opus-5-5
+GD023,A,high,"fajjarnā l-arḍa ʿuyūnan: the earth burst open into springs, and the water met.",llm:claude-opus-5-5
+GD024,B,high,"al-ʿayna bil-ʿayn: retaliation list of body parts (nose, ear, tooth); the physical eye.",llm:claude-opus-5-5
+GD025,A,high,jannāt wa-ʿuyūn: gardens and springs listed as worldly provisions.,llm:claude-opus-5-5
+GD026,B,high,ṭamasnā ʿalā aʿyunihim ... fa-annā yubṣirūn: obliterating the eyes so they cannot see; the organ of sight.,llm:claude-opus-5-5
+GD027,A,high,ʿaynan yashrabu bihā ... yufajjirūnahā: a spring drunk from and made to gush.,llm:claude-opus-5-5
+GD028,B,medium,"raʾya l-ʿayn: 'seeing with the eye', i.e. plain visual perception; the organ is meant, though the phrase is a set expression (C defensible).",llm:claude-opus-5-5
+GD029,B,high,a-lam najʿal lahu ʿaynayn: listed with tongue and lips as bodily endowments; the two eyes.,llm:claude-opus-5-5
+GD030,B,high,aʿyunuhum tafīḍu mina d-damʿ: eyes overflowing with tears; the physical organ.,llm:claude-opus-5-5
+GD031,A,medium,"asalnā lahu ʿayna l-qiṭr: a fount made to flow, but of molten metal (qiṭr), not water; closest to spring/fountain (C defensible).",llm:claude-opus-5-5
+GD032,A,high,fajjarnā fīhā mina l-ʿuyūn: springs made to gush in the land beside palms and vines.,llm:claude-opus-5-5
+GD033,C,high,"tajrī bi-aʿyuninā: the ark sails under Our eyes, idiom of divine watch.",llm:claude-opus-5-5
+GD034,C,high,"qurratu ʿaynin lī wa-lak: 'coolness of the eye', the idiom for joy and comfort.",llm:claude-opus-5-5
+GD035,B,high,tarā aʿyunahum tafīḍu mina d-damʿ: eyes overflowing with tears; physical organ.,llm:claude-opus-5-5
+GD036,B,high,"taladdhu l-aʿyun: what the eyes delight in, parallel with what souls desire; eyes as organ of sight.",llm:claude-opus-5-5
+GD037,A,high,fī jannātin wa-ʿuyūn: gardens and springs.,llm:claude-opus-5-5
+GD038,A,high,fī jannātin wa-ʿuyūn: gardens and springs as reward of the pious.,llm:claude-opus-5-5
+GD039,C,medium,"ʿalā aʿyuni n-nās: 'before the eyes of the people', i.e. publicly; idiomatic (B defensible since sight is literal).",llm:claude-opus-5-5
+GD040,B,medium,lā taʿdu ʿaynāka ʿanhum: do not let your eyes pass beyond them; the organ of gaze used in a figurative command (C defensible).,llm:claude-opus-5-5
+GD041,A,high,fī jannātin wa-ʿuyūn: gardens and springs.,llm:claude-opus-5-5
+GD042,C,high,"qurrati aʿyun: 'coolness of eyes', the idiom for delight.",llm:claude-opus-5-5
+GD043,B,medium,lā tamuddanna ʿaynayka: do not stretch your eyes toward worldly goods; organ of gaze in a figurative prohibition (C defensible).,llm:claude-opus-5-5
+GD044,B,high,wa-l-ʿayna bil-ʿayn: retaliation list of body parts; the physical eye.,llm:claude-opus-5-5
+GD045,A,high,kam tarakū min jannātin wa-ʿuyūn: gardens and springs left behind.,llm:claude-opus-5-5
+GD046,A,high,ʿaynan fīhā tusammā salsabīlā: a named spring of drink in paradise.,llm:claude-opus-5-5
+GD047,B,high,tadūru aʿyunuhum: their eyes roll like one fainting from death; physical organ.,llm:claude-opus-5-5
+GD048,A,high,ʿaynan yashrabu bihā l-muqarrabūn: a spring drunk from.,llm:claude-opus-5-5
+GD049,C,high,qurrata aʿyun: idiom 'coolness of eyes' for joy in spouses and offspring.,llm:claude-opus-5-5
+GD050,A,high,fī jannātin wa-ʿuyūn: gardens and springs.,llm:claude-opus-5-5
+GD051,C,high,"kay taqarra ʿaynuhā: 'that her eye be cooled', idiom for consolation, paired with lā taḥzan.",llm:claude-opus-5-5
+GD052,A,medium,"taghrubu fī ʿaynin ḥamiʾa: the sun seen setting in a muddy spring or pool; a water source, though the scene is a dark pool rather than a fresh spring.",llm:claude-opus-5-5
+GD053,A,high,ʿaynāni naḍḍākhatān: two gushing springs.,llm:claude-opus-5-5
+GD054,B,medium,"khāʾinata l-aʿyun: the treachery of the eyes (stealthy glances); eyes as organ of looking, used figuratively.",llm:claude-opus-5-5
+GD055,B,high,fa-ṭamasnā aʿyunahum: We blotted out their eyes; physical organ.,llm:claude-opus-5-5
+GD056,B,medium,"aʿyunuhum fī ghiṭāʾin ʿan dhikrī: eyes under a covering from My reminder; organ of sight in a figurative blindness, paired with hearing.",llm:claude-opus-5-5
+GD057,C,high,kay taqarra ʿaynuhā wa-lā taḥzan: idiom of consolation for the mother.,llm:claude-opus-5-5
+GD058,C,high,an taqarra aʿyunuhunna wa-lā yaḥzanna: idiom of contentment.,llm:claude-opus-5-5
+GD059,B,high,"saḥarū aʿyuna n-nās: they bewitched the people's eyes, i.e. their sight; the organ of perception.",llm:claude-opus-5-5
+GD060,B,high,ibyaḍḍat ʿaynāhu mina l-ḥuzn: his eyes turned white from grief; physical organ.,llm:claude-opus-5-5
+GD061,A,high,inbajasat minhu thnatā ʿashrata ʿaynan ... mashrabahum: twelve springs gushed from the rock for drinking.,llm:claude-opus-5-5
+GD062,B,high,"lahum aʿyunun lā yubṣirūna bihā: eyes they do not see with, listed with hearts and ears.",llm:claude-opus-5-5
+GD063,B,medium,tazdarī aʿyunukum: those your eyes look down on; the eyes as the organ of a contemptuous look (figurative).,llm:claude-opus-5-5
+GD064,C,high,"ʿayna l-yaqīn: 'the eye of certainty', certainty itself; abstract, not organ or spring.",llm:claude-opus-5-5
+GD065,C,high,iṣnaʿi l-fulka bi-aʿyuninā wa-waḥyinā: build the ark under Our eyes; idiom of divine watch.,llm:claude-opus-5-5
+GD066,C,high,"qarrī ʿaynan: 'be cooled of eye', idiom for being comforted, after eat and drink.",llm:claude-opus-5-5
+GD067,A,high,fīhā ʿaynun jāriya: a flowing spring.,llm:claude-opus-5-5
+GD068,A,high,fī ẓilālin wa-ʿuyūn: shades and springs.,llm:claude-opus-5-5
+GD069,B,medium,yuqallilukum fī aʿyunihim: makes you seem few in their eyes; visual perception (C defensible as 'in their view').,llm:claude-opus-5-5
+GD070,B,medium,"lā tamuddanna ʿaynayka: do not stretch your eyes toward the splendour of worldly life; organ of gaze, figurative prohibition.",llm:claude-opus-5-5
+GD071,B,medium,yurīkumūhum ... fī aʿyunikum qalīlan: shows them few in your eyes; visual perception (C defensible).,llm:claude-opus-5-5
+GD072,C,high,li-tuṣnaʿa ʿalā ʿaynī: reared under My eye; idiom of divine care.,llm:claude-opus-5-5
+GD073,A,high,fa-nfajarat minhu thnatā ʿashrata ʿaynan ... mashrabahum: springs gushing from the rock.,llm:claude-opus-5-5
+GD074,B,high,"am lahum aʿyunun yubṣirūna bihā: eyes to see with, listed with feet, hands and ears.",llm:claude-opus-5-5
+GD075,C,high,iṣnaʿi l-fulka bi-aʿyuninā: build the ark under Our eyes; idiom of divine watch.,llm:claude-opus-5-5
+GD076,A,high,Gardens and harvested grain grown by rain; grain.,llm:claude-opus-5-5
+GD077,A,high,We caused grain to grow in it; grain.,llm:claude-opus-5-5
+GD078,A,medium,Weight of a grain of mustard seed; a seed used as an idiom for the smallest amount.,llm:claude-opus-5-5
+GD079,A,medium,Weight of a grain of mustard seed hidden in a rock; a seed used as an idiom for the smallest amount.,llm:claude-opus-5-5
+GD080,A,high,Like a grain that grows seven ears; seed in a parable.,llm:claude-opus-5-5
+GD081,A,high,Nor a grain in the darknesses of the earth; seed.,llm:claude-opus-5-5
+GD082,A,high,Splitter of the grain and the date-stone; seed.,llm:claude-opus-5-5
+GD083,A,high,We bring out from it grain in layers; grain.,llm:claude-opus-5-5
+GD084,A,high,To bring forth grain and plants; grain.,llm:claude-opus-5-5
+GD085,A,high,"Brought forth grain from the dead earth, from which they eat; grain.",llm:claude-opus-5-5
+GD086,A,high,Grain with husk and fragrant plants; grain.,llm:claude-opus-5-5
+GD087,A,high,In each ear a hundred grains; grains.,llm:claude-opus-5-5
+GD088,A,high,Barrier set between the two seas (al-bahrayn) in a list of earth features; a physical divider.,llm:claude-opus-5-5
+GD089,A,high,"ash-shamsa wa-l-qamara ḥusbānan ... dhālika taqdīru: sun and moon set as measures of reckoning, glossed by taqdīr.",llm:claude-opus-5-5
+GD090,B,high,yursila ʿalayhā ḥusbānan mina s-samāʾ fa-tuṣbiḥa ṣaʿīdan zalaqan: something sent from the sky that ruins the garden; a calamity.,llm:claude-opus-5-5
+GD091,A,high,ash-shamsu wa-l-qamaru bi-ḥusbān: sun and moon run by exact reckoning.,llm:claude-opus-5-5
+GD092,A,high,Solomon inspected the birds and missed the hoopoe; birds.,llm:claude-opus-5-5
+GD093,A,high,Mountains and birds told to echo praise with David; birds.,llm:claude-opus-5-5
+GD094,A,high,Sent against them birds in flocks; birds.,llm:claude-opus-5-5
+GD095,A,high,"The crucified one, birds will eat from his head; birds.",llm:claude-opus-5-5
+GD096,A,high,Carrying bread on my head from which birds eat; birds (in a dream).,llm:claude-opus-5-5
+GD097,A,high,Shaping from clay the form of a bird; bird.,llm:claude-opus-5-5
+GD098,A,high,"Solomon's hosts of jinn, men and birds; birds.",llm:claude-opus-5-5
+GD099,A,high,We were taught the speech of birds; birds.,llm:claude-opus-5-5
+GD100,A,high,Birds above them spreading and folding wings; birds in flight.,llm:claude-opus-5-5
+GD101,A,high,Breathe into it and it becomes a bird by My leave; bird.,llm:claude-opus-5-5
+GD102,A,high,Mountains and birds made to glorify with David; birds.,llm:claude-opus-5-5
+GD103,A,high,Nor a bird flying with its two wings; the verb of flight.,llm:claude-opus-5-5
+GD104,A,high,Birds with wings outspread glorify God; birds.,llm:claude-opus-5-5
+GD105,A,high,Birds held in the air of the sky by God alone; birds.,llm:claude-opus-5-5
+GD106,A,high,Shaping from clay the form of a bird; bird.,llm:claude-opus-5-5
+GD107,A,high,Breathe into it and it becomes a bird by God's leave; bird.,llm:claude-opus-5-5
+GD108,A,high,Meat of birds of whatever they desire; birds as food.,llm:claude-opus-5-5
+GD109,A,high,"Birds gathered, all turning to Him; birds.",llm:claude-opus-5-5
+GD110,A,high,As if he fell from the sky and birds snatch him; birds in a simile image.,llm:claude-opus-5-5
+GD111,A,high,Take four of the birds; birds.,llm:claude-opus-5-5
+GD112,A,high,"Paradise whose food and shade are lasting, with rivers below; shade of trees.",llm:claude-opus-5-5
+GD113,A,high,Extended shade among Paradise trees and fruit; shade.,llm:claude-opus-5-5
+GD114,A,high,Moses waters the flocks then turns to the shade; literal shade.,llm:claude-opus-5-5
+GD115,A,high,Its shades close over them and fruit clusters lowered; shade of trees.,llm:claude-opus-5-5
+GD116,A,high,How He extended the shade and made the sun its guide; physical shadow.,llm:claude-opus-5-5
+GD117,B,high,Punishment of the day of the zulla; an overshadowing canopy (cloud) over the people.,llm:claude-opus-5-5
+GD118,A,high,Things whose shadows shift right and left in prostration; physical shadows.,llm:claude-opus-5-5
+GD119,B,medium,"Zulal of fire beneath them; layers or coverings of fire, not shade.",llm:claude-opus-5-5
+GD120,A,high,Their shadows prostrate morning and evening; physical shadows.,llm:claude-opus-5-5
+GD121,A,high,The God-fearing among shades and springs; shade.,llm:claude-opus-5-5
+GD122,A,high,"Zalil intensifies zill: deep, abundant shade.",llm:claude-opus-5-5
+GD123,A,medium,Zallalna the clouds over them: made clouds give shade in the wilderness; the clouds also act as a cover (B defensible).,llm:claude-opus-5-5
+GD124,A,medium,A shade made of black smoke in the punishment; called shade but gives none.,llm:claude-opus-5-5
+GD125,B,high,Zulal of fire above them; canopies of fire.,llm:claude-opus-5-5
+GD126,C,medium,"Shade versus scorching heat in a series of figurative contrasts (believer vs disbeliever, reward vs fire); not literal shade; cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD127,B,high,Mountain raised above them as if it were a zulla; a canopy over their heads.,llm:claude-opus-5-5
+GD128,A,medium,Zallalna the clouds over you: shading by clouds; the clouds also act as a cover (B defensible).,llm:claude-opus-5-5
+GD129,B,high,Zulal of cloud in which God comes; canopies of cloud.,llm:claude-opus-5-5
+GD130,A,high,They and their spouses in shades reclining on couches; shade.,llm:claude-opus-5-5
+GD131,A,medium,Go to a shade with three branches; ironic shade of smoke that does not shade (next ayah).,llm:claude-opus-5-5
+GD132,B,medium,Waves covering them like zulal; towering canopies such as clouds or mountains.,llm:claude-opus-5-5
+GD133,A,high,We admit them to deep shade; shade in Paradise.,llm:claude-opus-5-5
+GD134,A,high,"Not shading, nor protecting from flame; the negated property of giving shade.",llm:claude-opus-5-5
+GD135,A,high,"From what He created He made shades for you, beside mountain shelters and garments against heat; physical shade.",llm:claude-opus-5-5
+GD136,B,high,"min al-zulumat ila al-nur: God brings believers out of darkness into light; guidance vs misguidance, not physical.",llm:claude-opus-5-5
+GD137,A,high,Darknesses of land and sea in which the stars guide travellers; literal night-time darkness.,llm:claude-opus-5-5
+GD138,A,medium,"When it grows dark on them they stand still; physical darkness after the lightning, but inside a simile about the hypocrites.",llm:claude-opus-5-5
+GD139,B,high,"Brings out of darknesses into light by His leave, paired with paths of peace; figurative guidance.",llm:claude-opus-5-5
+GD140,A,medium,"Layered darknesses under waves and cloud in a deep sea; physical image, though the whole simile describes disbelievers' deeds.",llm:claude-opus-5-5
+GD141,A,medium,Like darknesses in a deep sea covered by waves; physical image serving as the vehicle of a simile about disbelief.,llm:claude-opus-5-5
+GD142,A,medium,"Made the darknesses and the light, paired with creating heavens and earth; reads as cosmic night/light, though a faith/disbelief reading is attested.",llm:claude-opus-5-5
+GD143,A,high,A grain in the darknesses of the earth; literal darkness underground.,llm:claude-opus-5-5
+GD144,A,high,Night from which the day is stripped and they are in darkness; literal nightfall.,llm:claude-opus-5-5
+GD145,B,high,Messenger reciting signs to bring believers out of darknesses into light; figurative.,llm:claude-opus-5-5
+GD146,A,high,"Guides you in the darknesses of land and sea, beside the sending of winds; literal.",llm:claude-opus-5-5
+GD147,ambiguous,medium,"Left them in darknesses not seeing: the fire-kindler's physical darkness, but the plural 'their light' merges with the hypocrites' spiritual state (A vs B); cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD148,A,high,Who rescues you from the darknesses of land and sea when you call in distress; literal perils at night.,llm:claude-opus-5-5
+GD149,B,high,"Are darkness and light equal, parallel to the blind and the seeing; figurative contrast of disbelief and faith.",llm:claude-opus-5-5
+GD150,A,medium,Faces covered as if with pieces of dark night; literal dark night used as the vehicle of a simile.,llm:claude-opus-5-5
+GD151,B,high,Book sent to bring people out of darknesses into light; figurative.,llm:claude-opus-5-5
+GD152,B,high,Moses told to bring his people from darknesses into light; figurative.,llm:claude-opus-5-5
+GD153,B,high,Clear signs sent down to bring you from darknesses into light; figurative.,llm:claude-opus-5-5
+GD154,B,high,Parable of the dead man given light versus one in darknesses he cannot leave; figurative of disbelief.,llm:claude-opus-5-5
+GD155,B,high,Taghut leads disbelievers from light into darknesses; figurative.,llm:claude-opus-5-5
+GD156,B,high,"Series of contrasts (blind/seeing, darkness/light, shade/heat, living/dead) between believer and disbeliever; figurative; cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD157,B,high,"Deniers are deaf and dumb in darknesses, followed by misguidance and the straight path; figurative.",llm:claude-opus-5-5
+GD158,B,high,God and angels bless you to bring you from darknesses into light; figurative.,llm:claude-opus-5-5
+GD159,A,high,Created in mothers' wombs in three darknesses; literal darkness of the womb.,llm:claude-opus-5-5
+GD160,A,medium,"Rainstorm from the sky with darknesses, thunder and lightning; physical weather image, inside a simile.",llm:claude-opus-5-5
+GD161,A,high,"Dhu al-Nun calls out in the darknesses after leaving in anger; literal darkness (sea, fish, night).",llm:claude-opus-5-5
+GD162,A,medium,taṣifu alsinatuhumu l-kadhib: their tongues describe the lie; the organ personified as speaker (B 'speech' defensible).,llm:claude-opus-5-5
+GD163,B,high,lisānu lladhī yulḥidūna ilayhi aʿjamiyy: the language of the man they allude to is foreign; a language.,llm:claude-opus-5-5
+GD164,A,medium,"yabsuṭū ... aydiyahum wa-alsinatahum bis-sūʾ: stretch hands and tongues with harm; the organ, parallel to hands, standing for abusive speech.",llm:claude-opus-5-5
+GD165,A,medium,"lā yanṭaliqu lisānī: my tongue is not loosened; the organ, with fluency of speech implied (B defensible).",llm:claude-opus-5-5
+GD166,B,high,hādhā lisānun ʿarabiyyun mubīn: a clear Arabic language.,llm:claude-opus-5-5
+GD167,C,high,"lisāna ṣidqin ʿaliyyā: idiom for lasting good repute, not organ or language.",llm:claude-opus-5-5
+GD168,A,medium,"layyan bi-alsinatihim: twisting with their tongues, i.e. distorting words in pronunciation; organ action (B defensible).",llm:claude-opus-5-5
+GD169,B,medium,"yassarnāhu bi-lisānika: made easy in your tongue, i.e. in your language/speech.",llm:claude-opus-5-5
+GD170,B,medium,afṣaḥu minnī lisānan: more eloquent in tongue; refers to speech ability (A defensible).,llm:claude-opus-5-5
+GD171,A,medium,yaqūlūna bi-alsinatihim mā laysa fī qulūbihim: tongue contrasted with heart; organ of utterance.,llm:claude-opus-5-5
+GD172,A,high,uḥlul ʿuqdatan min lisānī: untie a knot from my tongue; bodily image of the organ.,llm:claude-opus-5-5
+GD173,A,medium,li-mā taṣifu alsinatukumu l-kadhib: what your tongues describe falsely; organ personified as speaker (B defensible).,llm:claude-opus-5-5
+GD174,B,high,ikhtilāfu alsinatikum wa-alwānikum: the diversity of your languages and colours.,llm:claude-opus-5-5
+GD175,A,high,tashhadu ʿalayhim alsinatuhum wa-aydīhim wa-arjuluhum: tongues testify alongside hands and feet; body parts.,llm:claude-opus-5-5
+GD176,A,medium,yalwūna alsinatahum bil-kitāb: twist their tongues while reciting scripture; organ action (B defensible).,llm:claude-opus-5-5
+GD177,B,medium,"yassarnāhu bi-lisānika: made easy in your tongue, i.e. your language.",llm:claude-opus-5-5
+GD178,A,medium,salaqūkum bi-alsinatin ḥidād: lash you with sharp tongues; organ in a metaphor for harsh speech (C defensible).,llm:claude-opus-5-5
+GD179,A,high,"lisānan wa-shafatayn: a tongue and two lips, bodily endowments.",llm:claude-opus-5-5
+GD180,C,high,lisāna ṣidqin fī l-ākhirīn: idiom for good remembrance among later generations.,llm:claude-opus-5-5
+GD181,B,high,kitābun muṣaddiqun lisānan ʿarabiyyan: a book in the Arabic language.,llm:claude-opus-5-5
+GD182,B,medium,ʿalā lisāni Dāwūda wa-ʿĪsā: cursed by the words of David and Jesus; the tongue as their speech (C 'by means of' defensible).,llm:claude-opus-5-5
+GD183,A,medium,"talaqqawnahu bi-alsinatikum: you took it up with your tongues, i.e. passed the rumour on; organ, parallel to afwāhikum.",llm:claude-opus-5-5
+GD184,B,high,bi-lisāni qawmihi li-yubayyina lahum: in the language of his people so as to make clear.,llm:claude-opus-5-5
+GD185,A,high,lā tuḥarrik bihi lisānaka: do not move your tongue with it; physical movement of the organ.,llm:claude-opus-5-5
+GD186,B,high,bi-lisānin ʿarabiyyin mubīn: in a clear Arabic language.,llm:claude-opus-5-5
+GD187,A,medium,"Oath by those that swim along swimmingly; the verbal sense is gliding, though the referent (angels, stars, ships) is disputed.",llm:claude-opus-5-5
+GD188,A,high,"Sun, moon, night and day each swim in an orbit; floating motion.",llm:claude-opus-5-5
+GD189,B,high,"For you in the day there is long sabh; occupation and activity, contrasted with night prayer.",llm:claude-opus-5-5
+GD190,A,high,"Night, day, sun and moon each swim in an orbit; floating motion.",llm:claude-opus-5-5
+GD191,A,high,They came upon the valley of the ants; valley.,llm:claude-opus-5-5
+GD192,A,high,Called from the bank of the right-hand valley; valley.,llm:claude-opus-5-5
+GD193,A,high,Water came down and valleys flowed according to their measure; watercourses.,llm:claude-opus-5-5
+GD194,B,medium,"Poets roam in every valley; metaphor for every theme of speech, not a landform; cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD195,A,high,Called him in the sacred valley of Tuwa; valley.,llm:claude-opus-5-5
+GD196,A,high,You are in the sacred valley of Tuwa; valley.,llm:claude-opus-5-5
+GD197,A,high,Thamud who cut the rock in the valley; valley.,llm:claude-opus-5-5
+GD198,A,high,Nor do they cross a valley on campaign; valley.,llm:claude-opus-5-5
+GD199,A,high,Settled my offspring in a valley without crops; valley.,llm:claude-opus-5-5
+GD200,A,high,A cloud advancing toward their valleys; valleys.,llm:claude-opus-5-5
+GD201,A,high,yakhṣifāni ʿalayhimā min waraqi l-janna: covering themselves by stitching leaves of the garden.,llm:claude-opus-5-5
+GD202,A,high,yakhṣifāni ʿalayhimā min waraqi l-janna: leaves of the garden used as covering.,llm:claude-opus-5-5
+GD203,A,high,"mā tasquṭu min waraqatin illā yaʿlamuhā: no leaf falls, next to seed and moist and dry; a tree leaf.",llm:claude-opus-5-5
+GD204,ambiguous,medium,Follows building the sky with might; can mean We expand it (A) or We are of vast capacity/power (B/C). cf. Jalalayn ad loc. takes the capacity reading.,llm:claude-opus-5-5
+GD205,B,high,Al-musiʿ is paired with al-muqtir (the one of scant means) in a rule on gifts to divorced women; the well-off person.,llm:claude-opus-5-5
+GD206,A,high,min kulli zawjin bahij after anbatna fiha: every kind of plant made to grow on the earth.,llm:claude-opus-5-5
+GD207,B,high,From your azwaj He gave you sons and grandsons; wives through whom offspring come.,llm:claude-opus-5-5
+GD208,B,high,"Azwaj adʿiya_ihim: the wives of adopted sons, in a marriage ruling.",llm:claude-opus-5-5
+GD209,A,high,"Thamaniyata azwaj, then two of sheep and two of goats: male-female pairs of livestock.",llm:claude-opus-5-5
+GD210,A,high,Azwajan min nabatin shatta brought out by rain: kinds of plants.,llm:claude-opus-5-5
+GD211,B,high,Separating al-mar_ (a man) from his zawj: husband and wife.,llm:claude-opus-5-5
+GD212,B,high,Men who die and leave azwaj (widows) owed a year of provision.,llm:claude-opus-5-5
+GD213,B,high,"Replacing one zawj with another, having given one of them (ihdahunna) a fortune: a wife.",llm:claude-opus-5-5
+GD214,B,high,"Listed among fathers, sons, brothers and clan: wives.",llm:claude-opus-5-5
+GD215,B,high,Amsik ʿalayka zawjaka said to Zayd: keep your wife.,llm:claude-opus-5-5
+GD216,A,high,fa-anbatna fiha min kulli zawjin karim after rain: every noble kind of plant.,llm:claude-opus-5-5
+GD217,B,high,Those whose azwaj went over to the disbelievers: wives who left.,llm:claude-opus-5-5
+GD218,B,high,"Exchanging them (hunna, the women) for other azwaj: wives.",llm:claude-opus-5-5
+GD219,B,high,What We prescribed for them concerning their azwaj and slaves: wives.,llm:claude-opus-5-5
+GD220,B,high,Hatta tankiha zawjan ghayrahu: until she marries another husband.,llm:claude-opus-5-5
+GD221,B,high,Those who accuse their azwaj with no witnesses (liʿan): wives.,llm:claude-opus-5-5
+GD222,A,high,Min kullin zawjayni ithnayn loaded on the ark: a male-female pair of every kind of animal.,llm:claude-opus-5-5
+GD223,A,high,Al-zawjayn glossed in apposition as al-dhakar wa-l-untha: the two sexes as a pair.,llm:claude-opus-5-5
+GD224,B,high,Never to marry (tankihu) his azwaj after him: the Prophet's wives.,llm:claude-opus-5-5
+GD225,B,high,Do not stop divorced women from marrying (yankihna) their azwaj: husbands.,llm:claude-opus-5-5
+GD226,A,high,Kam anbatna fiha min kulli zawjin karim: noble kinds of plants on the earth.,llm:claude-opus-5-5
+GD227,B,high,Azwajun mutahhara among the rewards of the garden: purified spouses.,llm:claude-opus-5-5
+GD228,B,high,"Azwaj from yourselves to find rest with, with affection and mercy between you: spouses.",llm:claude-opus-5-5
+GD229,B,high,Illa ʿala azwajihim aw ma malakat aymanuhum: lawful wives.,llm:claude-opus-5-5
+GD230,B,high,"Azwaj from yourselves, from whom come sons and grandsons: wives.",llm:claude-opus-5-5
+GD231,B,medium,"Contrasted with dhukurina (our males): our women/wives; human, not animal, though it may mean women generally. cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD232,A,high,Khalaqa al-azwaja kullaha: all the pairs/kinds of created things.,llm:claude-opus-5-5
+GD233,B,high,"Say to your azwaj, your daughters and the believing women: the Prophet's wives.",llm:claude-opus-5-5
+GD234,B,high,Made from the single soul its zawj to dwell with; she then conceives: a mate/wife.,llm:claude-opus-5-5
+GD235,B,high,Seeking the pleasure of your azwaj: the Prophet's wives.,llm:claude-opus-5-5
+GD236,B,high,"The righteous among their fathers, azwaj and offspring enter the garden: spouses.",llm:claude-opus-5-5
+GD237,A,medium,Khalaqnakum azwajan in a list of creation signs: created as pairs (male and female); a spouse reading is possible but the sense is the pairing of the species. cf. Jalalayn ad loc.,llm:claude-opus-5-5
+GD238,A,high,The revived earth sprouts min kulli zawjin bahij: every kind of plant.,llm:claude-opus-5-5
+GD239,B,high,We set right for him (Zakariyya) his zawj after granting Yahya: his wife.,llm:claude-opus-5-5
+GD240,B,high,Wa-azwajuhu ummahatuhum: the Prophet's wives are their mothers.,llm:claude-opus-5-5
+GD241,B,high,"Replacing one zawj with another zawj (a wife), paired with ihdahunna.",llm:claude-opus-5-5
+GD242,A,medium,"Ma mattaʿna bihi azwajan minhum: groups/classes of people given worldly enjoyment, not spouses; ""kind"" sense applied to people, so C is defensible. cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD243,A,medium,"Then made you azwajan, followed by female conception and birth: the two sexes as pairs; a spouse reading is possible. cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD244,A,high,Thamaniyata azwaj from the livestock (al-anʿam): pairs of animals.,llm:claude-opus-5-5
+GD245,B,high,"Say to your azwaj: if you want this world, I will release you: the Prophet's wives.",llm:claude-opus-5-5
+GD246,A,high,Min kulli fakihatin zawjan: two kinds of every fruit in the gardens.,llm:claude-opus-5-5
+GD247,A,high,Min kulli al-thamarat jaʿala fiha zawjayni ithnayn: pairs of every fruit.,llm:claude-opus-5-5
+GD248,A,high,Fa-sluk fiha min kullin zawjayni ithnayn on the ark: animal pairs.,llm:claude-opus-5-5
+GD249,B,high,Lahum fiha azwajun mutahhara in the garden: purified spouses.,llm:claude-opus-5-5
+GD250,B,high,Made from the single soul its zawj: its mate (spouse).,llm:claude-opus-5-5
+GD251,B,high,Messengers before you were given azwaj and offspring: wives.,llm:claude-opus-5-5
+GD252,B,high,Among your azwaj and children are enemies to you: spouses.,llm:claude-opus-5-5
+GD253,B,high,Ahlalna laka azwajaka allati atayta ujurahunna: wives whose dowers were paid.,llm:claude-opus-5-5
+GD254,B,high,Said to Adam: an enemy to you and to your zawj: his wife.,llm:claude-opus-5-5
+GD255,A,high,Wa-min al-anʿami azwajan: male-female pairs of livestock.,llm:claude-opus-5-5
+GD256,B,high,Your azwaj whom you declare as your mothers (zihar): wives.,llm:claude-opus-5-5
+GD257,B,high,Lahum fiha azwajun mutahhara in the garden: purified spouses.,llm:claude-opus-5-5
+GD258,A,high,Al-zawjayn in apposition with al-dhakar wa-l-untha: the two sexes.,llm:claude-opus-5-5
+GD259,A,high,"Al-azwaj kullaha from what the earth grows, from themselves and from what they do not know: all pairs/kinds.",llm:claude-opus-5-5
+GD260,ambiguous,medium,Gather the wrongdoers wa-azwajahum: their wives (B) or their like-minded associates/kinds (C); the Arabic allows both. cf. Jalalayn ad loc. favours associates.,llm:claude-opus-5-5
+GD261,B,high,"Created from the single soul its zawj, and from the two spread men and women: its mate.",llm:claude-opus-5-5
+GD262,A,medium,"Wa-akharu min shaklihi azwaj: other punishments of its form, of several kinds; a ""kind (of things)"" sense, not natural pairs. cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD263,B,high,"Adam, dwell, you and your zawj, in the garden: his wife.",llm:claude-opus-5-5
+GD264,B,high,"Adam, dwell, you and your zawj, in the garden: his wife.",llm:claude-opus-5-5
+GD265,B,high,"If he divorces you, his Lord may give him better azwaj, believing women, previously married and virgins: wives.",llm:claude-opus-5-5
+GD266,B,high,Half of what your azwaj leave if they have no child: wives in inheritance law.,llm:claude-opus-5-5
+GD267,B,high,Illa ʿala azwajihim aw ma malakat aymanuhum: lawful wives.,llm:claude-opus-5-5
+GD268,A,high,Min kulli shay_in khalaqna zawjayn: pairs of everything created.,llm:claude-opus-5-5
+GD269,B,high,"Admit them with the righteous of their fathers, azwaj and offspring: spouses.",llm:claude-opus-5-5
+GD270,A,medium,"Kuntum azwajan thalatha: you will be three kinds/classes of people; a ""kind"" sense applied to people, so C is defensible. cf. Jalalayn ad loc.",llm:claude-opus-5-5
+GD271,B,high,"Enter the garden, you and your azwaj, rejoicing: spouses.",llm:claude-opus-5-5
+GD272,B,high,Grant us from our azwaj and offspring comfort of the eyes: spouses.,llm:claude-opus-5-5
+GD273,B,high,The Prophet confided to one of his azwaj (she then told it): his wife.,llm:claude-opus-5-5
+GD274,B,high,Jaʿala lakum min anfusikum azwajan: spouses from among yourselves (contrasted with livestock pairs next).,llm:claude-opus-5-5
+GD275,B,high,Men who die leaving azwaj who wait four months and ten days: widows.,llm:claude-opus-5-5
+GD276,B,high,Lot's people leave what your Lord created for you of your azwaj: wives.,llm:claude-opus-5-5
+GD277,B,high,They and their azwaj reclining on couches in shade: spouses.,llm:claude-opus-5-5
+GD278,B,high,A bequest li-azwajihim of a year's provision: widows.,llm:claude-opus-5-5
+GD279,B,high,If any of your azwaj go over to the disbelievers: wives.,llm:claude-opus-5-5
+GD280,B,high,She who disputes with you about her zawj (zihar case): her husband.,llm:claude-opus-5-5
+GD281,A,medium,"Ma mattaʿna bihi azwajan minhum: groups/classes of them given enjoyment, not spouses; C is defensible.",llm:claude-opus-5-5

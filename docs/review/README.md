@@ -65,3 +65,25 @@ the project's own labels, never the uncleared English gloss text.
 Rebuild: `./.venv/bin/python -m src.review.build_gloss_review_sheet`. If any `my_label` or `notes`
 cell is filled in, the script refuses and changes nothing. To rebuild anyway, copy your labelled
 file elsewhere first, then add `--force` (this blanks `my_label` and `notes`).
+
+## AI labels and the human check sample
+
+**Do not open `gloss_ai_labels.csv` or `ai_gloss_labelling.md` until you have finished labelling
+both `gloss_disambiguation_review.csv` and `human_check_sample.csv`.** They show an AI's label for
+every row, and seeing them first would anchor your labels.
+
+* `gloss_ai_labels.csv`: one label per row of the main sheet (all 281 rows), written by an LLM
+  (`annotation_source = llm:claude-opus-5-5`) from the Arabic text only. It was made without
+  `my_label`, `notes`, the blind key, English glosses or revelation period/order. It is an
+  EXPLORATORY second annotator, not a replacement for your labels. Method and distributions:
+  `ai_gloss_labelling.md`.
+* `human_check_sample.csv`: a blind subset of the main sheet, laid out the same way (same
+  `review_id`s, blank `my_label` and `notes`, no AI columns). It holds every row the AI marked
+  low or medium confidence or `ambiguous`, plus a fixed 20% (rounded half up) of the other rows,
+  drawn by ranking them on SHA-256 of `"20261128:<review_id>"`. Label it the same way as the main
+  sheet. If time is short, label the sample first.
+  Rebuild: `./.venv/bin/python -m src.review.build_human_check_sample` (it refuses to overwrite
+  a sample with any filled `my_label`/`notes` cell unless `--force`).
+
+Afterwards, agreement is measured on the sample (and on the full sheet, if labelled): human vs
+AI, and human vs the blind key.

@@ -1,0 +1,80 @@
+{
+  "dataset_name": "gloss_ai_labels.csv",
+  "dataset_layer": "docs/review",
+  "builder": "src/review/assemble_ai_gloss_labels.py",
+  "built_at_utc": "2026-11-28T16:29:34+00:00",
+  "inputs": [
+    {
+      "path": "docs/review/gloss_disambiguation_review.csv",
+      "sha256": "388afde26b7ecb8d739c8cbb58c7d1255280dc836c4fe1c04f062838e088aa88"
+    }
+  ],
+  "output_sha256": "d2d27dc14ee46dd5d70242d2466a7351377cf894c4b0681e7e18fa567257f57a",
+  "row_count": 281,
+  "key_columns": [
+    "review_id"
+  ],
+  "provenance_policy": "LLM annotation of the blind gloss review sheet. Made without reading my_label/notes, the blind key, any git-ignored key files, English glosses or any dating of the text. Not a human or lexicographic judgement.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "review_id": {
+      "dtype": "str",
+      "description": "Row id of docs/review/gloss_disambiguation_review.csv (GD001...GD281)."
+    },
+    "ai_label": {
+      "dtype": "str",
+      "description": "LLM sense label: one option letter of that row's options, or 'ambiguous'."
+    },
+    "ai_confidence": {
+      "dtype": "str",
+      "description": "LLM self-reported confidence: high, medium or low."
+    },
+    "ai_rationale": {
+      "dtype": "str",
+      "description": "LLM's short reason in its own words; third-party works are cited only by reference (e.g. 'cf. Jalalayn ad loc.'), never quoted."
+    },
+    "annotation_source": {
+      "dtype": "str",
+      "description": "Who produced the label; here always the LLM model id."
+    }
+  },
+  "status": "exploratory (not pre-registered); AI annotation",
+  "parameters": {
+    "annotation_source": "llm:claude-opus-5-5",
+    "parts": [
+      {
+        "file": "a5_part1.csv",
+        "rows": 79,
+        "sha256": "633e94eeec5138ce40cb3ec9b553bb785bf72eb6c75aa11d019d2aa6a9972ffb"
+      },
+      {
+        "file": "a5_part2.csv",
+        "rows": 88,
+        "sha256": "0b607c6ce979ed5a5b34e9f3fabdea692c3e121ce0d31f91181536082796f754"
+      },
+      {
+        "file": "a5_part3.csv",
+        "rows": 114,
+        "sha256": "6e8cfd497ac39d6ee1be61c1b5fdc001d6c96ab15c8b589b3db8315125b34e68"
+      }
+    ],
+    "sheet_columns_read": [
+      "review_id",
+      "lemma_group",
+      "surah",
+      "ayah",
+      "word_position_in_ayah",
+      "surface_form",
+      "root",
+      "lemma",
+      "part_of_speech",
+      "options",
+      "context",
+      "ayah_arabic"
+    ]
+  }
+}
