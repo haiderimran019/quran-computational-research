@@ -1200,10 +1200,13 @@ def _classify(
 # Git-ignored third-party clones are not project datasets; each file actually
 # used from them is recorded with path + sha256 in the atlas/world manifests.
 EXCLUDED_RAW = ROOT / "data" / "raw" / "github"
+# Git-ignored restricted data (uncleared text, blind keys, period-joinable scores) is
+# never catalogued, so it cannot appear as a dataset or as a script input.
+EXCLUDED_RESTRICTED = ROOT / "data" / "restricted"
 
 
 def _excluded(path):
-    return EXCLUDED_RAW in path.parents
+    return EXCLUDED_RAW in path.parents or EXCLUDED_RESTRICTED in path.parents
 
 
 def build_catalog():

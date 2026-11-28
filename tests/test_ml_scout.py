@@ -134,6 +134,57 @@ class StyleBenchmarkTests(unittest.TestCase):
         self.assertEqual(chk["surahs"], len(lab))
         self.assertEqual(chk["surahs_medinan"], (lab.period == "Medinan").sum())
 
+    def test_sensitivity_aggregate_only(self):
+        path = OUT / "style_benchmark_sensitivity.csv"
+        if not path.exists():
+            self.skipTest("sensitivity run not built")
+        s = pd.read_csv(path)
+        self.assertFalse({"surah", "ayah"} & {c.lower() for c in s.columns})
+        self.assertEqual(len(s), 4)
+        full = s[s.variant == "style_full"].set_index("unit").n_features
+        cut = s[s.variant != "style_full"].set_index("unit").n_features
+        self.assertTrue(((full - cut) == 2).all())     # exactly PN and INL removed
+
+
+class DataGapReportTests(unittest.TestCase):
+    """Numbers quoted in docs/data_gap_report.md must match the computed facts table."""
+
+    QUOTED = ["strict_nature_ayahs", "ayahs_ending_in_imperfect_verb", "nature_ayahs_ending_in_imperfect_verb",
+              "ayahs_with_aya_and_qawm", "nature_ayahs_with_aya_and_qawm", "nature_ayahs_with_1P_verb",
+              "nature_ayahs_with_3MS_verb", "riyH_singular_F", "riyH_plural_FP", "maTar_tokens",
+              "oath_waw_tokens", "oath_waw_surahs", "ayahs_opening_with_oath_waw", "ta_oath_tokens",
+              "untagged_series_continuations_lower_bound", "aqsama_tokens", "la_uqsimu_tokens",
+              "nature_passages_rows", "nature_ayahs_hq_spans_unambiguous_gt0",
+              "nature_ayahs_hq_spans_unambiguous_explicit_gt0"]
+
+    def test_quoted_numbers_match_facts(self):
+        facts = pd.read_csv(OUT / "data_gap_facts.csv", dtype={"value": str}).set_index("metric").value
+        report = (ROOT / "docs/data_gap_report.md").read_text()
+        for metric in self.QUOTED:
+            v = int(facts[metric])
+            self.assertTrue(f"{v:,}" in report or str(v) in report, f"{metric}={v} not in report")
+
+    def test_facts_read_no_period_data(self):
+        from src.exploratory import data_gap_facts as f
+        inputs = [f.MORPH, f.NATURE, f.HADITH, f.COLLECTIONS, f.QUOTES, f.PASSAGES, f.LEXICON, f.STYLE, f.SENS]
+        for p in inputs:
+            self.assertFalse(any(b in p.as_posix() for b in ("revelation", "noldeke", "restricted", "atlas")), p)
+        manifest = json.loads((OUT / "data_gap_facts.manifest.json").read_text())
+        self.assertNotIn("revelation", json.dumps(manifest.get("inputs", manifest)).lower())
+
+
+class JoinableScoresTests(unittest.TestCase):
+    """Per-surah model scores with period/order must stay out of results/ (and git) until Step 12."""
+
+    def test_q2_surah_scores_not_in_results(self):
+        self.assertEqual(list((ROOT / "results").rglob("q2_surah_scores.csv")), [])
+
+    def test_discover_atlas_writes_scores_to_restricted(self):
+        from src.exploratory import discover_atlas
+        self.assertIn("data/restricted", discover_atlas.RESTRICTED_OUT.as_posix())
+        src = (ROOT / "src/exploratory/discover_atlas.py").read_text()
+        self.assertNotIn('("q2_surah_scores", sur)', src)
+
 
 if __name__ == "__main__":
     unittest.main()

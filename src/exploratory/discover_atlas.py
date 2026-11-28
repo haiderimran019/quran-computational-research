@@ -43,9 +43,13 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from statsmodels.stats.multitest import multipletests
 
-from src.atlas.common import ATLAS, EXPLORATORY, PROCESSED
+from src.atlas.common import ATLAS, EXPLORATORY, PROCESSED, ROOT
 
 OUT = EXPLORATORY / "atlas_discovery"
+# Per-surah predicted probabilities with period and order, keyed by surah. Joinable to
+# nature data, so kept out of results/ (and out of git) until the pre-registration
+# (Step 12) is committed. Nothing else reads this file.
+RESTRICTED_OUT = ROOT / "data/restricted/atlas_discovery"
 RNG = np.random.default_rng(20261126)
 N_PERM = 5000
 
@@ -204,10 +208,12 @@ def main():
     q3, q3s = q3_qiraat(a)
     q4 = q4_lexical_continuity(a)
     for name, df in [("q1_rhyme_vs_boundaries", q1), ("q2_model_performance", perf),
-                     ("q2_chronology_within_class", chron), ("q2_surah_scores", sur),
+                     ("q2_chronology_within_class", chron),
                      ("q3_qiraat_density", q3), ("q3_surah_qiraat_rates", q3s),
                      ("q4_lexical_adjacency", q4)]:
         df.to_csv(OUT / f"{name}.csv", index=False)
+    RESTRICTED_OUT.mkdir(parents=True, exist_ok=True)
+    sur.to_csv(RESTRICTED_OUT / "q2_surah_scores.csv", index=False)
     # one Holm family over the pre-declared primary tests
     prim = {
         "Q1 ruku vs rhyme (circular null)": float(q1.loc[q1.boundary == "ruku_global_start", "p_circular"].iloc[0]),

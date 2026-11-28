@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 77 |
 | `raw` | 12 |
-| `results` | 120 |
+| `results` | 121 |
 | `validated` | 4 |
 
 ## Datasets
@@ -4690,7 +4690,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/discover_atlas.py`
-- **Builder code SHA-256:** `src/exploratory/discover_atlas.py`: `01460da4582e7a1d8b695950c6714be23fc05af20e9a6a7723e9a2bfba0f9fbf`
+- **Builder code SHA-256:** `src/exploratory/discover_atlas.py`: `ef3b2ae61e529184990a81e59dee08afee303a3366e05e2f5d7eacf8c3d4f8a8`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/atlas/surah_lemma_tfidf_similarity.csv`, `data/processed/morphology_word_dataset.csv`
@@ -4797,39 +4797,6 @@ this catalog is not a clean-release lockfile.
 | `surah_auc` | `float64` | No curated definition is available for `surah_auc`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `model`, `ayah_auc`, `surah_auc`
-
-### `q2_surah_scores.csv`
-
-- **Path:** `results/exploratory/atlas_discovery/q2_surah_scores.csv`
-- **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 114 × 10
-- **Primary key:** `surah`
-- **Key declaration / uniqueness:** inferred-unique-candidate / True
-- **Blank CSV headers:** None
-- **Validation:** analysis-output; not a validated feature dataset
-- **Builder(s):** Not mapped
-- **Builder code SHA-256:** None mapped
-- **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
-- **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
-- **SHA-256:** `e6f43e69b2f4ab4702b8c257642bc5dd41e20cc7ca04dc5b79e3c002e918d716`
-
-| Column | Dtype | Definition | Status |
-| --- | --- | --- | --- |
-| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
-| `revelation_type` | `str` | No curated definition is available for `revelation_type`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `revelation_order` | `int64` | No curated definition is available for `revelation_order`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_stylometric` | `float64` | No curated definition is available for `p_stylometric`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_lexical` | `float64` | No curated definition is available for `p_lexical`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `p_length_only` | `float64` | No curated definition is available for `p_length_only`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `mean_log_ayah_letters` | `float64` | No curated definition is available for `mean_log_ayah_letters`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `ayahs` | `int64` | No curated definition is available for `ayahs`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `misfit_lexical` | `float64` | No curated definition is available for `misfit_lexical`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-| `misfit_stylometric` | `float64` | No curated definition is available for `misfit_stylometric`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
-
-**Definition gaps:** `revelation_type`, `revelation_order`, `p_stylometric`, `p_lexical`, `p_length_only`, `mean_log_ayah_letters`, `ayahs`, `misfit_lexical`, `misfit_stylometric`
 
 ### `q3_qiraat_density.csv`
 
@@ -5279,6 +5246,31 @@ this catalog is not a clean-release lockfile.
 | `value` | `float64` | Diagnostic value | manifest |
 | `note` | `str` | How the value was computed | manifest |
 
+### `data_gap_facts.csv`
+
+- **Path:** `results/exploratory/ml_scout/data_gap_facts.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 36 × 4
+- **Primary key:** `question`, `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/data_gap_facts.py`
+- **Builder code SHA-256:** `src/exploratory/data_gap_facts.py`: `30c08d309e963d07c42528f26056ef96fae9a91db70902c1c74959859108d6e0`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/ayah_hadith_quotation_counts.csv`, `data/processed/world/hadith_collections.csv`, `data/processed/world/hadith_quran_quotations.csv`, `data/processed/world/nature_passages.csv`, `data/reference/nature_science_lexicon_v1.csv`, `results/exploratory/ml_scout/category_cluster_assignments.csv`, `results/exploratory/ml_scout/style_benchmark_metrics.csv`, `results/exploratory/ml_scout/style_benchmark_sensitivity.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Inventory counts for the data-gap report; no period or order data read.
+- **SHA-256:** `b6f7e3cc921eefb9a02f13975363f342b5bea6c22fc096825011a65a5f2c6e14`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `question` | `str` | Research question served (docs/research_questions.md) or 'all' | manifest |
+| `metric` | `str` | Fact name | manifest |
+| `value` | `float64` | Computed value | manifest |
+| `note` | `str` | Definition | manifest |
+
 ### `embedding_map_points.csv`
 
 - **Path:** `results/exploratory/ml_scout/embedding_map_points.csv`
@@ -5450,7 +5442,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_style_benchmark.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_ml_scout.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
@@ -5474,7 +5466,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_style_benchmark.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_ml_scout.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
@@ -5499,7 +5491,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_style_benchmark.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `acaba33e981c1d2ffe3ebcda371f54afe2c93ec9d87ce22cb25962faa89530e3`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_ml_scout.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
@@ -5521,6 +5513,36 @@ this catalog is not a clean-release lockfile.
 | `n_permutations` | `int64` | Shuffles run | manifest |
 | `ayah_auc_mean` | `float64` | Ayah-level ROC AUC (ayah models only), mean over repeats | manifest |
 | `beats_chance_clearly` | `bool` | True if surah_auc_mean > perm_null_auc_p95 and perm_p_value < 0.01 | manifest |
+
+### `style_benchmark_sensitivity.csv`
+
+- **Path:** `results/exploratory/ml_scout/style_benchmark_sensitivity.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 4 × 9
+- **Primary key:** `unit`, `variant`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/ml_scout_style_benchmark.py`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_style_benchmark.py`: `393ac15a9182d2cf5483ca4a2677221e41df2aa1d7eb329b0d9e67944896eef7`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_ml_scout.py`
+- **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`, `data/validated/surah_revelation.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.
+- **SHA-256:** `3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `unit` | `str` | surah or ayah_grouped_by_surah (as in style_benchmark_metrics.csv) | manifest |
+| `variant` | `str` | style_full, or style_full without comp_pos_pn_proportion and comp_pos_inl_proportion | manifest |
+| `n_features` | `int64` | Number of features | manifest |
+| `surah_auc_mean` | `float64` | Surah-level ROC AUC, mean over 20 repeats | manifest |
+| `surah_auc_sd` | `float64` | SD over repeats | manifest |
+| `perm_null_auc_p95` | `float64` | 95th percentile of the label-shuffle null | manifest |
+| `perm_p_value` | `float64` | (null >= observed + 1)/(N + 1) | manifest |
+| `beats_chance_clearly` | `bool` | surah_auc_mean > null p95 and p < 0.01 | manifest |
+| `auc_change_vs_style_full` | `float64` | surah_auc_mean minus the style_full value for the same unit | manifest |
 
 ### `n1_concept_association.csv`
 

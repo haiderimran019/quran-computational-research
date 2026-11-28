@@ -1,0 +1,75 @@
+{
+  "dataset_name": "data_gap_facts.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/data_gap_facts.py",
+  "built_at_utc": "2026-11-28T16:11:40+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "results/exploratory/ml_scout/category_cluster_assignments.csv",
+      "sha256": "45e265489ad5e76590c4ea6f69af423801ca63202c4e4492e318eec1951c7cf4"
+    },
+    {
+      "path": "data/processed/world/ayah_hadith_quotation_counts.csv",
+      "sha256": "dbf24edd88de79b0af7b79ddba3742b027b1e7d62d8a44182eeb14f1f40646c7"
+    },
+    {
+      "path": "data/processed/world/hadith_collections.csv",
+      "sha256": "65ce78932b534b130109ac65527877612e026eece3a1207ca45738dd31faca81"
+    },
+    {
+      "path": "data/processed/world/hadith_quran_quotations.csv",
+      "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+    },
+    {
+      "path": "data/processed/world/nature_passages.csv",
+      "sha256": "fff5dd85b86f1493b1a352a3cb2185c5df748dfc3f736a66dc6510dc25d0eec0"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "results/exploratory/ml_scout/style_benchmark_metrics.csv",
+      "sha256": "42c29a6defb14d5adb7bbf60ef1ff6854c745b01f7ea3697554d8c3b47833b3e"
+    },
+    {
+      "path": "results/exploratory/ml_scout/style_benchmark_sensitivity.csv",
+      "sha256": "3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32"
+    }
+  ],
+  "output_sha256": "b6f7e3cc921eefb9a02f13975363f342b5bea6c22fc096825011a65a5f2c6e14",
+  "row_count": 36,
+  "key_columns": [
+    "question",
+    "metric"
+  ],
+  "provenance_policy": "Inventory counts for the data-gap report; no period or order data read.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "question": {
+      "dtype": "str",
+      "description": "Research question served (docs/research_questions.md) or 'all'"
+    },
+    "metric": {
+      "dtype": "str",
+      "description": "Fact name"
+    },
+    "value": {
+      "dtype": "str",
+      "description": "Computed value"
+    },
+    "note": {
+      "dtype": "str",
+      "description": "Definition"
+    }
+  },
+  "status": "exploratory (not pre-registered)"
+}

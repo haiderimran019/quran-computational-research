@@ -26,8 +26,16 @@ rhyme/length dispersion measures):
   style_no_length    34 QAC POS proportions; verb aspect, voice, person and
                      number shares; rhyme-class indicators
   style_full         style_no_length + log letters, log words, letters per word
+
+Sensitivity run (`--sensitivity`): refits only the two style_full models with
+the near-lexical features removed (QAC POS share of proper nouns, PN, which
+includes Allah; and of Quranic initial letters, INL, which marks surah
+openings) and writes the AUC change to style_benchmark_sensitivity.csv
+(aggregate only). The main outputs are not touched.
 """
 from __future__ import annotations
+
+import argparse
 
 import numpy as np
 import pandas as pd
@@ -55,6 +63,7 @@ N_PERM_SURAH = 1000
 N_PERM_AYAH = 200
 C = 0.1
 MIN_RHYME = 30
+NEAR_LEXICAL = ("comp_pos_pn_proportion", "comp_pos_inl_proportion")
 
 
 def ayah_grammar(morph: pd.DataFrame) -> pd.DataFrame:
@@ -245,5 +254,68 @@ def main():
     print(feats.head(15).to_string(index=False))
 
 
+def sensitivity():
+    """style_full with and without the near-lexical POS features; same seeds, folds and nulls as main()."""
+    a, s, sets, surah_sets = build_features()
+    missing = [c for c in NEAR_LEXICAL if c not in surah_sets["style_full"]]
+    if missing:
+        raise SystemExit(f"near-lexical features not found: {missing}")
+    ys = (s.period == "Medinan").astype(int).to_numpy()
+    y_ay = (a.period == "Medinan").astype(int).to_numpy()
+    groups = a.surah.to_numpy()
+    y_by_surah = pd.Series(ys, index=s.surah)
+    rows = []
+    for unit in ("surah", "ayah_grouped_by_surah"):
+        for variant in ("style_full", "style_full_minus_pn_inl"):
+            rng = np.random.default_rng(SEED)       # same shuffles for both variants
+            base = (surah_sets if unit == "surah" else sets)["style_full"]
+            cols = [c for c in base if variant == "style_full" or c not in NEAR_LEXICAL]
+            aucs, null = [], []
+            if unit == "surah":
+                X = s[cols].to_numpy(float)
+                aucs = [roc_auc_score(ys, surah_cv(X, ys, SEED + r)) for r in range(N_REPEATS)]
+                null = [roc_auc_score(yp, surah_cv(X, yp, SEED + 10_000 + i))
+                        for i, yp in enumerate(rng.permutation(ys) for _ in range(N_PERM_SURAH))]
+            else:
+                X = a[cols].to_numpy(float)
+                for r in range(N_REPEATS):
+                    ps, yy = to_surah(ayah_cv(X, y_ay, groups, SEED + r), groups, y_by_surah)
+                    aucs.append(roc_auc_score(yy, ps))
+                for i in range(N_PERM_AYAH):
+                    perm = pd.Series(rng.permutation(ys), index=s.surah)
+                    p = ayah_cv(X, perm.loc[groups].to_numpy(), groups, SEED + 20_000 + i)
+                    ps, yy = to_surah(p, groups, perm)
+                    null.append(roc_auc_score(yy, ps))
+            aucs, null = np.array(aucs), np.array(null)
+            obs = aucs.mean()
+            pv = (np.sum(null >= obs) + 1) / (len(null) + 1)
+            rows.append({"unit": unit, "variant": variant, "n_features": len(cols),
+                         "surah_auc_mean": obs, "surah_auc_sd": aucs.std(),
+                         "perm_null_auc_p95": float(np.quantile(null, 0.95)), "perm_p_value": pv,
+                         "beats_chance_clearly": bool(obs > np.quantile(null, 0.95) and pv < 0.01)})
+    out = pd.DataFrame(rows)
+    full = out[out.variant == "style_full"].set_index("unit").surah_auc_mean
+    out["auc_change_vs_style_full"] = out.surah_auc_mean - out.unit.map(full)
+    desc = {"unit": "surah or ayah_grouped_by_surah (as in style_benchmark_metrics.csv)",
+            "variant": "style_full, or style_full without " + " and ".join(NEAR_LEXICAL),
+            "n_features": "Number of features", "surah_auc_mean": f"Surah-level ROC AUC, mean over {N_REPEATS} repeats",
+            "surah_auc_sd": "SD over repeats", "perm_null_auc_p95": "95th percentile of the label-shuffle null",
+            "perm_p_value": "(null >= observed + 1)/(N + 1)",
+            "beats_chance_clearly": "surah_auc_mean > null p95 and p < 0.01",
+            "auc_change_vs_style_full": "surah_auc_mean minus the style_full value for the same unit"}
+    params = {"seed": SEED, "folds": N_FOLDS, "repeats": N_REPEATS, "perm_surah": N_PERM_SURAH,
+              "perm_ayah": N_PERM_AYAH, "C": C, "min_rhyme": MIN_RHYME, "removed": list(NEAR_LEXICAL)}
+    out = out.round({c: 10 for c in out.columns if out[c].dtype.kind == "f"})
+    name = OUT / "style_benchmark_sensitivity.csv"
+    out.to_csv(name, index=False)
+    write_manifest(name, out, BUILDER, [ATLAS_CSV, MORPH, LABELS], ["unit", "variant"], desc, POLICY,
+                   extra={**LAYER, "parameters": params})
+    pd.set_option("display.width", 250)
+    print(out.to_string(index=False))
+
+
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sensitivity", action="store_true",
+                    help="only rerun style_full without the PN and INL shares")
+    sensitivity() if ap.parse_args().sensitivity else main()

@@ -30,6 +30,7 @@ FAMILY_DESIGNS = {
         ),
         "tested_variants": {
             "feature_sets": ["length_only", "style_no_length", "style_full"],
+            "sensitivity": "style_full without the PN and INL POS shares (near-lexical), --sensitivity",
             "units": ["surah (114 rows)", "ayah rows, StratifiedGroupKFold by surah, scored per surah"],
             "classifier": "standardised L2 logistic regression, C=0.1, balanced classes",
             "cv": "5 folds x 20 repeats",
@@ -42,12 +43,28 @@ FAMILY_DESIGNS = {
         "dependence_assumption": "Ayahs within a surah are dependent; folds and shuffles operate on whole surahs.",
         "effect_estimates": ["surah-level ROC AUC", "balanced accuracy", "ayah-level ROC AUC"],
         "confidence_intervals": "SD over CV repeats only.",
-        "multiplicity_scope": "Six model rows; descriptive sanity check, no correction.",
+        "multiplicity_scope": "Six model rows plus two sensitivity rows; descriptive sanity check, no correction.",
         "selection_and_normalization": (
             "No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or "
             "surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions)."
         ),
         "review_status": "exploratory (not pre-registered); data-quality sanity check",
+    },
+    "src/exploratory/data_gap_facts.py": {
+        "analysis_question": (
+            "EXPLORATORY inventory for docs/data_gap_report.md: counts of what existing data can and "
+            "cannot support for each of the nine research questions. Not a finding."
+        ),
+        "tested_variants": {"unit": "counts over QAC morphology, strict nature ayahs and the hadith layer"},
+        "null_model": "None (inventory counts; no inference).",
+        "dependence_assumption": "Not applicable.",
+        "effect_estimates": ["counts"],
+        "confidence_intervals": "None.",
+        "multiplicity_scope": "None; no tests.",
+        "selection_and_normalization": (
+            "Strict nature ayahs read from Task 2 (surah, ayah only). No revelation period or order is read."
+        ),
+        "review_status": "exploratory (not pre-registered); inventory",
     },
     "src/exploratory/ml_scout_categories.py": {
         "analysis_question": (
@@ -442,6 +459,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/ml_scout/style_benchmark_[a-z0-9_]+\.csv"),
         "src/exploratory/ml_scout_style_benchmark.py",
+    ),
+    (
+        re.compile(r"results/exploratory/ml_scout/data_gap_facts\.csv"),
+        "src/exploratory/data_gap_facts.py",
     ),
 ]
 
