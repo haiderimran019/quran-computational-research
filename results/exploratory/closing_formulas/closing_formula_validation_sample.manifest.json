@@ -1,0 +1,137 @@
+{
+  "dataset_name": "closing_formula_validation_sample.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/closing_formulas.py",
+  "built_at_utc": "2026-11-28T16:42:23+00:00",
+  "inputs": [
+    {
+      "path": "results/exploratory/closing_formulas/closing_formulas.csv",
+      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+    }
+  ],
+  "output_sha256": "b48759baf798bf7ea80ba99ef9df1ebef06b409b84109bf1f444c181c407e3c8",
+  "row_count": 50,
+  "key_columns": [
+    "review_id"
+  ],
+  "provenance_policy": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "review_id": {
+      "dtype": "str",
+      "description": "Stable review id."
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number (Tanzil)."
+    },
+    "word_start": {
+      "dtype": "int64",
+      "description": "word_position_in_ayah of the formula's first word (QAC/Tanzil words; the unannotated surah-initial basmala occupies positions 1-4 of ayah 1)."
+    },
+    "word_end": {
+      "dtype": "int64",
+      "description": "word_position_in_ayah of the formula's last word."
+    },
+    "formula_type": {
+      "dtype": "str",
+      "description": "Rule family that matched; see FORMULA_RULES in the builder and docs/closing_formulas.md."
+    },
+    "formula_text": {
+      "dtype": "str",
+      "description": "Tanzil Uthmani words word_start..word_end joined by spaces."
+    },
+    "ayah_text": {
+      "dtype": "str",
+      "description": "Full Tanzil ayah text (basmala words dropped)."
+    },
+    "is_ayah_final": {
+      "dtype": "bool",
+      "description": "True if word_end is the ayah's last word. Contract: read by the passage segmentation (A3) as 'a passage may end at this ayah'."
+    },
+    "closes_ayah_start": {
+      "dtype": "Int64",
+      "description": "HEURISTIC first ayah the formula plausibly closes (ayah-final rows only)."
+    },
+    "closes_ayah_end": {
+      "dtype": "Int64",
+      "description": "Last ayah of the closed range (= ayah; ayah-final rows only)."
+    },
+    "my_correct": {
+      "dtype": "str",
+      "description": "HUMAN: Y if this is a genuine closing formula of the stated type with the right span, else N."
+    },
+    "my_notes": {
+      "dtype": "str",
+      "description": "HUMAN: free notes."
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "cap_n": 5,
+    "persons": [
+      "2MP",
+      "3MP"
+    ],
+    "frame_nouns": [
+      "'aAyap",
+      "Eiborap",
+      "*ikoraY`",
+      "bala`g"
+    ],
+    "uli_faculties": [
+      ">aloba`b",
+      "n~uhaY`",
+      "baSar"
+    ],
+    "formula_rules": {
+      "li_qawm": "l:P + qawm (indefinite, no suffix) + [la] + IMPF verb 2MP/3MP, or + indefinite MP participle",
+      "qawm_pred": "COG: qawm (indefinite, no suffix, no l:P) + [la] + IMPF verb 2MP/3MP (qawmun la ya'qilun)",
+      "li_uli": "l:P + uli (lemma >uwliY) + next word (albab, nuha, absar ...)",
+      "uli_other": "uli/ulu (no l:P) + albab/nuha/absar; start extended back over a verb, illa and ma before it",
+      "li_group": "frame noun + l:P + al- + masculine plural noun/adjective, not al-nas (li-l-'alimin)",
+      "li_kull": "frame noun + l:P + kull + up to 2 indefinite nouns/adjectives (li-kulli sabbarin shakur)",
+      "li_man": "frame noun + l:P + man + first verb within 3 words (li-man yakhsha)",
+      "aya_frame": "inna + fi + demonstrative + la- + frame noun, with no beneficiary formula after it",
+      "afala": "A:INTG + fa- + la + IMPF verb 2MP/3MP (afala ta'qilun)",
+      "a_la": "A:INTG + la (no fa-) + IMPF verb 2MP/3MP (a-la tattaqun, a-wa-la ya'lamun)",
+      "laalla": "la'alla + suffix 2MP/3MP + first IMPF verb of the same person within 3 words",
+      "qalilan_ma": "qalil + ma + IMPF verb 2MP/3MP (qalilan ma tadhakkarun)",
+      "akthar_la": "[lakinna] + akthar (+ suffix 2MP/3MP, or + al-nas) + la + IMPF verb 2MP/3MP",
+      "akthar_pcpl": "[ma kana | lakinna] + akthar (+ suffix 2MP/3MP, or + al-nas) + MP participle (wa-ma kana aktharuhum mu'minin)",
+      "kana_cond": "COG: in/law (COND) + kana PERF 2MP/3MP + [la] + IMPF verb of the same person (law kanu ya'lamun)",
+      "wa_antum": "COG: wa- (CIRC) + pronoun 2MP/3MP + [la] + IMPF verb of the same person (wa-antum ta'lamun)",
+      "sawfa": "sawfa + IMPF verb 2MP/3MP, or sa- prefixed IMPF verb 2MP/3MP; roots Elm/bSr only (fa-sawfa ta'lamun)",
+      "lakin_la": "COG: lakin/lakinna (directly) + la + IMPF verb 2MP/3MP (wa-lakin la yash'urun)",
+      "ma_la": "COG: ma (REL) + la + IMPF verb 2MP/3MP (ma la ta'lamun)",
+      "haythu_la": "COG: haythu + la + IMPF verb 2MP/3MP (min haythu la ya'lamun)",
+      "bal_la": "COG: bal + la + IMPF verb 2MP/3MP (bal la yash'urun)"
+    },
+    "frame_rule": "Frame: a frame noun (aya, 'ibra, dhikra, balagh) directly before the l:P word, or 2 words before it with one noun/adjective between. The l:P word must not carry wa-/fa-. If the 3 words before the frame noun are inna + fi + demonstrative, the formula starts at inna; otherwise it starts at the frame noun. Without a frame noun it starts at the l:P word.",
+    "rule_priority": [
+      "own_ayah_ruku_start",
+      "previous_formula",
+      "ruku_start",
+      "rhyme_change",
+      "cap",
+      "surah_start"
+    ],
+    "atlas_columns_read": [
+      "surah",
+      "ayah",
+      "ruku_global_start",
+      "rhy_rhyme_consonant",
+      "rhy_rhyme_pre_vowel"
+    ],
+    "seed": 20261128,
+    "n": 50
+  }
+}

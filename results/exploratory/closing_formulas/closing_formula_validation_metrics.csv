@@ -1,0 +1,4 @@
+metric,judge,k,n,estimate,wilson95_low,wilson95_high,definition
+precision,LLM (pending human check),49,50,0.98,0.8950455641,0.9964607407,share of 50 sampled detected rows judged a genuine formula of the stated type with the right span
+recall,LLM (pending human check),42,45,0.9333333333,0.8214339804,0.9770679674,"of the sampled pool ayahs judged to END with a genuine closing formula, share with an ayah-final detected row"
+pool_detected_not_genuine,LLM (pending human check),0,42,0.0,,,pool ayahs with an ayah-final detected row that the judge called not genuine

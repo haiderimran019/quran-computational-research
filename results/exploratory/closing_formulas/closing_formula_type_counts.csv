@@ -1,0 +1,23 @@
+formula_type,n_rows,n_ayah_final,n_distinct_ayahs,n_frame_has_aya,n_verb_2MP,n_verb_3MP,rule
+a_la,15,10,15,0,12,3,"A:INTG + la (no fa-) + IMPF verb 2MP/3MP (a-la tattaqun, a-wa-la ya'lamun)"
+afala,44,38,44,0,32,12,A:INTG + fa- + la + IMPF verb 2MP/3MP (afala ta'qilun)
+akthar_la,38,37,38,0,0,38,"[lakinna] + akthar (+ suffix 2MP/3MP, or + al-nas) + la + IMPF verb 2MP/3MP"
+akthar_pcpl,16,16,16,0,0,0,"[ma kana | lakinna] + akthar (+ suffix 2MP/3MP, or + al-nas) + MP participle (wa-ma kana aktharuhum mu'minin)"
+aya_frame,12,0,12,12,0,0,"inna + fi + demonstrative + la- + frame noun, with no beneficiary formula after it"
+bal_la,3,3,3,0,0,3,COG: bal + la + IMPF verb 2MP/3MP (bal la yash'urun)
+haythu_la,5,5,5,0,0,5,COG: haythu + la + IMPF verb 2MP/3MP (min haythu la ya'lamun)
+kana_cond,29,25,29,0,17,12,COG: in/law (COND) + kana PERF 2MP/3MP + [la] + IMPF verb of the same person (law kanu ya'lamun)
+laalla,112,110,111,0,68,44,la'alla + suffix 2MP/3MP + first IMPF verb of the same person within 3 words
+lakin_la,6,5,6,0,4,2,COG: lakin/lakinna (directly) + la + IMPF verb 2MP/3MP (wa-lakin la yash'urun)
+li_group,15,14,15,10,0,0,"frame noun + l:P + al- + masculine plural noun/adjective, not al-nas (li-l-'alimin)"
+li_kull,6,6,6,5,0,0,frame noun + l:P + kull + up to 2 indefinite nouns/adjectives (li-kulli sabbarin shakur)
+li_man,3,1,3,1,0,0,frame noun + l:P + man + first verb within 3 words (li-man yakhsha)
+li_qawm,50,50,50,36,0,49,"l:P + qawm (indefinite, no suffix) + [la] + IMPF verb 2MP/3MP, or + indefinite MP participle"
+li_uli,9,8,9,3,0,0,"l:P + uli (lemma >uwliY) + next word (albab, nuha, absar ...)"
+ma_la,13,12,13,0,12,1,COG: ma (REL) + la + IMPF verb 2MP/3MP (ma la ta'lamun)
+qalilan_ma,10,10,10,0,9,1,qalil + ma + IMPF verb 2MP/3MP (qalilan ma tadhakkarun)
+qawm_pred,14,12,14,0,4,10,"COG: qawm (indefinite, no suffix, no l:P) + [la] + IMPF verb 2MP/3MP (qawmun la ya'qilun)"
+sawfa,28,17,28,0,14,14,"sawfa + IMPF verb 2MP/3MP, or sa- prefixed IMPF verb 2MP/3MP; roots Elm/bSr only (fa-sawfa ta'lamun)"
+uli_other,12,9,12,0,2,0,"uli/ulu (no l:P) + albab/nuha/absar; start extended back over a verb, illa and ma before it"
+wa_antum,33,33,33,0,14,19,COG: wa- (CIRC) + pronoun 2MP/3MP + [la] + IMPF verb of the same person (wa-antum ta'lamun)
+ALL,473,421,460,67,188,213,all formula types

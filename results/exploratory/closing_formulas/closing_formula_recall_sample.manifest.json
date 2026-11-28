@@ -1,0 +1,72 @@
+{
+  "dataset_name": "closing_formula_recall_sample.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/closing_formulas.py",
+  "built_at_utc": "2026-11-28T16:42:23+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    }
+  ],
+  "output_sha256": "4777374e6d4f1f269b75371c29c36691f84433d1c9aca25004ba8535e237bd88",
+  "row_count": 50,
+  "key_columns": [
+    "review_id"
+  ],
+  "provenance_policy": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "review_id": {
+      "dtype": "str",
+      "description": "Stable review id."
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number."
+    },
+    "pool_reason": {
+      "dtype": "str",
+      "description": "Why the ayah is in the broader pool (final cognition-root 2MP/3MP IMPF verb, or any li+qawm, la'alla, a-la, uli). Built without the detector."
+    },
+    "ayah_text": {
+      "dtype": "str",
+      "description": "Full Tanzil ayah text (basmala words dropped)."
+    },
+    "my_genuine": {
+      "dtype": "str",
+      "description": "HUMAN: Y if the ayah ENDS with a stock closing formula (any family in docs/closing_formulas.md, or a close variant), else N."
+    },
+    "my_notes": {
+      "dtype": "str",
+      "description": "HUMAN: free notes."
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261129,
+    "n": 50,
+    "pool_size": 489,
+    "pool_roots": [
+      "fkr",
+      "Eql",
+      "smE",
+      "Elm",
+      "*kr",
+      "$kr",
+      "yqn",
+      "bSr",
+      "fqh",
+      "dbr",
+      "Amn"
+    ]
+  }
+}

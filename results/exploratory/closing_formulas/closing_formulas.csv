@@ -1,0 +1,474 @@
+surah,ayah,word_start,word_end,formula_type,formula_text,frame_has_aya,frame_noun_lemma,verb_lemma,verb_lemma_ar,verb_root,verb_person,verb_negated,head_lemma,head_lemma_ar,head_root,head_pos,n_words,is_ayah_final,closes_ayah_start,closes_ayah_end,closes_n_ayahs,closing_rule
+2,12,5,7,lakin_la,وَلَـٰكِن لَّا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,8,12,5,ruku_start
+2,13,17,19,lakin_la,وَلَـٰكِن لَّا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,13,13,1,previous_formula
+2,21,10,11,laalla,لَعَلَّكُمْ تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,21,21,1,own_ayah_ruku_start
+2,22,22,23,wa_antum,وَأَنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,22,22,1,previous_formula
+2,30,26,28,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,30,30,1,own_ayah_ruku_start
+2,42,7,8,wa_antum,وَأَنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,40,42,3,ruku_start
+2,44,9,10,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,43,44,2,previous_formula
+2,50,9,10,wa_antum,وَأَنتُمْ تَنظُرُونَ,False,,n~aZara,نَّظَرَ,nZr,2MP,False,n~aZara,نَّظَرَ,nZr,V,2,True,49,50,2,rhyme_change
+2,52,7,8,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,51,52,2,previous_formula
+2,53,6,7,laalla,لَعَلَّكُمْ تَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,2MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,53,53,1,previous_formula
+2,55,13,14,wa_antum,وَأَنتُمْ تَنظُرُونَ,False,,n~aZara,نَّظَرَ,nZr,2MP,False,n~aZara,نَّظَرَ,nZr,V,2,True,54,55,2,previous_formula
+2,56,6,7,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,56,56,1,previous_formula
+2,63,14,15,laalla,لَعَلَّكُمْ تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,62,63,2,ruku_start
+2,73,10,11,laalla,لَعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,72,73,2,ruku_start
+2,75,18,19,wa_antum,وَهُمْ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,74,75,2,previous_formula
+2,76,22,23,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,76,76,1,previous_formula
+2,77,1,2,a_la,أَوَلَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,False,,,,not_ayah_final
+2,80,21,23,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,77,80,4,previous_formula
+2,88,8,10,qalilan_ma,فَقَلِيلًۭا مَّا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,3,True,87,88,2,ruku_start
+2,100,8,10,akthar_la,أَكْثَرُهُمْ لَا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,3,True,97,100,4,ruku_start
+2,102,72,74,kana_cond,لَوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,101,102,2,previous_formula
+2,103,10,12,kana_cond,لَّوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,103,103,1,previous_formula
+2,118,22,24,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يُوقِنُونَ,True,'aAyap,yuwqinu,يُوقِنُ,yqn,3MP,False,yuwqinu,يُوقِنُ,yqn,V,3,True,116,118,3,rhyme_change
+2,146,13,14,wa_antum,وَهُمْ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,144,146,3,rhyme_change
+2,150,30,31,laalla,وَلَعَلَّكُمْ تَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,2MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,149,150,2,rhyme_change
+2,154,11,13,lakin_la,وَلَـٰكِن لَّا تَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,2MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,153,154,2,ruku_start
+2,164,41,43,li_qawm,لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,3,True,164,164,1,own_ayah_ruku_start
+2,169,9,11,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,168,169,2,ruku_start
+2,179,5,6,uli_other,يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ,False,,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,2,False,,,,not_ayah_final
+2,179,7,8,laalla,لَعَلَّكُمْ تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,178,179,2,rhyme_change
+2,183,13,14,laalla,لَعَلَّكُمْ تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,183,183,1,own_ayah_ruku_start
+2,184,30,32,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,184,184,1,previous_formula
+2,185,43,44,laalla,وَلَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,185,185,1,previous_formula
+2,186,16,17,laalla,لَعَلَّهُمْ يَرْشُدُونَ,False,,yaro$udu,يَرْشُدُ,r$d,3MP,False,yaro$udu,يَرْشُدُ,r$d,V,2,True,186,186,1,previous_formula
+2,187,64,65,laalla,لَعَلَّهُمْ يَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,187,187,1,previous_formula
+2,188,16,17,wa_antum,وَأَنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,188,188,1,previous_formula
+2,189,26,27,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,189,189,1,own_ayah_ruku_start
+2,197,27,29,uli_other,وَٱتَّقُونِ يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,197,197,1,own_ayah_ruku_start
+2,219,25,26,laalla,لَعَلَّكُمْ تَتَفَكَّرُونَ,False,,yatafak~aru,يَتَفَكَّرُ,fkr,2MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,2,True,218,219,2,rhyme_change
+2,221,38,39,laalla,لَعَلَّهُمْ يَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,220,221,2,previous_formula
+2,230,29,30,li_qawm,لِقَوْمٍۢ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,229,230,2,ruku_start
+2,242,6,7,laalla,لَعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,241,242,2,rhyme_change
+2,243,24,28,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,True,$akara,شَكَرَ,$kr,V,5,True,243,243,1,own_ayah_ruku_start
+2,248,23,26,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+2,266,34,35,laalla,لَعَلَّكُمْ تَتَفَكَّرُونَ,False,,yatafak~aru,يَتَفَكَّرُ,fkr,2MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,2,True,265,266,2,rhyme_change
+2,269,12,16,uli_other,وَمَا يَذَّكَّرُ إِلَّآ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MS,False,>aloba`b,أَلْبَٰب,lbb,N,5,True,268,269,2,rhyme_change
+2,280,12,14,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,277,280,4,rhyme_change
+3,7,42,46,uli_other,وَمَا يَذَّكَّرُ إِلَّآ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MS,False,>aloba`b,أَلْبَٰب,lbb,N,5,True,6,7,2,rhyme_change
+3,13,24,29,li_uli,إِنَّ فِى ذَٰلِكَ لَعِبْرَةًۭ لِّأُو۟لِى ٱلْأَبْصَـٰرِ,False,Eiborap,,,,,False,baSar,بَصَر,bSr,N,6,True,12,13,2,rhyme_change
+3,49,38,41,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+3,65,14,15,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,64,65,2,ruku_start
+3,71,9,10,wa_antum,وَأَنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,67,71,5,cap
+3,72,16,17,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,72,72,1,own_ayah_ruku_start
+3,75,35,36,wa_antum,وَهُمْ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,73,75,3,previous_formula
+3,78,28,29,wa_antum,وَهُمْ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,77,78,2,rhyme_change
+3,103,33,34,laalla,لَعَلَّكُمْ تَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,2MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,102,103,2,ruku_start
+3,110,22,23,akthar_pcpl,وَأَكْثَرُهُمُ ٱلْفَـٰسِقُونَ,False,,,,,,False,faAsiq,فَاسِق,fsq,N,2,True,110,110,1,own_ayah_ruku_start
+3,118,28,30,kana_cond,إِن كُنتُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,3,True,114,118,5,cap
+3,123,9,10,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,122,123,2,rhyme_change
+3,130,11,12,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,130,130,1,own_ayah_ruku_start
+3,132,4,5,laalla,لَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,131,132,2,previous_formula
+3,135,22,23,wa_antum,وَهُمْ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,133,135,3,previous_formula
+3,143,11,12,wa_antum,وَأَنتُمْ تَنظُرُونَ,False,,n~aZara,نَّظَرَ,nZr,2MP,False,n~aZara,نَّظَرَ,nZr,V,2,True,139,143,5,cap
+3,190,9,11,li_uli,لَـَٔايَـٰتٍۢ لِّأُو۟لِى ٱلْأَلْبَـٰبِ,True,'aAyap,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,190,190,1,own_ayah_ruku_start
+3,200,9,10,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,199,200,2,rhyme_change
+4,59,19,21,kana_cond,إِن كُنتُمْ تُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,2MP,False,'aAmana,ءَامَنَ,Amn,V,3,False,,,,not_ayah_final
+4,82,1,2,afala,أَفَلَا يَتَدَبَّرُونَ,False,,yatadab~aru,يَتَدَبَّرُ,dbr,3MP,False,yatadab~aru,يَتَدَبَّرُ,dbr,V,2,False,,,,not_ayah_final
+5,6,60,61,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,6,6,1,own_ayah_ruku_start
+5,35,12,13,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,35,35,1,own_ayah_ruku_start
+5,50,9,10,li_qawm,لِّقَوْمٍۢ يُوقِنُونَ,False,,yuwqinu,يُوقِنُ,yqn,3MP,False,yuwqinu,يُوقِنُ,yqn,V,2,True,46,50,5,cap
+5,58,10,12,qawm_pred,قَوْمٌۭ لَّا يَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,3MP,True,Eaqalu,عَقَلُ,Eql,V,3,True,57,58,2,ruku_start
+5,59,19,20,akthar_pcpl,أَكْثَرَكُمْ فَـٰسِقُونَ,False,,,,,,False,faAsiq,فَاسِق,fsq,N,2,True,59,59,1,previous_formula
+5,74,1,2,afala,أَفَلَا يَتُوبُونَ,False,,taAba,تَابَ,twb,3MP,False,taAba,تَابَ,twb,V,2,False,,,,not_ayah_final
+5,81,1,3,kana_cond,وَلَوْ كَانُوا۟ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,3,False,,,,not_ayah_final
+5,89,44,45,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,87,89,3,ruku_start
+5,90,14,15,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,90,90,1,previous_formula
+5,100,12,13,uli_other,يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ,False,,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,2,False,,,,not_ayah_final
+5,100,14,15,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,99,100,2,rhyme_change
+5,103,19,21,akthar_la,وَأَكْثَرُهُمْ لَا يَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,3MP,True,Eaqalu,عَقَلُ,Eql,V,3,True,102,103,2,rhyme_change
+6,32,12,13,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,31,32,2,ruku_start
+6,37,16,19,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,33,37,5,previous_formula
+6,42,10,11,laalla,لَعَلَّهُمْ يَتَضَرَّعُونَ,False,,yataDar~aEu,يَتَضَرَّعُ,DrE,3MP,False,yataDar~aEu,يَتَضَرَّعُ,DrE,V,2,True,42,42,1,own_ayah_ruku_start
+6,50,27,28,afala,أَفَلَا تَتَفَكَّرُونَ,False,,yatafak~aru,يَتَفَكَّرُ,fkr,2MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,2,True,46,50,5,cap
+6,51,16,17,laalla,لَّعَلَّهُمْ يَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,51,51,1,own_ayah_ruku_start
+6,65,26,27,laalla,لَعَلَّهُمْ يَفْقَهُونَ,False,,yafoqahu,يَفْقَهُ,fqh,3MP,False,yafoqahu,يَفْقَهُ,fqh,V,2,True,61,65,5,ruku_start
+6,67,4,5,sawfa,وَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,66,67,2,previous_formula
+6,69,11,12,laalla,لَعَلَّهُمْ يَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,68,69,2,previous_formula
+6,80,24,25,afala,أَفَلَا تَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,76,80,5,cap
+6,81,20,22,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,81,81,1,previous_formula
+6,90,15,16,li_group,ذِكْرَىٰ لِلْعَـٰلَمِينَ,False,*ikoraY`,,,,,False,Ea`lamiyn,عَٰلَمِين,Elm,N,2,True,88,90,3,rhyme_change
+6,97,14,16,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَعْلَمُونَ,True,'aAyap,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,96,97,2,rhyme_change
+6,98,11,13,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَفْقَهُونَ,True,'aAyap,yafoqahu,يَفْقَهُ,fqh,3MP,False,yafoqahu,يَفْقَهُ,fqh,V,3,True,98,98,1,previous_formula
+6,99,39,44,li_qawm,إِنَّ فِى ذَٰلِكُمْ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يُؤْمِنُونَ,True,'aAyap,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,6,True,99,99,1,previous_formula
+6,105,7,8,li_qawm,لِقَوْمٍۢ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,104,105,2,rhyme_change
+6,126,7,9,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَذَّكَّرُونَ,True,'aAyap,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,3,True,122,126,5,ruku_start
+6,135,8,9,sawfa,فَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,False,,,,not_ayah_final
+6,151,41,42,laalla,لَعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,151,151,1,own_ayah_ruku_start
+6,152,34,35,laalla,لَعَلَّكُمْ تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,152,152,1,previous_formula
+6,153,16,17,laalla,لَعَلَّكُمْ تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,153,153,1,previous_formula
+6,154,14,17,laalla,لَّعَلَّهُم بِلِقَآءِ رَبِّهِمْ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,4,True,154,154,1,previous_formula
+6,155,7,8,laalla,لَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,155,155,1,own_ayah_ruku_start
+7,2,12,13,li_group,وَذِكْرَىٰ لِلْمُؤْمِنِينَ,False,*ikoraY`,,,,,False,mu&omin,مُؤْمِن,Amn,N,2,True,1,2,2,ruku_start
+7,3,12,14,qalilan_ma,قَلِيلًۭا مَّا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,3,True,3,3,1,previous_formula
+7,10,9,11,qalilan_ma,قَلِيلًۭا مَّا تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,3,True,6,10,5,cap
+7,17,14,15,akthar_pcpl,أَكْثَرَهُمْ شَـٰكِرِينَ,False,,,,,,False,$aAkir,شَاكِر,$kr,N,2,True,16,17,2,rhyme_change
+7,26,18,19,laalla,لَعَلَّهُمْ يَذَّكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,26,26,1,own_ayah_ruku_start
+7,28,20,22,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,27,28,2,previous_formula
+7,32,24,26,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَعْلَمُونَ,True,'aAyap,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,32,32,1,own_ayah_ruku_start
+7,33,27,29,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,33,33,1,previous_formula
+7,38,38,40,lakin_la,وَلَـٰكِن لَّا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,34,38,5,previous_formula
+7,52,9,10,li_qawm,لِّقَوْمٍۢ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,True,48,52,5,ruku_start
+7,57,28,29,laalla,لَعَلَّكُمْ تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,54,57,4,ruku_start
+7,58,15,17,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَشْكُرُونَ,True,'aAyap,$akara,شَكَرَ,$kr,3MP,False,$akara,شَكَرَ,$kr,V,3,True,58,58,1,previous_formula
+7,62,9,11,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,60,62,3,rhyme_change
+7,63,12,13,laalla,وَلَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,63,63,1,previous_formula
+7,65,14,15,afala,أَفَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,65,65,1,own_ayah_ruku_start
+7,69,26,27,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,66,69,4,previous_formula
+7,94,12,13,laalla,لَعَلَّهُمْ يَضَّرَّعُونَ,False,,yataDar~aEu,يَتَضَرَّعُ,DrE,3MP,False,yataDar~aEu,يَتَضَرَّعُ,DrE,V,2,True,94,94,1,own_ayah_ruku_start
+7,95,16,18,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,95,95,1,previous_formula
+7,102,8,9,akthar_pcpl,أَكْثَرَهُمْ لَفَـٰسِقِينَ,False,,,,,,False,faAsiq,فَاسِق,fsq,N,2,True,100,102,3,ruku_start
+7,123,18,19,sawfa,فَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,119,123,5,cap
+7,130,9,10,laalla,لَعَلَّهُمْ يَذَّكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,130,130,1,own_ayah_ruku_start
+7,131,19,22,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,131,131,1,previous_formula
+7,138,22,23,qawm_pred,قَوْمٌۭ تَجْهَلُونَ,False,,yajohalu,يَجْهَلُ,jhl,2MP,False,yajohalu,يَجْهَلُ,jhl,V,2,True,135,138,4,rhyme_change
+7,158,30,31,laalla,لَعَلَّكُمْ تَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,2MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,158,158,1,own_ayah_ruku_start
+7,164,18,19,laalla,وَلَعَلَّهُمْ يَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,163,164,2,ruku_start
+7,168,13,14,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,167,168,2,rhyme_change
+7,169,39,40,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,169,169,1,previous_formula
+7,171,18,19,laalla,لَعَلَّكُمْ تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,170,171,2,previous_formula
+7,174,4,5,laalla,وَلَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,172,174,3,previous_formula
+7,176,29,30,laalla,لَعَلَّهُمْ يَتَفَكَّرُونَ,False,,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,2,True,175,176,2,previous_formula
+7,182,6,8,haythu_la,حَيْثُ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,182,182,1,own_ayah_ruku_start
+7,187,33,37,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,183,187,5,previous_formula
+7,188,27,28,li_qawm,لِّقَوْمٍۢ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,True,188,188,1,previous_formula
+7,198,10,12,wa_antum,وَهُمْ لَا يُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,3MP,True,>aboSara,أَبْصَرَ,bSr,V,3,True,194,198,5,cap
+7,203,22,23,li_qawm,لِّقَوْمٍۢ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,True,201,203,3,rhyme_change
+7,204,7,8,laalla,لَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,204,204,1,previous_formula
+8,6,11,12,wa_antum,وَهُمْ يَنظُرُونَ,False,,n~aZara,نَّظَرَ,nZr,3MP,False,n~aZara,نَّظَرَ,nZr,V,2,True,5,6,2,rhyme_change
+8,20,10,11,wa_antum,وَأَنتُمْ تَسْمَعُونَ,False,,samiEa,سَمِعَ,smE,2MP,False,samiEa,سَمِعَ,smE,V,2,True,20,20,1,own_ayah_ruku_start
+8,21,6,8,wa_antum,وَهُمْ لَا يَسْمَعُونَ,False,,samiEa,سَمِعَ,smE,3MP,True,samiEa,سَمِعَ,smE,V,3,True,21,21,1,previous_formula
+8,26,18,19,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,25,26,2,rhyme_change
+8,27,10,11,wa_antum,وَأَنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,27,27,1,previous_formula
+8,34,18,21,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,33,34,2,rhyme_change
+8,45,11,12,laalla,لَّعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,45,45,1,own_ayah_ruku_start
+8,57,9,10,laalla,لَعَلَّهُمْ يَذَّكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,54,57,4,rhyme_change
+8,65,24,26,qawm_pred,قَوْمٌۭ لَّا يَفْقَهُونَ,False,,yafoqahu,يَفْقَهُ,fqh,3MP,True,yafoqahu,يَفْقَهُ,fqh,V,3,True,65,65,1,own_ayah_ruku_start
+9,6,16,18,qawm_pred,قَوْمٌۭ لَّا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,5,6,2,rhyme_change
+9,8,15,16,akthar_pcpl,وَأَكْثَرُهُمْ فَـٰسِقُونَ,False,,,,,,False,faAsiq,فَاسِق,fsq,N,2,True,7,8,2,previous_formula
+9,11,11,13,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَعْلَمُونَ,True,'aAyap,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,9,11,3,previous_formula
+9,12,17,18,laalla,لَعَلَّهُمْ يَنتَهُونَ,False,,{ntahaY`,ٱنتَهَىٰ,nhy,3MP,False,{ntahaY`,ٱنتَهَىٰ,nhy,V,2,True,12,12,1,previous_formula
+9,13,1,2,a_la,أَلَا تُقَـٰتِلُونَ,False,,qa`tala,قَٰتَلَ,qtl,2MP,False,qa`tala,قَٰتَلَ,qtl,V,2,False,,,,not_ayah_final
+9,41,13,15,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,40,41,2,rhyme_change
+9,81,25,27,kana_cond,لَّوْ كَانُوا۟ يَفْقَهُونَ,False,,yafoqahu,يَفْقَهُ,fqh,3MP,False,yafoqahu,يَفْقَهُ,fqh,V,3,True,81,81,1,own_ayah_ruku_start
+9,122,21,22,laalla,لَعَلَّهُمْ يَحْذَرُونَ,False,,yaHo*aru,يَحْذَرُ,H*r,3MP,False,yaHo*aru,يَحْذَرُ,H*r,V,2,True,119,122,4,ruku_start
+9,126,1,2,a_la,أَوَلَا يَرَوْنَ,False,,ra'aA,رَءَا,rAy,3MP,False,ra'aA,رَءَا,rAy,V,2,False,,,,not_ayah_final
+9,127,19,21,qawm_pred,قَوْمٌۭ لَّا يَفْقَهُونَ,False,,yafoqahu,يَفْقَهُ,fqh,3MP,True,yafoqahu,يَفْقَهُ,fqh,V,3,True,123,127,5,previous_formula
+10,3,28,29,afala,أَفَلَا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,2,3,2,rhyme_change
+10,5,21,23,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَعْلَمُونَ,True,'aAyap,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,4,5,2,previous_formula
+10,6,12,14,li_qawm,لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَتَّقُونَ,True,'aAyap,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,3,True,6,6,1,previous_formula
+10,16,17,18,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,15,16,2,rhyme_change
+10,24,41,43,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَتَفَكَّرُونَ,True,'aAyap,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,3,True,21,24,4,ruku_start
+10,31,26,27,afala,أَفَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,31,31,1,own_ayah_ruku_start
+10,42,8,11,kana_cond,وَلَوْ كَانُوا۟ لَا يَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,3MP,True,Eaqalu,عَقَلُ,Eql,V,4,True,41,42,2,ruku_start
+10,43,8,11,kana_cond,وَلَوْ كَانُوا۟ لَا يُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,3MP,True,>aboSara,أَبْصَرَ,bSr,V,4,True,43,43,1,previous_formula
+10,55,13,16,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,54,55,2,ruku_start
+10,60,16,19,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,True,$akara,شَكَرَ,$kr,V,4,True,56,60,5,previous_formula
+10,67,10,15,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَسْمَعُونَ,True,'aAyap,samiEa,سَمِعَ,smE,3MP,False,samiEa,سَمِعَ,smE,V,6,True,66,67,2,rhyme_change
+10,68,23,25,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,68,68,1,previous_formula
+10,101,12,14,qawm_pred,قَوْمٍۢ لَّا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,3,True,98,101,4,rhyme_change
+11,17,35,39,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,5,True,13,17,5,rhyme_change
+11,24,10,11,afala,أَفَلَا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,20,24,5,cap
+11,29,21,22,qawm_pred,قَوْمًۭا تَجْهَلُونَ,False,,yajohalu,يَجْهَلُ,jhl,2MP,False,yajohalu,يَجْهَلُ,jhl,V,2,True,27,29,3,rhyme_change
+11,30,8,9,afala,أَفَلَا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,30,30,1,previous_formula
+11,39,1,2,sawfa,فَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,False,,,,not_ayah_final
+11,51,12,13,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,50,51,2,ruku_start
+11,93,7,8,sawfa,سَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,False,,,,not_ayah_final
+11,103,1,6,li_man,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّمَنْ خَافَ,True,'aAyap,xaAfa,خَافَ,xwf,3MS,False,xaAfa,خَافَ,xwf,V,6,False,,,,not_ayah_final
+11,114,13,14,li_group,ذِكْرَىٰ لِلذَّٰكِرِينَ,False,*ikoraY`,,,,,False,*~a`kiriyn,ذَّٰكِرِين,*kr,N,2,True,113,114,2,rhyme_change
+11,120,16,17,li_group,وَذِكْرَىٰ لِلْمُؤْمِنِينَ,False,*ikoraY`,,,,,False,mu&omin,مُؤْمِن,Amn,N,2,True,116,120,5,cap
+12,2,5,6,laalla,لَّعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,1,2,2,ruku_start
+12,7,6,7,li_group,ءَايَـٰتٌۭ لِّلسَّآئِلِينَ,True,'aAyap,,,,,False,saA^}il,سَآئِل,sAl,N,2,True,7,7,1,own_ayah_ruku_start
+12,15,15,17,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,11,15,5,cap
+12,21,28,32,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,21,21,1,own_ayah_ruku_start
+12,37,19,21,qawm_pred,قَوْمٍۢ لَّا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,3,False,,,,not_ayah_final
+12,38,22,26,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,True,$akara,شَكَرَ,$kr,V,5,True,36,38,3,ruku_start
+12,40,28,32,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,39,40,2,previous_formula
+12,46,21,22,laalla,لَعَلَّهُمْ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,43,46,4,ruku_start
+12,59,10,11,a_la,أَلَا تَرَوْنَ,False,,ra'aA,رَءَا,rAy,2MP,False,ra'aA,رَءَا,rAy,V,2,False,,,,not_ayah_final
+12,62,7,8,laalla,لَعَلَّهُمْ يَعْرِفُونَهَآ,False,,Earafa,عَرَفَ,Erf,3MP,False,Earafa,عَرَفَ,Erf,V,2,False,,,,not_ayah_final
+12,62,13,14,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,58,62,5,ruku_start
+12,68,26,30,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,67,68,2,rhyme_change
+12,86,11,13,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,85,86,2,rhyme_change
+12,96,18,20,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,95,96,2,rhyme_change
+12,107,12,14,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,105,107,3,ruku_start
+12,109,28,29,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,108,109,2,previous_formula
+12,111,5,7,li_uli,عِبْرَةٌۭ لِّأُو۟لِى ٱلْأَلْبَـٰبِ,False,Eiborap,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,3,False,,,,not_ayah_final
+12,111,22,23,li_qawm,لِّقَوْمٍۢ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,True,110,111,2,previous_formula
+13,1,15,19,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,5,True,1,1,1,own_ayah_ruku_start
+13,2,23,26,laalla,لَعَلَّكُم بِلِقَآءِ رَبِّكُمْ تُوقِنُونَ,False,,yuwqinu,يُوقِنُ,yqn,2MP,False,yuwqinu,يُوقِنُ,yqn,V,4,True,2,2,1,previous_formula
+13,3,19,24,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ,True,'aAyap,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,6,True,3,3,1,previous_formula
+13,4,22,27,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,6,True,4,4,1,previous_formula
+13,19,13,15,uli_other,يَتَذَكَّرُ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MS,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,19,19,1,own_ayah_ruku_start
+14,5,15,21,li_kull,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّكُلِّ صَبَّارٍۢ شَكُورٍۢ,True,'aAyap,,,,,False,$akuwr,شَكُور,$kr,ADJ,7,True,4,5,2,rhyme_change
+14,25,11,12,laalla,لَعَلَّهُمْ يَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,23,25,3,rhyme_change
+14,37,25,26,laalla,لَعَلَّهُمْ يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,False,$akara,شَكَرَ,$kr,V,2,True,36,37,2,rhyme_change
+14,52,11,13,uli_other,وَلِيَذَّكَّرَ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MS,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,51,52,2,rhyme_change
+15,3,6,7,sawfa,فَسَوْفَ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,1,3,3,ruku_start
+15,75,1,5,li_group,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّلْمُتَوَسِّمِينَ,True,'aAyap,,,,,False,mutawas~imiyn,مُتَوَسِّمِين,wsm,N,5,True,74,75,2,rhyme_change
+15,77,1,5,li_group,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّلْمُؤْمِنِينَ,True,'aAyap,,,,,False,mu&omin,مُؤْمِن,Amn,N,5,True,76,77,2,previous_formula
+15,96,7,8,sawfa,فَسَوْفَ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,92,96,5,cap
+16,8,7,9,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,7,8,2,rhyme_change
+16,11,11,16,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّقَوْمٍۢ يَتَفَكَّرُونَ,True,'aAyap,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,6,True,10,11,2,ruku_start
+16,12,10,15,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,6,True,12,12,1,previous_formula
+16,13,8,13,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّقَوْمٍۢ يَذَّكَّرُونَ,True,'aAyap,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,6,True,13,13,1,previous_formula
+16,14,20,21,laalla,وَلَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,14,14,1,previous_formula
+16,15,10,11,laalla,لَّعَلَّكُمْ تَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,2MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,15,15,1,previous_formula
+16,17,6,7,afala,أَفَلَا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,16,17,2,previous_formula
+16,26,19,21,haythu_la,حَيْثُ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,26,26,1,own_ayah_ruku_start
+16,38,14,18,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,35,38,4,ruku_start
+16,41,16,18,kana_cond,لَوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,41,41,1,own_ayah_ruku_start
+16,43,12,15,kana_cond,إِن كُنتُمْ لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,4,True,42,43,2,previous_formula
+16,44,11,12,laalla,وَلَعَلَّهُمْ يَتَفَكَّرُونَ,False,,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,2,True,44,44,1,previous_formula
+16,45,14,16,haythu_la,حَيْثُ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,45,45,1,previous_formula
+16,55,5,6,sawfa,فَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,51,55,5,ruku_start
+16,56,2,4,ma_la,لِمَا لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,False,,,,not_ayah_final
+16,64,13,14,li_qawm,لِّقَوْمٍۢ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,True,63,64,2,rhyme_change
+16,65,11,16,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّقَوْمٍۢ يَسْمَعُونَ,True,'aAyap,samiEa,سَمِعَ,smE,3MP,False,samiEa,سَمِعَ,smE,V,6,True,65,65,1,previous_formula
+16,67,10,15,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,6,True,66,67,2,previous_formula
+16,69,19,24,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّقَوْمٍۢ يَتَفَكَّرُونَ,True,'aAyap,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,6,True,68,69,2,previous_formula
+16,75,25,27,akthar_la,أَكْثَرُهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,71,75,5,ruku_start
+16,78,14,15,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,77,78,2,ruku_start
+16,79,13,18,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يُؤْمِنُونَ,True,'aAyap,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,6,True,79,79,1,previous_formula
+16,81,24,25,laalla,لَعَلَّكُمْ تُسْلِمُونَ,False,,>asolama,أَسْلَمَ,slm,2MP,False,>asolama,أَسْلَمَ,slm,V,2,True,80,81,2,previous_formula
+16,83,6,7,akthar_pcpl,وَأَكْثَرُهُمُ ٱلْكَـٰفِرُونَ,False,,,,,,False,ka`firuwn,كَٰفِرُون,kfr,N,2,True,82,83,2,previous_formula
+16,90,15,16,laalla,لَعَلَّكُمْ تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,90,90,1,own_ayah_ruku_start
+16,95,13,15,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,94,95,2,rhyme_change
+16,101,15,17,akthar_la,أَكْثَرُهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,101,101,1,own_ayah_ruku_start
+17,44,14,16,lakin_la,وَلَـٰكِن لَّا تَفْقَهُونَ,False,,yafoqahu,يَفْقَهُ,fqh,2MP,True,yafoqahu,يَفْقَهُ,fqh,V,3,False,,,,not_ayah_final
+19,75,19,19,sawfa,فَسَيَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,1,False,,,,not_ayah_final
+20,54,4,9,li_uli,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّأُو۟لِى ٱلنُّهَىٰ,True,'aAyap,,,,,False,n~uhaY`,نُّهَىٰ,nhy,N,6,True,50,54,5,cap
+20,89,1,2,afala,أَفَلَا يَرَوْنَ,False,,ra'aA,رَءَا,rAy,3MP,False,ra'aA,رَءَا,rAy,V,2,False,,,,not_ayah_final
+20,113,9,10,laalla,لَعَلَّهُمْ يَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,False,,,,not_ayah_final
+20,128,12,17,li_uli,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّأُو۟لِى ٱلنُّهَىٰ,True,'aAyap,,,,,False,n~uhaY`,نُّهَىٰ,nhy,N,6,True,126,128,3,rhyme_change
+20,135,5,5,sawfa,فَسَتَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,1,False,,,,not_ayah_final
+21,3,14,15,wa_antum,وَأَنتُمْ تُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,2MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,1,3,3,ruku_start
+21,7,11,14,kana_cond,إِن كُنتُمْ لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,4,True,5,7,3,rhyme_change
+21,10,7,8,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,8,10,3,previous_formula
+21,13,9,10,laalla,لَعَلَّكُمْ تُسْـَٔلُونَ,False,,sa>ala,سَأَلَ,sAl,2MP,False,sa>ala,سَأَلَ,sAl,V,2,True,11,13,3,previous_formula
+21,24,17,19,akthar_la,أَكْثَرُهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,False,,,,not_ayah_final
+21,30,17,18,afala,أَفَلَا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,True,30,30,1,own_ayah_ruku_start
+21,31,12,13,laalla,لَّعَلَّهُمْ يَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,3MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,31,31,1,previous_formula
+21,44,9,10,afala,أَفَلَا يَرَوْنَ,False,,ra'aA,رَءَا,rAy,3MP,False,ra'aA,رَءَا,rAy,V,2,False,,,,not_ayah_final
+21,58,6,8,laalla,لَعَلَّهُمْ إِلَيْهِ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,3,True,54,58,5,cap
+21,61,7,8,laalla,لَعَلَّهُمْ يَشْهَدُونَ,False,,$ahida,شَهِدَ,$hd,3MP,False,$ahida,شَهِدَ,$hd,V,2,True,60,61,2,rhyme_change
+21,67,8,9,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,66,67,2,rhyme_change
+21,84,15,16,li_group,وَذِكْرَىٰ لِلْعَـٰبِدِينَ,False,*ikoraY`,,,,,False,EaAbid,عَابِد,Ebd,N,2,True,80,84,5,cap
+21,91,10,11,li_group,ءَايَةًۭ لِّلْعَـٰلَمِينَ,True,'aAyap,,,,,False,Ea`lamiyn,عَٰلَمِين,Elm,N,2,True,87,91,5,cap
+21,106,1,6,li_qawm,إِنَّ فِى هَـٰذَا لَبَلَـٰغًۭا لِّقَوْمٍ عَـٰبِدِينَ,False,bala`g,,,,,False,EaAbid,عَابِد,Ebd,ADJ,6,True,102,106,5,cap
+22,36,26,27,laalla,لَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,34,36,3,ruku_start
+22,77,10,11,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,75,77,3,rhyme_change
+23,23,15,16,afala,أَفَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,23,23,1,own_ayah_ruku_start
+23,30,1,4,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+23,32,13,14,afala,أَفَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,28,32,5,cap
+23,44,17,19,li_qawm,لِّقَوْمٍۢ لَّا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,3,True,40,44,5,cap
+23,49,5,6,laalla,لَعَلَّهُمْ يَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,3MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,45,49,5,previous_formula
+23,56,5,7,bal_la,بَل لَّا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,52,56,5,rhyme_change
+23,78,8,10,qalilan_ma,قَلِيلًۭا مَّا تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,3,True,78,78,1,own_ayah_ruku_start
+23,80,9,10,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,79,80,2,previous_formula
+23,84,6,8,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,81,84,4,previous_formula
+23,85,4,5,afala,أَفَلَا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,85,85,1,previous_formula
+23,87,4,5,afala,أَفَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,86,87,2,previous_formula
+23,88,12,14,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,88,88,1,previous_formula
+24,1,12,13,laalla,لَّعَلَّكُمْ تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,1,1,1,own_ayah_ruku_start
+24,2,16,18,kana_cond,إِن كُنتُمْ تُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,2MP,False,'aAmana,ءَامَنَ,Amn,V,3,False,,,,not_ayah_final
+24,19,18,20,wa_antum,وَأَنتُمْ لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,18,19,2,rhyme_change
+24,22,18,19,a_la,أَلَا تُحِبُّونَ,False,,>aHobabo,أَحْبَبْ,Hbb,2MP,False,>aHobabo,أَحْبَبْ,Hbb,V,2,False,,,,not_ayah_final
+24,27,17,18,laalla,لَعَلَّكُمْ تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,27,27,1,own_ayah_ruku_start
+24,31,77,78,laalla,لَعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,29,31,3,rhyme_change
+24,44,5,10,li_uli,إِنَّ فِى ذَٰلِكَ لَعِبْرَةًۭ لِّأُو۟لِى ٱلْأَبْصَـٰرِ,False,Eiborap,,,,,False,baSar,بَصَر,bSr,N,6,True,43,44,2,rhyme_change
+24,56,7,8,laalla,لَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,52,56,5,cap
+24,61,75,76,laalla,لَعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,58,61,4,ruku_start
+25,42,10,11,sawfa,وَسَوْفَ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,False,,,,not_ayah_final
+26,8,1,4,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,8,5,8,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,7,8,2,rhyme_change
+26,11,3,4,a_la,أَلَا يَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,10,11,2,ruku_start
+26,25,4,5,a_la,أَلَا تَسْتَمِعُونَ,False,,{sotamaEa,ٱسْتَمَعَ,smE,2MP,False,{sotamaEa,ٱسْتَمَعَ,smE,V,2,True,23,25,3,rhyme_change
+26,28,7,9,kana_cond,إِن كُنتُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,3,True,26,28,3,previous_formula
+26,49,13,14,sawfa,فَلَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,False,,,,not_ayah_final
+26,67,1,4,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,67,5,8,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,64,67,4,rhyme_change
+26,103,1,4,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,103,5,8,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,102,103,2,rhyme_change
+26,106,6,7,a_la,أَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,105,106,2,ruku_start
+26,121,1,4,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,121,5,8,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,117,121,5,cap
+26,124,6,7,a_la,أَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,123,124,2,ruku_start
+26,129,3,4,laalla,لَعَلَّكُمْ تَخْلُدُونَ,False,,yaxoludo,يَخْلُدْ,xld,2MP,False,yaxoludo,يَخْلُدْ,xld,V,2,True,125,129,5,previous_formula
+26,139,3,6,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,139,7,10,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,136,139,4,rhyme_change
+26,142,6,7,a_la,أَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,141,142,2,ruku_start
+26,158,3,6,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,158,7,10,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,157,158,2,rhyme_change
+26,161,6,7,a_la,أَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,160,161,2,ruku_start
+26,174,1,4,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,174,5,8,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,170,174,5,cap
+26,177,5,6,a_la,أَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,176,177,2,ruku_start
+26,190,1,4,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+26,190,5,8,akthar_pcpl,وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ,False,,,,,,False,mu&omin,مُؤْمِن,Amn,N,4,True,189,190,2,rhyme_change
+26,202,3,5,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,201,202,2,rhyme_change
+26,223,3,4,akthar_pcpl,وَأَكْثَرُهُمْ كَـٰذِبُونَ,False,,,,,,False,ka`*ib,كَٰذِب,k*b,N,2,True,222,223,2,rhyme_change
+27,7,15,16,laalla,لَّعَلَّكُمْ تَصْطَلُونَ,False,,taSoTalu,تَصْطَلُ,Sly,2MP,False,taSoTalu,تَصْطَلُ,Sly,V,2,True,6,7,2,rhyme_change
+27,18,17,19,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,15,18,4,ruku_start
+27,46,11,12,laalla,لَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,45,46,2,ruku_start
+27,50,5,7,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,47,50,4,previous_formula
+27,52,6,11,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّقَوْمٍۢ يَعْلَمُونَ,True,'aAyap,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,6,True,51,52,2,previous_formula
+27,54,7,8,wa_antum,وَأَنتُمْ تُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,2MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,53,54,2,previous_formula
+27,55,10,11,qawm_pred,قَوْمٌۭ تَجْهَلُونَ,False,,yajohalu,يَجْهَلُ,jhl,2MP,False,yajohalu,يَجْهَلُ,jhl,V,2,True,55,55,1,previous_formula
+27,61,19,21,akthar_la,أَكْثَرُهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,59,61,3,ruku_start
+27,62,14,16,qalilan_ma,قَلِيلًۭا مَّا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,3,True,62,62,1,previous_formula
+27,73,7,10,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,True,$akara,شَكَرَ,$kr,V,4,True,69,73,5,cap
+27,86,10,15,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يُؤْمِنُونَ,True,'aAyap,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,6,True,83,86,4,ruku_start
+28,3,8,9,li_qawm,لِقَوْمٍۢ يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,True,2,3,2,rhyme_change
+28,11,8,10,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,7,11,5,cap
+28,13,14,17,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,12,13,2,previous_formula
+28,29,26,27,laalla,لَعَلَّكُمْ تَصْطَلُونَ,False,,taSoTalu,تَصْطَلُ,Sly,2MP,False,taSoTalu,تَصْطَلُ,Sly,V,2,True,29,29,1,own_ayah_ruku_start
+28,43,15,16,laalla,لَّعَلَّهُمْ يَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,43,43,1,own_ayah_ruku_start
+28,46,19,20,laalla,لَعَلَّهُمْ يَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,44,46,3,previous_formula
+28,51,5,6,laalla,لَعَلَّهُمْ يَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,51,51,1,own_ayah_ruku_start
+28,57,22,25,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,53,57,5,cap
+28,60,14,15,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,58,60,3,previous_formula
+28,71,18,19,afala,أَفَلَا تَسْمَعُونَ,False,,samiEa,سَمِعَ,smE,2MP,False,samiEa,سَمِعَ,smE,V,2,True,67,71,5,cap
+28,72,20,21,afala,أَفَلَا تُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,2MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,72,72,1,previous_formula
+28,73,12,13,laalla,وَلَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,73,73,1,previous_formula
+29,15,5,6,li_group,ءَايَةًۭ لِّلْعَـٰلَمِينَ,True,'aAyap,,,,,False,Ea`lamiyn,عَٰلَمِين,Elm,N,2,True,14,15,2,ruku_start
+29,16,11,13,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,16,16,1,previous_formula
+29,24,15,20,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يُؤْمِنُونَ,True,'aAyap,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,6,True,23,24,2,ruku_start
+29,35,4,7,li_qawm,ءَايَةًۢ بَيِّنَةًۭ لِّقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,4,True,31,35,5,ruku_start
+29,41,17,19,kana_cond,لَوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,37,41,5,cap
+29,44,6,10,li_group,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّلْمُؤْمِنِينَ,True,'aAyap,,,,,False,mu&omin,مُؤْمِن,Amn,N,5,True,43,44,2,rhyme_change
+29,51,13,15,li_qawm,وَذِكْرَىٰ لِقَوْمٍۢ يُؤْمِنُونَ,False,*ikoraY`,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,3,True,47,51,5,cap
+29,53,10,12,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,52,53,2,previous_formula
+29,63,20,22,akthar_la,أَكْثَرُهُمْ لَا يَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,3MP,True,Eaqalu,عَقَلُ,Eql,V,3,True,62,63,2,rhyme_change
+29,64,13,15,kana_cond,لَوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,64,64,1,own_ayah_ruku_start
+29,66,5,6,sawfa,فَسَوْفَ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,65,66,2,previous_formula
+30,6,7,11,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,5,6,2,rhyme_change
+30,21,15,20,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ,True,'aAyap,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,6,True,20,21,2,ruku_start
+30,22,9,13,li_group,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّلْعَـٰلِمِينَ,True,'aAyap,,,,,False,Ea`lim,عَٰلِم,Elm,N,5,True,22,22,1,previous_formula
+30,23,9,14,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَسْمَعُونَ,True,'aAyap,samiEa,سَمِعَ,smE,3MP,False,samiEa,سَمِعَ,smE,V,6,True,23,23,1,previous_formula
+30,24,16,21,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,6,True,24,24,1,previous_formula
+30,28,25,27,li_qawm,ٱلْـَٔايَـٰتِ لِقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,3,True,28,28,1,own_ayah_ruku_start
+30,30,18,22,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,29,30,2,previous_formula
+30,34,5,6,sawfa,فَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,31,34,4,previous_formula
+30,37,10,15,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يُؤْمِنُونَ,True,'aAyap,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,6,True,35,37,3,previous_formula
+30,41,14,15,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,41,41,1,own_ayah_ruku_start
+30,42,12,14,akthar_pcpl,كَانَ أَكْثَرُهُم مُّشْرِكِينَ,False,,,,,,False,mu$orik,مُشْرِك,$rk,N,3,True,42,42,1,previous_formula
+30,46,16,17,laalla,وَلَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,43,46,4,previous_formula
+31,25,13,15,akthar_la,أَكْثَرُهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,24,25,2,rhyme_change
+31,31,13,19,li_kull,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّكُلِّ صَبَّارٍۢ شَكُورٍۢ,True,'aAyap,,,,,False,$akuwr,شَكُور,$kr,ADJ,7,True,28,31,4,rhyme_change
+32,3,17,18,laalla,لَعَلَّهُمْ يَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,3MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,2,3,2,rhyme_change
+32,4,23,24,afala,أَفَلَا تَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,4,4,1,previous_formula
+32,9,12,14,qalilan_ma,قَلِيلًۭا مَّا تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,3,True,7,9,3,rhyme_change
+32,21,8,9,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,17,21,5,cap
+32,26,13,16,aya_frame,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ,True,'aAyap,,,,,False,'aAyap,ءَايَة,Ayy,N,4,False,,,,not_ayah_final
+32,26,17,18,afala,أَفَلَا يَسْمَعُونَ,False,,samiEa,سَمِعَ,smE,3MP,False,samiEa,سَمِعَ,smE,V,2,True,24,26,3,rhyme_change
+32,27,16,17,afala,أَفَلَا يُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,3MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,27,27,1,previous_formula
+34,9,23,29,li_kull,إِنَّ فِى ذَٰلِكَ لَـَٔايَةًۭ لِّكُلِّ عَبْدٍۢ مُّنِيبٍۢ,True,'aAyap,,,,,False,m~uniyb,مُّنِيب,nwb,ADJ,7,True,6,9,4,rhyme_change
+34,14,19,21,kana_cond,لَّوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,False,,,,not_ayah_final
+34,19,13,19,li_kull,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّكُلِّ صَبَّارٍۢ شَكُورٍۢ,True,'aAyap,,,,,False,$akuwr,شَكُور,$kr,ADJ,7,True,18,19,2,rhyme_change
+34,28,8,12,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,26,28,3,rhyme_change
+34,36,9,13,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,32,36,5,cap
+35,12,27,28,laalla,وَلَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,9,12,4,rhyme_change
+36,35,7,8,afala,أَفَلَا يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,False,$akara,شَكَرَ,$kr,V,2,True,33,35,3,ruku_start
+36,45,10,11,laalla,لَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,41,45,5,cap
+36,68,6,7,afala,أَفَلَا يَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,68,68,1,own_ayah_ruku_start
+36,73,5,6,afala,أَفَلَا يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,False,$akara,شَكَرَ,$kr,V,2,True,69,73,5,previous_formula
+36,74,6,7,laalla,لَّعَلَّهُمْ يُنصَرُونَ,False,,naSara,نَصَرَ,nSr,3MP,False,naSara,نَصَرَ,nSr,V,2,True,74,74,1,previous_formula
+37,91,5,6,a_la,أَلَا تَأْكُلُونَ,False,,>akala,أَكَلَ,Akl,2MP,False,>akala,أَكَلَ,Akl,V,2,True,90,91,2,rhyme_change
+37,124,4,5,a_la,أَلَا تَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,2MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,120,124,5,cap
+37,138,2,3,afala,أَفَلَا تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,134,138,5,cap
+37,155,1,2,afala,أَفَلَا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,151,155,5,cap
+37,170,3,4,sawfa,فَسَوْفَ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,166,170,5,cap
+37,175,2,3,sawfa,فَسَوْفَ يُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,3MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,171,175,5,previous_formula
+37,179,2,3,sawfa,فَسَوْفَ يُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,3MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,176,179,4,previous_formula
+38,29,7,9,uli_other,وَلِيَتَذَكَّرَ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MS,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,27,29,3,ruku_start
+38,43,8,10,li_uli,وَذِكْرَىٰ لِأُو۟لِى ٱلْأَلْبَـٰبِ,False,*ikoraY`,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,41,43,3,ruku_start
+39,9,22,24,uli_other,يَتَذَكَّرُ أُو۟لُوا۟ ٱلْأَلْبَـٰبِ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MS,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,8,9,2,rhyme_change
+39,18,12,13,uli_other,أُو۟لُوا۟ ٱلْأَلْبَـٰبِ,False,,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,2,True,17,18,2,rhyme_change
+39,21,26,31,li_uli,إِنَّ فِى ذَٰلِكَ لَذِكْرَىٰ لِأُو۟لِى ٱلْأَلْبَـٰبِ,False,*ikoraY`,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,6,True,20,21,2,rhyme_change
+39,25,8,10,haythu_la,حَيْثُ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,24,25,2,rhyme_change
+39,26,10,12,kana_cond,لَوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,26,26,1,previous_formula
+39,27,10,11,laalla,لَّعَلَّهُمْ يَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,27,27,1,previous_formula
+39,28,6,7,laalla,لَّعَلَّهُمْ يَتَّقُونَ,False,,{t~aqaY`,ٱتَّقَىٰ,wqy,3MP,False,{t~aqaY`,ٱتَّقَىٰ,wqy,V,2,True,28,28,1,previous_formula
+39,29,17,19,akthar_la,أَكْثَرُهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,29,29,1,previous_formula
+39,39,8,9,sawfa,فَسَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,38,39,2,rhyme_change
+39,42,21,26,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ,True,'aAyap,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,6,True,42,42,1,own_ayah_ruku_start
+39,49,19,22,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,45,49,5,cap
+39,52,10,15,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يُؤْمِنُونَ,True,'aAyap,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,6,True,50,52,3,previous_formula
+39,55,14,16,wa_antum,وَأَنتُمْ لَا تَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,2MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,54,55,2,rhyme_change
+40,54,2,4,li_uli,وَذِكْرَىٰ لِأُو۟لِى ٱلْأَلْبَـٰبِ,False,*ikoraY`,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,3,True,53,54,2,rhyme_change
+40,57,8,12,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,56,57,2,rhyme_change
+40,58,11,13,qalilan_ma,قَلِيلًۭا مَّا تَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,3,True,58,58,1,previous_formula
+40,59,7,11,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,5,True,59,59,1,previous_formula
+40,61,16,20,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,3MP,True,$akara,شَكَرَ,$kr,V,5,True,61,61,1,own_ayah_ruku_start
+40,67,29,30,laalla,وَلَعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,63,67,5,cap
+40,70,8,9,sawfa,فَسَوْفَ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,69,70,2,ruku_start
+41,3,6,7,li_qawm,لِّقَوْمٍۢ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,2,3,2,rhyme_change
+41,26,10,11,laalla,لَعَلَّكُمْ تَغْلِبُونَ,False,,galabu,غَلَبُ,glb,2MP,False,galabu,غَلَبُ,glb,V,2,True,26,26,1,own_ayah_ruku_start
+42,33,9,15,li_kull,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّكُلِّ صَبَّارٍۢ شَكُورٍ,True,'aAyap,,,,,False,$akuwr,شَكُور,$kr,ADJ,7,True,32,33,2,rhyme_change
+43,3,5,6,laalla,لَّعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,2,3,2,rhyme_change
+43,10,10,11,laalla,لَّعَلَّكُمْ تَهْتَدُونَ,False,,{hotadaY`,ٱهْتَدَىٰ,hdy,2MP,False,{hotadaY`,ٱهْتَدَىٰ,hdy,V,2,True,9,10,2,rhyme_change
+43,28,6,7,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,26,28,3,ruku_start
+43,48,12,13,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,46,48,3,ruku_start
+43,51,16,17,afala,أَفَلَا تُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,2MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,49,51,3,previous_formula
+43,66,8,10,wa_antum,وَهُمْ لَا يَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,3MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,64,66,3,rhyme_change
+43,88,5,7,qawm_pred,قَوْمٌۭ لَّا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,3,True,85,88,4,rhyme_change
+43,89,5,6,sawfa,فَسَوْفَ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,89,89,1,previous_formula
+44,39,5,8,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,35,39,5,cap
+44,58,4,5,laalla,لَعَلَّهُمْ يَتَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,3MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,56,58,3,rhyme_change
+45,3,5,6,li_group,لَـَٔايَـٰتٍۢ لِّلْمُؤْمِنِينَ,True,'aAyap,,,,,False,mu&omin,مُؤْمِن,Amn,N,2,True,2,3,2,rhyme_change
+45,4,7,9,li_qawm,ءَايَـٰتٌۭ لِّقَوْمٍۢ يُوقِنُونَ,True,'aAyap,yuwqinu,يُوقِنُ,yqn,3MP,False,yuwqinu,يُوقِنُ,yqn,V,3,True,4,4,1,previous_formula
+45,5,18,20,li_qawm,ءَايَـٰتٌۭ لِّقَوْمٍۢ يَعْقِلُونَ,True,'aAyap,Eaqalu,عَقَلُ,Eql,3MP,False,Eaqalu,عَقَلُ,Eql,V,3,True,5,5,1,previous_formula
+45,12,13,14,laalla,وَلَعَلَّكُمْ تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,2,True,12,12,1,own_ayah_ruku_start
+45,13,11,16,li_qawm,إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ,True,'aAyap,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,6,True,13,13,1,previous_formula
+45,20,6,7,li_qawm,لِّقَوْمٍۢ يُوقِنُونَ,False,,yuwqinu,يُوقِنُ,yqn,3MP,False,yuwqinu,يُوقِنُ,yqn,V,2,True,16,20,5,cap
+45,23,23,24,afala,أَفَلَا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,22,23,2,ruku_start
+45,26,14,18,akthar_la,وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,5,True,24,26,3,previous_formula
+46,23,12,13,qawm_pred,قَوْمًۭا تَجْهَلُونَ,False,,yajohalu,يَجْهَلُ,jhl,2MP,False,yajohalu,يَجْهَلُ,jhl,V,2,True,22,23,2,rhyme_change
+46,27,9,10,laalla,لَعَلَّهُمْ يَرْجِعُونَ,False,,rajaEa,رَجَعَ,rjE,3MP,False,rajaEa,رَجَعَ,rjE,V,2,True,27,27,1,own_ayah_ruku_start
+47,24,1,2,afala,أَفَلَا يَتَدَبَّرُونَ,False,,yatadab~aru,يَتَدَبَّرُ,dbr,3MP,False,yatadab~aru,يَتَدَبَّرُ,dbr,V,2,False,,,,not_ayah_final
+48,20,14,15,li_group,ءَايَةًۭ لِّلْمُؤْمِنِينَ,True,'aAyap,,,,,False,mu&omin,مُؤْمِن,Amn,N,2,False,,,,not_ayah_final
+49,2,20,22,wa_antum,وَأَنتُمْ لَا تَشْعُرُونَ,False,,ya$oEuru,يَشْعُرُ,$Er,2MP,True,ya$oEuru,يَشْعُرُ,$Er,V,3,True,1,2,2,ruku_start
+49,4,7,9,akthar_la,أَكْثَرُهُمْ لَا يَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,3MP,True,Eaqalu,عَقَلُ,Eql,V,3,True,3,4,2,previous_formula
+49,10,9,10,laalla,لَعَلَّكُمْ تُرْحَمُونَ,False,,r~aHima,رَّحِمَ,rHm,2MP,False,r~aHima,رَّحِمَ,rHm,V,2,True,9,10,2,rhyme_change
+50,8,2,5,li_kull,وَذِكْرَىٰ لِكُلِّ عَبْدٍۢ مُّنِيبٍۢ,False,*ikoraY`,,,,,False,m~uniyb,مُّنِيب,nwb,N,4,True,5,8,4,rhyme_change
+50,37,1,6,li_man,إِنَّ فِى ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ,False,*ikoraY`,kaAna,كَانَ,kwn,3MS,False,kaAna,كَانَ,kwn,V,6,False,,,,not_ayah_final
+51,20,3,4,li_group,ءَايَـٰتٌۭ لِّلْمُوقِنِينَ,True,'aAyap,,,,,False,m~uwqiniyn,مُّوقِنِين,yqn,N,2,True,19,20,2,rhyme_change
+51,21,3,4,afala,أَفَلَا تُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,2MP,False,>aboSara,أَبْصَرَ,bSr,V,2,True,21,21,1,previous_formula
+51,27,4,5,a_la,أَلَا تَأْكُلُونَ,False,,>akala,أَكَلَ,Akl,2MP,False,>akala,أَكَلَ,Akl,V,2,True,24,27,4,ruku_start
+51,44,7,8,wa_antum,وَهُمْ يَنظُرُونَ,False,,n~aZara,نَّظَرَ,nZr,3MP,False,n~aZara,نَّظَرَ,nZr,V,2,True,43,44,2,rhyme_change
+51,49,6,7,laalla,لَعَلَّكُمْ تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,2,True,47,49,3,ruku_start
+52,33,4,6,bal_la,بَل لَّا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,True,'aAmana,ءَامَنَ,Amn,V,3,True,29,33,5,ruku_start
+52,36,5,7,bal_la,بَل لَّا يُوقِنُونَ,False,,yuwqinu,يُوقِنُ,yqn,3MP,True,yuwqinu,يُوقِنُ,yqn,V,3,True,34,36,3,previous_formula
+52,47,7,10,akthar_la,وَلَـٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,4,True,45,47,3,rhyme_change
+54,26,1,1,sawfa,سَيَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,1,False,,,,not_ayah_final
+56,61,7,9,ma_la,مَا لَا تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,True,Ealima,عَلِمَ,Elm,V,3,True,57,61,5,cap
+56,85,5,7,lakin_la,وَلَـٰكِن لَّا تُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,2MP,True,>aboSara,أَبْصَرَ,bSr,V,3,True,84,85,2,rhyme_change
+57,17,12,13,laalla,لَعَلَّكُمْ تَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,2MP,False,Eaqalu,عَقَلُ,Eql,V,2,True,16,17,2,rhyme_change
+58,14,18,19,wa_antum,وَهُمْ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,2,True,14,14,1,own_ayah_ruku_start
+58,22,3,4,qawm_pred,قَوْمًۭا يُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,3MP,False,'aAmana,ءَامَنَ,Amn,V,2,False,,,,not_ayah_final
+59,2,38,40,uli_other,فَٱعْتَبِرُوا۟ يَـٰٓأُو۟لِى ٱلْأَبْصَـٰرِ,False,,{Eotabiru,ٱعْتَبِرُ,Ebr,2MP,False,baSar,بَصَر,bSr,N,3,True,1,2,2,ruku_start
+59,13,10,12,qawm_pred,قَوْمٌۭ لَّا يَفْقَهُونَ,False,,yafoqahu,يَفْقَهُ,fqh,3MP,True,yafoqahu,يَفْقَهُ,fqh,V,3,True,11,13,3,ruku_start
+59,14,21,23,qawm_pred,قَوْمٌۭ لَّا يَعْقِلُونَ,False,,Eaqalu,عَقَلُ,Eql,3MP,True,Eaqalu,عَقَلُ,Eql,V,3,True,14,14,1,previous_formula
+59,21,17,18,laalla,لَعَلَّهُمْ يَتَفَكَّرُونَ,False,,yatafak~aru,يَتَفَكَّرُ,fkr,3MP,False,yatafak~aru,يَتَفَكَّرُ,fkr,V,2,True,18,21,4,ruku_start
+61,11,13,15,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,10,11,2,ruku_start
+62,9,19,21,kana_cond,إِن كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,9,9,1,own_ayah_ruku_start
+62,10,14,15,laalla,لَّعَلَّكُمْ تُفْلِحُونَ,False,,>afolaHa,أَفْلَحَ,flH,2MP,False,>afolaHa,أَفْلَحَ,flH,V,2,True,10,10,1,previous_formula
+65,10,8,9,uli_other,يَـٰٓأُو۟لِى ٱلْأَلْبَـٰبِ,False,,,,,,False,>aloba`b,أَلْبَٰب,lbb,N,2,False,,,,not_ayah_final
+67,17,10,10,sawfa,فَسَتَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,1,False,,,,not_ayah_final
+67,23,10,12,qalilan_ma,قَلِيلًۭا مَّا تَشْكُرُونَ,False,,$akara,شَكَرَ,$kr,2MP,False,$akara,شَكَرَ,$kr,V,3,True,22,23,2,rhyme_change
+67,29,8,8,sawfa,فَسَتَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,1,False,,,,not_ayah_final
+68,33,6,8,kana_cond,لَوْ كَانُوا۟ يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,3,True,29,33,5,cap
+68,44,8,10,haythu_la,حَيْثُ لَا يَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,True,Ealima,عَلِمَ,Elm,V,3,True,41,44,4,rhyme_change
+69,39,1,3,ma_la,وَمَا لَا تُبْصِرُونَ,False,,>aboSara,أَبْصَرَ,bSr,2MP,True,>aboSara,أَبْصَرَ,bSr,V,3,True,38,39,2,ruku_start
+69,41,5,7,qalilan_ma,قَلِيلًۭا مَّا تُؤْمِنُونَ,False,,'aAmana,ءَامَنَ,Amn,2MP,False,'aAmana,ءَامَنَ,Amn,V,3,True,40,41,2,previous_formula
+69,42,4,6,qalilan_ma,قَلِيلًۭا مَّا تَذَكَّرُونَ,False,,ta*ak~ara,تَذَكَّرَ,*kr,2MP,False,ta*ak~ara,تَذَكَّرَ,*kr,V,3,True,42,42,1,previous_formula
+71,4,16,18,kana_cond,لَوْ كُنتُمْ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,3,True,2,4,3,rhyme_change
+72,24,6,6,sawfa,فَسَيَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,1,False,,,,not_ayah_final
+78,4,2,2,sawfa,سَيَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,1,True,3,4,2,rhyme_change
+78,5,3,3,sawfa,سَيَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,3MP,False,Ealima,عَلِمَ,Elm,V,1,True,5,5,1,previous_formula
+79,26,1,6,li_man,إِنَّ فِى ذَٰلِكَ لَعِبْرَةًۭ لِّمَن يَخْشَىٰٓ,False,Eiborap,xa$iYa,خَشِىَ,x$y,3MS,False,xa$iYa,خَشِىَ,x$y,V,6,True,22,26,5,cap
+88,17,1,2,afala,أَفَلَا يَنظُرُونَ,False,,n~aZara,نَّظَرَ,nZr,3MP,False,n~aZara,نَّظَرَ,nZr,V,2,False,,,,not_ayah_final
+102,3,2,3,sawfa,سَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,1,3,3,ruku_start
+102,4,3,4,sawfa,سَوْفَ تَعْلَمُونَ,False,,Ealima,عَلِمَ,Elm,2MP,False,Ealima,عَلِمَ,Elm,V,2,True,4,4,1,previous_formula
