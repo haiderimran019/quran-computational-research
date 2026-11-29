@@ -1431,7 +1431,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 833 rows x 10 columns
 - **Primary key candidate:** ['root_bw'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334`
+- **Source SHA-256:** `9f3c88f738812e3e13773e60e0ee03f9e6aaebdf6084d2c54e708a478edd88c2`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1455,7 +1455,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 150 rows x 22 columns
 - **Primary key candidate:** ['root_bw'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43`
+- **Source SHA-256:** `48c4009fab5ced2c2692644094c22b94f15a055fbe60b3e7696de09f52c12b5f`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** ['neighbourhood_lexicon_share']
@@ -1467,7 +1467,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 721 rows x 15 columns
 - **Primary key candidate:** ['root_bw'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c`
+- **Source SHA-256:** `cd1856990da8939a34eaa509a3ee9dc91b479439548d8c888c1d67bbd1c87037`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** ['neighbourhood_lexicon_share']
@@ -1479,7 +1479,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 92 rows x 6 columns
 - **Primary key candidate:** ['root', 'lemma'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5`
+- **Source SHA-256:** `2ce4cc15e4d2798f88aa8cda86a4a2caee63aa432f80a152639efecd3a739608`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1656,10 +1656,10 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 ### `results/exploratory/segmentation/passages.csv`
 
 - **Family:** `src/exploratory/passage_segmentation`
-- **Shape:** 10540 rows x 8 columns
+- **Shape:** 10091 rows x 8 columns
 - **Primary key candidate:** ['variant', 'passage_id'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `e27794e9b2fb9d98fbf4d46ebb94268e5619890050b8b3516f8021247dc92709`
+- **Source SHA-256:** `5ed4fc50262b293c7e278f2c472c36cb7505aea47f0c371124ca092c58444332`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1671,7 +1671,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 132 rows x 13 columns
 - **Primary key candidate:** ['reference_variant', 'hypothesis_variant'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `01f0a5a9b82394286a06c7ebb4d74b49cdf89723fcf62e849a4114145143a4aa`
+- **Source SHA-256:** `e0209689f6bbf3f85d8f54e0dc12ab04a189f885d9a2b2e72ae2f07183098911`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1680,10 +1680,10 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 ### `results/exploratory/segmentation/segmentation_summary.csv`
 
 - **Family:** `src/exploratory/passage_segmentation`
-- **Shape:** 104 rows x 4 columns
+- **Shape:** 178 rows x 4 columns
 - **Primary key candidate:** ['section', 'variant', 'metric'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `55fb3d6473548c1b5c12bba9ced226988f1359b93ee735f27b79b759a024f51f`
+- **Source SHA-256:** `a6a54b5d2f70336c69c1699fc1eefbaea3c95172d7f64679e960f052bf27b287`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1695,7 +1695,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 176 rows x 24 columns
 - **Primary key candidate:** ['lemma_bw'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `34a3a1d5c09b38e0165ce7497b5afc5312f46a0f9b9d162ebf21f63976764089`
+- **Source SHA-256:** `d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1719,7 +1719,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 10 rows x 16 columns
 - **Primary key candidate:** ['proposed_class'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `b1d928138b5881b48679fa483fb7f5c887c8baeeabc9551460b921d82001cc0d`
+- **Source SHA-256:** `0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name

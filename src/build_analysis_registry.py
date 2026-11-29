@@ -525,11 +525,12 @@ OUTPUT_SCRIPT_RULES = [
         "src/exploratory/data_gap_facts.py",
     ),
     (
-        re.compile(r"results/exploratory/closing_formulas/closing_formula[a-z0-9_]*\.csv"),
+        # Hand-made LLM judgement files (*_ai_judgement, *_ai_check) are inputs, not outputs.
+        re.compile(r"results/exploratory/closing_formulas/closing_formula(?![a-z0-9_]*_ai_judgement)[a-z0-9_]*\.csv"),
         "src/exploratory/closing_formulas.py",
     ),
     (
-        re.compile(r"results/exploratory/oaths/oath_[a-z0-9_]+\.csv"),
+        re.compile(r"results/exploratory/oaths/oath_(?![a-z0-9_]*_ai_check)[a-z0-9_]+\.csv"),
         "src/exploratory/oath_detector.py",
     ),
     (

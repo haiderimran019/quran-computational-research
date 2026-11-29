@@ -3054,7 +3054,7 @@
         },
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -5918,11 +5918,16 @@
         }
       ],
       "test_coverage": [
+        "tests/test_closing_formulas.py",
         "tests/test_feature_catalog.py",
         "tests/test_morphology_alignment.py",
         "tests/test_review_sheets.py"
       ],
       "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        },
         {
           "file_path": "tests/test_feature_catalog.py",
           "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
@@ -7336,7 +7341,7 @@
         },
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         },
         {
           "file_path": "tests/test_feature_catalog.py",
@@ -7352,7 +7357,7 @@
         },
         {
           "file_path": "tests/test_oath_detector.py",
-          "sha256": "d0a0eedc226de6934a5583b6595f0ce03ffe469b8f0e8579c43a01a19e2de12a"
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
@@ -7360,7 +7365,7 @@
         },
         {
           "file_path": "tests/test_verb_class_candidates.py",
-          "sha256": "da5548879550e63b75859ea501f666d5aad987067eefdfbeb5d6168aefd03576"
+          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
         }
       ],
       "validation_status": "processed and audited",
@@ -11938,7 +11943,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "c1597a149dc9279d37f54348f32d90308aea4492bbd82c307b583c04008d19cd"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -12396,7 +12401,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "c1597a149dc9279d37f54348f32d90308aea4492bbd82c307b583c04008d19cd"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -12640,7 +12645,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "c1597a149dc9279d37f54348f32d90308aea4492bbd82c307b583c04008d19cd"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -12716,7 +12721,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "c1597a149dc9279d37f54348f32d90308aea4492bbd82c307b583c04008d19cd"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -13053,7 +13058,7 @@
         },
         {
           "file_path": "tests/test_world.py",
-          "sha256": "c1597a149dc9279d37f54348f32d90308aea4492bbd82c307b583c04008d19cd"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -13246,7 +13251,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "c1597a149dc9279d37f54348f32d90308aea4492bbd82c307b583c04008d19cd"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -13440,7 +13445,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "c1597a149dc9279d37f54348f32d90308aea4492bbd82c307b583c04008d19cd"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -18236,7 +18241,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -18247,7 +18252,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18321,7 +18326,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -18332,7 +18337,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18431,7 +18436,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -18514,7 +18519,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -18572,7 +18577,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -18583,7 +18588,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18662,7 +18667,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -18673,7 +18678,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18777,7 +18782,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -18788,7 +18793,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18859,7 +18864,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -19021,7 +19026,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f"
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
         }
       ],
       "audit_scripts": [],
@@ -19032,7 +19037,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "b0224ec5d079b46d888b340a23780c806b13b04bfc508061f30e1e940470aa88"
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19681,7 +19686,7 @@
       "row_count": 833,
       "column_count": 10,
       "empty_header_columns": [],
-      "sha256": "c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334",
+      "sha256": "9f3c88f738812e3e13773e60e0ee03f9e6aaebdf6084d2c54e708a478edd88c2",
       "column_definitions": {
         "root_bw": {
           "dtype": "str",
@@ -19745,7 +19750,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -19804,7 +19809,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -19834,7 +19839,7 @@
       "row_count": 150,
       "column_count": 22,
       "empty_header_columns": [],
-      "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43",
+      "sha256": "48c4009fab5ced2c2692644094c22b94f15a055fbe60b3e7696de09f52c12b5f",
       "column_definitions": {
         "rank": {
           "dtype": "int64",
@@ -19958,7 +19963,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -19995,7 +20000,7 @@
       "row_count": 721,
       "column_count": 15,
       "empty_header_columns": [],
-      "sha256": "164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c",
+      "sha256": "cd1856990da8939a34eaa509a3ee9dc91b479439548d8c888c1d67bbd1c87037",
       "column_definitions": {
         "rank": {
           "dtype": "int64",
@@ -20084,7 +20089,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -20115,7 +20120,7 @@
       "row_count": 92,
       "column_count": 6,
       "empty_header_columns": [],
-      "sha256": "7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5",
+      "sha256": "2ce4cc15e4d2798f88aa8cda86a4a2caee63aa432f80a152639efecd3a739608",
       "column_definitions": {
         "root": {
           "dtype": "str",
@@ -20159,7 +20164,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -21089,7 +21094,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_oath_detector.py",
-          "sha256": "d0a0eedc226de6934a5583b6595f0ce03ffe469b8f0e8579c43a01a19e2de12a"
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21185,7 +21190,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_oath_detector.py",
-          "sha256": "d0a0eedc226de6934a5583b6595f0ce03ffe469b8f0e8579c43a01a19e2de12a"
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21304,7 +21309,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_oath_detector.py",
-          "sha256": "d0a0eedc226de6934a5583b6595f0ce03ffe469b8f0e8579c43a01a19e2de12a"
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21378,7 +21383,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_oath_detector.py",
-          "sha256": "d0a0eedc226de6934a5583b6595f0ce03ffe469b8f0e8579c43a01a19e2de12a"
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21402,10 +21407,10 @@
       ],
       "primary_key_source": "manifest",
       "primary_key_unique": true,
-      "row_count": 10540,
+      "row_count": 10091,
       "column_count": 8,
       "empty_header_columns": [],
-      "sha256": "e27794e9b2fb9d98fbf4d46ebb94268e5619890050b8b3516f8021247dc92709",
+      "sha256": "5ed4fc50262b293c7e278f2c472c36cb7505aea47f0c371124ca092c58444332",
       "column_definitions": {
         "variant": {
           "dtype": "str",
@@ -21459,20 +21464,27 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/passage_segmentation.py",
-          "sha256": "ca3a7476a8f849a29cb03a632fbe90a6e8cdc374d0b504fc36eb6611185c3aa0"
+          "sha256": "2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64"
         }
       ],
       "audit_scripts": [],
       "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
+      "test_coverage": [
+        "tests/test_passage_segmentation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_passage_segmentation.py",
+          "sha256": "99e1d47d8906dbe33e5d02f84b01d8c0cf05b952b59f465c9f30342c9a3c1cdc"
+        }
+      ],
       "validation_status": "analysis-output; not a validated feature dataset",
       "provenance": {
         "manifest": "results/exploratory/segmentation/passages.manifest.json",
         "metadata_file": null,
-        "manifest_provenance": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text."
+        "manifest_provenance": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text."
       },
-      "limitations": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.",
+      "limitations": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },
@@ -21490,7 +21502,7 @@
       "row_count": 132,
       "column_count": 13,
       "empty_header_columns": [],
-      "sha256": "01f0a5a9b82394286a06c7ebb4d74b49cdf89723fcf62e849a4114145143a4aa",
+      "sha256": "e0209689f6bbf3f85d8f54e0dc12ab04a189f885d9a2b2e72ae2f07183098911",
       "column_definitions": {
         "reference_variant": {
           "dtype": "str",
@@ -21569,20 +21581,27 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/passage_segmentation.py",
-          "sha256": "ca3a7476a8f849a29cb03a632fbe90a6e8cdc374d0b504fc36eb6611185c3aa0"
+          "sha256": "2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64"
         }
       ],
       "audit_scripts": [],
       "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
+      "test_coverage": [
+        "tests/test_passage_segmentation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_passage_segmentation.py",
+          "sha256": "99e1d47d8906dbe33e5d02f84b01d8c0cf05b952b59f465c9f30342c9a3c1cdc"
+        }
+      ],
       "validation_status": "analysis-output; not a validated feature dataset",
       "provenance": {
         "manifest": "results/exploratory/segmentation/segmentation_stability.manifest.json",
         "metadata_file": null,
-        "manifest_provenance": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text."
+        "manifest_provenance": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text."
       },
-      "limitations": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.",
+      "limitations": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },
@@ -21598,10 +21617,10 @@
       ],
       "primary_key_source": "manifest",
       "primary_key_unique": true,
-      "row_count": 104,
+      "row_count": 178,
       "column_count": 4,
       "empty_header_columns": [],
-      "sha256": "55fb3d6473548c1b5c12bba9ced226988f1359b93ee735f27b79b759a024f51f",
+      "sha256": "a6a54b5d2f70336c69c1699fc1eefbaea3c95172d7f64679e960f052bf27b287",
       "column_definitions": {
         "section": {
           "dtype": "str",
@@ -21610,7 +21629,7 @@
         },
         "variant": {
           "dtype": "str",
-          "definition": "Variant or rhyme threshold the metric describes.",
+          "definition": "Variant, or rhyme definition and run threshold, the metric describes.",
           "definition_source": "manifest"
         },
         "metric": {
@@ -21635,20 +21654,27 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/passage_segmentation.py",
-          "sha256": "ca3a7476a8f849a29cb03a632fbe90a6e8cdc374d0b504fc36eb6611185c3aa0"
+          "sha256": "2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64"
         }
       ],
       "audit_scripts": [],
       "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
+      "test_coverage": [
+        "tests/test_passage_segmentation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_passage_segmentation.py",
+          "sha256": "99e1d47d8906dbe33e5d02f84b01d8c0cf05b952b59f465c9f30342c9a3c1cdc"
+        }
+      ],
       "validation_status": "analysis-output; not a validated feature dataset",
       "provenance": {
         "manifest": "results/exploratory/segmentation/segmentation_summary.manifest.json",
         "metadata_file": null,
-        "manifest_provenance": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text."
+        "manifest_provenance": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text."
       },
-      "limitations": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.",
+      "limitations": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },
@@ -21665,7 +21691,7 @@
       "row_count": 176,
       "column_count": 24,
       "empty_header_columns": [],
-      "sha256": "34a3a1d5c09b38e0165ce7497b5afc5312f46a0f9b9d162ebf21f63976764089",
+      "sha256": "d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96",
       "column_definitions": {
         "lemma_bw": {
           "dtype": "str",
@@ -21798,7 +21824,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/verb_class_candidates.py",
-          "sha256": "7261032e600071e207bac02e34029c885fd5b8a26a8c613dab98e80decd3f400"
+          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
         }
       ],
       "audit_scripts": [],
@@ -21809,7 +21835,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_verb_class_candidates.py",
-          "sha256": "da5548879550e63b75859ea501f666d5aad987067eefdfbeb5d6168aefd03576"
+          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21893,7 +21919,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/verb_class_candidates.py",
-          "sha256": "7261032e600071e207bac02e34029c885fd5b8a26a8c613dab98e80decd3f400"
+          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
         }
       ],
       "audit_scripts": [],
@@ -21923,7 +21949,7 @@
       "row_count": 10,
       "column_count": 16,
       "empty_header_columns": [],
-      "sha256": "b1d928138b5881b48679fa483fb7f5c887c8baeeabc9551460b921d82001cc0d",
+      "sha256": "0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7",
       "column_definitions": {
         "proposed_class": {
           "dtype": "str",
@@ -22016,7 +22042,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/verb_class_candidates.py",
-          "sha256": "7261032e600071e207bac02e34029c885fd5b8a26a8c613dab98e80decd3f400"
+          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
         }
       ],
       "audit_scripts": [],
@@ -22027,7 +22053,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_verb_class_candidates.py",
-          "sha256": "da5548879550e63b75859ea501f666d5aad987067eefdfbeb5d6168aefd03576"
+          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

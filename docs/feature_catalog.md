@@ -1443,7 +1443,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_master_word_dataset.py`
 - **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
 - **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_letter_bigram_features.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
-- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_review_sheets.py`
+- **Test coverage:** `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_review_sheets.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
@@ -5078,7 +5078,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5102,7 +5102,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5130,7 +5130,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5163,7 +5163,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5192,7 +5192,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5216,7 +5216,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5245,7 +5245,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5279,7 +5279,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5306,7 +5306,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `eb357d7c9780687f9288fe290552d0c5b6ce76a94d4e20497728761898dfcf9f`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5553,13 +5553,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
-- **SHA-256:** `c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334`
+- **SHA-256:** `9f3c88f738812e3e13773e60e0ee03f9e6aaebdf6084d2c54e708a478edd88c2`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -5584,7 +5584,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
@@ -5608,13 +5608,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_ml_scout.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
-- **SHA-256:** `c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43`
+- **SHA-256:** `48c4009fab5ced2c2692644094c22b94f15a055fbe60b3e7696de09f52c12b5f`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -5651,13 +5651,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
-- **SHA-256:** `164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c`
+- **SHA-256:** `cd1856990da8939a34eaa509a3ee9dc91b479439548d8c888c1d67bbd1c87037`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -5687,13 +5687,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/ml_scout_lexicon_gaps.py`
-- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69`
+- **Builder code SHA-256:** `src/exploratory/ml_scout_lexicon_gaps.py`: `1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory data-gap scouting. In-corpus co-occurrence embeddings over QAC roots; no revelation period/order, no restricted data, no gloss text. Not a finding.
-- **SHA-256:** `7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5`
+- **SHA-256:** `2ce4cc15e4d2798f88aa8cda86a4a2caee63aa432f80a152639efecd3a739608`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6126,19 +6126,19 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `results/exploratory/segmentation/passages.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 10,540 × 8
+- **Rows × columns:** 10,091 × 8
 - **Primary key:** `variant`, `passage_id`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/passage_segmentation.py`
-- **Builder code SHA-256:** `src/exploratory/passage_segmentation.py`: `ca3a7476a8f849a29cb03a632fbe90a6e8cdc374d0b504fc36eb6611185c3aa0`
+- **Builder code SHA-256:** `src/exploratory/passage_segmentation.py`: `2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_passage_segmentation.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/oaths/oath_series.csv`
 - **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.
-- **SHA-256:** `e27794e9b2fb9d98fbf4d46ebb94268e5619890050b8b3516f8021247dc92709`
+- **Provenance / limitations:** BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.
+- **SHA-256:** `5ed4fc50262b293c7e278f2c472c36cb7505aea47f0c371124ca092c58444332`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6161,13 +6161,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/passage_segmentation.py`
-- **Builder code SHA-256:** `src/exploratory/passage_segmentation.py`: `ca3a7476a8f849a29cb03a632fbe90a6e8cdc374d0b504fc36eb6611185c3aa0`
+- **Builder code SHA-256:** `src/exploratory/passage_segmentation.py`: `2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_passage_segmentation.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/oaths/oath_series.csv`
 - **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.
-- **SHA-256:** `01f0a5a9b82394286a06c7ebb4d74b49cdf89723fcf62e849a4114145143a4aa`
+- **Provenance / limitations:** BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.
+- **SHA-256:** `e0209689f6bbf3f85d8f54e0dc12ab04a189f885d9a2b2e72ae2f07183098911`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6189,24 +6189,24 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `results/exploratory/segmentation/segmentation_summary.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 104 × 4
+- **Rows × columns:** 178 × 4
 - **Primary key:** `section`, `variant`, `metric`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/passage_segmentation.py`
-- **Builder code SHA-256:** `src/exploratory/passage_segmentation.py`: `ca3a7476a8f849a29cb03a632fbe90a6e8cdc374d0b504fc36eb6611185c3aa0`
+- **Builder code SHA-256:** `src/exploratory/passage_segmentation.py`: `2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_passage_segmentation.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/oaths/oath_series.csv`
 - **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.
-- **SHA-256:** `55fb3d6473548c1b5c12bba9ced226988f1359b93ee735f27b79b759a024f51f`
+- **Provenance / limitations:** BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.
+- **SHA-256:** `a6a54b5d2f70336c69c1699fc1eefbaea3c95172d7f64679e960f052bf27b287`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `section` | `str` | Block of the summary. | manifest |
-| `variant` | `str` | Variant or rhyme threshold the metric describes. | manifest |
+| `variant` | `str` | Variant, or rhyme definition and run threshold, the metric describes. | manifest |
 | `metric` | `str` | Metric name. | manifest |
 | `value` | `float64` | Computed value. | manifest |
 
@@ -6220,13 +6220,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/verb_class_candidates.py`
-- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7261032e600071e207bac02e34029c885fd5b8a26a8c613dab98e80decd3f400`
+- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.
-- **SHA-256:** `34a3a1d5c09b38e0165ce7497b5afc5312f46a0f9b9d162ebf21f63976764089`
+- **SHA-256:** `d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6265,7 +6265,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/verb_class_candidates.py`
-- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7261032e600071e207bac02e34029c885fd5b8a26a8c613dab98e80decd3f400`
+- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
@@ -6295,13 +6295,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/verb_class_candidates.py`
-- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7261032e600071e207bac02e34029c885fd5b8a26a8c613dab98e80decd3f400`
+- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.
-- **SHA-256:** `b1d928138b5881b48679fa483fb7f5c887c8baeeabc9551460b921d82001cc0d`
+- **SHA-256:** `0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
