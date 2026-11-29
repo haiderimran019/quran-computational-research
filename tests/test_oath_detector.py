@@ -215,6 +215,28 @@ class OathDetectorTests(unittest.TestCase):
         self.assertEqual(sp(91, 1).jawab_ayah, 9)
         self.assertEqual(sp(52, 1).jawab_ayah, 7)
 
+    def test_unclear_speaker_and_neg_answer_branches(self):
+        """Known answers for two rarely hit branches (checked on the Arabic by hand).
+
+        15:72 la-amruka and 74:32 wa-l-qamar follow an ayah containing a speech verb
+        (qala) but carry no first-person marker, so the speaker is 'unclear'.
+        6:23 wa-llahi rabbina ma kunna ... and 4:65 fa-la wa-rabbika la yu'minuna have an
+        answer introduced by a negative particle (marker 'neg') in the same ayah.
+        """
+        def sp(s, a):
+            return self.ser[(self.ser.surah == s) & (self.ser.ayah_start == a)]
+        for s, a in [(15, 72), (74, 32)]:
+            r = sp(s, a).iloc[0]
+            self.assertEqual(r.speaker, "unclear", (s, a))
+            self.assertEqual(r.speaker_rule, "speech_verb_prev_ayah_no_first_person", (s, a))
+        self.assertEqual(set(self.ser[self.ser.speaker == "unclear"].speaker_rule),
+                         {"speech_verb_prev_ayah_no_first_person"})
+        for s, a in [(6, 23), (4, 65)]:
+            r = sp(s, a).iloc[-1] if s == 4 else sp(s, a).iloc[0]
+            self.assertEqual(r.jawab_marker, "neg", (s, a))
+            self.assertEqual(int(r.jawab_ayah), a, (s, a))
+        self.assertEqual(int((self.ser.jawab_marker == "neg").sum()), 7)
+
     # ---------------- contract, provenance, blindness ----------------
     def test_contract_columns(self):
         for c in ("series_id", "surah", "ayah_start", "ayah_end", "n_objects", "oath_type", "speaker"):
