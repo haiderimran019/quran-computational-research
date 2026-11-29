@@ -368,6 +368,27 @@ def load_atlas() -> pd.DataFrame:
     return a
 
 
+def write_frozen_sample(path, new: pd.DataFrame, key_cols: list, human_cols: list) -> pd.DataFrame:
+    """Write a human review sample without ever discarding human work.
+
+    If the file already exists, its rows must be the same (review_id + key_cols) as the
+    regenerated sample; otherwise the detector or pool changed after the sample was drawn,
+    the hand-written judgements no longer pair with the rows, and we stop with an error
+    (move the old sample aside deliberately to redraw). Existing human cells are kept.
+    """
+    if path.exists():
+        old = pd.read_csv(path, dtype=str, keep_default_na=False)
+        cols = ["review_id", *key_cols]
+        if not old[cols].equals(new[cols].astype(str)):
+            raise SystemExit(f"{path.name}: sample rows changed since it was drawn; the existing human "
+                             "and LLM judgements would be re-paired with different rows. Move the old "
+                             "sample and judgement files aside deliberately to redraw.")
+        for c in human_cols:
+            new[c] = old[c].values
+    new.to_csv(path, index=False)
+    return new
+
+
 def closing_start(a_idx: int, surah_atlas: pd.DataFrame, prev_formula: int | None, cap: int | None):
     """Return (start ayah, rule) for a formula ending ayah a_idx. See docs/closing_formulas.md."""
     ay = surah_atlas.set_index("ayah")
@@ -588,7 +609,7 @@ def main():
     vs["my_correct"] = ""
     vs["my_notes"] = ""
     p = OUT / "closing_formula_validation_sample.csv"
-    vs.to_csv(p, index=False)
+    vs = write_frozen_sample(p, vs, ["surah", "ayah", "word_start", "word_end"], ["my_correct", "my_notes"])
     vdesc = {k: COLS[k] for k in vs.columns if k in COLS}
     vdesc.update({"review_id": "Stable review id.", "ayah_text": "Full Tanzil ayah text (basmala words dropped).",
                   "my_correct": "HUMAN: Y if this is a genuine closing formula of the stated type with the right "
@@ -606,7 +627,7 @@ def main():
     rsmp["my_genuine"] = ""
     rsmp["my_notes"] = ""
     p = OUT / "closing_formula_recall_sample.csv"
-    rsmp.to_csv(p, index=False)
+    rsmp = write_frozen_sample(p, rsmp, ["surah", "ayah"], ["my_genuine", "my_notes"])
     _manifest(p, rsmp, [MORPH], ["review_id"], {
         "review_id": "Stable review id.", "surah": "Surah number.", "ayah": "Ayah number.",
         "pool_reason": "Why the ayah is in the broader pool (final cognition-root 2MP/3MP IMPF verb, or any "

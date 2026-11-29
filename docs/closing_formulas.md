@@ -74,6 +74,17 @@ Amn, $Er, nZr, jhl. Families marked with a COG root need one, because without it
 ordinary clauses. The older families (`li_qawm`, `afala`, `a_la`, `laalla`, `qalilan_ma`,
 `akthar_la`) accept any verb, so the verb itself can be studied.
 
+**Tests.** `tests/test_closing_formulas.py` re-implements these families on its own (regexes over
+the raw QAC strings, nothing imported from the builder) and compares full row sets with
+`closing_formulas.csv`: `laalla`, `afala`, `a_la`, `li_qawm` (verb form), `qalilan_ma`, the
+COG-gated `qawm_pred`, `wa_antum`, `kana_cond`, `lakin_la`, `ma_la`, `haythu_la`, `bal_la`, and
+`sawfa` in both forms (*sawfa* + verb, *sa-* prefixed verb). Known-answer cases check the Arabic
+words against `master_word_dataset.csv`. Mutation check (in a scratch clone): dropping the COG
+gate from `qawm_pred`, `wa_antum`, `kana_cond` or the `lakin_la`/`ma_la`/`haythu_la`/`bal_la`
+branch, or switching off either `sawfa` branch, makes the tests fail. The other families
+(`li_uli`, `uli_other`, `li_group`, `li_kull`, `li_man`, `aya_frame`, `akthar_la`, `akthar_pcpl`)
+have known-answer cases only.
+
 `is_ayah_final` is True when the formula's last word is the ayah's last word. 421 ayahs end in a
 formula; no ayah has two ayah-final formulas.
 
@@ -176,6 +187,11 @@ Errors found:
 
 The rules were not changed after these samples were judged.
 
+**Frozen samples.** Rerunning the builder keeps whatever you have written in `my_correct`,
+`my_genuine` and `my_notes`. If a rule change would draw different sample rows, the builder stops
+with an error instead of silently pairing the LLM judgements with the new rows. To redraw, move
+the old sample and judgement files aside deliberately.
+
 ## Limitations
 
 * The pool for recall is drawn around the same cues the detector uses. Recall outside these
@@ -185,8 +201,27 @@ The rules were not changed after these samples were judged.
   speeches. Non-final rows are kept but flagged.
 * Not covered: *mā lam takūnū taʿlamūn*; *lākinnakum kuntum lā …*; polemic *bal antum qawmun*
   + participle (*musrifūn*, *ʿādūn*); *wa-hum lā yuẓlamūn*; *hal yastawī …*; closings by divine
-  names (*wa-huwa l-ʿalīmu l-ḥakīm*), which are a separate family.
-* `wa_antum` depends on QAC's `w:CIRC` tag. QAC is not consistent here (43:86).
+  names (*wa-huwa l-ʿalīmu l-ḥakīm*), which are a separate family. Also not covered, checked
+  against the QAC table (none of these ayahs has an ayah-final detected row):
+  * the Sūrat al-Qamar refrain *fa-hal min muddakir* (`hal` + `min` + root dh-k-r, ayah-final) at
+    54:15, 54:17, 54:22, 54:32, 54:40 and 54:51 (6 ayahs);
+  * exhortative *fa-lawlā* (QAC POS `EXH`) + a COG-root verb: 56:62 *fa-lawlā tadhakkarūn* and
+    56:70 *fa-lawlā tashkurūn* (2 ayahs);
+  * *akthar* + verb without *lā*: 6:111 *wa-lākinna aktharahum yajhalūn* (1 ayah; `akthar_la`
+    needs *lā*).
+* `wa_antum` needs QAC's `w:CIRC` tag on the *wa-*. QAC is not consistent here. In the QAC table
+  there are 40 ayah-final closings of the shape *wa-* + *antum/hum* (2MP/3MP pronoun) + optional
+  *lā* + an IMPF verb of the same person and a COG root. 33 have `w:CIRC` and are detected (they
+  are the 33 `wa_antum` rows). 7 have `w:CONJ` and are missed: 2:216, 2:232, 3:66, 16:74
+  (*wa-antum lā taʿlamūn*), 19:39 (*wa-hum lā yuʾminūn*), 28:9 (*wa-hum lā yashʿurūn*) and 43:86
+  (*wa-hum yaʿlamūn*). 24:19 ends with the same words as 2:216 (*wa-antum lā taʿlamūn*) and is
+  detected only because QAC tags its *wa-* `w:CIRC`.
+* **The rules are frozen until the human check.** The 16 ayahs listed in the two bullets above
+  (7 + 6 + 2 + 1) are known misses. They are not fixed now because a rule change adds rows to
+  `closing_formulas.csv`, and that would change the seeded precision sample that is waiting for the
+  human check. A rule revision is deferred until after the human has filled the frozen precision
+  and recall samples. Until then the passage segmentation (A3) gets **no formula boundary** after
+  these ayahs: it reads only `is_ayah_final` rows, and they have none.
 * `laalla` keeps only 2MP/3MP suffixes. Singular *laʿallaka/laʿallahu* (20:44, 80:3) are left out.
 * The passage range is a heuristic. The rhyme-family boundary fires often (110 of 421 starts).
   Rukūʿ divisions are a later editorial layer.
