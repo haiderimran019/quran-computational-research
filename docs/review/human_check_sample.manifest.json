@@ -1,0 +1,84 @@
+{
+  "dataset_name": "human_check_sample.csv",
+  "dataset_layer": "docs/review",
+  "builder": "src/review/build_human_check_sample.py",
+  "built_at_utc": "2026-11-28T16:42:29+00:00",
+  "inputs": [
+    {
+      "path": "docs/review/gloss_ai_labels.csv",
+      "sha256": "d2d27dc14ee46dd5d70242d2466a7351377cf894c4b0681e7e18fa567257f57a"
+    },
+    {
+      "path": "docs/review/gloss_disambiguation_review.csv",
+      "sha256": "388afde26b7ecb8d739c8cbb58c7d1255280dc836c4fe1c04f062838e088aa88"
+    }
+  ],
+  "output_sha256": "e60b63db20104505571ff13fcdde119a30d5ca3d9058fb31930736294e72bb55",
+  "row_count": 98,
+  "key_columns": [
+    "review_id"
+  ],
+  "provenance_policy": "Blind subset of the gloss review sheet. No AI label, confidence, rationale or selection reason, no English gloss, no dating of the text.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "review_id": {
+      "dtype": "str",
+      "description": "Row id, same as in gloss_disambiguation_review.csv."
+    },
+    "lemma_group": {
+      "dtype": "str",
+      "description": "QAC root and lemma(s) of the group; the options apply to the whole group."
+    },
+    "surah": {
+      "dtype": "str",
+      "description": "Surah number."
+    },
+    "ayah": {
+      "dtype": "str",
+      "description": "Ayah number."
+    },
+    "word_position_in_ayah": {
+      "dtype": "str",
+      "description": "Word position (the surah-initial basmala counts as words 1-4)."
+    },
+    "surface_form": {
+      "dtype": "str",
+      "description": "The word as written in the Tanzil Uthmani text."
+    },
+    "options": {
+      "dtype": "str",
+      "description": "Senses to choose from, as letters."
+    },
+    "context": {
+      "dtype": "str",
+      "description": "Three words either side, with the word marked."
+    },
+    "ayah_arabic": {
+      "dtype": "str",
+      "description": "The full ayah (Tanzil Uthmani)."
+    },
+    "my_label": {
+      "dtype": "str",
+      "description": "Reviewer's label (blank when built): one option letter or 'ambiguous'."
+    },
+    "notes": {
+      "dtype": "str",
+      "description": "Reviewer's free-text notes (blank when built)."
+    }
+  },
+  "status": "review sheet",
+  "parameters": {
+    "seed": 20261128,
+    "high_fraction": "0.20",
+    "rounding": "round half up",
+    "always_included": "ai_confidence in {low, medium} or ai_label == ambiguous",
+    "high_draw": "rank pool by sha256('<seed>:<review_id>'), take first n",
+    "always_included_rows": 52,
+    "high_pool_rows": 229,
+    "high_drawn_rows": 46
+  }
+}

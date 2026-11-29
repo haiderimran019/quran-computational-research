@@ -1,0 +1,92 @@
+{
+  "dataset_name": "oath_series.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/oath_detector.py",
+  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    }
+  ],
+  "output_sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313",
+  "row_count": 77,
+  "key_columns": [
+    "series_id"
+  ],
+  "provenance_policy": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "series_id": {
+      "dtype": "str",
+      "description": "oath_<surah>_<ayah>_<word> of the series opener"
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number"
+    },
+    "ayah_start": {
+      "dtype": "int64",
+      "description": "Ayah of the opener (a passage may start here)"
+    },
+    "ayah_end": {
+      "dtype": "int64",
+      "description": "Last ayah holding an object of the series (opener ayah if none)"
+    },
+    "n_objects": {
+      "dtype": "int64",
+      "description": "Number of sworn-by objects (0 for oath verbs without a bi- object)"
+    },
+    "oath_type": {
+      "dtype": "str",
+      "description": "waw_series / kalla_waw / waw_allah / ta_allah / la_uqsimu / rabb / amr / human_aqsama / human_halafa"
+    },
+    "speaker": {
+      "dtype": "str",
+      "description": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)"
+    },
+    "speaker_rule": {
+      "dtype": "str",
+      "description": "Heuristic rule that set the speaker"
+    },
+    "opener_word_position": {
+      "dtype": "int64",
+      "description": "Word position of the opener (particle word or oath verb)"
+    },
+    "opener_surface": {
+      "dtype": "str",
+      "description": "Tanzil word of the opener"
+    },
+    "opener_rule": {
+      "dtype": "str",
+      "description": "Rule that detected the opener"
+    },
+    "opener_qac_wP": {
+      "dtype": "bool",
+      "description": "True if QAC tags the opener w:P"
+    },
+    "jawab_ayah": {
+      "dtype": "Int64",
+      "description": "Ayah of the first answer (jawab) marker found (heuristic; empty if none)"
+    },
+    "jawab_marker": {
+      "dtype": "str",
+      "description": "inna / la / qad / ma / in / neg / none (heuristic)"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "MAX_GAP": 2,
+    "JAWAB_WINDOW": 3,
+    "REOPEN_WINDOW": 5,
+    "NEAR": 2
+  }
+}

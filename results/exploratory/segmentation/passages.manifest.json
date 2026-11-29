@@ -1,0 +1,190 @@
+{
+  "dataset_name": "passages.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/passage_segmentation.py",
+  "built_at_utc": "2026-11-29T05:24:09+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/atlas/ayah_atlas.csv",
+      "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+    },
+    {
+      "path": "results/exploratory/closing_formulas/closing_formulas.csv",
+      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+    },
+    {
+      "path": "results/exploratory/oaths/oath_series.csv",
+      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+    }
+  ],
+  "output_sha256": "5ed4fc50262b293c7e278f2c472c36cb7505aea47f0c371124ca092c58444332",
+  "row_count": 10091,
+  "key_columns": [
+    "variant",
+    "passage_id"
+  ],
+  "provenance_policy": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "variant": {
+      "dtype": "str",
+      "description": "Named segmentation variant."
+    },
+    "passage_id": {
+      "dtype": "str",
+      "description": "variant:Ssss:Pnn."
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number."
+    },
+    "ayah_start": {
+      "dtype": "int64",
+      "description": "First ayah of passage."
+    },
+    "ayah_end": {
+      "dtype": "int64",
+      "description": "Last ayah of passage."
+    },
+    "n_ayahs": {
+      "dtype": "int64",
+      "description": "Passage length in ayahs."
+    },
+    "start_boundary_sources": {
+      "dtype": "str",
+      "description": "Sources nominating this start (surah_start, rhyme, ruku, formula, oath; ';' separated)."
+    },
+    "sources_used": {
+      "dtype": "str",
+      "description": "Sources enabled in this variant that were available."
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "k_default": 3,
+    "m_default": 3,
+    "tolerance": 1,
+    "closing_formulas_used": true,
+    "oaths_used": true,
+    "atlas_columns": [
+      "surah",
+      "ayah",
+      "rhy_rhyme_pre_vowel",
+      "rhy_rhyme_consonant",
+      "rhy_rhyme_class",
+      "ruku_global_start"
+    ],
+    "rhyme_rule": "family = rhy_rhyme_pre_vowel (waw/ya merged) + rhy_rhyme_consonant, as A1 closing_formulas.load_atlas",
+    "acceptance_rule": "priority: more sources, then rhyme/ruku before formula/oath-only, then position; keep every passage >= m",
+    "variants": {
+      "rhyme_only": {
+        "sources": [
+          "rhyme"
+        ],
+        "k": 3,
+        "m": 3
+      },
+      "ruku_only": {
+        "sources": [
+          "ruku"
+        ],
+        "k": 3,
+        "m": 3
+      },
+      "rhyme_plus_ruku": {
+        "sources": [
+          "rhyme",
+          "ruku"
+        ],
+        "k": 3,
+        "m": 3
+      },
+      "full": {
+        "sources": [
+          "rhyme",
+          "ruku",
+          "formula",
+          "oath"
+        ],
+        "k": 3,
+        "m": 3
+      },
+      "rhyme_plus_ruku_k2": {
+        "sources": [
+          "rhyme",
+          "ruku"
+        ],
+        "k": 2,
+        "m": 3
+      },
+      "rhyme_plus_ruku_k5": {
+        "sources": [
+          "rhyme",
+          "ruku"
+        ],
+        "k": 5,
+        "m": 3
+      },
+      "rhyme_plus_ruku_m2": {
+        "sources": [
+          "rhyme",
+          "ruku"
+        ],
+        "k": 3,
+        "m": 2
+      },
+      "rhyme_plus_ruku_m5": {
+        "sources": [
+          "rhyme",
+          "ruku"
+        ],
+        "k": 3,
+        "m": 5
+      },
+      "full_k2": {
+        "sources": [
+          "rhyme",
+          "ruku",
+          "formula",
+          "oath"
+        ],
+        "k": 2,
+        "m": 3
+      },
+      "full_k5": {
+        "sources": [
+          "rhyme",
+          "ruku",
+          "formula",
+          "oath"
+        ],
+        "k": 5,
+        "m": 3
+      },
+      "full_m2": {
+        "sources": [
+          "rhyme",
+          "ruku",
+          "formula",
+          "oath"
+        ],
+        "k": 3,
+        "m": 2
+      },
+      "full_m5": {
+        "sources": [
+          "rhyme",
+          "ruku",
+          "formula",
+          "oath"
+        ],
+        "k": 3,
+        "m": 5
+      }
+    }
+  }
+}

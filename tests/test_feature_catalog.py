@@ -31,8 +31,19 @@ class FeatureCatalogTests(unittest.TestCase):
             # git-ignored third-party clones (provenance kept in atlas/world manifests)
             and (ROOT / "data" / "raw" / "github") not in path.parents
         )
-        self.assertEqual(set(self.datasets), expected)
-        self.assertEqual(self.catalog["dataset_count"], len(expected))
+        # Catalogued files that are git-ignored are absent from a clean clone (CI).
+        # They may be missing here, but every file that IS present must be catalogued.
+        extra = set(self.datasets) - expected
+        self.assertEqual(expected - set(self.datasets), set())
+        self.assertFalse([p for p in extra if (ROOT / p).exists()])
+        # A catalogued file may be missing only because git ignores it (clean clone / CI).
+        import subprocess
+        for p in sorted(extra):
+            ignored = subprocess.run(["git", "check-ignore", "-q", p], cwd=ROOT).returncode == 0
+            self.assertTrue(ignored, f"catalogued file missing and not git-ignored: {p}")
+        if not extra:
+            self.assertEqual(set(self.datasets), expected)
+            self.assertEqual(self.catalog["dataset_count"], len(expected))
 
     def test_core_datasets_have_unique_declared_or_inferred_keys(self):
         required = [

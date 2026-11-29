@@ -1,0 +1,136 @@
+{
+  "dataset_name": "verb_class_candidates.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/verb_class_candidates.py",
+  "built_at_utc": "2026-11-29T05:24:13+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96",
+  "row_count": 176,
+  "key_columns": [
+    "lemma_bw"
+  ],
+  "provenance_policy": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "lemma_bw": {
+      "dtype": "str",
+      "description": "QAC verb lemma, extended Buckwalter"
+    },
+    "lemma_ar": {
+      "dtype": "str",
+      "description": "Lemma in Arabic script (display)"
+    },
+    "root": {
+      "dtype": "str",
+      "description": "Most frequent QAC root of the lemma"
+    },
+    "n_total": {
+      "dtype": "int64",
+      "description": "Verb tokens of the lemma in the QAC word table"
+    },
+    "n_in_nature_ayahs": {
+      "dtype": "int64",
+      "description": "Tokens in ayahs with at least one strict nature word (non-verb)"
+    },
+    "n_in_window": {
+      "dtype": "int64",
+      "description": "Tokens within +/-5 words of a strict nature word in the same ayah (approximate link; QAC has no syntax)"
+    },
+    "perf": {
+      "dtype": "int64",
+      "description": "Tokens with perfect aspect (PERF)"
+    },
+    "impf": {
+      "dtype": "int64",
+      "description": "Tokens with imperfect aspect (IMPF)"
+    },
+    "impv": {
+      "dtype": "int64",
+      "description": "Tokens with imperative (IMPV)"
+    },
+    "share_1P": {
+      "dtype": "float64",
+      "description": "Share of n_total whose verb person is 1P (we)"
+    },
+    "share_3MS": {
+      "dtype": "float64",
+      "description": "Share of n_total whose verb person is 3MS (he)"
+    },
+    "proposed_class": {
+      "dtype": "str",
+      "description": "LLM-proposed verb class (proposal, not a decision)"
+    },
+    "proposed_class_basis": {
+      "dtype": "str",
+      "description": "Short reason in the proposer's own words"
+    },
+    "confidence": {
+      "dtype": "str",
+      "description": "Proposer confidence in the class: high, medium or low"
+    },
+    "gloss_qac": {
+      "dtype": "str",
+      "description": "Always empty: QAC v0.4 carries no glosses"
+    },
+    "proposed_gloss_en": {
+      "dtype": "str",
+      "description": "Own brief English gloss by the proposer"
+    },
+    "gloss_source": {
+      "dtype": "str",
+      "description": "Source of proposed_gloss_en"
+    },
+    "example_1_ref": {
+      "dtype": "str",
+      "description": "First ayah (surah:ayah) where the verb is in a nature-word window"
+    },
+    "example_1_text": {
+      "dtype": "str",
+      "description": "Tanzil Uthmani text of example 1"
+    },
+    "example_2_ref": {
+      "dtype": "str",
+      "description": "Second such ayah"
+    },
+    "example_2_text": {
+      "dtype": "str",
+      "description": "Tanzil Uthmani text of example 2"
+    },
+    "lexicon_verb_entry": {
+      "dtype": "bool",
+      "description": "True if some token of the lemma is itself matched by a strict lexicon entry"
+    },
+    "review_class": {
+      "dtype": "str",
+      "description": "For the human reviewer; blank"
+    },
+    "review_notes": {
+      "dtype": "str",
+      "description": "For the human reviewer; blank"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "window_k_words": 5,
+    "min_in_window": 5,
+    "lexicon": "strict (gloss_regex empty)",
+    "anchors": "strict nature tokens with POS other than V"
+  }
+}

@@ -50,6 +50,66 @@ FAMILY_DESIGNS = {
         ),
         "review_status": "exploratory (not pre-registered); data-quality sanity check",
     },
+    "src/exploratory/closing_formulas.py": {
+        "analysis_question": (
+            'EXPLORATORY (A1, Q1; context for Q3/Q5): rule-based detection of verse/passage-closing formulas from QAC v0.4 tags, with a heuristic range of preceding ayahs each formula plausibly closes.'
+        ),
+        "tested_variants": {'rule_families': 21, 'closing_range': 'back to latest of previous formula, ruku start, rhyme-family change; cap 5 ayahs (sensitivity caps 1/3/5/7/10/none)', 'validation_seeds': [20261128, 20261129]},
+        "null_model": 'None (detection, not inference).',
+        "dependence_assumption": 'Not applicable.',
+        "effect_estimates": ['counts by formula type and verb', 'LLM-judged precision and in-pool recall with Wilson 95% intervals'],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": (
+            'Detection uses QAC prefixes, lemma, POS, aspect, PGN only. Atlas read with an explicit safe column list. No revelation period or order read.'
+        ),
+        "review_status": 'exploratory (not pre-registered); precision/recall LLM-judged, human check pending',
+    },
+    "src/exploratory/oath_detector.py": {
+        "analysis_question": (
+            "EXPLORATORY (A2, Q7; Q8): oath series detection that repairs QAC's first-waw-only w:P tagging, separates oaths in the divine voice from oaths by people, and lists every disagreement with QAC."
+        ),
+        "tested_variants": {'openers': 'w:P, ta-llahi, (fa-)la uqsimu, wa-rabbi, la-amru, aqsama/halafa verbs, surah-opening wa- + genitive', 'MAX_GAP': 2, 'REOPEN_WINDOW': 5},
+        "null_model": 'None (detection).',
+        "dependence_assumption": 'Not applicable.',
+        "effect_estimates": ['series and object counts by type and speaker', 'QAC disagreement counts'],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": (
+            'Reads QAC morphology and the strict nature lexicon only. Speaker attribution is heuristic. No revelation period or order read.'
+        ),
+        "review_status": 'exploratory (not pre-registered); every series AI-checked, QAC disagreements await human judgement',
+    },
+    "src/exploratory/passage_segmentation.py": {
+        "analysis_question": (
+            'EXPLORATORY BASELINE (A3, Q1/Q8; Q3/Q5/Q9): segmentation of each surah into passages from sustained rhyme changes, ruku starts (Tanzil metadata, editorial), closing-formula ends and oath-series starts.'
+        ),
+        "tested_variants": {'variants': ['rhyme_only', 'ruku_only', 'rhyme_plus_ruku', 'full'], 'k': [2, 3, 5], 'm': [2, 3, 5]},
+        "null_model": 'None; agreement between variants only (no gold standard).',
+        "dependence_assumption": 'Boundaries pooled over surahs.',
+        "effect_estimates": ['boundary precision/recall/F1 exact and +-1', 'Pk', 'WindowDiff'],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": (
+            'Atlas read with surah, ayah, rhy_rhyme_class, ruku_global_start only. No nature words, no revelation period or order.'
+        ),
+        "review_status": 'exploratory baseline (not pre-registered); k/m conventions need human review',
+    },
+    "src/exploratory/verb_class_candidates.py": {
+        "analysis_question": (
+            'EXPLORATORY CANDIDATES (A4, Q2/Q4; feeds Step 8): QAC verbs within a +-5-word window of strict nature-lexicon words, counted per lemma with aspect and person shares, with LLM-proposed verb classes for human approval.'
+        ),
+        "tested_variants": {'window_k': 5, 'min_window_count': 5, 'classes': ['create', 'send_down', 'bring_forth', 'sustain_provide', 'subjugate', 'destroy_punish', 'praise_prostrate', 'revive_give_life', 'move_flow', 'other']},
+        "null_model": 'None (candidate list).',
+        "dependence_assumption": 'Not applicable.',
+        "effect_estimates": ['counts per lemma', 'aspect and person shares'],
+        "confidence_intervals": "None, except Wilson intervals where stated.",
+        "multiplicity_scope": "None; descriptive, no tests.",
+        "selection_and_normalization": (
+            'Strict lexicon (gloss-dependent entries excluded). Classes and glosses are LLM proposals; QAC v0.4 has no glosses. No revelation period or order read.'
+        ),
+        "review_status": 'candidate list awaiting human approval (not pre-registered)',
+    },
     "src/exploratory/data_gap_facts.py": {
         "analysis_question": (
             "EXPLORATORY inventory for docs/data_gap_report.md: counts of what existing data can and "
@@ -463,6 +523,23 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/ml_scout/data_gap_facts\.csv"),
         "src/exploratory/data_gap_facts.py",
+    ),
+    (
+        # Hand-made LLM judgement files (*_ai_judgement, *_ai_check) are inputs, not outputs.
+        re.compile(r"results/exploratory/closing_formulas/closing_formula(?![a-z0-9_]*_ai_judgement)[a-z0-9_]*\.csv"),
+        "src/exploratory/closing_formulas.py",
+    ),
+    (
+        re.compile(r"results/exploratory/oaths/oath_(?![a-z0-9_]*_ai_check)[a-z0-9_]+\.csv"),
+        "src/exploratory/oath_detector.py",
+    ),
+    (
+        re.compile(r"results/exploratory/segmentation/[a-z0-9_]+\.csv"),
+        "src/exploratory/passage_segmentation.py",
+    ),
+    (
+        re.compile(r"results/exploratory/verb_classes/verb_class_[a-z0-9_]+\.csv"),
+        "src/exploratory/verb_class_candidates.py",
     ),
 ]
 

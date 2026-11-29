@@ -1,0 +1,109 @@
+{
+  "dataset_name": "oath_objects.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/oath_detector.py",
+  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    }
+  ],
+  "output_sha256": "e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3",
+  "row_count": 121,
+  "key_columns": [
+    "series_id",
+    "position_in_series"
+  ],
+  "provenance_policy": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "series_id": {
+      "dtype": "str",
+      "description": "oath_<surah>_<ayah>_<word> of the series opener"
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number"
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number"
+    },
+    "word_position_in_ayah": {
+      "dtype": "int64",
+      "description": "Word position (Tanzil words; basmala counts as positions 1-4 of ayah 1)"
+    },
+    "surface": {
+      "dtype": "str",
+      "description": "Tanzil Uthmani word carrying the oath particle (or the bi- object)"
+    },
+    "object_head_position": {
+      "dtype": "int64",
+      "description": "Word position carrying the object lemma (differs when the particle word is a demonstrative)"
+    },
+    "object_lemma": {
+      "dtype": "str",
+      "description": "QAC lemma (Buckwalter) of the sworn-by object"
+    },
+    "object_root": {
+      "dtype": "str",
+      "description": "QAC root (empty if none)"
+    },
+    "object_pos": {
+      "dtype": "str",
+      "description": "QAC part of speech of the object head"
+    },
+    "object_form": {
+      "dtype": "str",
+      "description": "al (definite article) / indefinite (QAC INDEF) / proper_noun / pronoun_suffix / construct (head of a genitive construct) / relative_ma"
+    },
+    "oath_particle": {
+      "dtype": "str",
+      "description": "w (wa-), f (fa- joining a series), t (ta-), bi (after uqsimu/aqsama/halafa), la (la-ʿamru)"
+    },
+    "oath_type": {
+      "dtype": "str",
+      "description": "waw_series / kalla_waw / waw_allah / ta_allah / la_uqsimu / rabb / amr / human_aqsama / human_halafa"
+    },
+    "speaker": {
+      "dtype": "str",
+      "description": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)"
+    },
+    "position_in_series": {
+      "dtype": "int64",
+      "description": "1-based order of the object within its series"
+    },
+    "object_role": {
+      "dtype": "str",
+      "description": "primary (first object of an ayah, or the bi- object) / attached (wa- chain in the same ayah)"
+    },
+    "qac_tag_on_word": {
+      "dtype": "str",
+      "description": "QAC tag of the particle on this word: w:P / w:CONJ / w:REM / f:CONJ / f:REM / ta / bi / l:EMPH / none"
+    },
+    "detector_rule": {
+      "dtype": "str",
+      "description": "Rule that produced the row"
+    },
+    "object_in_strict_nature_lexicon": {
+      "dtype": "bool",
+      "description": "Object head matches nature lexicon v1 (root+lemma+POS; gloss-dependent entries excluded)"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "MAX_GAP": 2,
+    "JAWAB_WINDOW": 3,
+    "REOPEN_WINDOW": 5,
+    "NEAR": 2
+  }
+}

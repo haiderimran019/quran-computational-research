@@ -1,0 +1,46 @@
+{
+  "dataset_name": "oath_series_ai_check.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "hand-made (AI reader); validated by src/exploratory/oath_detector.py",
+  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "inputs": [
+    {
+      "path": "results/exploratory/oaths/oath_series.csv",
+      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+    }
+  ],
+  "output_sha256": "b33e4ad642af29c9f2dbfe6ac913af52a4be21f21b1fe4c43fe9fd2cd0875ad1",
+  "row_count": 77,
+  "key_columns": [
+    "series_id"
+  ],
+  "provenance_policy": "Hand judgement after reading the Arabic of every series. Not authoritative; for human review.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "series_id": {
+      "dtype": "str",
+      "description": "Series id from oath_series.csv"
+    },
+    "ai_ok": {
+      "dtype": "bool",
+      "description": "AI reader judged the detection right: opener, objects, span and type (True/False)"
+    },
+    "ai_speaker_ok": {
+      "dtype": "str",
+      "description": "AI reader's view of the speaker label: yes / no / uncertain"
+    },
+    "ai_jawab_ok": {
+      "dtype": "str",
+      "description": "AI reader's view of jawab_ayah/jawab_marker: yes / partly / no / uncertain / na"
+    },
+    "ai_note": {
+      "dtype": "str",
+      "description": "AI reader's note after reading the Arabic (no third-party text)"
+    }
+  },
+  "status": "exploratory (not pre-registered)"
+}

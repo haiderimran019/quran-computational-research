@@ -1,0 +1,80 @@
+{
+  "dataset_name": "verb_class_gap_overlap.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/verb_class_candidates.py",
+  "built_at_utc": "2026-11-28T16:42:29+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    },
+    {
+      "path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+      "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43"
+    }
+  ],
+  "output_sha256": "5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd",
+  "row_count": 57,
+  "key_columns": [
+    "lemma_bw"
+  ],
+  "provenance_policy": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "lemma_bw": {
+      "dtype": "str",
+      "description": "QAC verb lemma, extended Buckwalter"
+    },
+    "lemma_ar": {
+      "dtype": "str",
+      "description": "Lemma in Arabic script (display)"
+    },
+    "root": {
+      "dtype": "str",
+      "description": "Most frequent QAC root of the lemma"
+    },
+    "gap_rank": {
+      "dtype": "int64",
+      "description": "Rank in lexicon_gap_candidates.csv (Task 1)"
+    },
+    "gap_root_frequency": {
+      "dtype": "int64",
+      "description": "Root frequency in that file"
+    },
+    "gap_domain_guess": {
+      "dtype": "str",
+      "description": "Task 1 domain guess for the root"
+    },
+    "n_in_window": {
+      "dtype": "int64",
+      "description": "Tokens within +/-5 words of a strict nature word in the same ayah (approximate link; QAC has no syntax)"
+    },
+    "proposed_class": {
+      "dtype": "str",
+      "description": "LLM-proposed verb class (proposal, not a decision)"
+    },
+    "confidence": {
+      "dtype": "str",
+      "description": "Proposer confidence in the class: high, medium or low"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "window_k_words": 5,
+    "min_in_window": 5,
+    "lexicon": "strict (gloss_regex empty)",
+    "anchors": "strict nature tokens with POS other than V"
+  }
+}

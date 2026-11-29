@@ -1,0 +1,78 @@
+series_id,ai_ok,ai_speaker_ok,ai_jawab_ok,ai_note
+oath_004_062_10,True,yes,yes,Reported oath (yahlifuna bi-llahi); content opens with negative in.
+oath_004_065_02,True,yes,yes,fa-la wa-rabbika; answer la yu'minuna in the same ayah.
+oath_005_053_06,True,yes,yes,Reported oath (aqsamu bi-llahi jahda aymanihim); content inna-hum la-ma'akum.
+oath_005_089_36,False,yes,na,Mention of swearing inside a ruling (idha halaftum). Not an oath act; keep only as a mention.
+oath_005_106_32,True,yes,partly,"Prescribed oath of two witnesses. Answer ayah right, but the content starts with la nashtari, not with the inna found."
+oath_005_107_15,True,yes,yes,Prescribed oath; content la-shahadatuna.
+oath_006_023_08,True,yes,yes,"wa-llahi rabbina ma kunna; rabbina is an apposition, correctly not a second object."
+oath_006_030_13,True,yes,yes,"bala wa-rabbina answering a question; no stated answer clause, none is right."
+oath_006_109_01,True,yes,yes,Reported oath; content la-in ja'athum.
+oath_007_021_01,True,no,yes,"qasamahuma: the swearer is Iblis, not a person. 'human' should read non-divine here."
+oath_007_049_03,True,yes,yes,Reported past oath (aqsamtum); content la yanaluhumu.
+oath_009_042_12,True,yes,yes,Future reported oath; content law istata'na la-kharajna.
+oath_009_056_01,True,yes,yes,Reported oath; content inna-hum la-minkum.
+oath_009_062_01,True,yes,yes,Reported oath with no content clause; none is right.
+oath_009_074_01,True,yes,yes,Reported oath; content ma qalu.
+oath_009_095_01,True,yes,no,"Reported oath with no content clause. The inna found is a later statement, not the answer."
+oath_009_096_01,True,yes,yes,"Reported oath, no object, no content clause."
+oath_009_107_16,True,yes,yes,wa-la-yahlifunna; content in aradna.
+oath_010_053_06,True,yes,yes,qul i wa-rabbi; QAC tags w:CONJ (and NOM). Oath spoken by the Prophet on command.
+oath_012_073_02,True,yes,yes,ta-llahi spoken by the brothers; la-qad.
+oath_012_085_02,True,yes,no,ta-llahi tafta'u: the answer is unmarked (negation elided); the heuristic cannot see it.
+oath_012_091_02,True,yes,yes,"ta-llahi la-qad, spoken by the brothers."
+oath_012_095_02,True,yes,yes,"ta-llahi inna-ka, spoken by the family."
+oath_014_044_20,True,yes,no,"Reported past oath; content ma lakum min zawal is three words after the verb, outside the window."
+oath_015_072_01,True,uncertain,yes,"la-'amruka. Who speaks is read differently; the heuristic leaves it unclear, which is fair."
+oath_015_092_01,True,yes,yes,fa-wa-rabbika la-nas'alannahum; divine voice.
+oath_016_038_01,True,yes,no,"Reported oath; content la yab'athu is three words after the object, outside the window."
+oath_016_056_08,True,yes,yes,"ta-llahi in the divine voice (no speech verb), la-tus'alunna."
+oath_016_063_01,True,yes,yes,ta-llahi la-qad arsalna; divine voice.
+oath_019_068_01,True,yes,yes,fa-wa-rabbika la-nahshurannahum; divine voice.
+oath_021_057_01,True,yes,yes,wa-ta-llahi spoken by Ibrahim (speech begun in 21:56); la-akidanna.
+oath_024_053_01,True,yes,yes,Reported oath; content la-in amartahum.
+oath_024_053_10,False,yes,na,"qul la tuqsimu is a prohibition of swearing, not an oath act."
+oath_026_097_01,True,yes,yes,ta-llahi in kunna la-fi; spoken in the quarrel begun in 26:96.
+oath_027_049_02,True,yes,yes,taqasamu bi-llahi (form VI); content la-nubayyitannahu.
+oath_030_055_04,True,yes,yes,Reported oath of the guilty; content ma labithu.
+oath_034_003_09,True,yes,yes,qul bala wa-rabbi; QAC tags w:CONJ (and NOM). Spoken by the Prophet on command.
+oath_035_042_01,True,yes,yes,Reported oath; content la-in ja'ahum.
+oath_036_002_01,True,yes,yes,"Ya-Sin, then wa-l-qur'ani l-hakim; answer inna-ka in 36:3."
+oath_037_001_05,True,yes,yes,"wa-s-saffati, fa-z-zajirati, fa-t-taliyati (fa- series); answer 37:4."
+oath_037_056_02,True,yes,yes,qala ta-llahi in kidta la-turdin; spoken by a person in Paradise.
+oath_038_001_06,True,yes,uncertain,Sad wa-l-qur'ani; no explicit answer marker. Where the answer lies is debated.
+oath_043_002_01,True,yes,yes,wa-l-kitabi l-mubin; answer inna in 43:3.
+oath_044_002_01,True,yes,yes,wa-l-kitabi l-mubin; answer inna in 44:3.
+oath_046_034_12,True,yes,yes,bala wa-rabbina; QAC does not tag w:P here (it does in the parallel 6:30).
+oath_050_001_06,True,yes,uncertain,Qaf wa-l-qur'ani l-majid; the qad of 50:4 as the answer is debated; it may be unstated.
+oath_051_001_05,True,yes,yes,QAC misses the opener. Four objects (wa- then three fa-); answer innama in 51:5.
+oath_051_007_01,True,yes,yes,"Second oath in the surah (wa-s-sama'i dhati l-hubuk), found by the re-open rule; answer 51:8."
+oath_051_023_01,True,yes,yes,"fa-wa-rabbi s-sama'i wa-l-ard: one object (rabb). wa-l-ard is part of the construct, correctly not an object."
+oath_052_001_05,True,yes,yes,"QAC misses the opener. Five objects incl. indefinite wa-kitabin; 52:3 is a description, correctly skipped."
+oath_053_001_05,True,yes,yes,wa-n-najmi idha hawa; answer ma dalla.
+oath_056_075_02,True,yes,no,fa-la uqsimu bi-mawaqi'i n-nujum. 56:76 is a remark about the oath; the answer is inna-hu in 56:77.
+oath_058_014_15,True,yes,yes,"Reported oath on a lie; no object, no content clause."
+oath_058_018_05,True,yes,yes,Reported oath (first verb); no object.
+oath_058_018_08,True,yes,yes,"Reported oath (second verb, kama yahlifuna); no object."
+oath_064_007_09,True,yes,yes,qul bala wa-rabbi la-tub'athunna; spoken by the Prophet on command.
+oath_068_001_06,True,yes,yes,Nun wa-l-qalami wa-ma yasturun: two objects (relative ma attached); answer ma anta.
+oath_068_017_08,True,yes,yes,Reported oath of the garden owners; la-yasrimunnaha.
+oath_069_038_02,True,yes,yes,"fa-la uqsimu bi-ma tubsirun, wa-ma la tubsirun; answer 69:40."
+oath_070_040_02,True,yes,yes,fa-la uqsimu bi-rabbi l-mashariqi wa-l-maghrib; answer inna in the same ayah.
+oath_074_032_02,True,no,yes,"kalla wa-l-qamar, wa-l-layl, wa-s-subh. Speaker left unclear because of a speech verb in 74:31; on reading it is the divine voice."
+oath_075_001_06,True,yes,yes,"la uqsimu twice (75:1, 75:2) as one series; no explicit answer, none is right."
+oath_077_001_05,True,yes,yes,"Five objects (wa-/fa- mixed); 77:6 is a tail, correctly skipped; answer innama in 77:7."
+oath_079_001_05,True,yes,uncertain,Five objects; no explicit answer marker follows (the answer is commonly taken as unstated).
+oath_081_015_02,True,yes,yes,"bi-l-khunnas; 81:16 is a description, skipped; wa-l-layl, wa-s-subh; answer 81:19."
+oath_084_016_02,True,yes,yes,"bi-sh-shafaq, wa-l-layli wa-ma wasaq, wa-l-qamar; answer la-tarkabunna."
+oath_085_001_05,True,yes,uncertain,"Four objects incl. indefinite wa-shahidin wa-mashhud; no marker in the window, answer debated."
+oath_086_001_05,True,yes,yes,"wa-s-sama'i wa-t-tariq; 86:2-3 are a question and its answer, not objects; answer in ... lamma in 86:4."
+oath_086_011_01,True,yes,yes,Second oath in surah 86 (QAC w:P); sky and earth; answer 86:13.
+oath_089_001_05,True,yes,uncertain,Five objects incl. indefinite wa-layalin; no answer marker (89:5 is a question about the oath).
+oath_090_001_06,True,yes,yes,"la uqsimu bi-hadha l-balad; 90:2 is a circumstantial clause, skipped; wa-walidin wa-ma walad; answer la-qad."
+oath_091_001_05,True,yes,yes,"Eleven objects (7 ayah-initial, 4 attached); answer qad aflaha in 91:9."
+oath_092_001_05,True,yes,yes,"wa-l-layl, wa-n-nahar, wa-ma khalaqa; wa-l-untha is the verb's object, correctly not an oath object."
+oath_093_001_05,True,yes,yes,"wa-d-duha, wa-l-layl; answer ma wadda'aka."
+oath_095_001_05,True,yes,yes,"wa-t-tini wa-z-zaytun, wa-turi sinin, wa-hadha l-balad; answer la-qad."
+oath_100_001_05,True,yes,yes,"Three objects (wa-, fa-, fa-); 100:4-5 are fa- + verb descriptions, not objects; answer 100:6."
+oath_103_001_05,True,yes,yes,wa-l-'asr; answer inna in 103:2.

@@ -1,0 +1,51 @@
+review_id,ai_correct,ai_note
+CFV01,Y,
+CFV02,Y,
+CFV03,Y,"frame noun far from inna (inna fi khalqi ...); rule starts span at la-ayatin, as documented"
+CFV04,Y,
+CFV05,Y,
+CFV06,Y,
+CFV07,Y,
+CFV08,Y,
+CFV09,Y,
+CFV10,Y,
+CFV11,Y,
+CFV12,Y,
+CFV13,Y,
+CFV14,Y,
+CFV15,Y,
+CFV16,Y,
+CFV17,Y,
+CFV18,Y,
+CFV19,Y,non-final: verb continues with an object (al-haqqa) and a new clause; construction correct
+CFV20,Y,
+CFV21,Y,
+CFV22,Y,non-final threat formula inside Pharaoh's speech; construction correct
+CFV23,Y,refrain frame of surah 26; the ayah ends with the akthar refrain instead
+CFV24,Y,prophet's refrain question a-la tattaqun
+CFV25,Y,
+CFV26,Y,
+CFV27,Y,
+CFV28,Y,
+CFV29,Y,
+CFV30,Y,
+CFV31,Y,
+CFV32,Y,
+CFV33,Y,
+CFV34,Y,
+CFV35,Y,
+CFV36,Y,
+CFV37,Y,span omits innama before the verb; formula itself correct
+CFV38,Y,
+CFV39,Y,
+CFV40,Y,
+CFV41,Y,
+CFV42,Y,
+CFV43,Y,
+CFV44,N,"li_man span stops at kana; the relative clause runs to the ayah end, so is_ayah_final should be True"
+CFV45,Y,
+CFV46,Y,
+CFV47,Y,non-final sa- future of 'alima with a following object clause; construction correct
+CFV48,Y,imperative + vocative ya uli al-absar
+CFV49,Y,
+CFV50,Y,

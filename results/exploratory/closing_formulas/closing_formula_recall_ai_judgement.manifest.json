@@ -1,0 +1,42 @@
+{
+  "dataset_name": "closing_formula_recall_ai_judgement.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/closing_formulas.py",
+  "built_at_utc": "2026-11-28T16:42:23+00:00",
+  "inputs": [
+    {
+      "path": "results/exploratory/closing_formulas/closing_formula_recall_sample.csv",
+      "sha256": "4777374e6d4f1f269b75371c29c36691f84433d1c9aca25004ba8535e237bd88"
+    }
+  ],
+  "output_sha256": "950db0e2db409b43632edf0f26c5bab642c6a8a09ff99026484dfc455f48eeb1",
+  "row_count": 50,
+  "key_columns": [
+    "review_id"
+  ],
+  "provenance_policy": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "review_id": {
+      "dtype": "str",
+      "description": "Review id in closing_formula_recall_sample.csv."
+    },
+    "ai_genuine": {
+      "dtype": "str",
+      "description": "LLM judgement (Y/N): the ayah ends with a stock closing formula."
+    },
+    "ai_note": {
+      "dtype": "str",
+      "description": "LLM note."
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261129
+  },
+  "note": "hand-written LLM judgement; not produced by the builder"
+}

@@ -1,0 +1,7 @@
+cap_n,n_formula_ayahs,mean_ayahs_closed,median_ayahs_closed,max_ayahs_closed,total_ayahs_covered,n_rule_own_ayah_ruku_start,n_rule_previous_formula,n_rule_ruku_start,n_rule_rhyme_change,n_rule_cap,n_rule_surah_start
+1,421,1.0,1.0,1,421,56,77,0,0,288,0
+3,421,2.0237529691,2.0,3,852,56,125,51,96,93,0
+5,421,2.3942992874,2.0,5,1008,56,141,71,110,43,0
+7,421,2.5724465558,2.0,7,1083,56,152,75,116,22,0
+10,421,2.6912114014,2.0,10,1133,56,159,78,120,8,0
+none,421,2.7624703088,2.0,19,1163,56,164,79,122,0,0

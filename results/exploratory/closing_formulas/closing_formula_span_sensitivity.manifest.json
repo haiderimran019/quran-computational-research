@@ -1,0 +1,135 @@
+{
+  "dataset_name": "closing_formula_span_sensitivity.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/closing_formulas.py",
+  "built_at_utc": "2026-11-28T16:42:23+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/atlas/ayah_atlas.csv",
+      "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+    }
+  ],
+  "output_sha256": "a76a9a8cd5a1e33ea7ecbd96c91a4265ddfb079096aa3f387561e916ec3d1ea9",
+  "row_count": 6,
+  "key_columns": [
+    "cap_n"
+  ],
+  "provenance_policy": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "cap_n": {
+      "dtype": "str",
+      "description": "Cap N (max ayahs closed incl. the formula ayah); 'none' = no cap. The main output uses 5."
+    },
+    "n_formula_ayahs": {
+      "dtype": "int64",
+      "description": "Ayahs with an ayah-final formula."
+    },
+    "mean_ayahs_closed": {
+      "dtype": "float64",
+      "description": "Mean closes_n_ayahs."
+    },
+    "median_ayahs_closed": {
+      "dtype": "float64",
+      "description": "Median closes_n_ayahs."
+    },
+    "max_ayahs_closed": {
+      "dtype": "int64",
+      "description": "Max closes_n_ayahs."
+    },
+    "total_ayahs_covered": {
+      "dtype": "int64",
+      "description": "Sum of closes_n_ayahs (ranges do not overlap)."
+    },
+    "n_rule_own_ayah_ruku_start": {
+      "dtype": "int64",
+      "description": "Formula ayahs whose start was set by rule own_ayah_ruku_start."
+    },
+    "n_rule_previous_formula": {
+      "dtype": "int64",
+      "description": "Formula ayahs whose start was set by rule previous_formula."
+    },
+    "n_rule_ruku_start": {
+      "dtype": "int64",
+      "description": "Formula ayahs whose start was set by rule ruku_start."
+    },
+    "n_rule_rhyme_change": {
+      "dtype": "int64",
+      "description": "Formula ayahs whose start was set by rule rhyme_change."
+    },
+    "n_rule_cap": {
+      "dtype": "int64",
+      "description": "Formula ayahs whose start was set by rule cap."
+    },
+    "n_rule_surah_start": {
+      "dtype": "int64",
+      "description": "Formula ayahs whose start was set by rule surah_start."
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "cap_n": 5,
+    "persons": [
+      "2MP",
+      "3MP"
+    ],
+    "frame_nouns": [
+      "'aAyap",
+      "Eiborap",
+      "*ikoraY`",
+      "bala`g"
+    ],
+    "uli_faculties": [
+      ">aloba`b",
+      "n~uhaY`",
+      "baSar"
+    ],
+    "formula_rules": {
+      "li_qawm": "l:P + qawm (indefinite, no suffix) + [la] + IMPF verb 2MP/3MP, or + indefinite MP participle",
+      "qawm_pred": "COG: qawm (indefinite, no suffix, no l:P) + [la] + IMPF verb 2MP/3MP (qawmun la ya'qilun)",
+      "li_uli": "l:P + uli (lemma >uwliY) + next word (albab, nuha, absar ...)",
+      "uli_other": "uli/ulu (no l:P) + albab/nuha/absar; start extended back over a verb, illa and ma before it",
+      "li_group": "frame noun + l:P + al- + masculine plural noun/adjective, not al-nas (li-l-'alimin)",
+      "li_kull": "frame noun + l:P + kull + up to 2 indefinite nouns/adjectives (li-kulli sabbarin shakur)",
+      "li_man": "frame noun + l:P + man + first verb within 3 words (li-man yakhsha)",
+      "aya_frame": "inna + fi + demonstrative + la- + frame noun, with no beneficiary formula after it",
+      "afala": "A:INTG + fa- + la + IMPF verb 2MP/3MP (afala ta'qilun)",
+      "a_la": "A:INTG + la (no fa-) + IMPF verb 2MP/3MP (a-la tattaqun, a-wa-la ya'lamun)",
+      "laalla": "la'alla + suffix 2MP/3MP + first IMPF verb of the same person within 3 words",
+      "qalilan_ma": "qalil + ma + IMPF verb 2MP/3MP (qalilan ma tadhakkarun)",
+      "akthar_la": "[lakinna] + akthar (+ suffix 2MP/3MP, or + al-nas) + la + IMPF verb 2MP/3MP",
+      "akthar_pcpl": "[ma kana | lakinna] + akthar (+ suffix 2MP/3MP, or + al-nas) + MP participle (wa-ma kana aktharuhum mu'minin)",
+      "kana_cond": "COG: in/law (COND) + kana PERF 2MP/3MP + [la] + IMPF verb of the same person (law kanu ya'lamun)",
+      "wa_antum": "COG: wa- (CIRC) + pronoun 2MP/3MP + [la] + IMPF verb of the same person (wa-antum ta'lamun)",
+      "sawfa": "sawfa + IMPF verb 2MP/3MP, or sa- prefixed IMPF verb 2MP/3MP; roots Elm/bSr only (fa-sawfa ta'lamun)",
+      "lakin_la": "COG: lakin/lakinna (directly) + la + IMPF verb 2MP/3MP (wa-lakin la yash'urun)",
+      "ma_la": "COG: ma (REL) + la + IMPF verb 2MP/3MP (ma la ta'lamun)",
+      "haythu_la": "COG: haythu + la + IMPF verb 2MP/3MP (min haythu la ya'lamun)",
+      "bal_la": "COG: bal + la + IMPF verb 2MP/3MP (bal la yash'urun)"
+    },
+    "frame_rule": "Frame: a frame noun (aya, 'ibra, dhikra, balagh) directly before the l:P word, or 2 words before it with one noun/adjective between. The l:P word must not carry wa-/fa-. If the 3 words before the frame noun are inna + fi + demonstrative, the formula starts at inna; otherwise it starts at the frame noun. Without a frame noun it starts at the l:P word.",
+    "rule_priority": [
+      "own_ayah_ruku_start",
+      "previous_formula",
+      "ruku_start",
+      "rhyme_change",
+      "cap",
+      "surah_start"
+    ],
+    "atlas_columns_read": [
+      "surah",
+      "ayah",
+      "ruku_global_start",
+      "rhy_rhyme_consonant",
+      "rhy_rhyme_pre_vowel"
+    ]
+  }
+}

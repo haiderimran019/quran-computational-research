@@ -83,6 +83,8 @@ class OverwriteGuardTests(unittest.TestCase):
             self.assertFalse((Path(d) / "key").exists())
 
     def test_force_overwrites(self):
+        if not builder.MATCHES.exists():
+            self.skipTest("git-ignored nature_word_matches.csv absent (clean clone / CI)")
         with tempfile.TemporaryDirectory() as d:
             path = self._sheet(d, label="B")
             key = Path(d) / "key"

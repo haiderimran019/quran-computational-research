@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 214,
+  "dataset_count": 234,
   "datasets": [
     {
       "file_type": "csv",
@@ -795,7 +795,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         }
       ],
       "validation_status": "processed and audited",
@@ -3044,12 +3044,17 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
-        "tests/test_atlas.py"
+        "tests/test_atlas.py",
+        "tests/test_closing_formulas.py"
       ],
       "test_script_hashes": [
         {
           "file_path": "tests/test_atlas.py",
           "sha256": "6080ad1198d729a85e6cbb08fb9555bef0f893051c84548edc9bd0043462a73d"
+        },
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -4657,7 +4662,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -4800,7 +4805,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -4892,7 +4897,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -4989,7 +4994,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -5228,7 +5233,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_surah_revelation.py",
@@ -5376,7 +5381,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         }
       ],
       "validation_status": "processed and audited",
@@ -5730,7 +5735,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         }
       ],
       "validation_status": "processed and audited",
@@ -5913,14 +5918,19 @@
         }
       ],
       "test_coverage": [
+        "tests/test_closing_formulas.py",
         "tests/test_feature_catalog.py",
         "tests/test_morphology_alignment.py",
         "tests/test_review_sheets.py"
       ],
       "test_script_hashes": [
         {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        },
+        {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -5928,7 +5938,7 @@
         },
         {
           "file_path": "tests/test_review_sheets.py",
-          "sha256": "69007c835621fe7fc595d1cfa9a80dafce61d505e2ee4227b2f10716ac534b8c"
+          "sha256": "1a86db9bbbe6b173d0dff1915032148966b6bb8bb456bf3f8a67984369dad5fa"
         }
       ],
       "validation_status": "processed and audited",
@@ -6263,7 +6273,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -6462,7 +6472,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -7312,10 +7322,13 @@
       "test_coverage": [
         "tests/test_ayah_morphology_composition.py",
         "tests/test_ayah_morphology_features.py",
+        "tests/test_closing_formulas.py",
         "tests/test_feature_catalog.py",
         "tests/test_feature_integration.py",
         "tests/test_ml_scout.py",
-        "tests/test_surah_morphology_features.py"
+        "tests/test_oath_detector.py",
+        "tests/test_surah_morphology_features.py",
+        "tests/test_verb_class_candidates.py"
       ],
       "test_script_hashes": [
         {
@@ -7327,8 +7340,12 @@
           "sha256": "83dcbe05677fda06a7fea471d91071e05f3f957d44ee33ef66f764ed6527cccb"
         },
         {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        },
+        {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -7336,11 +7353,19 @@
         },
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
+        },
+        {
+          "file_path": "tests/test_oath_detector.py",
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
         },
         {
           "file_path": "tests/test_surah_morphology_features.py",
           "sha256": "df707bfe5c6ad2fdf5ad6de4ae0c99e5de84392d2dcf8d936bb277f31f179e90"
+        },
+        {
+          "file_path": "tests/test_verb_class_candidates.py",
+          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
         }
       ],
       "validation_status": "processed and audited",
@@ -7842,7 +7867,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -9420,7 +9445,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -9803,7 +9828,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10087,7 +10112,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10455,7 +10480,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10625,7 +10650,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -10800,7 +10825,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -11245,7 +11270,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -11342,7 +11367,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -11918,7 +11943,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "d498eed15181855ccb11d978e04c77d273a61178e161ac91c56f10286a367c14"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -12376,7 +12401,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "d498eed15181855ccb11d978e04c77d273a61178e161ac91c56f10286a367c14"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -12620,7 +12645,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "d498eed15181855ccb11d978e04c77d273a61178e161ac91c56f10286a367c14"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -12696,7 +12721,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "d498eed15181855ccb11d978e04c77d273a61178e161ac91c56f10286a367c14"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -13023,12 +13048,17 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
+        "tests/test_review_sheets.py",
         "tests/test_world.py"
       ],
       "test_script_hashes": [
         {
+          "file_path": "tests/test_review_sheets.py",
+          "sha256": "1a86db9bbbe6b173d0dff1915032148966b6bb8bb456bf3f8a67984369dad5fa"
+        },
+        {
           "file_path": "tests/test_world.py",
-          "sha256": "d498eed15181855ccb11d978e04c77d273a61178e161ac91c56f10286a367c14"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -13221,7 +13251,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "d498eed15181855ccb11d978e04c77d273a61178e161ac91c56f10286a367c14"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -13415,7 +13445,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_world.py",
-          "sha256": "d498eed15181855ccb11d978e04c77d273a61178e161ac91c56f10286a367c14"
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -15491,7 +15521,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -15694,7 +15724,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -15792,7 +15822,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         },
         {
           "file_path": "tests/test_surah_revelation.py",
@@ -18172,6 +18202,856 @@
     },
     {
       "file_type": "csv",
+      "dataset_name": "closing_formula_recall_ai_judgement.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_recall_ai_judgement.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 50,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "950db0e2db409b43632edf0f26c5bab642c6a8a09ff99026484dfc455f48eeb1",
+      "column_definitions": {
+        "review_id": {
+          "dtype": "str",
+          "definition": "Review id in closing_formula_recall_sample.csv.",
+          "definition_source": "manifest"
+        },
+        "ai_genuine": {
+          "dtype": "str",
+          "definition": "LLM judgement (Y/N): the ayah ends with a stock closing formula.",
+          "definition_source": "manifest"
+        },
+        "ai_note": {
+          "dtype": "str",
+          "definition": "LLM note.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_recall_ai_judgement.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formula_recall_sample.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_recall_sample.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 50,
+      "column_count": 7,
+      "empty_header_columns": [],
+      "sha256": "4777374e6d4f1f269b75371c29c36691f84433d1c9aca25004ba8535e237bd88",
+      "column_definitions": {
+        "review_id": {
+          "dtype": "str",
+          "definition": "Stable review id.",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah number.",
+          "definition_source": "manifest"
+        },
+        "pool_reason": {
+          "dtype": "str",
+          "definition": "Why the ayah is in the broader pool (final cognition-root 2MP/3MP IMPF verb, or any li+qawm, la'alla, a-la, uli). Built without the detector.",
+          "definition_source": "manifest"
+        },
+        "ayah_text": {
+          "dtype": "str",
+          "definition": "Full Tanzil ayah text (basmala words dropped).",
+          "definition_source": "manifest"
+        },
+        "my_genuine": {
+          "dtype": "float64",
+          "definition": "HUMAN: Y if the ayah ENDS with a stock closing formula (any family in docs/closing_formulas.md, or a close variant), else N.",
+          "definition_source": "manifest"
+        },
+        "my_notes": {
+          "dtype": "float64",
+          "definition": "HUMAN: free notes.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_recall_sample.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formula_span_sensitivity.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_span_sensitivity.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "cap_n"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 6,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "a76a9a8cd5a1e33ea7ecbd96c91a4265ddfb079096aa3f387561e916ec3d1ea9",
+      "column_definitions": {
+        "cap_n": {
+          "dtype": "str",
+          "definition": "Cap N (max ayahs closed incl. the formula ayah); 'none' = no cap. The main output uses 5.",
+          "definition_source": "manifest"
+        },
+        "n_formula_ayahs": {
+          "dtype": "int64",
+          "definition": "Ayahs with an ayah-final formula.",
+          "definition_source": "manifest"
+        },
+        "mean_ayahs_closed": {
+          "dtype": "float64",
+          "definition": "Mean closes_n_ayahs.",
+          "definition_source": "manifest"
+        },
+        "median_ayahs_closed": {
+          "dtype": "float64",
+          "definition": "Median closes_n_ayahs.",
+          "definition_source": "manifest"
+        },
+        "max_ayahs_closed": {
+          "dtype": "int64",
+          "definition": "Max closes_n_ayahs.",
+          "definition_source": "manifest"
+        },
+        "total_ayahs_covered": {
+          "dtype": "int64",
+          "definition": "Sum of closes_n_ayahs (ranges do not overlap).",
+          "definition_source": "manifest"
+        },
+        "n_rule_own_ayah_ruku_start": {
+          "dtype": "int64",
+          "definition": "Formula ayahs whose start was set by rule own_ayah_ruku_start.",
+          "definition_source": "manifest"
+        },
+        "n_rule_previous_formula": {
+          "dtype": "int64",
+          "definition": "Formula ayahs whose start was set by rule previous_formula.",
+          "definition_source": "manifest"
+        },
+        "n_rule_ruku_start": {
+          "dtype": "int64",
+          "definition": "Formula ayahs whose start was set by rule ruku_start.",
+          "definition_source": "manifest"
+        },
+        "n_rule_rhyme_change": {
+          "dtype": "int64",
+          "definition": "Formula ayahs whose start was set by rule rhyme_change.",
+          "definition_source": "manifest"
+        },
+        "n_rule_cap": {
+          "dtype": "int64",
+          "definition": "Formula ayahs whose start was set by rule cap.",
+          "definition_source": "manifest"
+        },
+        "n_rule_surah_start": {
+          "dtype": "int64",
+          "definition": "Formula ayahs whose start was set by rule surah_start.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_span_sensitivity.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formula_type_counts.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_type_counts.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "formula_type"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 22,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "71350e3aebc69787c2dcaacec2dcc18c360ab489b9af93ab81b6dedb33ad399e",
+      "column_definitions": {
+        "formula_type": {
+          "dtype": "str",
+          "definition": "Formula type, or ALL.",
+          "definition_source": "manifest"
+        },
+        "n_rows": {
+          "dtype": "int64",
+          "definition": "Formula occurrences.",
+          "definition_source": "manifest"
+        },
+        "n_ayah_final": {
+          "dtype": "int64",
+          "definition": "Occurrences that end their ayah.",
+          "definition_source": "manifest"
+        },
+        "n_distinct_ayahs": {
+          "dtype": "int64",
+          "definition": "Distinct ayahs with the type.",
+          "definition_source": "manifest"
+        },
+        "n_frame_has_aya": {
+          "dtype": "int64",
+          "definition": "Occurrences with the aya frame noun.",
+          "definition_source": "manifest"
+        },
+        "n_verb_2MP": {
+          "dtype": "int64",
+          "definition": "Occurrences whose verb is 2MP.",
+          "definition_source": "manifest"
+        },
+        "n_verb_3MP": {
+          "dtype": "int64",
+          "definition": "Occurrences whose verb is 3MP.",
+          "definition_source": "manifest"
+        },
+        "rule": {
+          "dtype": "str",
+          "definition": "Detection rule (plain text).",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_type_counts.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formula_validation_ai_judgement.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_validation_ai_judgement.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 50,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "373272c7ab4e2d87bc4ef48bca72a72adebd730889fccf5ad599ac7f7b4a8aa6",
+      "column_definitions": {
+        "review_id": {
+          "dtype": "str",
+          "definition": "Review id in closing_formula_validation_sample.csv.",
+          "definition_source": "manifest"
+        },
+        "ai_correct": {
+          "dtype": "str",
+          "definition": "LLM judgement (Y/N) after reading the Arabic.",
+          "definition_source": "manifest"
+        },
+        "ai_note": {
+          "dtype": "str",
+          "definition": "LLM note.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_validation_ai_judgement.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formula_validation_metrics.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_validation_metrics.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 3,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "9bf4333212a17af3c60dc7fa3a69d77836e52279e279d20abc5099976bf5fed6",
+      "column_definitions": {
+        "metric": {
+          "dtype": "str",
+          "definition": "Metric name.",
+          "definition_source": "manifest"
+        },
+        "judge": {
+          "dtype": "str",
+          "definition": "Who judged the sample.",
+          "definition_source": "manifest"
+        },
+        "k": {
+          "dtype": "int64",
+          "definition": "Successes.",
+          "definition_source": "manifest"
+        },
+        "n": {
+          "dtype": "int64",
+          "definition": "Trials.",
+          "definition_source": "manifest"
+        },
+        "estimate": {
+          "dtype": "float64",
+          "definition": "k / n.",
+          "definition_source": "manifest"
+        },
+        "wilson95_low": {
+          "dtype": "float64",
+          "definition": "Wilson 95% interval, lower.",
+          "definition_source": "manifest"
+        },
+        "wilson95_high": {
+          "dtype": "float64",
+          "definition": "Wilson 95% interval, upper.",
+          "definition_source": "manifest"
+        },
+        "definition": {
+          "dtype": "str",
+          "definition": "Definition.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_validation_metrics.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formula_validation_sample.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_validation_sample.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "review_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 50,
+      "column_count": 13,
+      "empty_header_columns": [],
+      "sha256": "b48759baf798bf7ea80ba99ef9df1ebef06b409b84109bf1f444c181c407e3c8",
+      "column_definitions": {
+        "review_id": {
+          "dtype": "str",
+          "definition": "Stable review id.",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah number (Tanzil).",
+          "definition_source": "manifest"
+        },
+        "word_start": {
+          "dtype": "int64",
+          "definition": "word_position_in_ayah of the formula's first word (QAC/Tanzil words; the unannotated surah-initial basmala occupies positions 1-4 of ayah 1).",
+          "definition_source": "manifest"
+        },
+        "word_end": {
+          "dtype": "int64",
+          "definition": "word_position_in_ayah of the formula's last word.",
+          "definition_source": "manifest"
+        },
+        "formula_type": {
+          "dtype": "str",
+          "definition": "Rule family that matched; see FORMULA_RULES in the builder and docs/closing_formulas.md.",
+          "definition_source": "manifest"
+        },
+        "formula_text": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani words word_start..word_end joined by spaces.",
+          "definition_source": "manifest"
+        },
+        "ayah_text": {
+          "dtype": "str",
+          "definition": "Full Tanzil ayah text (basmala words dropped).",
+          "definition_source": "manifest"
+        },
+        "is_ayah_final": {
+          "dtype": "bool",
+          "definition": "True if word_end is the ayah's last word. Contract: read by the passage segmentation (A3) as 'a passage may end at this ayah'.",
+          "definition_source": "manifest"
+        },
+        "closes_ayah_start": {
+          "dtype": "float64",
+          "definition": "HEURISTIC first ayah the formula plausibly closes (ayah-final rows only).",
+          "definition_source": "manifest"
+        },
+        "closes_ayah_end": {
+          "dtype": "float64",
+          "definition": "Last ayah of the closed range (= ayah; ayah-final rows only).",
+          "definition_source": "manifest"
+        },
+        "my_correct": {
+          "dtype": "float64",
+          "definition": "HUMAN: Y if this is a genuine closing formula of the stated type with the right span, else N.",
+          "definition_source": "manifest"
+        },
+        "my_notes": {
+          "dtype": "float64",
+          "definition": "HUMAN: free notes.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_validation_sample.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formula_verb_counts.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_verb_counts.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "formula_type",
+        "head_lemma",
+        "verb_person"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": false,
+      "row_count": 123,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "f343e1549d66b5d185fa1fde0169e9c1e7653314c412bf4df0394dc79ddf19a9",
+      "column_definitions": {
+        "formula_type": {
+          "dtype": "str",
+          "definition": "Formula type.",
+          "definition_source": "manifest"
+        },
+        "head_lemma": {
+          "dtype": "str",
+          "definition": "QAC lemma of the closing content word (verb, participle, faculty noun, group noun or frame noun).",
+          "definition_source": "manifest"
+        },
+        "head_lemma_ar": {
+          "dtype": "str",
+          "definition": "head_lemma in Arabic script (display only).",
+          "definition_source": "manifest"
+        },
+        "head_root": {
+          "dtype": "str",
+          "definition": "QAC root of the head word (may be empty).",
+          "definition_source": "manifest"
+        },
+        "verb_person": {
+          "dtype": "str",
+          "definition": "QAC person-gender-number of the verb stem (e.g. 3MP, 2MP, 3MS). Empty for non-verb heads.",
+          "definition_source": "manifest"
+        },
+        "n_ayah_final": {
+          "dtype": "int64",
+          "definition": "Ayah-final occurrences.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_verb_counts.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_formulas.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_start",
+        "word_end",
+        "formula_type"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 473,
+      "column_count": 23,
+      "empty_header_columns": [],
+      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah number (Tanzil).",
+          "definition_source": "manifest"
+        },
+        "word_start": {
+          "dtype": "int64",
+          "definition": "word_position_in_ayah of the formula's first word (QAC/Tanzil words; the unannotated surah-initial basmala occupies positions 1-4 of ayah 1).",
+          "definition_source": "manifest"
+        },
+        "word_end": {
+          "dtype": "int64",
+          "definition": "word_position_in_ayah of the formula's last word.",
+          "definition_source": "manifest"
+        },
+        "formula_type": {
+          "dtype": "str",
+          "definition": "Rule family that matched; see FORMULA_RULES in the builder and docs/closing_formulas.md.",
+          "definition_source": "manifest"
+        },
+        "formula_text": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani words word_start..word_end joined by spaces.",
+          "definition_source": "manifest"
+        },
+        "frame_has_aya": {
+          "dtype": "bool",
+          "definition": "True if the frame noun is aya ('aAyap); False if another frame noun or none.",
+          "definition_source": "manifest"
+        },
+        "frame_noun_lemma": {
+          "dtype": "str",
+          "definition": "QAC lemma of the frame noun ('aAyap, Eiborap, *ikoraY`, bala`g) or empty.",
+          "definition_source": "manifest"
+        },
+        "verb_lemma": {
+          "dtype": "str",
+          "definition": "QAC lemma (Buckwalter) of the formula's verb, empty if the formula has no verb.",
+          "definition_source": "manifest"
+        },
+        "verb_lemma_ar": {
+          "dtype": "str",
+          "definition": "verb_lemma transliterated to Arabic script (display only).",
+          "definition_source": "manifest"
+        },
+        "verb_root": {
+          "dtype": "str",
+          "definition": "QAC root of the formula's verb.",
+          "definition_source": "manifest"
+        },
+        "verb_person": {
+          "dtype": "str",
+          "definition": "QAC person-gender-number of the verb stem (e.g. 3MP, 2MP, 3MS).",
+          "definition_source": "manifest"
+        },
+        "verb_negated": {
+          "dtype": "bool",
+          "definition": "True if the verb is preceded by la inside the formula (li-qawmin la ya'lamun, akthar ... la).",
+          "definition_source": "manifest"
+        },
+        "head_lemma": {
+          "dtype": "str",
+          "definition": "QAC lemma of the closing content word (verb, participle, faculty noun, group noun or frame noun).",
+          "definition_source": "manifest"
+        },
+        "head_lemma_ar": {
+          "dtype": "str",
+          "definition": "head_lemma in Arabic script (display only).",
+          "definition_source": "manifest"
+        },
+        "head_root": {
+          "dtype": "str",
+          "definition": "QAC root of the head word (may be empty).",
+          "definition_source": "manifest"
+        },
+        "head_pos": {
+          "dtype": "str",
+          "definition": "QAC POS of the head word.",
+          "definition_source": "manifest"
+        },
+        "n_words": {
+          "dtype": "int64",
+          "definition": "Number of words in the formula.",
+          "definition_source": "manifest"
+        },
+        "is_ayah_final": {
+          "dtype": "bool",
+          "definition": "True if word_end is the ayah's last word. Contract: read by the passage segmentation (A3) as 'a passage may end at this ayah'.",
+          "definition_source": "manifest"
+        },
+        "closes_ayah_start": {
+          "dtype": "float64",
+          "definition": "HEURISTIC first ayah the formula plausibly closes (ayah-final rows only).",
+          "definition_source": "manifest"
+        },
+        "closes_ayah_end": {
+          "dtype": "float64",
+          "definition": "Last ayah of the closed range (= ayah; ayah-final rows only).",
+          "definition_source": "manifest"
+        },
+        "closes_n_ayahs": {
+          "dtype": "float64",
+          "definition": "closes_ayah_end - closes_ayah_start + 1.",
+          "definition_source": "manifest"
+        },
+        "closing_rule": {
+          "dtype": "str",
+          "definition": "Which constraint set closes_ayah_start: own_ayah_ruku_start, previous_formula, ruku_start, rhyme_change, cap, surah_start; not_ayah_final if the formula does not end the ayah.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formulas.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
       "dataset_name": "category_cluster_assignments.csv",
       "file_path": "results/exploratory/ml_scout/category_cluster_assignments.csv",
       "dataset_layer": "results",
@@ -18288,7 +19168,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18380,7 +19260,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18491,7 +19371,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18774,8 +19654,15 @@
       ],
       "audit_scripts": [],
       "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
+      "test_coverage": [
+        "tests/test_ml_scout.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_ml_scout.py",
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
+        }
+      ],
       "validation_status": "analysis-output; not a validated feature dataset",
       "provenance": {
         "manifest": "results/exploratory/ml_scout/data_gap_facts.manifest.json",
@@ -18799,7 +19686,7 @@
       "row_count": 833,
       "column_count": 10,
       "empty_header_columns": [],
-      "sha256": "c3f635097bdb455d5fa803c468611a5e4cb8a8f6f2473573d9c8be12cc0f1334",
+      "sha256": "9f3c88f738812e3e13773e60e0ee03f9e6aaebdf6084d2c54e708a478edd88c2",
       "column_definitions": {
         "root_bw": {
           "dtype": "str",
@@ -18863,7 +19750,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -18922,7 +19809,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -18952,7 +19839,7 @@
       "row_count": 150,
       "column_count": 22,
       "empty_header_columns": [],
-      "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43",
+      "sha256": "48c4009fab5ced2c2692644094c22b94f15a055fbe60b3e7696de09f52c12b5f",
       "column_definitions": {
         "rank": {
           "dtype": "int64",
@@ -19076,7 +19963,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -19087,7 +19974,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19113,7 +20000,7 @@
       "row_count": 721,
       "column_count": 15,
       "empty_header_columns": [],
-      "sha256": "164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c",
+      "sha256": "cd1856990da8939a34eaa509a3ee9dc91b479439548d8c888c1d67bbd1c87037",
       "column_definitions": {
         "rank": {
           "dtype": "int64",
@@ -19202,7 +20089,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -19233,7 +20120,7 @@
       "row_count": 92,
       "column_count": 6,
       "empty_header_columns": [],
-      "sha256": "7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5",
+      "sha256": "2ce4cc15e4d2798f88aa8cda86a4a2caee63aa432f80a152639efecd3a739608",
       "column_definitions": {
         "root": {
           "dtype": "str",
@@ -19277,7 +20164,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/ml_scout_lexicon_gaps.py",
-          "sha256": "ca9a1ab0b2d5e9df912a5170ee26557203beacdfc75b0dd84cfdf911da374b69"
+          "sha256": "1c6211e37d77c19cea04e409109b8111aecb3653563903ae97f5d002e762f5d7"
         }
       ],
       "audit_scripts": [],
@@ -19347,7 +20234,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19418,7 +20305,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19530,7 +20417,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19627,7 +20514,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_ml_scout.py",
-          "sha256": "20a5c7b044cf8a23deddabe19637c3075f5009c40391a3503c7d16602ed844c1"
+          "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20022,6 +20909,1162 @@
         "nat_concepts_distinct",
         "concepts"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "oath_counts.csv",
+      "file_path": "results/exploratory/oaths/oath_counts.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 50,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "c5d4441d74302617f81e51a3eae1679131b846b7e4b4593387e215bb4fd973fb",
+      "column_definitions": {
+        "metric": {
+          "dtype": "str",
+          "definition": "Count name",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "int64",
+          "definition": "Computed count",
+          "definition_source": "manifest"
+        },
+        "note": {
+          "dtype": "str",
+          "definition": "Definition",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/oath_detector.py",
+          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/oaths/oath_counts.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding."
+      },
+      "limitations": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "oath_objects.csv",
+      "file_path": "results/exploratory/oaths/oath_objects.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "series_id",
+        "position_in_series"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 121,
+      "column_count": 18,
+      "empty_header_columns": [],
+      "sha256": "e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3",
+      "column_definitions": {
+        "series_id": {
+          "dtype": "str",
+          "definition": "oath_<surah>_<ayah>_<word> of the series opener",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah number",
+          "definition_source": "manifest"
+        },
+        "word_position_in_ayah": {
+          "dtype": "int64",
+          "definition": "Word position (Tanzil words; basmala counts as positions 1-4 of ayah 1)",
+          "definition_source": "manifest"
+        },
+        "surface": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani word carrying the oath particle (or the bi- object)",
+          "definition_source": "manifest"
+        },
+        "object_head_position": {
+          "dtype": "int64",
+          "definition": "Word position carrying the object lemma (differs when the particle word is a demonstrative)",
+          "definition_source": "manifest"
+        },
+        "object_lemma": {
+          "dtype": "str",
+          "definition": "QAC lemma (Buckwalter) of the sworn-by object",
+          "definition_source": "manifest"
+        },
+        "object_root": {
+          "dtype": "str",
+          "definition": "QAC root (empty if none)",
+          "definition_source": "manifest"
+        },
+        "object_pos": {
+          "dtype": "str",
+          "definition": "QAC part of speech of the object head",
+          "definition_source": "manifest"
+        },
+        "object_form": {
+          "dtype": "str",
+          "definition": "al (definite article) / indefinite (QAC INDEF) / proper_noun / pronoun_suffix / construct (head of a genitive construct) / relative_ma",
+          "definition_source": "manifest"
+        },
+        "oath_particle": {
+          "dtype": "str",
+          "definition": "w (wa-), f (fa- joining a series), t (ta-), bi (after uqsimu/aqsama/halafa), la (la-ʿamru)",
+          "definition_source": "manifest"
+        },
+        "oath_type": {
+          "dtype": "str",
+          "definition": "waw_series / kalla_waw / waw_allah / ta_allah / la_uqsimu / rabb / amr / human_aqsama / human_halafa",
+          "definition_source": "manifest"
+        },
+        "speaker": {
+          "dtype": "str",
+          "definition": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)",
+          "definition_source": "manifest"
+        },
+        "position_in_series": {
+          "dtype": "int64",
+          "definition": "1-based order of the object within its series",
+          "definition_source": "manifest"
+        },
+        "object_role": {
+          "dtype": "str",
+          "definition": "primary (first object of an ayah, or the bi- object) / attached (wa- chain in the same ayah)",
+          "definition_source": "manifest"
+        },
+        "qac_tag_on_word": {
+          "dtype": "str",
+          "definition": "QAC tag of the particle on this word: w:P / w:CONJ / w:REM / f:CONJ / f:REM / ta / bi / l:EMPH / none",
+          "definition_source": "manifest"
+        },
+        "detector_rule": {
+          "dtype": "str",
+          "definition": "Rule that produced the row",
+          "definition_source": "manifest"
+        },
+        "object_in_strict_nature_lexicon": {
+          "dtype": "bool",
+          "definition": "Object head matches nature lexicon v1 (root+lemma+POS; gloss-dependent entries excluded)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/oath_detector.py",
+          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_oath_detector.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_oath_detector.py",
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/oaths/oath_objects.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding."
+      },
+      "limitations": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "oath_qac_disagreements.csv",
+      "file_path": "results/exploratory/oaths/oath_qac_disagreements.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 61,
+      "column_count": 9,
+      "empty_header_columns": [],
+      "sha256": "359efee2590d2191c775795350aecbd6976f5d8b975390528cf71c75b3066a82",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah number",
+          "definition_source": "manifest"
+        },
+        "word_position_in_ayah": {
+          "dtype": "int64",
+          "definition": "Word position",
+          "definition_source": "manifest"
+        },
+        "surface": {
+          "dtype": "str",
+          "definition": "Tanzil word",
+          "definition_source": "manifest"
+        },
+        "series_id": {
+          "dtype": "str",
+          "definition": "Detector series (empty if the detector found none)",
+          "definition_source": "manifest"
+        },
+        "detector_says": {
+          "dtype": "str",
+          "definition": "oath_object / not_oath",
+          "definition_source": "manifest"
+        },
+        "qac_tag_on_word": {
+          "dtype": "str",
+          "definition": "QAC tag on the wa-/fa- prefix",
+          "definition_source": "manifest"
+        },
+        "kind": {
+          "dtype": "str",
+          "definition": "detector_oath_qac_not_wP / qac_wP_detector_not_oath",
+          "definition_source": "manifest"
+        },
+        "reason": {
+          "dtype": "str",
+          "definition": "Why they disagree (rule family)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/oath_detector.py",
+          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_oath_detector.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_oath_detector.py",
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/oaths/oath_qac_disagreements.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding."
+      },
+      "limitations": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "oath_series.csv",
+      "file_path": "results/exploratory/oaths/oath_series.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "series_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 77,
+      "column_count": 14,
+      "empty_header_columns": [],
+      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313",
+      "column_definitions": {
+        "series_id": {
+          "dtype": "str",
+          "definition": "oath_<surah>_<ayah>_<word> of the series opener",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number",
+          "definition_source": "manifest"
+        },
+        "ayah_start": {
+          "dtype": "int64",
+          "definition": "Ayah of the opener (a passage may start here)",
+          "definition_source": "manifest"
+        },
+        "ayah_end": {
+          "dtype": "int64",
+          "definition": "Last ayah holding an object of the series (opener ayah if none)",
+          "definition_source": "manifest"
+        },
+        "n_objects": {
+          "dtype": "int64",
+          "definition": "Number of sworn-by objects (0 for oath verbs without a bi- object)",
+          "definition_source": "manifest"
+        },
+        "oath_type": {
+          "dtype": "str",
+          "definition": "waw_series / kalla_waw / waw_allah / ta_allah / la_uqsimu / rabb / amr / human_aqsama / human_halafa",
+          "definition_source": "manifest"
+        },
+        "speaker": {
+          "dtype": "str",
+          "definition": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)",
+          "definition_source": "manifest"
+        },
+        "speaker_rule": {
+          "dtype": "str",
+          "definition": "Heuristic rule that set the speaker",
+          "definition_source": "manifest"
+        },
+        "opener_word_position": {
+          "dtype": "int64",
+          "definition": "Word position of the opener (particle word or oath verb)",
+          "definition_source": "manifest"
+        },
+        "opener_surface": {
+          "dtype": "str",
+          "definition": "Tanzil word of the opener",
+          "definition_source": "manifest"
+        },
+        "opener_rule": {
+          "dtype": "str",
+          "definition": "Rule that detected the opener",
+          "definition_source": "manifest"
+        },
+        "opener_qac_wP": {
+          "dtype": "bool",
+          "definition": "True if QAC tags the opener w:P",
+          "definition_source": "manifest"
+        },
+        "jawab_ayah": {
+          "dtype": "float64",
+          "definition": "Ayah of the first answer (jawab) marker found (heuristic; empty if none)",
+          "definition_source": "manifest"
+        },
+        "jawab_marker": {
+          "dtype": "str",
+          "definition": "inna / la / qad / ma / in / neg / none (heuristic)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/oath_detector.py",
+          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_oath_detector.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_oath_detector.py",
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/oaths/oath_series.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding."
+      },
+      "limitations": "Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "oath_series_ai_check.csv",
+      "file_path": "results/exploratory/oaths/oath_series_ai_check.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "series_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 77,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "b33e4ad642af29c9f2dbfe6ac913af52a4be21f21b1fe4c43fe9fd2cd0875ad1",
+      "column_definitions": {
+        "series_id": {
+          "dtype": "str",
+          "definition": "Series id from oath_series.csv",
+          "definition_source": "manifest"
+        },
+        "ai_ok": {
+          "dtype": "bool",
+          "definition": "AI reader judged the detection right: opener, objects, span and type (True/False)",
+          "definition_source": "manifest"
+        },
+        "ai_speaker_ok": {
+          "dtype": "str",
+          "definition": "AI reader's view of the speaker label: yes / no / uncertain",
+          "definition_source": "manifest"
+        },
+        "ai_jawab_ok": {
+          "dtype": "str",
+          "definition": "AI reader's view of jawab_ayah/jawab_marker: yes / partly / no / uncertain / na",
+          "definition_source": "manifest"
+        },
+        "ai_note": {
+          "dtype": "str",
+          "definition": "AI reader's note after reading the Arabic (no third-party text)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/oath_detector.py",
+          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_oath_detector.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_oath_detector.py",
+          "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/oaths/oath_series_ai_check.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Hand judgement after reading the Arabic of every series. Not authoritative; for human review."
+      },
+      "limitations": "Hand judgement after reading the Arabic of every series. Not authoritative; for human review.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "passages.csv",
+      "file_path": "results/exploratory/segmentation/passages.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "variant",
+        "passage_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 10091,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "5ed4fc50262b293c7e278f2c472c36cb7505aea47f0c371124ca092c58444332",
+      "column_definitions": {
+        "variant": {
+          "dtype": "str",
+          "definition": "Named segmentation variant.",
+          "definition_source": "manifest"
+        },
+        "passage_id": {
+          "dtype": "str",
+          "definition": "variant:Ssss:Pnn.",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number.",
+          "definition_source": "manifest"
+        },
+        "ayah_start": {
+          "dtype": "int64",
+          "definition": "First ayah of passage.",
+          "definition_source": "manifest"
+        },
+        "ayah_end": {
+          "dtype": "int64",
+          "definition": "Last ayah of passage.",
+          "definition_source": "manifest"
+        },
+        "n_ayahs": {
+          "dtype": "int64",
+          "definition": "Passage length in ayahs.",
+          "definition_source": "manifest"
+        },
+        "start_boundary_sources": {
+          "dtype": "str",
+          "definition": "Sources nominating this start (surah_start, rhyme, ruku, formula, oath; ';' separated).",
+          "definition_source": "manifest"
+        },
+        "sources_used": {
+          "dtype": "str",
+          "definition": "Sources enabled in this variant that were available.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/oaths/oath_series.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/passage_segmentation.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/passage_segmentation.py",
+          "sha256": "2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_passage_segmentation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_passage_segmentation.py",
+          "sha256": "99e1d47d8906dbe33e5d02f84b01d8c0cf05b952b59f465c9f30342c9a3c1cdc"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/segmentation/passages.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text."
+      },
+      "limitations": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "segmentation_stability.csv",
+      "file_path": "results/exploratory/segmentation/segmentation_stability.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "reference_variant",
+        "hypothesis_variant"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 132,
+      "column_count": 13,
+      "empty_header_columns": [],
+      "sha256": "e0209689f6bbf3f85d8f54e0dc12ab04a189f885d9a2b2e72ae2f07183098911",
+      "column_definitions": {
+        "reference_variant": {
+          "dtype": "str",
+          "definition": "Variant treated as reference.",
+          "definition_source": "manifest"
+        },
+        "hypothesis_variant": {
+          "dtype": "str",
+          "definition": "Variant compared to it.",
+          "definition_source": "manifest"
+        },
+        "n_ref_boundaries": {
+          "dtype": "int64",
+          "definition": "Internal passage starts (ayah>1) in reference.",
+          "definition_source": "manifest"
+        },
+        "n_hyp_boundaries": {
+          "dtype": "int64",
+          "definition": "Same, hypothesis.",
+          "definition_source": "manifest"
+        },
+        "precision_exact": {
+          "dtype": "float64",
+          "definition": "Share of hypothesis boundaries equal to a reference boundary.",
+          "definition_source": "manifest"
+        },
+        "recall_exact": {
+          "dtype": "float64",
+          "definition": "Share of reference boundaries found exactly.",
+          "definition_source": "manifest"
+        },
+        "f1_exact": {
+          "dtype": "float64",
+          "definition": "Harmonic mean.",
+          "definition_source": "manifest"
+        },
+        "precision_pm1": {
+          "dtype": "float64",
+          "definition": "As precision_exact, tolerance +-1 ayah.",
+          "definition_source": "manifest"
+        },
+        "recall_pm1": {
+          "dtype": "float64",
+          "definition": "As recall_exact, +-1 ayah.",
+          "definition_source": "manifest"
+        },
+        "f1_pm1": {
+          "dtype": "float64",
+          "definition": "F1 with +-1 tolerance.",
+          "definition_source": "manifest"
+        },
+        "window_k": {
+          "dtype": "int64",
+          "definition": "Pk window = max(2, round(half mean reference passage length)).",
+          "definition_source": "manifest"
+        },
+        "pk": {
+          "dtype": "float64",
+          "definition": "Pk error, pooled over surahs, window k.",
+          "definition_source": "manifest"
+        },
+        "windowdiff": {
+          "dtype": "float64",
+          "definition": "WindowDiff error, pooled, window k+1 ayahs.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/oaths/oath_series.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/passage_segmentation.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/passage_segmentation.py",
+          "sha256": "2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_passage_segmentation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_passage_segmentation.py",
+          "sha256": "99e1d47d8906dbe33e5d02f84b01d8c0cf05b952b59f465c9f30342c9a3c1cdc"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/segmentation/segmentation_stability.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text."
+      },
+      "limitations": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "segmentation_summary.csv",
+      "file_path": "results/exploratory/segmentation/segmentation_summary.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "section",
+        "variant",
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 178,
+      "column_count": 4,
+      "empty_header_columns": [],
+      "sha256": "a6a54b5d2f70336c69c1699fc1eefbaea3c95172d7f64679e960f052bf27b287",
+      "column_definitions": {
+        "section": {
+          "dtype": "str",
+          "definition": "Block of the summary.",
+          "definition_source": "manifest"
+        },
+        "variant": {
+          "dtype": "str",
+          "definition": "Variant, or rhyme definition and run threshold, the metric describes.",
+          "definition_source": "manifest"
+        },
+        "metric": {
+          "dtype": "str",
+          "definition": "Metric name.",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "float64",
+          "definition": "Computed value.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/oaths/oath_series.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/passage_segmentation.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/passage_segmentation.py",
+          "sha256": "2a5daa5756aeaff1c5479db6e917eb641d4a260cde0b2225bea77bd0c40f4c64"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_passage_segmentation.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_passage_segmentation.py",
+          "sha256": "99e1d47d8906dbe33e5d02f84b01d8c0cf05b952b59f465c9f30342c9a3c1cdc"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/segmentation/segmentation_summary.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text."
+      },
+      "limitations": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "verb_class_candidates.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "lemma_bw"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 176,
+      "column_count": 24,
+      "empty_header_columns": [],
+      "sha256": "d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96",
+      "column_definitions": {
+        "lemma_bw": {
+          "dtype": "str",
+          "definition": "QAC verb lemma, extended Buckwalter",
+          "definition_source": "manifest"
+        },
+        "lemma_ar": {
+          "dtype": "str",
+          "definition": "Lemma in Arabic script (display)",
+          "definition_source": "manifest"
+        },
+        "root": {
+          "dtype": "str",
+          "definition": "Most frequent QAC root of the lemma",
+          "definition_source": "manifest"
+        },
+        "n_total": {
+          "dtype": "int64",
+          "definition": "Verb tokens of the lemma in the QAC word table",
+          "definition_source": "manifest"
+        },
+        "n_in_nature_ayahs": {
+          "dtype": "int64",
+          "definition": "Tokens in ayahs with at least one strict nature word (non-verb)",
+          "definition_source": "manifest"
+        },
+        "n_in_window": {
+          "dtype": "int64",
+          "definition": "Tokens within +/-5 words of a strict nature word in the same ayah (approximate link; QAC has no syntax)",
+          "definition_source": "manifest"
+        },
+        "perf": {
+          "dtype": "int64",
+          "definition": "Tokens with perfect aspect (PERF)",
+          "definition_source": "manifest"
+        },
+        "impf": {
+          "dtype": "int64",
+          "definition": "Tokens with imperfect aspect (IMPF)",
+          "definition_source": "manifest"
+        },
+        "impv": {
+          "dtype": "int64",
+          "definition": "Tokens with imperative (IMPV)",
+          "definition_source": "manifest"
+        },
+        "share_1P": {
+          "dtype": "float64",
+          "definition": "Share of n_total whose verb person is 1P (we)",
+          "definition_source": "manifest"
+        },
+        "share_3MS": {
+          "dtype": "float64",
+          "definition": "Share of n_total whose verb person is 3MS (he)",
+          "definition_source": "manifest"
+        },
+        "proposed_class": {
+          "dtype": "str",
+          "definition": "LLM-proposed verb class (proposal, not a decision)",
+          "definition_source": "manifest"
+        },
+        "proposed_class_basis": {
+          "dtype": "str",
+          "definition": "Short reason in the proposer's own words",
+          "definition_source": "manifest"
+        },
+        "confidence": {
+          "dtype": "str",
+          "definition": "Proposer confidence in the class: high, medium or low",
+          "definition_source": "manifest"
+        },
+        "gloss_qac": {
+          "dtype": "float64",
+          "definition": "Always empty: QAC v0.4 carries no glosses",
+          "definition_source": "manifest"
+        },
+        "proposed_gloss_en": {
+          "dtype": "str",
+          "definition": "Own brief English gloss by the proposer",
+          "definition_source": "manifest"
+        },
+        "gloss_source": {
+          "dtype": "str",
+          "definition": "Source of proposed_gloss_en",
+          "definition_source": "manifest"
+        },
+        "example_1_ref": {
+          "dtype": "str",
+          "definition": "First ayah (surah:ayah) where the verb is in a nature-word window",
+          "definition_source": "manifest"
+        },
+        "example_1_text": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani text of example 1",
+          "definition_source": "manifest"
+        },
+        "example_2_ref": {
+          "dtype": "str",
+          "definition": "Second such ayah",
+          "definition_source": "manifest"
+        },
+        "example_2_text": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani text of example 2",
+          "definition_source": "manifest"
+        },
+        "lexicon_verb_entry": {
+          "dtype": "bool",
+          "definition": "True if some token of the lemma is itself matched by a strict lexicon entry",
+          "definition_source": "manifest"
+        },
+        "review_class": {
+          "dtype": "float64",
+          "definition": "For the human reviewer; blank",
+          "definition_source": "manifest"
+        },
+        "review_notes": {
+          "dtype": "float64",
+          "definition": "For the human reviewer; blank",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/ml_scout/lexicon_gap_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/verb_class_candidates.py",
+          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_verb_class_candidates.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_verb_class_candidates.py",
+          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/verb_classes/verb_class_candidates.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding."
+      },
+      "limitations": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "verb_class_gap_overlap.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_gap_overlap.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "lemma_bw"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 57,
+      "column_count": 9,
+      "empty_header_columns": [],
+      "sha256": "5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd",
+      "column_definitions": {
+        "lemma_bw": {
+          "dtype": "str",
+          "definition": "QAC verb lemma, extended Buckwalter",
+          "definition_source": "manifest"
+        },
+        "lemma_ar": {
+          "dtype": "str",
+          "definition": "Lemma in Arabic script (display)",
+          "definition_source": "manifest"
+        },
+        "root": {
+          "dtype": "str",
+          "definition": "Most frequent QAC root of the lemma",
+          "definition_source": "manifest"
+        },
+        "gap_rank": {
+          "dtype": "int64",
+          "definition": "Rank in lexicon_gap_candidates.csv (Task 1)",
+          "definition_source": "manifest"
+        },
+        "gap_root_frequency": {
+          "dtype": "int64",
+          "definition": "Root frequency in that file",
+          "definition_source": "manifest"
+        },
+        "gap_domain_guess": {
+          "dtype": "str",
+          "definition": "Task 1 domain guess for the root",
+          "definition_source": "manifest"
+        },
+        "n_in_window": {
+          "dtype": "int64",
+          "definition": "Tokens within +/-5 words of a strict nature word in the same ayah (approximate link; QAC has no syntax)",
+          "definition_source": "manifest"
+        },
+        "proposed_class": {
+          "dtype": "str",
+          "definition": "LLM-proposed verb class (proposal, not a decision)",
+          "definition_source": "manifest"
+        },
+        "confidence": {
+          "dtype": "str",
+          "definition": "Proposer confidence in the class: high, medium or low",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/ml_scout/lexicon_gap_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/verb_class_candidates.py",
+          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/verb_classes/verb_class_gap_overlap.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding."
+      },
+      "limitations": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "verb_class_summary.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_summary.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "proposed_class"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 10,
+      "column_count": 16,
+      "empty_header_columns": [],
+      "sha256": "0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7",
+      "column_definitions": {
+        "proposed_class": {
+          "dtype": "str",
+          "definition": "Proposed class",
+          "definition_source": "manifest"
+        },
+        "n_lemmas": {
+          "dtype": "int64",
+          "definition": "Kept lemmas in the class",
+          "definition_source": "manifest"
+        },
+        "n_total": {
+          "dtype": "int64",
+          "definition": "Sum of n_total",
+          "definition_source": "manifest"
+        },
+        "n_in_nature_ayahs": {
+          "dtype": "int64",
+          "definition": "Sum of n_in_nature_ayahs",
+          "definition_source": "manifest"
+        },
+        "n_in_window": {
+          "dtype": "int64",
+          "definition": "Sum of n_in_window",
+          "definition_source": "manifest"
+        },
+        "perf": {
+          "dtype": "int64",
+          "definition": "Sum of perf",
+          "definition_source": "manifest"
+        },
+        "impf": {
+          "dtype": "int64",
+          "definition": "Sum of impf",
+          "definition_source": "manifest"
+        },
+        "impv": {
+          "dtype": "int64",
+          "definition": "Sum of impv",
+          "definition_source": "manifest"
+        },
+        "share_perf": {
+          "dtype": "float64",
+          "definition": "perf / (perf + impf + impv)",
+          "definition_source": "manifest"
+        },
+        "share_impf": {
+          "dtype": "float64",
+          "definition": "impf / (perf + impf + impv)",
+          "definition_source": "manifest"
+        },
+        "share_1P": {
+          "dtype": "float64",
+          "definition": "Token-weighted share of 1P",
+          "definition_source": "manifest"
+        },
+        "share_3MS": {
+          "dtype": "float64",
+          "definition": "Token-weighted share of 3MS",
+          "definition_source": "manifest"
+        },
+        "n_conf_high": {
+          "dtype": "int64",
+          "definition": "Lemmas with high confidence",
+          "definition_source": "manifest"
+        },
+        "n_conf_medium": {
+          "dtype": "int64",
+          "definition": "Lemmas with medium confidence",
+          "definition_source": "manifest"
+        },
+        "n_conf_low": {
+          "dtype": "int64",
+          "definition": "Lemmas with low confidence",
+          "definition_source": "manifest"
+        },
+        "top_lemmas_by_window": {
+          "dtype": "str",
+          "definition": "Up to 5 lemmas with most window tokens (|-separated)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/ml_scout/lexicon_gap_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/verb_class_candidates.py",
+          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_verb_class_candidates.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_verb_class_candidates.py",
+          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/verb_classes/verb_class_summary.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding."
+      },
+      "limitations": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
     },
     {
       "file_type": "csv",
@@ -20451,7 +22494,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -26954,7 +28997,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "3292f8cb5ae200a89dcb99efe9f2e6c91e5ef622463ddc72353f35e13deea87d"
+          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

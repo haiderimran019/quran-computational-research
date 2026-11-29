@@ -1,0 +1,104 @@
+{
+  "dataset_name": "verb_class_summary.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/verb_class_candidates.py",
+  "built_at_utc": "2026-11-29T05:24:13+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7",
+  "row_count": 10,
+  "key_columns": [
+    "proposed_class"
+  ],
+  "provenance_policy": "Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "proposed_class": {
+      "dtype": "str",
+      "description": "Proposed class"
+    },
+    "n_lemmas": {
+      "dtype": "int64",
+      "description": "Kept lemmas in the class"
+    },
+    "n_total": {
+      "dtype": "int64",
+      "description": "Sum of n_total"
+    },
+    "n_in_nature_ayahs": {
+      "dtype": "int64",
+      "description": "Sum of n_in_nature_ayahs"
+    },
+    "n_in_window": {
+      "dtype": "int64",
+      "description": "Sum of n_in_window"
+    },
+    "perf": {
+      "dtype": "int64",
+      "description": "Sum of perf"
+    },
+    "impf": {
+      "dtype": "int64",
+      "description": "Sum of impf"
+    },
+    "impv": {
+      "dtype": "int64",
+      "description": "Sum of impv"
+    },
+    "share_perf": {
+      "dtype": "float64",
+      "description": "perf / (perf + impf + impv)"
+    },
+    "share_impf": {
+      "dtype": "float64",
+      "description": "impf / (perf + impf + impv)"
+    },
+    "share_1P": {
+      "dtype": "float64",
+      "description": "Token-weighted share of 1P"
+    },
+    "share_3MS": {
+      "dtype": "float64",
+      "description": "Token-weighted share of 3MS"
+    },
+    "n_conf_high": {
+      "dtype": "int64",
+      "description": "Lemmas with high confidence"
+    },
+    "n_conf_medium": {
+      "dtype": "int64",
+      "description": "Lemmas with medium confidence"
+    },
+    "n_conf_low": {
+      "dtype": "int64",
+      "description": "Lemmas with low confidence"
+    },
+    "top_lemmas_by_window": {
+      "dtype": "str",
+      "description": "Up to 5 lemmas with most window tokens (|-separated)"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "window_k_words": 5,
+    "min_in_window": 5,
+    "lexicon": "strict (gloss_regex empty)",
+    "anchors": "strict nature tokens with POS other than V"
+  }
+}
