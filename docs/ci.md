@@ -13,13 +13,13 @@ Workflow: `.github/workflows/tests.yml`. It runs on every push and pull request.
 
 The job has read-only permissions and a 30 minute timeout.
 
-Measured on a clean clone of the committed branch on a laptop: 103 tests, about 61 to 63 seconds, OK with 7 skipped. A GitHub runner also has to install the packages (numba, umap-learn, scipy), so expect a few minutes in total. The YAML was reviewed by hand (PyYAML is not installed in the project environment).
+Measured on a fresh clean clone of the `scout-builds` branch on a laptop (suite as of the last edit to this file): 188 tests, about 47 seconds, 10 skipped. The count grows as builds add tests, so treat it as a rough size, not a contract. A GitHub runner also has to install the packages (numba, umap-learn, scipy), so expect a few minutes in total. The YAML was reviewed by hand (PyYAML is not installed in the project environment).
 
 ## Tests that skip in CI
 
 A clean clone does not contain git-ignored files. These tests skip with a clear message instead of failing:
 
-- `tests/test_world.py`: `TestNatureIndex` and `TestTafsirLayer` need `data/processed/world/nature_word_matches.csv` and `tafsir_entries.csv` (third-party glosses and tafsir, not redistributed).
+- `tests/test_world.py`: the `TestNatureIndex` tests that read word matches need `data/processed/world/nature_word_matches.csv`, and the `TestTafsirLayer` tests that read entries need `tafsir_entries.csv` (third-party glosses and tafsir, not redistributed). The other tests in those classes use only tracked files (`nature_lexicon_coverage.csv`, `ayah_nature_domains.csv`, `tafsir_works.csv`) and run in CI.
 - `tests/test_world.py`: `test_pointers_resolve_to_one_report` needs the `data/raw/github/` clone.
 - `tests/test_ml_scout.py`: `test_map_exists` needs the git-ignored `results/exploratory/ml_scout/embedding_map.html`.
 - `tests/test_review_sheets.py`: `test_force_overwrites` needs `nature_word_matches.csv`.
