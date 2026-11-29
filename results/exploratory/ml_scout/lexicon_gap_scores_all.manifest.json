@@ -2,7 +2,7 @@
   "dataset_name": "lexicon_gap_scores_all.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/ml_scout_lexicon_gaps.py",
-  "built_at_utc": "2026-11-28T12:50:54+00:00",
+  "built_at_utc": "2026-11-29T05:19:52+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -17,7 +17,7 @@
       "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
     }
   ],
-  "output_sha256": "164e73918887fe9e84d7d8ade986561e4623795b99de8f14d159bf09857e0a1c",
+  "output_sha256": "cd1856990da8939a34eaa509a3ee9dc91b479439548d8c888c1d67bbd1c87037",
   "row_count": 721,
   "key_columns": [
     "root_bw"

@@ -2,7 +2,7 @@
   "dataset_name": "verb_class_summary.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/verb_class_candidates.py",
-  "built_at_utc": "2026-11-28T16:42:29+00:00",
+  "built_at_utc": "2026-11-29T05:24:13+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -17,7 +17,7 @@
       "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
     }
   ],
-  "output_sha256": "b1d928138b5881b48679fa483fb7f5c887c8baeeabc9551460b921d82001cc0d",
+  "output_sha256": "0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7",
   "row_count": 10,
   "key_columns": [
     "proposed_class"

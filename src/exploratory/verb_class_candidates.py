@@ -227,7 +227,7 @@ taEova|other|medium|to act wickedly|spreading corruption
 tabaAraka|praise_prostrate|medium|to be blessed|blessing and exaltation of God
 talaY`|other|high|to recite, to follow|recitation
 >awoqadu|other|medium|to kindle|kindling of fire
->a*ohaba|destroy_punish|medium|to take away|causing removal, as a threat
+>a*ohaba|destroy_punish|low|to take away|7 of 11 uses are benign removal (grief, impurity, wrong-doing, anger); 4 are threats of replacing people; reviewer decides
 >aqaAma|other|medium|to establish, to set up|establishing prayer or a matter
 >axa*a|other|medium|to take, to seize|taking; seizing by punishment is a minor sense
 """

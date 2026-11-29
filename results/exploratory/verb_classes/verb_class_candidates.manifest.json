@@ -2,7 +2,7 @@
   "dataset_name": "verb_class_candidates.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/verb_class_candidates.py",
-  "built_at_utc": "2026-11-28T16:42:29+00:00",
+  "built_at_utc": "2026-11-29T05:24:13+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -17,7 +17,7 @@
       "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
     }
   ],
-  "output_sha256": "34a3a1d5c09b38e0165ce7497b5afc5312f46a0f9b9d162ebf21f63976764089",
+  "output_sha256": "d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96",
   "row_count": 176,
   "key_columns": [
     "lemma_bw"

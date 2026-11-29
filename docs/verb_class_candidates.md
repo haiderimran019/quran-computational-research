@@ -74,8 +74,8 @@ Outputs are in `results/exploratory/verb_classes/`:
 * `verb_class_gap_overlap.csv`: kept lemmas whose root is among the 150 Task 1 candidate roots.
 
 Counts: 6,414 verb tokens are in nature ayahs and 3,774 are in a window. Of the 3,774, the kept
-lemmas hold 2,783. The window counts range from 5 to 229 per lemma. Confidence: 106 high, 58
-medium, 12 low.
+lemmas hold 2,783. The window counts range from 5 to 229 per lemma. Confidence: 106 high, 57
+medium, 13 low.
 
 | Class | Lemmas | Tokens | In window | Perfect | Imperfect | Imperative | 1P | 3MS |
 |---|---|---|---|---|---|---|---|---|
@@ -132,7 +132,9 @@ Full list in `verb_class_gap_overlap.csv`.
 
 ## Needs human review
 
-* Every `proposed_class` and `confidence`, above all the 12 low and 58 medium rows.
+* Every `proposed_class` and `confidence`, above all the 13 low and 57 medium rows. `>a*ohaba` (*adhhaba*) is low: 7 of its 11 uses are
+  benign removal (8:11, 9:15, 11:114, 22:15, 33:33, 35:34, 46:20) and 4 are threats of replacing
+  people (4:133, 6:133, 14:19, 35:16).
 * Whether `revive_give_life` and `move_flow` stay as classes or move to the Step 8 process category.
 * Whether `jaʿala`, `waDaʿa`, `madda`, `qadara` belong in `create`.
 * Whether `other` verbs of interest (*istawā*, *alqā*, *ghashiya*, *inshaqqa*, *fujjirat*) are

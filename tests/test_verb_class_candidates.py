@@ -91,6 +91,19 @@ class VerbClassTests(unittest.TestCase):
         self.assertIn("2:164", (by["jarayo"]["example_1_ref"], by["jarayo"]["example_2_ref"]))
         self.assertLessEqual(int(by["jarayo"]["n_in_window"]), int(by["jarayo"]["n_in_nature_ayahs"]))
 
+    def test_lemma_ar_has_no_ascii(self):
+        """Every QAC extended-Buckwalter mark must be mapped (e.g. '[' small high meem, '#', '@')."""
+        for r in read(CAND):
+            self.assertTrue(r["lemma_ar"] and r["lemma_ar"].isascii() is False, r["lemma_bw"])
+            self.assertFalse(any(ord(ch) < 128 for ch in r["lemma_ar"]), (r["lemma_bw"], r["lemma_ar"]))
+        row = {r["lemma_bw"]: r for r in read(CAND)}
+        self.assertIn("\u06e2", row[">an[bata"]["lemma_ar"])
+
+    def test_adhhaba_is_low_confidence(self):
+        row = {r["lemma_bw"]: r for r in read(CAND)}[">a*ohaba"]
+        self.assertEqual(row["confidence"], "low")
+        self.assertIn("benign", row["proposed_class_basis"])
+
     def test_columns_order_and_blank_review(self):
         self.assertEqual(list(self.rows[0])[:3], ["lemma_bw", "lemma_ar", "root"])
         keys = [(-int(r["n_in_window"]), r["lemma_bw"]) for r in self.rows]

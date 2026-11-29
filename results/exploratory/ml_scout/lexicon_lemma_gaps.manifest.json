@@ -2,7 +2,7 @@
   "dataset_name": "lexicon_lemma_gaps.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/ml_scout_lexicon_gaps.py",
-  "built_at_utc": "2026-11-28T12:50:54+00:00",
+  "built_at_utc": "2026-11-29T05:19:52+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -17,7 +17,7 @@
       "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
     }
   ],
-  "output_sha256": "7ff0b5b4f590569f29c5479bcd36326bbaec2046295d7f3695276904bd7800b5",
+  "output_sha256": "2ce4cc15e4d2798f88aa8cda86a4a2caee63aa432f80a152639efecd3a739608",
   "row_count": 92,
   "key_columns": [
     "root",
