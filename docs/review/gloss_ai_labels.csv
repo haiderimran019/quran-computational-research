@@ -1,5 +1,5 @@
 review_id,ai_label,ai_confidence,ai_rationale,annotation_source
-GD001,A,high,When you have died and become dust and bones; bones.,llm:claude-opus-5-5
+GD001,A,high,Paired with turab (dust) after death in a resurrection-denial question; physical bones of the body.,llm:claude-opus-5-5
 GD002,B,high,"You thought it trivial but with God it is grave; adjective 'great/serious', contrasted with hayyin.",llm:claude-opus-5-5
 GD003,A,high,Who will revive bones when decayed; bones.,llm:claude-opus-5-5
 GD004,A,high,"When we are dead, dust and bones; bones.",llm:claude-opus-5-5
@@ -76,8 +76,8 @@ GD074,B,high,"am lahum aʿyunun yubṣirūna bihā: eyes to see with, listed wit
 GD075,C,high,iṣnaʿi l-fulka bi-aʿyuninā: build the ark under Our eyes; idiom of divine watch.,llm:claude-opus-5-5
 GD076,A,high,Gardens and harvested grain grown by rain; grain.,llm:claude-opus-5-5
 GD077,A,high,We caused grain to grow in it; grain.,llm:claude-opus-5-5
-GD078,A,medium,Weight of a grain of mustard seed; a seed used as an idiom for the smallest amount.,llm:claude-opus-5-5
-GD079,A,medium,Weight of a grain of mustard seed hidden in a rock; a seed used as an idiom for the smallest amount.,llm:claude-opus-5-5
+GD078,A,medium,Idiom of the smallest weight (mithqal habbatin min khardal); the word still names a seed.,llm:claude-opus-5-5
+GD079,A,medium,"Same smallest-weight idiom (habbatin min khardal), here hidden in a rock; the word still names a seed.",llm:claude-opus-5-5
 GD080,A,high,Like a grain that grows seven ears; seed in a parable.,llm:claude-opus-5-5
 GD081,A,high,Nor a grain in the darknesses of the earth; seed.,llm:claude-opus-5-5
 GD082,A,high,Splitter of the grain and the date-stone; seed.,llm:claude-opus-5-5
@@ -99,13 +99,13 @@ GD097,A,high,Shaping from clay the form of a bird; bird.,llm:claude-opus-5-5
 GD098,A,high,"Solomon's hosts of jinn, men and birds; birds.",llm:claude-opus-5-5
 GD099,A,high,We were taught the speech of birds; birds.,llm:claude-opus-5-5
 GD100,A,high,Birds above them spreading and folding wings; birds in flight.,llm:claude-opus-5-5
-GD101,A,high,Breathe into it and it becomes a bird by My leave; bird.,llm:claude-opus-5-5
+GD101,A,high,Jesus shapes clay in the form of a tayr and it becomes one by divine leave; a bird.,llm:claude-opus-5-5
 GD102,A,high,Mountains and birds made to glorify with David; birds.,llm:claude-opus-5-5
 GD103,A,high,Nor a bird flying with its two wings; the verb of flight.,llm:claude-opus-5-5
 GD104,A,high,Birds with wings outspread glorify God; birds.,llm:claude-opus-5-5
 GD105,A,high,Birds held in the air of the sky by God alone; birds.,llm:claude-opus-5-5
 GD106,A,high,Shaping from clay the form of a bird; bird.,llm:claude-opus-5-5
-GD107,A,high,Breathe into it and it becomes a bird by God's leave; bird.,llm:claude-opus-5-5
+GD107,A,high,Parallel account of the clay figure becoming a tayr by divine leave; a bird.,llm:claude-opus-5-5
 GD108,A,high,Meat of birds of whatever they desire; birds as food.,llm:claude-opus-5-5
 GD109,A,high,"Birds gathered, all turning to Him; birds.",llm:claude-opus-5-5
 GD110,A,high,As if he fell from the sky and birds snatch him; birds in a simile image.,llm:claude-opus-5-5
@@ -183,7 +183,7 @@ GD181,B,high,kitābun muṣaddiqun lisānan ʿarabiyyan: a book in the Arabic la
 GD182,B,medium,ʿalā lisāni Dāwūda wa-ʿĪsā: cursed by the words of David and Jesus; the tongue as their speech (C 'by means of' defensible).,llm:claude-opus-5-5
 GD183,A,medium,"talaqqawnahu bi-alsinatikum: you took it up with your tongues, i.e. passed the rumour on; organ, parallel to afwāhikum.",llm:claude-opus-5-5
 GD184,B,high,bi-lisāni qawmihi li-yubayyina lahum: in the language of his people so as to make clear.,llm:claude-opus-5-5
-GD185,A,high,lā tuḥarrik bihi lisānaka: do not move your tongue with it; physical movement of the organ.,llm:claude-opus-5-5
+GD185,A,high,Imperative not to move the lisan with the recitation in haste; the physical organ moving.,llm:claude-opus-5-5
 GD186,B,high,bi-lisānin ʿarabiyyin mubīn: in a clear Arabic language.,llm:claude-opus-5-5
 GD187,A,medium,"Oath by those that swim along swimmingly; the verbal sense is gliding, though the referent (angels, stars, ships) is disputed.",llm:claude-opus-5-5
 GD188,A,high,"Sun, moon, night and day each swim in an orbit; floating motion.",llm:claude-opus-5-5
@@ -271,7 +271,7 @@ GD269,B,high,"Admit them with the righteous of their fathers, azwaj and offsprin
 GD270,A,medium,"Kuntum azwajan thalatha: you will be three kinds/classes of people; a ""kind"" sense applied to people, so C is defensible. cf. Jalalayn ad loc.",llm:claude-opus-5-5
 GD271,B,high,"Enter the garden, you and your azwaj, rejoicing: spouses.",llm:claude-opus-5-5
 GD272,B,high,Grant us from our azwaj and offspring comfort of the eyes: spouses.,llm:claude-opus-5-5
-GD273,B,high,The Prophet confided to one of his azwaj (she then told it): his wife.,llm:claude-opus-5-5
+GD273,B,high,Narrative of a secret told to one of the azwaj of the Prophet; a wife.,llm:claude-opus-5-5
 GD274,B,high,Jaʿala lakum min anfusikum azwajan: spouses from among yourselves (contrasted with livestock pairs next).,llm:claude-opus-5-5
 GD275,B,high,Men who die leaving azwaj who wait four months and ten days: widows.,llm:claude-opus-5-5
 GD276,B,high,Lot's people leave what your Lord created for you of your azwaj: wives.,llm:claude-opus-5-5

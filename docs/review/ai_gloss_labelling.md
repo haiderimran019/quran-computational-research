@@ -100,6 +100,13 @@ selection reason. Rows are sorted by `review_id`. The selection can be rebuilt f
 `gloss_ai_labels.csv` and the seed. The builder refuses to overwrite a sample that has any filled
 `my_label` or `notes` cell unless `--force` is given.
 
+Limitation: the columns are blind, but membership is not fully blind. A main-sheet row that is
+not in the sample was labelled high confidence (and not ambiguous) by the AI, and 52 of the 98
+sample rows are AI medium-confidence or ambiguous. The selection rule was set in the task brief.
+For this reason the rule is described here and not in the reviewer-facing `README.md`. When
+agreement is measured, report it separately for the always-included rows and for the random
+draw; only the random draw estimates agreement on high-confidence rows without selection bias.
+
 Rebuild:
 
 ```
@@ -129,7 +136,8 @@ the overwrite guards.
   (GD262) count as A (the nature sense) or C? Decide before Step 8 uses option A as "nature".
 * Option boundary for *ẓill*: hell's "shade" of smoke (GD131, GD124) and figurative shade
   (GD126). Should these count as the nature sense?
-* Non-nature uses inside nature options: *ʿayn al-qiṭr* (GD031, a fount of molten metal), the
-  poets' valleys (GD194), and the gliding ones (GD187), whose subject is disputed.
+* Non-nature uses inside nature options: *ʿayn al-qiṭr* (GD031, a fount of molten metal) and the
+  gliding ones (GD187), whose subject is disputed. Also confirm the poets' valleys (GD194), which
+  the AI labelled B (other).
 * Rows the AI marked `ambiguous`: GD147, GD204, GD260.
 * All of these rows are in the human check sample.

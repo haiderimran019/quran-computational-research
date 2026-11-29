@@ -9,7 +9,7 @@
       "sha256": "388afde26b7ecb8d739c8cbb58c7d1255280dc836c4fe1c04f062838e088aa88"
     }
   ],
-  "output_sha256": "d2d27dc14ee46dd5d70242d2466a7351377cf894c4b0681e7e18fa567257f57a",
+  "output_sha256": "5d0aa91500f8277b3232d90680e7ae60e129e9c11fa9e30d58d1e10666392c24",
   "row_count": 281,
   "key_columns": [
     "review_id"
@@ -76,5 +76,12 @@
       "context",
       "ayah_arabic"
     ]
-  }
+  },
+  "revisions": [
+    {
+      "date": "2026-11-29",
+      "change": "Rationale wording of GD001, GD078, GD079, GD101, GD107, GD185, GD273 rewritten so it no longer reproduces translation phrasing that overlaps the local third-party tafsir layer (verifier finding F5). Labels and confidences unchanged.",
+      "previous_output_sha256": "d2d27dc14ee46dd5d70242d2466a7351377cf894c4b0681e7e18fa567257f57a"
+    }
+  ]
 }

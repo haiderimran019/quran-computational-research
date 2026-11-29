@@ -78,9 +78,9 @@ every row, and seeing them first would anchor your labels.
   EXPLORATORY second annotator, not a replacement for your labels. Method and distributions:
   `ai_gloss_labelling.md`.
 * `human_check_sample.csv`: a blind subset of the main sheet, laid out the same way (same
-  `review_id`s, blank `my_label` and `notes`, no AI columns). It holds every row the AI marked
-  low or medium confidence or `ambiguous`, plus a fixed 20% (rounded half up) of the other rows,
-  drawn by ranking them on SHA-256 of `"20261128:<review_id>"`. Label it the same way as the main
+  `review_id`s, blank `my_label` and `notes`, no AI columns). How its rows were chosen is
+  described in `ai_gloss_labelling.md`, which you should read only after labelling, because the
+  selection rule itself says something about the AI's labels. Label it the same way as the main
   sheet. If time is short, label the sample first.
   Rebuild: `./.venv/bin/python -m src.review.build_human_check_sample` (it refuses to overwrite
   a sample with any filled `my_label`/`notes` cell unless `--force`).
