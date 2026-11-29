@@ -13,7 +13,7 @@ Workflow: `.github/workflows/tests.yml`. It runs on every push and pull request.
 
 The job has read-only permissions and a 30 minute timeout.
 
-Measured on a fresh clean clone of the `scout-builds` branch on a laptop (suite as of the last edit to this file): 188 tests, about 47 seconds, 10 skipped. The count grows as builds add tests, so treat it as a rough size, not a contract. A GitHub runner also has to install the packages (numba, umap-learn, scipy), so expect a few minutes in total. The YAML was reviewed by hand (PyYAML is not installed in the project environment).
+Measured on a fresh clean clone of the `scout-builds` branch on a laptop (as of commit 2d5c995): 208 tests, about 48 seconds, 11 skipped. The count grows as builds add tests, so treat it as a rough size, not a contract. A GitHub runner also has to install the packages (numba, umap-learn, scipy), so expect a few minutes in total. The YAML was reviewed by hand (PyYAML is not installed in the project environment).
 
 ## Tests that skip in CI
 
@@ -24,7 +24,7 @@ A clean clone does not contain git-ignored files. These tests skip with a clear 
 - `tests/test_ml_scout.py`: `test_map_exists` needs the git-ignored `results/exploratory/ml_scout/embedding_map.html`.
 - `tests/test_review_sheets.py`: `test_force_overwrites` needs `nature_word_matches.csv`.
 
-`tests/test_feature_catalog.py` is relaxed, not skipped. Catalogued files that are git-ignored may be missing. Every file that is present must still be catalogued, and none may be missing from the catalog. With a full local checkout the original strict equality still applies.
+`tests/test_feature_catalog.py` is relaxed, not skipped. Catalogued files may be missing only if git ignores them (checked with `git check-ignore`). Every file that is present must still be catalogued, and none may be missing from the catalog. With a full local checkout the original strict equality still applies.
 
 Tests that need `data/restricted/` must use `skipTest` when the file is absent. New tests should follow the same rule.
 
