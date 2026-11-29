@@ -2,7 +2,7 @@
   "dataset_name": "passages.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/passage_segmentation.py",
-  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "built_at_utc": "2026-11-29T05:24:09+00:00",
   "inputs": [
     {
       "path": "data/processed/atlas/ayah_atlas.csv",
@@ -17,13 +17,13 @@
       "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
     }
   ],
-  "output_sha256": "e27794e9b2fb9d98fbf4d46ebb94268e5619890050b8b3516f8021247dc92709",
-  "row_count": 10540,
+  "output_sha256": "5ed4fc50262b293c7e278f2c472c36cb7505aea47f0c371124ca092c58444332",
+  "row_count": 10091,
   "key_columns": [
     "variant",
     "passage_id"
   ],
-  "provenance_policy": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.",
+  "provenance_policy": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
   "normalization": {
     "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
     "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
@@ -73,9 +73,13 @@
     "atlas_columns": [
       "surah",
       "ayah",
+      "rhy_rhyme_pre_vowel",
+      "rhy_rhyme_consonant",
       "rhy_rhyme_class",
       "ruku_global_start"
     ],
+    "rhyme_rule": "family = rhy_rhyme_pre_vowel (waw/ya merged) + rhy_rhyme_consonant, as A1 closing_formulas.load_atlas",
+    "acceptance_rule": "priority: more sources, then rhyme/ruku before formula/oath-only, then position; keep every passage >= m",
     "variants": {
       "rhyme_only": {
         "sources": [

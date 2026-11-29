@@ -2,7 +2,7 @@
   "dataset_name": "segmentation_summary.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/passage_segmentation.py",
-  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "built_at_utc": "2026-11-29T05:24:09+00:00",
   "inputs": [
     {
       "path": "data/processed/atlas/ayah_atlas.csv",
@@ -17,14 +17,14 @@
       "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
     }
   ],
-  "output_sha256": "55fb3d6473548c1b5c12bba9ced226988f1359b93ee735f27b79b759a024f51f",
-  "row_count": 104,
+  "output_sha256": "a6a54b5d2f70336c69c1699fc1eefbaea3c95172d7f64679e960f052bf27b287",
+  "row_count": 178,
   "key_columns": [
     "section",
     "variant",
     "metric"
   ],
-  "provenance_policy": "BASELINE passage segmentation from rhyme, ruku and (if present) formula/oath boundaries. No nature words, no revelation period/order, no third-party text.",
+  "provenance_policy": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
   "normalization": {
     "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
     "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
@@ -37,7 +37,7 @@
     },
     "variant": {
       "dtype": "str",
-      "description": "Variant or rhyme threshold the metric describes."
+      "description": "Variant, or rhyme definition and run threshold, the metric describes."
     },
     "metric": {
       "dtype": "str",
@@ -58,9 +58,13 @@
     "atlas_columns": [
       "surah",
       "ayah",
+      "rhy_rhyme_pre_vowel",
+      "rhy_rhyme_consonant",
       "rhy_rhyme_class",
       "ruku_global_start"
     ],
+    "rhyme_rule": "family = rhy_rhyme_pre_vowel (waw/ya merged) + rhy_rhyme_consonant, as A1 closing_formulas.load_atlas",
+    "acceptance_rule": "priority: more sources, then rhyme/ruku before formula/oath-only, then position; keep every passage >= m",
     "variants": {
       "rhyme_only": {
         "sources": [
