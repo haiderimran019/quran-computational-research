@@ -1,0 +1,59 @@
+{
+  "dataset_name": "verb_class_human_decisions.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "hand-made (user decisions); validated and applied by src/exploratory/verb_class_candidates.py",
+  "built_at_utc": "2026-11-29T10:57:18+00:00",
+  "inputs": [
+    {
+      "path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+      "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+    }
+  ],
+  "output_sha256": "22324c6a4509611c6c651b7af56f944591fe4f662687b2e02a39045a1a2a3fed",
+  "row_count": 2,
+  "key_columns": [
+    "decision_id"
+  ],
+  "provenance_policy": "The user's class-level decisions on the LLM proposals; applied on top of them.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "decision_id": {
+      "dtype": "str",
+      "description": "Stable id"
+    },
+    "action": {
+      "dtype": "str",
+      "description": "keep_class or rename_class"
+    },
+    "class_from": {
+      "dtype": "str",
+      "description": "Class as proposed by the LLM"
+    },
+    "class_to": {
+      "dtype": "str",
+      "description": "Class after the decision"
+    },
+    "decision": {
+      "dtype": "str",
+      "description": "What was decided"
+    },
+    "reason": {
+      "dtype": "str",
+      "description": "Why"
+    },
+    "decided_by": {
+      "dtype": "str",
+      "description": "Who decided"
+    },
+    "decided_on": {
+      "dtype": "str",
+      "description": "Date (YYYY-MM-DD)"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "note": "hand-made input, not produced by the builder"
+}

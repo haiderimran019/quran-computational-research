@@ -2,7 +2,7 @@
   "dataset_name": "verb_class_gap_overlap.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/verb_class_candidates.py",
-  "built_at_utc": "2026-11-28T16:42:29+00:00",
+  "built_at_utc": "2026-11-29T10:57:18+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -17,11 +17,15 @@
       "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
     },
     {
+      "path": "results/exploratory/verb_classes/verb_class_human_decisions.csv",
+      "sha256": "22324c6a4509611c6c651b7af56f944591fe4f662687b2e02a39045a1a2a3fed"
+    },
+    {
       "path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
-      "sha256": "c416d54bfe5e528b4a69980ea445cb4c6f902447ab9c967c9afe2aa3b5595b43"
+      "sha256": "48c4009fab5ced2c2692644094c22b94f15a055fbe60b3e7696de09f52c12b5f"
     }
   ],
-  "output_sha256": "5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd",
+  "output_sha256": "06aa5483c41ac1428a46f520de04a9716624904ab86044b045f03cc01ab05f4f",
   "row_count": 57,
   "key_columns": [
     "lemma_bw"
@@ -63,7 +67,7 @@
     },
     "proposed_class": {
       "dtype": "str",
-      "description": "LLM-proposed verb class (proposal, not a decision)"
+      "description": "Verb class: the LLM proposal after the user's class-level decisions (verb_class_human_decisions.csv); per-lemma review still pending"
     },
     "confidence": {
       "dtype": "str",
@@ -75,6 +79,40 @@
     "window_k_words": 5,
     "min_in_window": 5,
     "lexicon": "strict (gloss_regex empty)",
-    "anchors": "strict nature tokens with POS other than V"
+    "anchors": "strict nature tokens with POS other than V",
+    "classes": [
+      "create",
+      "send_down",
+      "bring_forth",
+      "sustain_provide",
+      "subjugate",
+      "destroy_punish",
+      "praise_prostrate",
+      "revive_give_life",
+      "natural_process",
+      "other"
+    ],
+    "class_decisions": [
+      {
+        "decision_id": "VC01",
+        "action": "keep_class",
+        "class_from": "revive_give_life",
+        "class_to": "revive_give_life",
+        "decision": "keep revive_give_life as its own class",
+        "reason": "user's decision on the open review question in docs/verb_class_candidates.md (whether revive_give_life stays a class): it stays a class of its own",
+        "decided_by": "haider",
+        "decided_on": "2026-11-29"
+      },
+      {
+        "decision_id": "VC02",
+        "action": "rename_class",
+        "class_from": "move_flow",
+        "class_to": "natural_process",
+        "decision": "fold move_flow into the general natural-process class: the verbs proposed as move_flow get class natural_process (\"natural processes / divine action\", the Step 8 process category)",
+        "reason": "user's decision: the move_flow verbs are natural processes and belong to the Step 8 \"natural processes / divine action\" category",
+        "decided_by": "haider",
+        "decided_on": "2026-11-29"
+      }
+    ]
   }
 }

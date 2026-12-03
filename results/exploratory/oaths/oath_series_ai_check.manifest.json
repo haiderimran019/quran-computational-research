@@ -2,11 +2,11 @@
   "dataset_name": "oath_series_ai_check.csv",
   "dataset_layer": "results/exploratory",
   "builder": "hand-made (AI reader); validated by src/exploratory/oath_detector.py",
-  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "built_at_utc": "2026-11-29T09:44:10+00:00",
   "inputs": [
     {
       "path": "results/exploratory/oaths/oath_series.csv",
-      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+      "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
     }
   ],
   "output_sha256": "b33e4ad642af29c9f2dbfe6ac913af52a4be21f21b1fe4c43fe9fd2cd0875ad1",

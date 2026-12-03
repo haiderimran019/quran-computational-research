@@ -3,7 +3,7 @@ ba`raka,بَٰرَكَ,brk,5,32,physics_matter_energy,5,sustain_provide,medium
 tabaAraka,تَبَارَكَ,brk,5,32,physics_matter_energy,5,praise_prostrate,medium
 labiva,لَبِثَ,lbv,6,31,mathematics_number,13,other,high
 sax~ara,سَخَّرَ,sxr,7,42,cosmology_astronomy,19,subjugate,high
-yuwliju,يُولِجُ,wlj,9,14,time_cycles,10,move_flow,high
+yuwliju,يُولِجُ,wlj,9,14,time_cycles,10,natural_process,high
 >anzala,أَنزَلَ,nzl,11,293,earth_science,46,send_down,high
 naz~ala,نَزَّلَ,nzl,11,293,earth_science,21,send_down,high
 >axoraja,أَخْرَجَ,xrj,14,182,earth_science,51,bring_forth,high
@@ -45,14 +45,14 @@ kaAda,كَادَ,kwd,96,24,biology_general,9,other,high
 ta*ak~ara,تَذَكَّرَ,*kr,104,292,mathematics_number,5,other,high
 {fotadaY`,ٱفْتَدَىٰ,fdy,113,13,earth_science,5,other,high
 faD~ala,فَضَّلَ,fDl,114,104,cosmology_astronomy,8,sustain_provide,medium
-jarayo,جَرَيْ,jry,116,64,cosmology_astronomy,55,move_flow,high
+jarayo,جَرَيْ,jry,116,64,cosmology_astronomy,55,natural_process,high
 r~aDiYa,رَّضِىَ,rDw,120,73,biology_general,7,other,high
 >anjaY`,أَنجَىٰ,njw,122,84,physics_matter_energy,7,sustain_provide,medium
 naAdaY`,نَادَىٰ,ndw,123,53,botany,5,other,high
 >ataY,أَتَى,Aty,129,549,cosmology_astronomy,44,other,high
 A^taY,آتَى,Aty,129,549,cosmology_astronomy,24,sustain_provide,medium
 $akara,شَكَرَ,$kr,130,75,cosmology_astronomy,9,praise_prostrate,medium
-saAra,سَارَ,syr,135,27,earth_science,15,move_flow,medium
-suy~irato,سُيِّرَتْ,syr,135,27,earth_science,5,move_flow,medium
+saAra,سَارَ,syr,135,27,earth_science,15,natural_process,medium
+suy~irato,سُيِّرَتْ,syr,135,27,earth_science,5,natural_process,medium
 >adoraka,أَدْرَكَ,drk,141,12,cosmology_astronomy,5,other,high
 galabu,غَلَبُ,glb,143,31,botany,5,other,high

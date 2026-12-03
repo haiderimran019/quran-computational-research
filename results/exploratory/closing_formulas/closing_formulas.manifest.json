@@ -2,7 +2,7 @@
   "dataset_name": "closing_formulas.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/closing_formulas.py",
-  "built_at_utc": "2026-11-28T16:42:21+00:00",
+  "built_at_utc": "2026-11-29T08:02:29+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -13,7 +13,7 @@
       "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
     }
   ],
-  "output_sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba",
+  "output_sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d",
   "row_count": 473,
   "key_columns": [
     "surah",
@@ -48,6 +48,10 @@
     "formula_type": {
       "dtype": "str",
       "description": "Rule family that matched; see FORMULA_RULES in the builder and docs/closing_formulas.md."
+    },
+    "formula_tier": {
+      "dtype": "str",
+      "description": "core (cognition / belief formulas; the Q1 default) or secondary (a_la, akthar_pcpl, ma_la, sawfa, wa_antum: kept as context). User decision 2026-11-29; does not change detection."
     },
     "formula_text": {
       "dtype": "str",
@@ -178,6 +182,19 @@
       "ruku_global_start",
       "rhy_rhyme_consonant",
       "rhy_rhyme_pre_vowel"
-    ]
+    ],
+    "tier_decision": {
+      "decided_by": "haider",
+      "decided_on": "2026-11-29",
+      "secondary_types": [
+        "a_la",
+        "akthar_pcpl",
+        "ma_la",
+        "sawfa",
+        "wa_antum"
+      ],
+      "what": "formula_tier = secondary for the listed types, core for every other type; Q1 analyses use core only by default",
+      "why": "user's scope decision, pending the human check of the frozen samples"
+    }
   }
 }

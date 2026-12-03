@@ -22,10 +22,17 @@ series from the morphology with documented, rule-based steps:
 Speaker (divine / human / unclear) is a heuristic from verb person and
 quotation context (see speaker_for). No dating or sequence-of-descent data is read.
 
+Human decisions (hand-made input results/exploratory/oaths/oath_series_human_decisions.csv,
+decided by the user) are applied ON TOP of the rule output: `speaker` stays the heuristic,
+and `speaker_final`, `oath_status`, `decision_reason`, `decided_by` carry the decisions.
+A decision naming a missing series, an unknown field or an unknown value stops the build.
+
 Outputs (results/exploratory/oaths/, each with a manifest):
   oath_objects.csv, oath_series.csv, oath_qac_disagreements.csv, oath_counts.csv.
-The hand check results/exploratory/oaths/oath_series_ai_check.csv is a hand-made
-input; this script only validates it and writes its manifest.
+oath_qac_disagreements.csv carries blank human columns my_verdict / my_notes, kept on rerun
+(write_frozen_sample from closing_formulas.py).
+The hand check results/exploratory/oaths/oath_series_ai_check.csv and the decisions file are
+hand-made inputs; this script only validates them and writes the check's manifest.
 """
 from __future__ import annotations
 
@@ -35,11 +42,13 @@ from dataclasses import dataclass, field
 import pandas as pd
 
 from src.atlas.common import EXPLORATORY, PROCESSED, write_manifest
+from src.exploratory.closing_formulas import write_frozen_sample
 from src.exploratory.ml_scout_lexicon_gaps import LEX, lexicon_token_mask
 
 MORPH = PROCESSED / "morphology_word_dataset.csv"
 OUT = EXPLORATORY / "oaths"
 AI_CHECK = OUT / "oath_series_ai_check.csv"
+DECISIONS = OUT / "oath_series_human_decisions.csv"
 BUILDER = "src/exploratory/oath_detector.py"
 STATUS = {"dataset_layer": "results/exploratory", "status": "exploratory (not pre-registered)"}
 POLICY = ("Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. "
@@ -56,6 +65,16 @@ ALLAH, RABB, AQSAMA, HALAFA, QALA, AMR = "{ll~ah", "rab~", ">aqosamu", "Halafo",
 QSM_VERBS = {AQSAMA, "qaAsama", "taqaAsamu"}   # swear, forms IV, III, VI (not tasotaqosimu 'divide')
 CROSS_AYAH_TYPES = {"waw_series", "kalla_waw", "la_uqsimu"}
 NOMINAL = {"N", "PN", "ADJ"}
+
+HEURISTIC_SPEAKERS = ("divine", "human", "unclear")             # what speaker_for can return
+SPEAKERS = HEURISTIC_SPEAKERS + ("other_created_being",)        # allowed in speaker_final
+OATH_STATUSES = ("oath", "not_an_oath", "reported_human_oath")
+DEFAULT_OATH_STATUS = "oath"      # every detected series, unless a human decision says otherwise
+DECISION_FIELDS = {"speaker": SPEAKERS, "oath_status": OATH_STATUSES}
+DECISION_COLS = ["series_id", "decision_field", "decided_value", "reason", "decided_by", "decided_on"]
+DIS_KEYS = ["surah", "ayah", "word_position_in_ayah", "kind"]
+DIS_HUMAN = ["my_verdict", "my_notes"]
+VERDICTS = ("detector", "qac", "unsure")
 
 
 # ---------------------------------------------------------------------------
@@ -470,6 +489,81 @@ def tables(ayahs, series):
     return objs, ser_df.reset_index(drop=True)
 
 
+# ---------------------------------------------------------------------------
+# Human decisions (applied on top of the rule output)
+# ---------------------------------------------------------------------------
+
+def load_decisions(path=DECISIONS) -> pd.DataFrame:
+    """Read the hand-made decisions file (empty frame with the right columns if absent)."""
+    if not path.exists():
+        return pd.DataFrame(columns=DECISION_COLS)
+    d = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if list(d.columns) != DECISION_COLS:
+        raise ValueError(f"{path.name}: columns must be {DECISION_COLS}, got {list(d.columns)}")
+    return d
+
+
+def apply_decisions(ser: pd.DataFrame, objs: pd.DataFrame, dec: pd.DataFrame):
+    """Add speaker_final, oath_status, decision_reason, decided_by to series and objects.
+
+    The rule output (speaker, speaker_rule) is kept unchanged. Fails loudly (ValueError) on a
+    decision for a missing series, an unknown field or value, a blank reason / decided_by /
+    decided_on, or two decisions on the same series and field.
+    """
+    known = set(ser.series_id)
+    for r in dec.itertuples(index=False):
+        if r.series_id not in known:
+            raise ValueError(f"decision for missing series {r.series_id!r}")
+        if r.decision_field not in DECISION_FIELDS:
+            raise ValueError(f"unknown decision_field {r.decision_field!r} ({r.series_id})")
+        if r.decided_value not in DECISION_FIELDS[r.decision_field]:
+            raise ValueError(f"unknown {r.decision_field} value {r.decided_value!r} ({r.series_id}); "
+                             f"allowed: {DECISION_FIELDS[r.decision_field]}")
+        for c in ("reason", "decided_by", "decided_on"):
+            if not getattr(r, c).strip():
+                raise ValueError(f"decision for {r.series_id} has a blank {c}")
+    dup = dec.duplicated(["series_id", "decision_field"], keep=False)
+    if dup.any():
+        raise ValueError(f"two decisions on the same series and field: {sorted(set(dec.series_id[dup]))}")
+    ser = ser.copy()
+    ser["speaker_final"] = ser.speaker
+    ser["oath_status"] = DEFAULT_OATH_STATUS
+    ser["decision_reason"] = ""
+    ser["decided_by"] = ""
+    idx = {sid: i for i, sid in zip(ser.index, ser.series_id)}
+    for r in dec.sort_values(["series_id", "decision_field"]).itertuples(index=False):
+        i = idx[r.series_id]
+        ser.at[i, "speaker_final" if r.decision_field == "speaker" else "oath_status"] = r.decided_value
+        note = f"{r.decision_field}={r.decided_value}: {r.reason}"
+        ser.at[i, "decision_reason"] = "; ".join(x for x in (ser.at[i, "decision_reason"], note) if x)
+        if r.decided_by not in ser.at[i, "decided_by"].split(";"):
+            ser.at[i, "decided_by"] = ";".join(x for x in (ser.at[i, "decided_by"], r.decided_by) if x)
+    cols = ["speaker_final", "oath_status", "decision_reason", "decided_by"]
+    objs = objs.merge(ser[["series_id", *cols]], on="series_id", how="left", validate="many_to_one")
+    return ser, objs
+
+
+def write_review_file(path, new: pd.DataFrame, key_cols: list, human_cols: list) -> pd.DataFrame:
+    """Write a file with blank human columns without ever discarding human work.
+
+    Rows unchanged: existing human cells are kept (write_frozen_sample). Rows changed (or the
+    human columns are new): rewritten only if every existing human cell is blank; otherwise
+    stop with an error, so filled verdicts are never re-paired or lost.
+    """
+    if path.exists():
+        old = pd.read_csv(path, dtype=str, keep_default_na=False)
+        present = [c for c in human_cols if c in old.columns]
+        filled = any((old[c].str.strip() != "").any() for c in present)
+        same = (set(key_cols) <= set(old.columns) and len(old) == len(new)
+                and old[key_cols].reset_index(drop=True).equals(new[key_cols].astype(str).reset_index(drop=True)))
+        if filled and (not same or len(present) < len(human_cols)):
+            raise SystemExit(f"{path.name}: rows changed but human columns {present} hold entries; move the "
+                             "file aside deliberately (and carry the verdicts over by hand) before rebuilding.")
+        if not filled and (not same or len(present) < len(human_cols)):
+            path.unlink()      # every human cell is blank: nothing to lose
+    return write_frozen_sample(path, new, key_cols, human_cols, id_col=None)
+
+
 DISAGREE_REASON = {
     "surah_opening_waw_genitive": "surah_opening_oath_untagged",
     "reopened_after_series": "reopened_oath_untagged",
@@ -518,16 +612,29 @@ def counts(objs, ser, dis, ayahs):
     for t in sorted(ser.oath_type.unique()):
         add(f"series_type_{t}", (ser.oath_type == t).sum())
         add(f"objects_type_{t}", (objs.oath_type == t).sum())
-    for sp in ("divine", "human", "unclear"):
-        add(f"series_speaker_{sp}", (ser.speaker == sp).sum(), "heuristic")
-        add(f"objects_speaker_{sp}", (objs.speaker == sp).sum(), "heuristic")
+    for sp in HEURISTIC_SPEAKERS:
+        add(f"series_speaker_heuristic_{sp}", (ser.speaker == sp).sum(), "rule output (column speaker)")
+        add(f"objects_speaker_heuristic_{sp}", (objs.speaker == sp).sum(), "rule output (column speaker)")
+    for sp in SPEAKERS:
+        add(f"series_speaker_final_{sp}", (ser.speaker_final == sp).sum(), "after human decisions (speaker_final)")
+        add(f"objects_speaker_final_{sp}", (objs.speaker_final == sp).sum(), "after human decisions (speaker_final)")
+    for st in OATH_STATUSES:
+        add(f"series_oath_status_{st}", (ser.oath_status == st).sum(), "after human decisions (oath_status)")
+        add(f"objects_oath_status_{st}", (objs.oath_status == st).sum(), "after human decisions (oath_status)")
+    add("series_with_human_decision", (ser.decided_by != "").sum(), "oath_series_human_decisions.csv")
+    add("series_speaker_changed_by_decision", (ser.speaker != ser.speaker_final).sum(), "speaker_final != speaker")
     add("series_without_object", (ser.n_objects == 0).sum(), "oath verb with no bi- object (reported oaths)")
     add("objects_role_primary", (objs.object_role == "primary").sum())
     add("objects_role_attached", (objs.object_role == "attached").sum())
     add("objects_in_strict_nature_lexicon", objs.object_in_strict_nature_lexicon.sum(),
         "strict lexicon, gloss-dependent entries excluded")
-    add("objects_in_strict_nature_lexicon_divine", (objs.object_in_strict_nature_lexicon
-                                                     & (objs.speaker == "divine")).sum())
+    add("objects_in_strict_nature_lexicon_divine_heuristic", (objs.object_in_strict_nature_lexicon
+                                                               & (objs.speaker == "divine")).sum(),
+        "rule output (column speaker)")
+    add("objects_in_strict_nature_lexicon_divine_final", (objs.object_in_strict_nature_lexicon
+                                                           & (objs.speaker_final == "divine")
+                                                           & (objs.oath_status == "oath")).sum(),
+        "speaker_final divine and oath_status oath")
     add("series_with_jawab_marker", (ser.jawab_marker != "none").sum(), "heuristic answer marker found")
     add("qac_wP_tokens", sum(w.has("w:P") for ws in ayahs.values() for w in ws), "QAC prefix w:P")
     add("disagreements_total", len(dis))
@@ -547,12 +654,18 @@ DESC_OBJ = {
     "object_form": "al (definite article) / indefinite (QAC INDEF) / proper_noun / pronoun_suffix / construct (head of a genitive construct) / relative_ma",
     "oath_particle": "w (wa-), f (fa- joining a series), t (ta-), bi (after uqsimu/aqsama/halafa), la (la-ʿamru)",
     "oath_type": "waw_series / kalla_waw / waw_allah / ta_allah / la_uqsimu / rabb / amr / human_aqsama / human_halafa",
-    "speaker": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)",
+    "speaker": "divine / human / unclear: HEURISTIC rule output (see speaker_rule in oath_series.csv); not changed by decisions",
     "position_in_series": "1-based order of the object within its series",
     "object_role": "primary (first object of an ayah, or the bi- object) / attached (wa- chain in the same ayah)",
     "qac_tag_on_word": "QAC tag of the particle on this word: w:P / w:CONJ / w:REM / f:CONJ / f:REM / ta / bi / l:EMPH / none",
     "detector_rule": "Rule that produced the row",
     "object_in_strict_nature_lexicon": "Object head matches nature lexicon v1 (root+lemma+POS; gloss-dependent entries excluded)",
+    "speaker_final": "speaker after the user's decisions in oath_series_human_decisions.csv (= speaker when no "
+                     "decision): divine / human / unclear / other_created_being",
+    "oath_status": "oath (default for every detected series) / not_an_oath / reported_human_oath; set only by "
+                   "a human decision",
+    "decision_reason": "'field=value: reason' of each human decision on the series (blank if none)",
+    "decided_by": "Who decided (blank if no decision)",
 }
 DESC_SER = {
     "series_id": DESC_OBJ["series_id"], "surah": "Surah number",
@@ -566,14 +679,23 @@ DESC_SER = {
     "opener_qac_wP": "True if QAC tags the opener w:P",
     "jawab_ayah": "Ayah of the first answer (jawab) marker found (heuristic; empty if none)",
     "jawab_marker": "inna / la / qad / ma / in / neg / none (heuristic)",
+    "speaker_final": DESC_OBJ["speaker_final"], "oath_status": DESC_OBJ["oath_status"],
+    "decision_reason": DESC_OBJ["decision_reason"], "decided_by": DESC_OBJ["decided_by"],
 }
 DESC_DIS = {
     "surah": "Surah number", "ayah": "Ayah number", "word_position_in_ayah": "Word position",
     "surface": "Tanzil word", "series_id": "Detector series (empty if the detector found none)",
     "detector_says": "oath_object / not_oath", "qac_tag_on_word": "QAC tag on the wa-/fa- prefix",
     "kind": "detector_oath_qac_not_wP / qac_wP_detector_not_oath", "reason": "Why they disagree (rule family)",
+    "my_verdict": "HUMAN: detector / qac / unsure (who is right on this word); blank until reviewed, kept on rerun",
+    "my_notes": "HUMAN: free notes; blank until reviewed, kept on rerun",
 }
 DESC_CNT = {"metric": "Count name", "value": "Computed count", "note": "Definition"}
+DESC_DEC = {"series_id": "Series id from oath_series.csv (must exist)",
+            "decision_field": "speaker or oath_status",
+            "decided_value": "speaker: divine / human / unclear / other_created_being; "
+                             "oath_status: oath / not_an_oath / reported_human_oath",
+            "reason": "Why (the user's words)", "decided_by": "Who decided", "decided_on": "Date (YYYY-MM-DD)"}
 DESC_AI = {"series_id": "Series id from oath_series.csv",
            "ai_ok": "AI reader judged the detection right: opener, objects, span and type (True/False)",
            "ai_speaker_ok": "AI reader's view of the speaker label: yes / no / uncertain",
@@ -581,9 +703,12 @@ DESC_AI = {"series_id": "Series id from oath_series.csv",
            "ai_note": "AI reader's note after reading the Arabic (no third-party text)"}
 
 
-def write(df, name, keys, desc, inputs, extra_params=None):
+def write(df, name, keys, desc, inputs, extra_params=None, frozen=False):
     out = OUT / name
-    df.to_csv(out, index=False, float_format="%.10f", lineterminator="\n")
+    if frozen:
+        df = write_review_file(out, df, DIS_KEYS, DIS_HUMAN)
+    else:
+        df.to_csv(out, index=False, float_format="%.10f", lineterminator="\n")
     write_manifest(out, df, BUILDER, inputs, keys, desc, POLICY,
                    extra={**STATUS, "parameters": {**PARAMS, **(extra_params or {})}})
 
@@ -594,11 +719,17 @@ def main():
     series = build_series(ayahs)
     objs, ser = tables(ayahs, series)
     dis = disagreements(ayahs, objs)
+    dec = load_decisions()
+    ser, objs = apply_decisions(ser, objs, dec)
     cnt = counts(objs, ser, dis, ayahs)
-    inputs = [MORPH, LEX]
-    write(objs, "oath_objects.csv", ["series_id", "position_in_series"], DESC_OBJ, inputs)
-    write(ser, "oath_series.csv", ["series_id"], DESC_SER, inputs)
-    write(dis, "oath_qac_disagreements.csv", ["surah", "ayah", "word_position_in_ayah"], DESC_DIS, inputs)
+    inputs = [MORPH, LEX] + ([DECISIONS] if DECISIONS.exists() else [])
+    dparams = {"speakers_allowed": list(SPEAKERS), "oath_statuses": list(OATH_STATUSES),
+               "default_oath_status": DEFAULT_OATH_STATUS, "n_human_decisions": len(dec)}
+    write(objs, "oath_objects.csv", ["series_id", "position_in_series"], DESC_OBJ, inputs, dparams)
+    write(ser, "oath_series.csv", ["series_id"], DESC_SER, inputs, dparams)
+    dis = dis.assign(my_verdict="", my_notes="")
+    write(dis, "oath_qac_disagreements.csv", ["surah", "ayah", "word_position_in_ayah"], DESC_DIS, [MORPH, LEX],
+          {"my_verdict_values": list(VERDICTS)}, frozen=True)
     if AI_CHECK.exists():
         ai = pd.read_csv(AI_CHECK)
         missing = sorted(set(ser.series_id) - set(ai.series_id))
@@ -615,6 +746,12 @@ def main():
         write_manifest(AI_CHECK, ai, "hand-made (AI reader); validated by " + BUILDER, [OUT / "oath_series.csv"],
                        ["series_id"], DESC_AI, "Hand judgement after reading the Arabic of every series. "
                        "Not authoritative; for human review.", extra=STATUS)
+    if DECISIONS.exists():
+        write_manifest(DECISIONS, dec, "hand-made (user decisions); validated and applied by " + BUILDER,
+                       [OUT / "oath_series.csv"], ["series_id", "decision_field"], DESC_DEC,
+                       "The user's decisions on the rule output. Applied on top of it; the rule output stays "
+                       "visible in speaker / speaker_rule.", extra={**STATUS, "note": "hand-made input, not "
+                       "produced by the builder"})
     write(cnt, "oath_counts.csv", ["metric"], DESC_CNT, inputs)
     pd.set_option("display.width", 250, "display.max_rows", 500)
     print(cnt.to_string(index=False))

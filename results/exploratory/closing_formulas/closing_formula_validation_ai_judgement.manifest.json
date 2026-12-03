@@ -2,7 +2,7 @@
   "dataset_name": "closing_formula_validation_ai_judgement.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/closing_formulas.py",
-  "built_at_utc": "2026-11-28T16:42:23+00:00",
+  "built_at_utc": "2026-11-29T08:02:31+00:00",
   "inputs": [
     {
       "path": "results/exploratory/closing_formulas/closing_formula_validation_sample.csv",

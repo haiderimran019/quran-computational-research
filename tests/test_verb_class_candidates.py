@@ -138,8 +138,43 @@ class BlindnessTest(unittest.TestCase):
             self.assertIsNone(re.search(pat, src, re.I), pat)
 
     def test_every_proposal_class_is_known(self):
-        from src.exploratory.verb_class_candidates import CLASSES, load_proposals
-        self.assertTrue(set(load_proposals().proposed_class) <= set(CLASSES))
+        from src.exploratory.verb_class_candidates import LLM_CLASSES, load_proposals
+        self.assertTrue(set(load_proposals().proposed_class) <= set(LLM_CLASSES))
+
+
+class HumanDecisionTests(unittest.TestCase):
+    """User decisions of 2026-11-29: keep revive_give_life; fold move_flow into natural_process."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.c = pd.read_csv(OUTD / "verb_class_candidates.csv", keep_default_na=False)
+        cls.d = pd.read_csv(OUTD / "verb_class_human_decisions.csv", keep_default_na=False)
+
+    def test_decisions_recorded(self):
+        self.assertEqual(set(self.d.decided_by), {"haider"})
+        rows = {(r.class_from, r.class_to) for r in self.d.itertuples()}
+        self.assertEqual(rows, {("revive_give_life", "revive_give_life"), ("move_flow", "natural_process")})
+        self.assertTrue((self.d.reason.str.strip() != "").all())
+
+    def test_applied_independently(self):
+        # Re-derive the final class from the LLM proposal with the two decisions written out here.
+        expect = self.c.llm_proposed_class.replace({"move_flow": "natural_process"})
+        self.assertEqual(list(self.c.proposed_class), list(expect))
+        self.assertNotIn("move_flow", set(self.c.proposed_class))
+        self.assertGreater((self.c.proposed_class == "natural_process").sum(), 0)
+        self.assertGreater((self.c.proposed_class == "revive_give_life").sum(), 0)
+        self.assertEqual(set(self.c.loc[self.c.llm_proposed_class == "move_flow", "proposed_class"]),
+                         {"natural_process"})
+
+    def test_review_columns_stay_blank(self):
+        self.assertTrue((self.c.review_class == "").all() and (self.c.review_notes == "").all())
+
+    def test_bad_decision_fails_loudly(self):
+        from src.exploratory.verb_class_candidates import apply_decisions, load_proposals
+        bad = self.d.copy()
+        bad.loc[0, "class_to"] = "not_a_class"
+        with self.assertRaises(ValueError):
+            apply_decisions(load_proposals(), bad)
 
 
 if __name__ == "__main__":

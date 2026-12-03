@@ -2,7 +2,7 @@
   "dataset_name": "oath_qac_disagreements.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/oath_detector.py",
-  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "built_at_utc": "2026-11-29T09:44:10+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -13,7 +13,7 @@
       "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
     }
   ],
-  "output_sha256": "359efee2590d2191c775795350aecbd6976f5d8b975390528cf71c75b3066a82",
+  "output_sha256": "9288ae06aea6c5489112b8166fff0c728ec76083e5f304e66b66e7415c0085d9",
   "row_count": 61,
   "key_columns": [
     "surah",
@@ -62,6 +62,14 @@
     "reason": {
       "dtype": "str",
       "description": "Why they disagree (rule family)"
+    },
+    "my_verdict": {
+      "dtype": "str",
+      "description": "HUMAN: detector / qac / unsure (who is right on this word); blank until reviewed, kept on rerun"
+    },
+    "my_notes": {
+      "dtype": "str",
+      "description": "HUMAN: free notes; blank until reviewed, kept on rerun"
     }
   },
   "status": "exploratory (not pre-registered)",
@@ -69,6 +77,11 @@
     "MAX_GAP": 2,
     "JAWAB_WINDOW": 3,
     "REOPEN_WINDOW": 5,
-    "NEAR": 2
+    "NEAR": 2,
+    "my_verdict_values": [
+      "detector",
+      "qac",
+      "unsure"
+    ]
   }
 }
