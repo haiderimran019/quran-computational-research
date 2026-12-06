@@ -94,7 +94,8 @@ as an interim, unverified secondary ordering (`data/processed/revelation/`).
 
 ## Exploratory findings so far
 
-All exploratory and not pre-registered. Details in `results/exploratory/ml_scout/`.
+All exploratory and not pre-registered. Details in `results/exploratory/ml_scout/` and
+`results/exploratory/nature_discovery/`.
 
 - **Nature words group by role, not by science category.** Embeddings built from the Qur'an's
   own co-occurrences place sun, moon, star, night and day together, and maṭar (rain) near
@@ -104,6 +105,19 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
   (silhouette under 0.1), so these are tendencies.
 - **Style alone recovers the Makki/Madani split** (surah AUC 0.93; 0.92 without proper nouns
   and the disjoined letters), but ayah length does most of the work.
+- **Nature concepts come in a near-fixed order** (`docs/nature_discovery.md`, D1). Sky comes
+  before earth in 201 of 222 ayahs, night before day in 40 of 42, sun before moon in 17 of 18,
+  hearing before sight in 13 of 14. 82.6 % of ordered pairs follow their pair's majority
+  direction, against 62.4 % when the order inside each ayah is shuffled (p < 0.001), with half
+  the expected intransitive triads. Earth-first reversals often say "for you" (*lakum*: 33 % vs
+  6.5 %); this was found after reading those ayahs, so it is a lead, not a result.
+- **"We" is the voice of intervention in history, "He" of cosmic acts** (D2). Sending, revealing,
+  drowning, destroying and saving lean "We"; giving life and death, subjugating and originating
+  lean "He" (BH q < 0.05; the 3MS referent is not yet resolved). The well-known switch to "We"
+  at vegetation (6:99, 27:60) is not a general pattern: three tests are null.
+- **Plural wind (*riyāḥ*) is never near punishment; the punishment winds are singular** (D3,
+  0/10 vs 5–10/19; small n, not significant with the planned cue list). Nature content does not
+  predict the closing formula beyond its frame (D4, p = 0.15).
 
 ## Human review
 

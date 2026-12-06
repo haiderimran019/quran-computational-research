@@ -1,0 +1,77 @@
+{
+  "dataset_name": "above_below_pairs.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-06T13:51:10+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "b59fa1db80bf118e4713ef1d30f19a2fa127f93aa4a77dcc7594b0133d0c6741",
+  "row_count": 11,
+  "key_columns": [
+    "heavens_concept",
+    "terrestrial_concept"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "heavens_concept": {
+      "dtype": "str",
+      "description": "Concept of domain cosmology_astronomy"
+    },
+    "terrestrial_concept": {
+      "dtype": "str",
+      "description": "Concept of domain earth_science, botany or zoology"
+    },
+    "n_ayahs": {
+      "dtype": "int64",
+      "description": "Ayahs holding both"
+    },
+    "n_heavens_first": {
+      "dtype": "int64",
+      "description": "Ayahs where the heavens concept comes first"
+    },
+    "share_heavens_first": {
+      "dtype": "float64",
+      "description": "n_heavens_first / n_ayahs"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261206,
+    "n_perm": 10000,
+    "pair_min_n": 8,
+    "order_min_n": 3,
+    "water_plant_classes": [
+      "bring_forth",
+      "revive_give_life",
+      "send_down"
+    ],
+    "action_exclude": [
+      "other",
+      "praise_prostrate"
+    ],
+    "number_min": 3,
+    "lemma_min": 10,
+    "rank_min_instances": 20,
+    "closing_min_root": 10,
+    "closing_min_concept": 5,
+    "closing_perm": 1000,
+    "closing_folds": 5
+  }
+}

@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 234,
+  "dataset_count": 253,
   "datasets": [
     {
       "file_type": "csv",
@@ -3054,7 +3054,7 @@
         },
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -5926,7 +5926,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         },
         {
           "file_path": "tests/test_feature_catalog.py",
@@ -7326,6 +7326,7 @@
         "tests/test_feature_catalog.py",
         "tests/test_feature_integration.py",
         "tests/test_ml_scout.py",
+        "tests/test_nature_discovery.py",
         "tests/test_oath_detector.py",
         "tests/test_surah_morphology_features.py",
         "tests/test_verb_class_candidates.py"
@@ -7341,7 +7342,7 @@
         },
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         },
         {
           "file_path": "tests/test_feature_catalog.py",
@@ -7356,6 +7357,10 @@
           "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         },
         {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        },
+        {
           "file_path": "tests/test_oath_detector.py",
           "sha256": "eda9ba4cbaafab9e95b1339041bcfef643d276d2e62c98f72b7bacd54cc30e45"
         },
@@ -7365,7 +7370,7 @@
         },
         {
           "file_path": "tests/test_verb_class_candidates.py",
-          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
+          "sha256": "3131fc01a5e8244c89073f661639312cc8cca96f46e47ad8a053000d2afe236a"
         }
       ],
       "validation_status": "processed and audited",
@@ -18241,7 +18246,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -18252,7 +18257,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18326,7 +18331,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -18337,7 +18342,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18436,7 +18441,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -18455,6 +18460,106 @@
     },
     {
       "file_type": "csv",
+      "dataset_name": "closing_formula_tier_counts.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_tier_counts.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "formula_tier"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 3,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "772dbf695978d4ce0d30d5325eb021a3d0424fc331dce610293a7229b55f50f2",
+      "column_definitions": {
+        "formula_tier": {
+          "dtype": "str",
+          "definition": "core, secondary, or ALL (both tiers). Q1 analyses use core by default.",
+          "definition_source": "manifest"
+        },
+        "n_types": {
+          "dtype": "int64",
+          "definition": "Formula types in the tier.",
+          "definition_source": "manifest"
+        },
+        "formula_types": {
+          "dtype": "str",
+          "definition": "The types in the tier (|-separated).",
+          "definition_source": "manifest"
+        },
+        "n_rows": {
+          "dtype": "int64",
+          "definition": "Formula occurrences.",
+          "definition_source": "manifest"
+        },
+        "n_ayah_final": {
+          "dtype": "int64",
+          "definition": "Occurrences that end their ayah.",
+          "definition_source": "manifest"
+        },
+        "n_distinct_ayahs": {
+          "dtype": "int64",
+          "definition": "Distinct ayahs with a formula of the tier (an ayah may hold both tiers).",
+          "definition_source": "manifest"
+        },
+        "n_distinct_ayahs_ayah_final": {
+          "dtype": "int64",
+          "definition": "Distinct ayahs ending in a formula of the tier.",
+          "definition_source": "manifest"
+        },
+        "n_surahs_ayah_final": {
+          "dtype": "int64",
+          "definition": "Surahs with an ayah-final formula of the tier.",
+          "definition_source": "manifest"
+        },
+        "n_verb_2MP": {
+          "dtype": "int64",
+          "definition": "Occurrences whose verb is 2MP.",
+          "definition_source": "manifest"
+        },
+        "n_verb_3MP": {
+          "dtype": "int64",
+          "definition": "Occurrences whose verb is 3MP.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/atlas/ayah_atlas.csv",
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/closing_formulas.py",
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/closing_formulas/closing_formula_tier_counts.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text."
+      },
+      "limitations": "Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
       "dataset_name": "closing_formula_type_counts.csv",
       "file_path": "results/exploratory/closing_formulas/closing_formula_type_counts.csv",
       "dataset_layer": "results",
@@ -18464,13 +18569,18 @@
       "primary_key_source": "manifest",
       "primary_key_unique": true,
       "row_count": 22,
-      "column_count": 8,
+      "column_count": 9,
       "empty_header_columns": [],
-      "sha256": "71350e3aebc69787c2dcaacec2dcc18c360ab489b9af93ab81b6dedb33ad399e",
+      "sha256": "3aae980fb367c408fd634a01d394e73e76ca2a46b22d1fdc26edf6e381fc66ef",
       "column_definitions": {
         "formula_type": {
           "dtype": "str",
           "definition": "Formula type, or ALL.",
+          "definition_source": "manifest"
+        },
+        "formula_tier": {
+          "dtype": "str",
+          "definition": "core (cognition / belief formulas; the Q1 default) or secondary (a_la, akthar_pcpl, ma_la, sawfa, wa_antum: kept as context). User decision 2026-11-29; does not change detection. 'all' on the ALL row.",
           "definition_source": "manifest"
         },
         "n_rows": {
@@ -18519,13 +18629,20 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
       "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
+      "test_coverage": [
+        "tests/test_closing_formulas.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_closing_formulas.py",
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
+        }
+      ],
       "validation_status": "analysis-output; not a validated feature dataset",
       "provenance": {
         "manifest": "results/exploratory/closing_formulas/closing_formula_type_counts.manifest.json",
@@ -18577,7 +18694,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -18588,7 +18705,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18667,7 +18784,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -18678,7 +18795,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18782,7 +18899,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -18793,7 +18910,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18864,7 +18981,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -18896,9 +19013,9 @@
       "primary_key_source": "manifest",
       "primary_key_unique": true,
       "row_count": 473,
-      "column_count": 23,
+      "column_count": 24,
       "empty_header_columns": [],
-      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba",
+      "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d",
       "column_definitions": {
         "surah": {
           "dtype": "int64",
@@ -18923,6 +19040,11 @@
         "formula_type": {
           "dtype": "str",
           "definition": "Rule family that matched; see FORMULA_RULES in the builder and docs/closing_formulas.md.",
+          "definition_source": "manifest"
+        },
+        "formula_tier": {
+          "dtype": "str",
+          "definition": "core (cognition / belief formulas; the Q1 default) or secondary (a_la, akthar_pcpl, ma_la, sawfa, wa_antum: kept as context). User decision 2026-11-29; does not change detection.",
           "definition_source": "manifest"
         },
         "formula_text": {
@@ -19026,7 +19148,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "audit_scripts": [],
@@ -19037,7 +19159,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_closing_formulas.py",
-          "sha256": "d343d3e332461c4ee60eb63c7605486bcef1b6f23a78ae42c5137ab08dac0550"
+          "sha256": "2b482ad693c8d8d5ed08408129941fcf9bc408bce3343cd20ae2dfc52e7d4c88"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20529,6 +20651,1580 @@
     },
     {
       "file_type": "csv",
+      "dataset_name": "above_below_pairs.csv",
+      "file_path": "results/exploratory/nature_discovery/above_below_pairs.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "heavens_concept",
+        "terrestrial_concept"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 11,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "b59fa1db80bf118e4713ef1d30f19a2fa127f93aa4a77dcc7594b0133d0c6741",
+      "column_definitions": {
+        "heavens_concept": {
+          "dtype": "str",
+          "definition": "Concept of domain cosmology_astronomy",
+          "definition_source": "manifest"
+        },
+        "terrestrial_concept": {
+          "dtype": "str",
+          "definition": "Concept of domain earth_science, botany or zoology",
+          "definition_source": "manifest"
+        },
+        "n_ayahs": {
+          "dtype": "int64",
+          "definition": "Ayahs holding both",
+          "definition_source": "manifest"
+        },
+        "n_heavens_first": {
+          "dtype": "int64",
+          "definition": "Ayahs where the heavens concept comes first",
+          "definition_source": "manifest"
+        },
+        "share_heavens_first": {
+          "dtype": "float64",
+          "definition": "n_heavens_first / n_ayahs",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/above_below_pairs.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "above_below_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/above_below_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "subset"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 3,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "7dcb6f98f4676683f10e6e9bcc0d93a7ced7c134e722d848dca8db772bb1d900",
+      "column_definitions": {
+        "subset": {
+          "dtype": "str",
+          "definition": "Pairs included",
+          "definition_source": "manifest"
+        },
+        "pairs": {
+          "dtype": "int64",
+          "definition": "Pairs",
+          "definition_source": "manifest"
+        },
+        "pairs_heavens_first": {
+          "dtype": "int64",
+          "definition": "Pairs with heavens first in the majority",
+          "definition_source": "manifest"
+        },
+        "pairs_terrestrial_first": {
+          "dtype": "int64",
+          "definition": "Pairs with the terrestrial concept first in the majority",
+          "definition_source": "manifest"
+        },
+        "pairs_tied": {
+          "dtype": "int64",
+          "definition": "Tied pairs",
+          "definition_source": "manifest"
+        },
+        "pair_sign_p": {
+          "dtype": "float64",
+          "definition": "Two-sided sign test over pairs (ties dropped)",
+          "definition_source": "manifest"
+        },
+        "instances": {
+          "dtype": "int64",
+          "definition": "Ayah instances summed over pairs",
+          "definition_source": "manifest"
+        },
+        "instances_heavens_first": {
+          "dtype": "int64",
+          "definition": "Instances with heavens first",
+          "definition_source": "manifest"
+        },
+        "instance_binom_p": {
+          "dtype": "float64",
+          "definition": "Two-sided binomial p over instances (not independent)",
+          "definition_source": "manifest"
+        },
+        "status": {
+          "dtype": "str",
+          "definition": "Planning status",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/above_below_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_content_enrichment.csv",
+      "file_path": "results/exploratory/nature_discovery/closing_content_enrichment.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "feature_kind",
+        "feature",
+        "verb_root"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 252,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "ef425bb35c42565854abdd09b1b2d921b26df931468a0a1b3008b4888338fff2",
+      "column_definitions": {
+        "feature_kind": {
+          "dtype": "str",
+          "definition": "concept or domain",
+          "definition_source": "manifest"
+        },
+        "feature": {
+          "dtype": "str",
+          "definition": "Concept id or domain",
+          "definition_source": "manifest"
+        },
+        "verb_root": {
+          "dtype": "str",
+          "definition": "Closing verb root (rare roots pooled as other)",
+          "definition_source": "manifest"
+        },
+        "n_with_feature": {
+          "dtype": "int64",
+          "definition": "Units with the feature",
+          "definition_source": "manifest"
+        },
+        "n_with_feature_and_root": {
+          "dtype": "int64",
+          "definition": "Units with the feature and this root",
+          "definition_source": "manifest"
+        },
+        "n_root": {
+          "dtype": "int64",
+          "definition": "Units with this root",
+          "definition_source": "manifest"
+        },
+        "lift": {
+          "dtype": "float64",
+          "definition": "P(root | feature) / P(root)",
+          "definition_source": "manifest"
+        },
+        "odds_ratio": {
+          "dtype": "float64",
+          "definition": "Fisher odds ratio",
+          "definition_source": "manifest"
+        },
+        "fisher_p": {
+          "dtype": "float64",
+          "definition": "Two-sided Fisher p",
+          "definition_source": "manifest"
+        },
+        "fisher_q": {
+          "dtype": "float64",
+          "definition": "BH q over the whole table",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/closing_content_enrichment.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "closing_content_model.csv",
+      "file_path": "results/exploratory/nature_discovery/closing_content_model.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 13,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "68a455cea32fc54495536017dbb1f3224a4a3846dda34cdeeba534694e07bc9e",
+      "column_definitions": {
+        "metric": {
+          "dtype": "str",
+          "definition": "Metric name",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "float64",
+          "definition": "Value",
+          "definition_source": "manifest"
+        },
+        "note": {
+          "dtype": "str",
+          "definition": "How it was computed",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/closing_content_model.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "earth_sky_ayahs.csv",
+      "file_path": "results/exploratory/nature_discovery/earth_sky_ayahs.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 222,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "467a6541cd6b19d7ca672e603c824c8cf4ed20520c7c2a16ad44b97f11e2cf18",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah",
+          "definition_source": "manifest"
+        },
+        "order": {
+          "dtype": "str",
+          "definition": "earth_first or sky_first (first mention)",
+          "definition_source": "manifest"
+        },
+        "has_second_person": {
+          "dtype": "bool",
+          "definition": "A word in the ayah carries a 2nd-person verb or pronoun (QAC features)",
+          "definition_source": "manifest"
+        },
+        "has_lakum": {
+          "dtype": "bool",
+          "definition": "The ayah holds the preposition l(i)- with a 2MP pronoun ('for you')",
+          "definition_source": "manifest"
+        },
+        "text": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani text of the ayah",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/earth_sky_ayahs.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "earth_sky_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/earth_sky_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 2,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "751883ab10d61cfb4d505446239170b91a48a65205a52ab7c6992fe0ecab9ad6",
+      "column_definitions": {
+        "feature": {
+          "dtype": "str",
+          "definition": "Feature tested",
+          "definition_source": "manifest"
+        },
+        "earth_first_with": {
+          "dtype": "int64",
+          "definition": "Earth-first ayahs with the feature",
+          "definition_source": "manifest"
+        },
+        "earth_first_n": {
+          "dtype": "int64",
+          "definition": "Earth-first ayahs",
+          "definition_source": "manifest"
+        },
+        "sky_first_with": {
+          "dtype": "int64",
+          "definition": "Sky-first ayahs with the feature",
+          "definition_source": "manifest"
+        },
+        "sky_first_n": {
+          "dtype": "int64",
+          "definition": "Sky-first ayahs",
+          "definition_source": "manifest"
+        },
+        "share_earth_first": {
+          "dtype": "float64",
+          "definition": "Share among earth-first",
+          "definition_source": "manifest"
+        },
+        "share_sky_first": {
+          "dtype": "float64",
+          "definition": "Share among sky-first",
+          "definition_source": "manifest"
+        },
+        "odds_ratio": {
+          "dtype": "float64",
+          "definition": "Fisher odds ratio",
+          "definition_source": "manifest"
+        },
+        "fisher_p": {
+          "dtype": "float64",
+          "definition": "Two-sided Fisher exact p",
+          "definition_source": "manifest"
+        },
+        "status": {
+          "dtype": "str",
+          "definition": "Whether the test was planned",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/earth_sky_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "number_tone.csv",
+      "file_path": "results/exploratory/nature_discovery/number_tone.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "lemma",
+        "cue_variant"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 57,
+      "column_count": 15,
+      "empty_header_columns": [],
+      "sha256": "5c2b82b14f6060e13a1a659d08c03e0ff36ead3859b4ed2c0dbafeee980088e3",
+      "column_definitions": {
+        "lemma": {
+          "dtype": "str",
+          "definition": "QAC noun lemma",
+          "definition_source": "manifest"
+        },
+        "concept": {
+          "dtype": "str",
+          "definition": "Strict concept id",
+          "definition_source": "manifest"
+        },
+        "cue_variant": {
+          "dtype": "str",
+          "definition": "Cue list and context window",
+          "definition_source": "manifest"
+        },
+        "n_singular": {
+          "dtype": "int64",
+          "definition": "Singular tokens",
+          "definition_source": "manifest"
+        },
+        "singular_punish": {
+          "dtype": "int64",
+          "definition": "Singular tokens with a punishment cue in context",
+          "definition_source": "manifest"
+        },
+        "singular_bless": {
+          "dtype": "int64",
+          "definition": "Singular tokens with a blessing cue in context",
+          "definition_source": "manifest"
+        },
+        "n_plural": {
+          "dtype": "int64",
+          "definition": "Plural tokens",
+          "definition_source": "manifest"
+        },
+        "plural_punish": {
+          "dtype": "int64",
+          "definition": "Plural tokens with a punishment cue",
+          "definition_source": "manifest"
+        },
+        "plural_bless": {
+          "dtype": "int64",
+          "definition": "Plural tokens with a blessing cue",
+          "definition_source": "manifest"
+        },
+        "punish_odds_sing_vs_plur": {
+          "dtype": "float64",
+          "definition": "Fisher odds ratio, punishment cue, singular vs plural",
+          "definition_source": "manifest"
+        },
+        "punish_fisher_p": {
+          "dtype": "float64",
+          "definition": "Two-sided Fisher p",
+          "definition_source": "manifest"
+        },
+        "bless_odds_sing_vs_plur": {
+          "dtype": "float64",
+          "definition": "Fisher odds ratio, blessing cue",
+          "definition_source": "manifest"
+        },
+        "bless_fisher_p": {
+          "dtype": "float64",
+          "definition": "Two-sided Fisher p",
+          "definition_source": "manifest"
+        },
+        "punish_fisher_q": {
+          "dtype": "float64",
+          "definition": "BH q within cue variant",
+          "definition_source": "manifest"
+        },
+        "bless_fisher_q": {
+          "dtype": "float64",
+          "definition": "BH q within cue variant",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/number_tone.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "order_linearity.csv",
+      "file_path": "results/exploratory/nature_discovery/order_linearity.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 9,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "9d1f0f353e44cff8a35b18c9cfcd90bb59f4e5940b7b59c742e447264e7df2d6",
+      "column_definitions": {
+        "metric": {
+          "dtype": "str",
+          "definition": "Metric name",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "float64",
+          "definition": "Value",
+          "definition_source": "manifest"
+        },
+        "note": {
+          "dtype": "str",
+          "definition": "How it was computed",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/order_linearity.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "order_ranking.csv",
+      "file_path": "results/exploratory/nature_discovery/order_ranking.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "concept"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 61,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "8de5c9175cf1112390df6409e476839986562f3e39a3a381ca6494927f15ef7c",
+      "column_definitions": {
+        "rank": {
+          "dtype": "int64",
+          "definition": "Rank by Bradley-Terry strength (1 = tends to be mentioned first)",
+          "definition_source": "manifest"
+        },
+        "concept": {
+          "dtype": "str",
+          "definition": "Concept id",
+          "definition_source": "manifest"
+        },
+        "domain": {
+          "dtype": "str",
+          "definition": "Lexicon domain",
+          "definition_source": "manifest"
+        },
+        "bt_log_strength": {
+          "dtype": "float64",
+          "definition": "log Bradley-Terry strength (geometric mean 0)",
+          "definition_source": "manifest"
+        },
+        "n_partners": {
+          "dtype": "int64",
+          "definition": "Concepts it is paired with (pairs with >= 3 co-occurrences)",
+          "definition_source": "manifest"
+        },
+        "n_instances": {
+          "dtype": "int64",
+          "definition": "Ordered pair instances it takes part in",
+          "definition_source": "manifest"
+        },
+        "share_first": {
+          "dtype": "float64",
+          "definition": "Share of those where it comes first",
+          "definition_source": "manifest"
+        },
+        "well_supported": {
+          "dtype": "bool",
+          "definition": "n_instances >= 20 and n_partners >= 3 (strength of the others rests on few ayahs)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/order_ranking.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "pair_order.csv",
+      "file_path": "results/exploratory/nature_discovery/pair_order.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "usual_first",
+        "usual_second"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 36,
+      "column_count": 15,
+      "empty_header_columns": [],
+      "sha256": "c4ee77da55147eec655a3b9672ed07dede891d0bcd09fa0f798e090422f7cf9d",
+      "column_definitions": {
+        "usual_first": {
+          "dtype": "str",
+          "definition": "Concept id that comes first in most co-occurrences",
+          "definition_source": "manifest"
+        },
+        "usual_second": {
+          "dtype": "str",
+          "definition": "The other concept id",
+          "definition_source": "manifest"
+        },
+        "domain_first": {
+          "dtype": "str",
+          "definition": "Lexicon domain of usual_first",
+          "definition_source": "manifest"
+        },
+        "domain_second": {
+          "dtype": "str",
+          "definition": "Lexicon domain of usual_second",
+          "definition_source": "manifest"
+        },
+        "n_ayahs": {
+          "dtype": "int64",
+          "definition": "Ayahs holding both concepts",
+          "definition_source": "manifest"
+        },
+        "n_usual_order": {
+          "dtype": "int64",
+          "definition": "Ayahs where usual_first is mentioned first",
+          "definition_source": "manifest"
+        },
+        "n_reversed": {
+          "dtype": "int64",
+          "definition": "Ayahs where usual_second is mentioned first",
+          "definition_source": "manifest"
+        },
+        "share_usual_order": {
+          "dtype": "float64",
+          "definition": "n_usual_order / n_ayahs",
+          "definition_source": "manifest"
+        },
+        "binom_p": {
+          "dtype": "float64",
+          "definition": "Two-sided binomial p against 0.5 (ayahs treated as independent; stock phrases repeat)",
+          "definition_source": "manifest"
+        },
+        "n_surahs_usual": {
+          "dtype": "int64",
+          "definition": "Surahs where the usual order is in the majority",
+          "definition_source": "manifest"
+        },
+        "n_surahs_reversed": {
+          "dtype": "int64",
+          "definition": "Surahs where the reversed order is in the majority",
+          "definition_source": "manifest"
+        },
+        "n_surahs_tied": {
+          "dtype": "int64",
+          "definition": "Surahs with equal counts",
+          "definition_source": "manifest"
+        },
+        "surah_sign_p": {
+          "dtype": "float64",
+          "definition": "Two-sided sign test over surahs (ties dropped)",
+          "definition_source": "manifest"
+        },
+        "binom_q": {
+          "dtype": "float64",
+          "definition": "Benjamini-Hochberg q of binom_p over the pairs listed",
+          "definition_source": "manifest"
+        },
+        "surah_sign_q": {
+          "dtype": "float64",
+          "definition": "BH q of surah_sign_p",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/pair_order.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "voice_class_profile.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_class_profile.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "verb_class"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 8,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "7b9742c9618d2b1fc09a571a06ef2721d4ec032e3d6aea658608a12b1ac3e949",
+      "column_definitions": {
+        "verb_class": {
+          "dtype": "str",
+          "definition": "A4 proposed verb class",
+          "definition_source": "manifest"
+        },
+        "n_1P": {
+          "dtype": "int64",
+          "definition": "Active 1P tokens",
+          "definition_source": "manifest"
+        },
+        "n_3MS": {
+          "dtype": "int64",
+          "definition": "Active 3MS tokens",
+          "definition_source": "manifest"
+        },
+        "share_1P": {
+          "dtype": "float64",
+          "definition": "n_1P / (n_1P + n_3MS)",
+          "definition_source": "manifest"
+        },
+        "n_1P_nature": {
+          "dtype": "int64",
+          "definition": "1P tokens in nature ayahs",
+          "definition_source": "manifest"
+        },
+        "n_3MS_nature": {
+          "dtype": "int64",
+          "definition": "3MS tokens in nature ayahs",
+          "definition_source": "manifest"
+        },
+        "share_1P_nature": {
+          "dtype": "float64",
+          "definition": "1P share in nature ayahs",
+          "definition_source": "manifest"
+        },
+        "top_lemmas_1P": {
+          "dtype": "str",
+          "definition": "Most frequent 1P lemmas (QAC Buckwalter) with counts",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/voice_class_profile.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "voice_lemma_profile.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_lemma_profile.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "lemma"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 31,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "5e62b9d564e9f43b58211bb76fb9c955fb025b76b767cf88875d35405e7a21a9",
+      "column_definitions": {
+        "lemma": {
+          "dtype": "str",
+          "definition": "QAC verb lemma (Buckwalter)",
+          "definition_source": "manifest"
+        },
+        "verb_class": {
+          "dtype": "str",
+          "definition": "A4 proposed class",
+          "definition_source": "manifest"
+        },
+        "n_1P": {
+          "dtype": "int64",
+          "definition": "Active 1P tokens",
+          "definition_source": "manifest"
+        },
+        "n_3MS": {
+          "dtype": "int64",
+          "definition": "Active 3MS tokens",
+          "definition_source": "manifest"
+        },
+        "share_1P": {
+          "dtype": "float64",
+          "definition": "n_1P / (n_1P + n_3MS)",
+          "definition_source": "manifest"
+        },
+        "binom_p": {
+          "dtype": "float64",
+          "definition": "Two-sided binomial p against overall_share_1P",
+          "definition_source": "manifest"
+        },
+        "n_after_relative": {
+          "dtype": "int64",
+          "definition": "Tokens right after a relative pronoun (alladhi, man ...), where 3rd person is forced",
+          "definition_source": "manifest"
+        },
+        "share_1P_not_after_relative": {
+          "dtype": "float64",
+          "definition": "1P share with those tokens dropped (sensitivity)",
+          "definition_source": "manifest"
+        },
+        "binom_p_not_after_relative": {
+          "dtype": "float64",
+          "definition": "Two-sided binomial p of the sensitivity share against the overall 1P share with after-relative tokens dropped",
+          "definition_source": "manifest"
+        },
+        "binom_q": {
+          "dtype": "float64",
+          "definition": "BH q over listed lemmas",
+          "definition_source": "manifest"
+        },
+        "binom_q_not_after_relative": {
+          "dtype": "float64",
+          "definition": "BH q of binom_p_not_after_relative",
+          "definition_source": "manifest"
+        },
+        "overall_share_1P": {
+          "dtype": "float64",
+          "definition": "1P share over all active 1P/3MS action verbs",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/voice_lemma_profile.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "voice_switches.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_switches.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_from"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 35,
+      "column_count": 13,
+      "empty_header_columns": [],
+      "sha256": "ad081d5685a0c66935fb688b3e4dda325d9926a726b83119be4b56fbb8b5a0a3",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah",
+          "definition_source": "manifest"
+        },
+        "word_from": {
+          "dtype": "int64",
+          "definition": "Word position of the first verb",
+          "definition_source": "manifest"
+        },
+        "word_to": {
+          "dtype": "int64",
+          "definition": "Word position of the next action verb",
+          "definition_source": "manifest"
+        },
+        "person_from": {
+          "dtype": "str",
+          "definition": "Person of the first verb (1P/3MS)",
+          "definition_source": "manifest"
+        },
+        "person_to": {
+          "dtype": "str",
+          "definition": "Person of the next verb",
+          "definition_source": "manifest"
+        },
+        "lemma_from": {
+          "dtype": "str",
+          "definition": "QAC lemma of the first verb",
+          "definition_source": "manifest"
+        },
+        "lemma_to": {
+          "dtype": "str",
+          "definition": "QAC lemma of the next verb",
+          "definition_source": "manifest"
+        },
+        "class_from": {
+          "dtype": "str",
+          "definition": "A4 proposed class of the first verb",
+          "definition_source": "manifest"
+        },
+        "class_to": {
+          "dtype": "str",
+          "definition": "A4 proposed class of the next verb",
+          "definition_source": "manifest"
+        },
+        "is_switch": {
+          "dtype": "bool",
+          "definition": "person_from != person_to",
+          "definition_source": "manifest"
+        },
+        "nature_ayah": {
+          "dtype": "bool",
+          "definition": "The ayah holds a strict nature concept",
+          "definition_source": "manifest"
+        },
+        "text": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani text of the ayah",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/voice_switches.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "voice_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 5,
+      "column_count": 7,
+      "empty_header_columns": [],
+      "sha256": "11e9cd71c60506a2502a703afde16ddedf92867a4a032ddeda2b99d2f07a017b",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "Test name",
+          "definition_source": "manifest"
+        },
+        "observed": {
+          "dtype": "float64",
+          "definition": "Observed value",
+          "definition_source": "manifest"
+        },
+        "comparison": {
+          "dtype": "float64",
+          "definition": "Null mean or comparison value",
+          "definition_source": "manifest"
+        },
+        "statistic": {
+          "dtype": "float64",
+          "definition": "Test statistic (see note)",
+          "definition_source": "manifest"
+        },
+        "p_value": {
+          "dtype": "float64",
+          "definition": "p value (see note for sidedness)",
+          "definition_source": "manifest"
+        },
+        "n": {
+          "dtype": "int64",
+          "definition": "Units in the test",
+          "definition_source": "manifest"
+        },
+        "note": {
+          "dtype": "str",
+          "definition": "Definition",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/voice_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "voice_transitions.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_transitions.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_from"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 354,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "48d8bc0f07ab54a841186ad4cacadc63eecc42383332b3b9dd6840242bff6cbf",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah",
+          "definition_source": "manifest"
+        },
+        "word_from": {
+          "dtype": "int64",
+          "definition": "Word position of the first verb",
+          "definition_source": "manifest"
+        },
+        "word_to": {
+          "dtype": "int64",
+          "definition": "Word position of the next action verb",
+          "definition_source": "manifest"
+        },
+        "person_from": {
+          "dtype": "str",
+          "definition": "Person of the first verb (1P/3MS)",
+          "definition_source": "manifest"
+        },
+        "person_to": {
+          "dtype": "str",
+          "definition": "Person of the next verb",
+          "definition_source": "manifest"
+        },
+        "lemma_from": {
+          "dtype": "str",
+          "definition": "QAC lemma of the first verb",
+          "definition_source": "manifest"
+        },
+        "lemma_to": {
+          "dtype": "str",
+          "definition": "QAC lemma of the next verb",
+          "definition_source": "manifest"
+        },
+        "class_from": {
+          "dtype": "str",
+          "definition": "A4 proposed class of the first verb",
+          "definition_source": "manifest"
+        },
+        "class_to": {
+          "dtype": "str",
+          "definition": "A4 proposed class of the next verb",
+          "definition_source": "manifest"
+        },
+        "is_switch": {
+          "dtype": "bool",
+          "definition": "person_from != person_to",
+          "definition_source": "manifest"
+        },
+        "nature_ayah": {
+          "dtype": "bool",
+          "definition": "The ayah holds a strict nature concept",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/voice_transitions.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "wind_cases.csv",
+      "file_path": "results/exploratory/nature_discovery/wind_cases.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 29,
+      "column_count": 9,
+      "empty_header_columns": [],
+      "sha256": "f3a8d9a442b36f7b125de775d4d798399ed6030baef00c97ba6080e868119f5c",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah",
+          "definition_source": "manifest"
+        },
+        "word": {
+          "dtype": "int64",
+          "definition": "Word position",
+          "definition_source": "manifest"
+        },
+        "number": {
+          "dtype": "str",
+          "definition": "singular / plural (QAC)",
+          "definition_source": "manifest"
+        },
+        "punish_cue_task2": {
+          "dtype": "bool",
+          "definition": "Ayah has a Task 2 punishment cue",
+          "definition_source": "manifest"
+        },
+        "bless_cue_task2": {
+          "dtype": "bool",
+          "definition": "Ayah has a Task 2 blessing cue",
+          "definition_source": "manifest"
+        },
+        "punish_cue_ext": {
+          "dtype": "bool",
+          "definition": "Ayah has an extended punishment cue",
+          "definition_source": "manifest"
+        },
+        "bless_cue_ext": {
+          "dtype": "bool",
+          "definition": "Ayah has an extended blessing cue",
+          "definition_source": "manifest"
+        },
+        "text": {
+          "dtype": "str",
+          "definition": "Tanzil Uthmani text",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "cb5c0e29795a100b92bd6010a0293d679a8fe4231ddf3d7c3b86b9730d90b7ca"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/wind_cases.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
       "dataset_name": "n1_concept_association.csv",
       "file_path": "results/exploratory/nature_engine/n1_concept_association.csv",
       "dataset_layer": "results",
@@ -20920,10 +22616,10 @@
       ],
       "primary_key_source": "manifest",
       "primary_key_unique": true,
-      "row_count": 50,
+      "row_count": 67,
       "column_count": 3,
       "empty_header_columns": [],
-      "sha256": "c5d4441d74302617f81e51a3eae1679131b846b7e4b4593387e215bb4fd973fb",
+      "sha256": "d50b31bdc30c36c3f6369ba9e2ff28d23d5425bd4137e243a288fadc176d2781",
       "column_definitions": {
         "metric": {
           "dtype": "str",
@@ -20950,7 +22646,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/oath_detector.py",
-          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+          "sha256": "c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e"
         }
       ],
       "audit_scripts": [],
@@ -20979,9 +22675,9 @@
       "primary_key_source": "manifest",
       "primary_key_unique": true,
       "row_count": 121,
-      "column_count": 18,
+      "column_count": 22,
       "empty_header_columns": [],
-      "sha256": "e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3",
+      "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0",
       "column_definitions": {
         "series_id": {
           "dtype": "str",
@@ -21045,7 +22741,7 @@
         },
         "speaker": {
           "dtype": "str",
-          "definition": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)",
+          "definition": "divine / human / unclear: HEURISTIC rule output (see speaker_rule in oath_series.csv); not changed by decisions",
           "definition_source": "manifest"
         },
         "position_in_series": {
@@ -21072,6 +22768,26 @@
           "dtype": "bool",
           "definition": "Object head matches nature lexicon v1 (root+lemma+POS; gloss-dependent entries excluded)",
           "definition_source": "manifest"
+        },
+        "speaker_final": {
+          "dtype": "str",
+          "definition": "speaker after the user's decisions in oath_series_human_decisions.csv (= speaker when no decision): divine / human / unclear / other_created_being",
+          "definition_source": "manifest"
+        },
+        "oath_status": {
+          "dtype": "str",
+          "definition": "oath (default for every detected series) / not_an_oath / reported_human_oath; set only by a human decision",
+          "definition_source": "manifest"
+        },
+        "decision_reason": {
+          "dtype": "str",
+          "definition": "'field=value: reason' of each human decision on the series (blank if none)",
+          "definition_source": "manifest"
+        },
+        "decided_by": {
+          "dtype": "str",
+          "definition": "Who decided (blank if no decision)",
+          "definition_source": "manifest"
         }
       },
       "source_datasets": [
@@ -21083,7 +22799,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/oath_detector.py",
-          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+          "sha256": "c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e"
         }
       ],
       "audit_scripts": [],
@@ -21120,9 +22836,9 @@
       "primary_key_source": "manifest",
       "primary_key_unique": true,
       "row_count": 61,
-      "column_count": 9,
+      "column_count": 11,
       "empty_header_columns": [],
-      "sha256": "359efee2590d2191c775795350aecbd6976f5d8b975390528cf71c75b3066a82",
+      "sha256": "9288ae06aea6c5489112b8166fff0c728ec76083e5f304e66b66e7415c0085d9",
       "column_definitions": {
         "surah": {
           "dtype": "int64",
@@ -21168,6 +22884,16 @@
           "dtype": "str",
           "definition": "Why they disagree (rule family)",
           "definition_source": "manifest"
+        },
+        "my_verdict": {
+          "dtype": "float64",
+          "definition": "HUMAN: detector / qac / unsure (who is right on this word); blank until reviewed, kept on rerun",
+          "definition_source": "manifest"
+        },
+        "my_notes": {
+          "dtype": "float64",
+          "definition": "HUMAN: free notes; blank until reviewed, kept on rerun",
+          "definition_source": "manifest"
         }
       },
       "source_datasets": [
@@ -21179,7 +22905,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/oath_detector.py",
-          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+          "sha256": "c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e"
         }
       ],
       "audit_scripts": [],
@@ -21214,9 +22940,9 @@
       "primary_key_source": "manifest",
       "primary_key_unique": true,
       "row_count": 77,
-      "column_count": 14,
+      "column_count": 18,
       "empty_header_columns": [],
-      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313",
+      "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3",
       "column_definitions": {
         "series_id": {
           "dtype": "str",
@@ -21250,7 +22976,7 @@
         },
         "speaker": {
           "dtype": "str",
-          "definition": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)",
+          "definition": "divine / human / unclear: HEURISTIC rule output (see speaker_rule in oath_series.csv); not changed by decisions",
           "definition_source": "manifest"
         },
         "speaker_rule": {
@@ -21287,6 +23013,26 @@
           "dtype": "str",
           "definition": "inna / la / qad / ma / in / neg / none (heuristic)",
           "definition_source": "manifest"
+        },
+        "speaker_final": {
+          "dtype": "str",
+          "definition": "speaker after the user's decisions in oath_series_human_decisions.csv (= speaker when no decision): divine / human / unclear / other_created_being",
+          "definition_source": "manifest"
+        },
+        "oath_status": {
+          "dtype": "str",
+          "definition": "oath (default for every detected series) / not_an_oath / reported_human_oath; set only by a human decision",
+          "definition_source": "manifest"
+        },
+        "decision_reason": {
+          "dtype": "str",
+          "definition": "'field=value: reason' of each human decision on the series (blank if none)",
+          "definition_source": "manifest"
+        },
+        "decided_by": {
+          "dtype": "str",
+          "definition": "Who decided (blank if no decision)",
+          "definition_source": "manifest"
         }
       },
       "source_datasets": [
@@ -21298,7 +23044,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/oath_detector.py",
-          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+          "sha256": "c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e"
         }
       ],
       "audit_scripts": [],
@@ -21372,7 +23118,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/oath_detector.py",
-          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+          "sha256": "c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e"
         }
       ],
       "audit_scripts": [],
@@ -21393,6 +23139,79 @@
         "manifest_provenance": "Hand judgement after reading the Arabic of every series. Not authoritative; for human review."
       },
       "limitations": "Hand judgement after reading the Arabic of every series. Not authoritative; for human review.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "oath_series_human_decisions.csv",
+      "file_path": "results/exploratory/oaths/oath_series_human_decisions.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "series_id",
+        "decision_field"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 4,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "4ca4831927ea32d1d0f6ee420e1020b17bccb457937cba4d12f279ce225384dc",
+      "column_definitions": {
+        "series_id": {
+          "dtype": "str",
+          "definition": "Series id from oath_series.csv (must exist)",
+          "definition_source": "manifest"
+        },
+        "decision_field": {
+          "dtype": "str",
+          "definition": "speaker or oath_status",
+          "definition_source": "manifest"
+        },
+        "decided_value": {
+          "dtype": "str",
+          "definition": "speaker: divine / human / unclear / other_created_being; oath_status: oath / not_an_oath / reported_human_oath",
+          "definition_source": "manifest"
+        },
+        "reason": {
+          "dtype": "str",
+          "definition": "Why (the user's words)",
+          "definition_source": "manifest"
+        },
+        "decided_by": {
+          "dtype": "str",
+          "definition": "Who decided",
+          "definition_source": "manifest"
+        },
+        "decided_on": {
+          "dtype": "str",
+          "definition": "Date (YYYY-MM-DD)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/oath_detector.py",
+          "sha256": "c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/oaths/oath_series_human_decisions.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule."
+      },
+      "limitations": "The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },
@@ -21689,9 +23508,9 @@
       "primary_key_source": "manifest",
       "primary_key_unique": true,
       "row_count": 176,
-      "column_count": 24,
+      "column_count": 26,
       "empty_header_columns": [],
-      "sha256": "d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96",
+      "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022",
       "column_definitions": {
         "lemma_bw": {
           "dtype": "str",
@@ -21750,7 +23569,17 @@
         },
         "proposed_class": {
           "dtype": "str",
-          "definition": "LLM-proposed verb class (proposal, not a decision)",
+          "definition": "Verb class: the LLM proposal after the user's class-level decisions (verb_class_human_decisions.csv); per-lemma review still pending",
+          "definition_source": "manifest"
+        },
+        "llm_proposed_class": {
+          "dtype": "str",
+          "definition": "Class as proposed by the LLM, before any decision (move_flow survives only here)",
+          "definition_source": "manifest"
+        },
+        "class_decision_id": {
+          "dtype": "str",
+          "definition": "decision_id in verb_class_human_decisions.csv that applies to the class (blank if none)",
           "definition_source": "manifest"
         },
         "proposed_class_basis": {
@@ -21824,7 +23653,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/verb_class_candidates.py",
-          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
+          "sha256": "85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796"
         }
       ],
       "audit_scripts": [],
@@ -21835,7 +23664,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_verb_class_candidates.py",
-          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
+          "sha256": "3131fc01a5e8244c89073f661639312cc8cca96f46e47ad8a053000d2afe236a"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21861,7 +23690,7 @@
       "row_count": 57,
       "column_count": 9,
       "empty_header_columns": [],
-      "sha256": "5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd",
+      "sha256": "06aa5483c41ac1428a46f520de04a9716624904ab86044b045f03cc01ab05f4f",
       "column_definitions": {
         "lemma_bw": {
           "dtype": "str",
@@ -21900,7 +23729,7 @@
         },
         "proposed_class": {
           "dtype": "str",
-          "definition": "LLM-proposed verb class (proposal, not a decision)",
+          "definition": "Verb class: the LLM proposal after the user's class-level decisions (verb_class_human_decisions.csv); per-lemma review still pending",
           "definition_source": "manifest"
         },
         "confidence": {
@@ -21919,7 +23748,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/verb_class_candidates.py",
-          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
+          "sha256": "85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796"
         }
       ],
       "audit_scripts": [],
@@ -21938,6 +23767,96 @@
     },
     {
       "file_type": "csv",
+      "dataset_name": "verb_class_human_decisions.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_human_decisions.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "decision_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 2,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "22324c6a4509611c6c651b7af56f944591fe4f662687b2e02a39045a1a2a3fed",
+      "column_definitions": {
+        "decision_id": {
+          "dtype": "str",
+          "definition": "Stable id",
+          "definition_source": "manifest"
+        },
+        "action": {
+          "dtype": "str",
+          "definition": "keep_class or rename_class",
+          "definition_source": "manifest"
+        },
+        "class_from": {
+          "dtype": "str",
+          "definition": "Class as proposed by the LLM",
+          "definition_source": "manifest"
+        },
+        "class_to": {
+          "dtype": "str",
+          "definition": "Class after the decision",
+          "definition_source": "manifest"
+        },
+        "decision": {
+          "dtype": "str",
+          "definition": "What was decided",
+          "definition_source": "manifest"
+        },
+        "reason": {
+          "dtype": "str",
+          "definition": "Why",
+          "definition_source": "manifest"
+        },
+        "decided_by": {
+          "dtype": "str",
+          "definition": "Who decided",
+          "definition_source": "manifest"
+        },
+        "decided_on": {
+          "dtype": "str",
+          "definition": "Date (YYYY-MM-DD)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/ml_scout/lexicon_gap_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/verb_class_candidates.py",
+          "sha256": "85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_verb_class_candidates.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_verb_class_candidates.py",
+          "sha256": "3131fc01a5e8244c89073f661639312cc8cca96f46e47ad8a053000d2afe236a"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/verb_classes/verb_class_human_decisions.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "The user's class-level decisions on the LLM proposals; applied on top of them."
+      },
+      "limitations": "The user's class-level decisions on the LLM proposals; applied on top of them.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
       "dataset_name": "verb_class_summary.csv",
       "file_path": "results/exploratory/verb_classes/verb_class_summary.csv",
       "dataset_layer": "results",
@@ -21949,7 +23868,7 @@
       "row_count": 10,
       "column_count": 16,
       "empty_header_columns": [],
-      "sha256": "0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7",
+      "sha256": "ec99f4fb612ad283648d17dde770efb9ef48e22bf0452c3433bc5aaa3a4d830d",
       "column_definitions": {
         "proposed_class": {
           "dtype": "str",
@@ -22042,7 +23961,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/verb_class_candidates.py",
-          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
+          "sha256": "85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796"
         }
       ],
       "audit_scripts": [],
@@ -22053,7 +23972,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_verb_class_candidates.py",
-          "sha256": "76295cda2b2514f109a15323c6786d6139edd2f78fef066a4f8ff4e5b9c3826e"
+          "sha256": "3131fc01a5e8244c89073f661639312cc8cca96f46e47ad8a053000d2afe236a"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

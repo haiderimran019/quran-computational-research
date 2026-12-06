@@ -1,0 +1,10 @@
+metric,value,note
+majority_agreement_observed,0.8260869565,share of 1334 ordered pair instances (pairs with >= 3) in the majority direction
+majority_agreement_null_mean,0.6238208396,1000 shuffles of concept order inside each ayah (concept sets kept)
+majority_agreement_null_p99,0.6454272864,
+majority_agreement_p_value,0.000999000999,"(extreme + 1)/(N + 1), one-sided"
+three_cycles_observed,13,"intransitive triads (A>B, B>C, C>A) in the majority tournament"
+three_cycles_null_mean,27.905,same shuffles
+three_cycles_p_value_low,0.01098901099,share of shuffles with as few or fewer cycles
+nature_ayahs,1733,strict nature ayahs
+ayahs_with_2plus_concepts,642,

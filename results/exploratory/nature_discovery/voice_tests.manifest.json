@@ -1,0 +1,88 @@
+{
+  "dataset_name": "voice_tests.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-06T13:51:12+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    },
+    {
+      "path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+      "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+    }
+  ],
+  "output_sha256": "11e9cd71c60506a2502a703afde16ddedf92867a4a032ddeda2b99d2f07a017b",
+  "row_count": 5,
+  "key_columns": [
+    "test"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "test": {
+      "dtype": "str",
+      "description": "Test name"
+    },
+    "observed": {
+      "dtype": "float64",
+      "description": "Observed value"
+    },
+    "comparison": {
+      "dtype": "float64",
+      "description": "Null mean or comparison value"
+    },
+    "statistic": {
+      "dtype": "float64",
+      "description": "Test statistic (see note)"
+    },
+    "p_value": {
+      "dtype": "float64",
+      "description": "p value (see note for sidedness)"
+    },
+    "n": {
+      "dtype": "int64",
+      "description": "Units in the test"
+    },
+    "note": {
+      "dtype": "str",
+      "description": "Definition"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261206,
+    "n_perm": 10000,
+    "pair_min_n": 8,
+    "order_min_n": 3,
+    "water_plant_classes": [
+      "bring_forth",
+      "revive_give_life",
+      "send_down"
+    ],
+    "action_exclude": [
+      "other",
+      "praise_prostrate"
+    ],
+    "number_min": 3,
+    "lemma_min": 10,
+    "rank_min_instances": 20,
+    "closing_min_root": 10,
+    "closing_min_concept": 5,
+    "closing_perm": 1000,
+    "closing_folds": 5
+  }
+}

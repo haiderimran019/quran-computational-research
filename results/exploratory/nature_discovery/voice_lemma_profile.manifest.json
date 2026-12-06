@@ -1,0 +1,108 @@
+{
+  "dataset_name": "voice_lemma_profile.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-06T13:51:12+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    },
+    {
+      "path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+      "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+    }
+  ],
+  "output_sha256": "5e62b9d564e9f43b58211bb76fb9c955fb025b76b767cf88875d35405e7a21a9",
+  "row_count": 31,
+  "key_columns": [
+    "lemma"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "lemma": {
+      "dtype": "str",
+      "description": "QAC verb lemma (Buckwalter)"
+    },
+    "verb_class": {
+      "dtype": "str",
+      "description": "A4 proposed class"
+    },
+    "n_1P": {
+      "dtype": "int64",
+      "description": "Active 1P tokens"
+    },
+    "n_3MS": {
+      "dtype": "int64",
+      "description": "Active 3MS tokens"
+    },
+    "share_1P": {
+      "dtype": "float64",
+      "description": "n_1P / (n_1P + n_3MS)"
+    },
+    "binom_p": {
+      "dtype": "float64",
+      "description": "Two-sided binomial p against overall_share_1P"
+    },
+    "n_after_relative": {
+      "dtype": "int64",
+      "description": "Tokens right after a relative pronoun (alladhi, man ...), where 3rd person is forced"
+    },
+    "share_1P_not_after_relative": {
+      "dtype": "float64",
+      "description": "1P share with those tokens dropped (sensitivity)"
+    },
+    "binom_p_not_after_relative": {
+      "dtype": "float64",
+      "description": "Two-sided binomial p of the sensitivity share against the overall 1P share with after-relative tokens dropped"
+    },
+    "binom_q": {
+      "dtype": "float64",
+      "description": "BH q over listed lemmas"
+    },
+    "binom_q_not_after_relative": {
+      "dtype": "float64",
+      "description": "BH q of binom_p_not_after_relative"
+    },
+    "overall_share_1P": {
+      "dtype": "float64",
+      "description": "1P share over all active 1P/3MS action verbs"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261206,
+    "n_perm": 10000,
+    "pair_min_n": 8,
+    "order_min_n": 3,
+    "water_plant_classes": [
+      "bring_forth",
+      "revive_give_life",
+      "send_down"
+    ],
+    "action_exclude": [
+      "other",
+      "praise_prostrate"
+    ],
+    "number_min": 3,
+    "lemma_min": 10,
+    "rank_min_instances": 20,
+    "closing_min_root": 10,
+    "closing_min_concept": 5,
+    "closing_perm": 1000,
+    "closing_folds": 5
+  }
+}

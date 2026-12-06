@@ -1,0 +1,96 @@
+{
+  "dataset_name": "above_below_tests.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-06T13:51:10+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "7dcb6f98f4676683f10e6e9bcc0d93a7ced7c134e722d848dca8db772bb1d900",
+  "row_count": 3,
+  "key_columns": [
+    "subset"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "subset": {
+      "dtype": "str",
+      "description": "Pairs included"
+    },
+    "pairs": {
+      "dtype": "int64",
+      "description": "Pairs"
+    },
+    "pairs_heavens_first": {
+      "dtype": "int64",
+      "description": "Pairs with heavens first in the majority"
+    },
+    "pairs_terrestrial_first": {
+      "dtype": "int64",
+      "description": "Pairs with the terrestrial concept first in the majority"
+    },
+    "pairs_tied": {
+      "dtype": "int64",
+      "description": "Tied pairs"
+    },
+    "pair_sign_p": {
+      "dtype": "float64",
+      "description": "Two-sided sign test over pairs (ties dropped)"
+    },
+    "instances": {
+      "dtype": "int64",
+      "description": "Ayah instances summed over pairs"
+    },
+    "instances_heavens_first": {
+      "dtype": "int64",
+      "description": "Instances with heavens first"
+    },
+    "instance_binom_p": {
+      "dtype": "float64",
+      "description": "Two-sided binomial p over instances (not independent)"
+    },
+    "status": {
+      "dtype": "str",
+      "description": "Planning status"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261206,
+    "n_perm": 10000,
+    "pair_min_n": 8,
+    "order_min_n": 3,
+    "water_plant_classes": [
+      "bring_forth",
+      "revive_give_life",
+      "send_down"
+    ],
+    "action_exclude": [
+      "other",
+      "praise_prostrate"
+    ],
+    "number_min": 3,
+    "lemma_min": 10,
+    "rank_min_instances": 20,
+    "closing_min_root": 10,
+    "closing_min_concept": 5,
+    "closing_perm": 1000,
+    "closing_folds": 5
+  }
+}
