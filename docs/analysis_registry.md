@@ -3,7 +3,7 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 161
+- Result datasets: 162
 - Producer families: 49
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
@@ -574,6 +574,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
   - `results/exploratory/nature_discovery/pair_order.csv`
   - `results/exploratory/nature_discovery/voice_class_profile.csv`
   - `results/exploratory/nature_discovery/voice_lemma_profile.csv`
+  - `results/exploratory/nature_discovery/voice_narrative_test.csv`
   - `results/exploratory/nature_discovery/voice_switches.csv`
   - `results/exploratory/nature_discovery/voice_tests.csv`
   - `results/exploratory/nature_discovery/voice_transitions.csv`
@@ -1623,7 +1624,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 13 rows x 3 columns
 - **Primary key candidate:** ['metric'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `bda12f55bb80d73d9d17df7504442e6d1a1d3ef328e7543c1ea784bc42710aea`
+- **Source SHA-256:** `092eaaddd662ad83f117ac3abfd2085eaf70bdd15cd4a343644426cd1cd81428`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1733,6 +1734,18 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Research class / validation:** inferential / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `5e62b9d564e9f43b58211bb76fb9c955fb025b76b767cf88875d35405e7a21a9`
 - **p-value columns:** ['binom_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/voice_narrative_test.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 2 rows x 10 columns
+- **Primary key candidate:** ['subset'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `7cfa77082b2bd5ef9df17030c2fcba8c1c6912e93cb6108369dfc25310782c8b`
+- **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name

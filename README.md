@@ -113,7 +113,9 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
   *lakum*) failed a replication test fixed in advance on 29 other pairs, and is not claimed.
 - **"We" is the voice of intervention in history, "He" of cosmic acts** (D2). Sending, revealing,
   drowning, destroying and saving lean "We"; giving life and death, subjugating and originating
-  lean "He" (BH q < 0.05; the 3MS referent is not yet resolved). The well-known switch to "We"
+  lean "He" (BH q < 0.05). A within-verb test fixed in advance agrees: the same verb is in
+  "We" 63 % of the time in narrative ayahs vs 42 % elsewhere (p = 0.0001). Referents are not yet
+  checked by hand. The well-known switch to "We"
   at vegetation (6:99, 27:60) is not a general pattern: three tests are null.
 - **Plural wind (*riyāḥ*) is never near punishment; the punishment winds are singular** (D3,
   0/10 vs 5–10/19; small n, not significant with the planned cue list). Nature content does not

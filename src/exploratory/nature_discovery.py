@@ -528,6 +528,46 @@ def d2_voice(m, seqs, texts, rng):
     return t, sw, pd.DataFrame(tests), prof, lem
 
 
+def cmh_or(strata):
+    """Mantel-Haenszel common odds ratio over a list of (a, b, c, d) tables."""
+    num = sum(a * d / (a + b + c + d) for a, b, c, d in strata)
+    den = sum(b * c / (a + b + c + d) for a, b, c, d in strata)
+    return num / den if den else np.inf
+
+
+def d2b_narrative(m, rng):
+    """D2b (specified before running): within lemma, is 1P more frequent in narrative ayahs?"""
+    cls = action_lemmas()
+    g = m.groupby(["surah", "ayah"])
+    narr = {k: bool(((grp.part_of_speech == "PN") & (grp.lemma != "{ll~ah")).any() or (grp.lemma == "<i*").any())
+            for k, grp in g}
+    v = m[(m.part_of_speech == "V") & ~m.passive & m.pgn.isin(["1P", "3MS"]) & m.lemma.isin(cls)].copy()
+    v["narrative"] = [narr[(s_, a_)] for s_, a_ in zip(v.surah, v.ayah)]
+    v["is_1p"] = v.pgn == "1P"
+    rows = []
+    for name, sub in [("all_tokens", v), ("not_after_relative", v[~v.after_relative])]:
+        groups = []
+        for lemma, gg in sub.groupby("lemma", sort=True):
+            if gg.is_1p.nunique() == 2 and gg.narrative.nunique() == 2:
+                groups.append((gg.is_1p.to_numpy(), gg.narrative.to_numpy()))
+
+        def tables(gs):
+            return [(int(np.sum(p & n)), int(np.sum(~p & n)), int(np.sum(p & ~n)), int(np.sum(~p & ~n))) for p, n in gs]
+        obs = cmh_or(tables(groups))
+        null = np.empty(N_PERM)
+        for i in range(N_PERM):
+            null[i] = cmh_or(tables([(p, rng.permutation(n)) for p, n in groups]))
+        allp = np.concatenate([p for p, _ in groups])
+        alln = np.concatenate([n for _, n in groups])
+        rows.append({"subset": name, "lemmas": len(groups), "tokens": int(len(allp)),
+                     "narrative_tokens": int(alln.sum()), "share_1P_narrative": float(allp[alln].mean()),
+                     "share_1P_not_narrative": float(allp[~alln].mean()), "cmh_odds_ratio": obs,
+                     "null_median": float(np.median(null[np.isfinite(null)])),
+                     "perm_p_one_sided": float((np.sum(null >= obs) + 1) / (N_PERM + 1)),
+                     "status": "planned: specified and committed before running (D2b)"})
+    return pd.DataFrame(rows)
+
+
 REFERENT_LEMMAS = [">aHoyaA", ">amaAta", "sax~ara", "qadara", "Ea*~aba", "bada>a",
                    ">arosala", ">aholaka", ">awoHaY`^", "A^taY", ">ugoriqu", ">anjaY`"]
 REFERENT_PER_LEMMA = 8
@@ -754,6 +794,12 @@ DESC = {
                     "null_median": "Median odds ratio over within-pair label shuffles (finite values)",
                     "perm_p_one_sided": "Share of shuffles with an odds ratio >= observed, (k+1)/(N+1)",
                     "status": "Planning status"},
+    "narrative": {"subset": "Tokens included", "lemmas": "Lemma strata (both persons and both narrative states)",
+                  "tokens": "Verb tokens in those strata", "narrative_tokens": "Tokens in narrative ayahs",
+                  "share_1P_narrative": "Pooled 1P share in narrative ayahs", "share_1P_not_narrative": "Pooled 1P share elsewhere",
+                  "cmh_odds_ratio": "Mantel-Haenszel odds ratio (1P vs narrative), stratified by lemma",
+                  "null_median": "Median odds ratio over within-lemma shuffles of the narrative label",
+                  "perm_p_one_sided": "(k+1)/(N+1), shuffles with odds ratio >= observed", "status": "Planning status"},
     "voice_profile": {"verb_class": "A4 proposed verb class", "n_1P": "Active 1P tokens", "n_3MS": "Active 3MS tokens",
                       "share_1P": "n_1P / (n_1P + n_3MS)", "n_1P_nature": "1P tokens in nature ayahs",
                       "n_3MS_nature": "3MS tokens in nature ayahs", "share_1P_nature": "1P share in nature ayahs",
@@ -834,6 +880,7 @@ def main():
     write(vt, "voice_tests.csv", ["test"], "tests", base + [VERB_CLASSES])
     write(prof, "voice_class_profile.csv", ["verb_class"], "voice_profile", base + [VERB_CLASSES])
     write(lem, "voice_lemma_profile.csv", ["lemma"], "voice_lemma", base + [VERB_CLASSES])
+    write(d2b_narrative(m, rng), "voice_narrative_test.csv", ["subset"], "narrative", base + [VERB_CLASSES])
 
     review = OUT.parents[2] / "docs/review/voice_referent_sample.csv"
     rs = write_frozen_sample(review, referent_sample(m, texts, np.random.default_rng(SEED + 1)),

@@ -9,6 +9,6 @@ accuracy_frame,0.4565217391,
 accuracy_content,0.3260869565,
 accuracy_frame_content,0.3967391304,
 content_gain_logloss,-0.1387799802,logloss_frame - logloss_frame_content (> 0 = content helps)
-content_gain_null_mean,-0.1921490442,1000 shuffles of content rows within formula type
-content_gain_null_p95,-0.1080438463,
-content_gain_p_value,0.1758241758,one-sided
+content_gain_null_mean,-0.1943966088,1000 shuffles of content rows within formula type
+content_gain_null_p95,-0.09782195356,
+content_gain_p_value,0.1668331668,one-sided

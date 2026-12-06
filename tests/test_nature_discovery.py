@@ -19,7 +19,7 @@ MORPH = ROOT / "data/processed/morphology_word_dataset.csv"
 LEXF = ROOT / "data/reference/nature_science_lexicon_v1.csv"
 FILES = ["pair_order.csv", "order_linearity.csv", "order_ranking.csv", "earth_sky_ayahs.csv",
          "earth_sky_tests.csv", "earth_sky_replication.csv", "above_below_pairs.csv", "above_below_tests.csv", "voice_transitions.csv",
-         "voice_switches.csv", "voice_tests.csv", "voice_class_profile.csv", "voice_lemma_profile.csv",
+         "voice_switches.csv", "voice_tests.csv", "voice_class_profile.csv", "voice_lemma_profile.csv", "voice_narrative_test.csv",
          "number_tone.csv", "wind_cases.csv", "closing_content_model.csv", "closing_content_enrichment.csv"]
 
 

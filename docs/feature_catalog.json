@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 254,
+  "dataset_count": 255,
   "datasets": [
     {
       "file_type": "csv",
@@ -7358,7 +7358,7 @@
         },
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         },
         {
           "file_path": "tests/test_oath_detector.py",
@@ -20703,7 +20703,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -20714,7 +20714,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20805,7 +20805,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -20816,7 +20816,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20909,7 +20909,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -20920,7 +20920,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20946,7 +20946,7 @@
       "row_count": 13,
       "column_count": 3,
       "empty_header_columns": [],
-      "sha256": "bda12f55bb80d73d9d17df7504442e6d1a1d3ef328e7543c1ea784bc42710aea",
+      "sha256": "092eaaddd662ad83f117ac3abfd2085eaf70bdd15cd4a343644426cd1cd81428",
       "column_definitions": {
         "metric": {
           "dtype": "str",
@@ -20976,7 +20976,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -20987,7 +20987,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21059,7 +21059,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21070,7 +21070,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21171,7 +21171,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21182,7 +21182,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21273,7 +21273,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21284,7 +21284,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21401,7 +21401,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21412,7 +21412,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21468,7 +21468,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21479,7 +21479,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21560,7 +21560,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21571,7 +21571,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21688,7 +21688,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21699,7 +21699,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21780,7 +21780,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21791,7 +21791,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21892,7 +21892,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -21903,7 +21903,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21914,6 +21914,108 @@
       },
       "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
       "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "voice_narrative_test.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_narrative_test.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "subset"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 2,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "7cfa77082b2bd5ef9df17030c2fcba8c1c6912e93cb6108369dfc25310782c8b",
+      "column_definitions": {
+        "subset": {
+          "dtype": "str",
+          "definition": "Tokens included",
+          "definition_source": "manifest"
+        },
+        "lemmas": {
+          "dtype": "int64",
+          "definition": "Lemma strata (both persons and both narrative states)",
+          "definition_source": "manifest"
+        },
+        "tokens": {
+          "dtype": "int64",
+          "definition": "Verb tokens in those strata",
+          "definition_source": "manifest"
+        },
+        "narrative_tokens": {
+          "dtype": "int64",
+          "definition": "Tokens in narrative ayahs",
+          "definition_source": "manifest"
+        },
+        "share_1P_narrative": {
+          "dtype": "float64",
+          "definition": "Pooled 1P share in narrative ayahs",
+          "definition_source": "manifest"
+        },
+        "share_1P_not_narrative": {
+          "dtype": "float64",
+          "definition": "Pooled 1P share elsewhere",
+          "definition_source": "manifest"
+        },
+        "cmh_odds_ratio": {
+          "dtype": "float64",
+          "definition": "Mantel-Haenszel odds ratio (1P vs narrative), stratified by lemma",
+          "definition_source": "manifest"
+        },
+        "null_median": {
+          "dtype": "float64",
+          "definition": "Median odds ratio over within-lemma shuffles of the narrative label",
+          "definition_source": "manifest"
+        },
+        "perm_p_one_sided": {
+          "dtype": "float64",
+          "definition": "(k+1)/(N+1), shuffles with odds ratio >= observed",
+          "definition_source": "manifest"
+        },
+        "status": {
+          "dtype": "str",
+          "definition": "Planning status",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/raw/quran-uthmani.txt",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/voice_narrative_test.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
       "undocumented_columns": []
     },
     {
@@ -22011,7 +22113,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -22022,7 +22124,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22098,7 +22200,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -22109,7 +22211,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22212,7 +22314,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -22223,7 +22325,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22311,7 +22413,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "audit_scripts": [],
@@ -22322,7 +22424,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "d330c5729d8494ad0efa37863accbdd1bea8b7cf4d8e0f6e21243d0aa0ca7251"
+          "sha256": "a0a42e6aad01dcf3825b51ddb4f89559af9bffdbf4bc8e02f72771e28b1419e7"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

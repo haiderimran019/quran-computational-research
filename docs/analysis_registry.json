@@ -2,7 +2,7 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 161,
+  "dataset_count": 162,
   "analysis_family_count": 49,
   "unmapped_dataset_count": 5,
   "analysis_families": [
@@ -1141,7 +1141,7 @@
       "producer_scripts": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "790a9aa84351560f027c841a3dd9ca990d389e7d84b296eb4b2290415200a70c"
+          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
         }
       ],
       "output_datasets": [
@@ -1158,6 +1158,7 @@
         "results/exploratory/nature_discovery/pair_order.csv",
         "results/exploratory/nature_discovery/voice_class_profile.csv",
         "results/exploratory/nature_discovery/voice_lemma_profile.csv",
+        "results/exploratory/nature_discovery/voice_narrative_test.csv",
         "results/exploratory/nature_discovery/voice_switches.csv",
         "results/exploratory/nature_discovery/voice_tests.csv",
         "results/exploratory/nature_discovery/voice_transitions.csv",
@@ -3829,7 +3830,7 @@
     {
       "dataset_name": "closing_content_model.csv",
       "file_path": "results/exploratory/nature_discovery/closing_content_model.csv",
-      "sha256": "bda12f55bb80d73d9d17df7504442e6d1a1d3ef328e7543c1ea784bc42710aea",
+      "sha256": "092eaaddd662ad83f117ac3abfd2085eaf70bdd15cd4a343644426cd1cd81428",
       "row_count": 13,
       "column_count": 3,
       "primary_key": [
@@ -4225,6 +4226,45 @@
       "p_value_columns": [
         "binom_p"
       ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "voice_narrative_test.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_narrative_test.csv",
+      "sha256": "7cfa77082b2bd5ef9df17030c2fcba8c1c6912e93cb6108369dfc25310782c8b",
+      "row_count": 2,
+      "column_count": 10,
+      "primary_key": [
+        "subset"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
       "interval_columns": []

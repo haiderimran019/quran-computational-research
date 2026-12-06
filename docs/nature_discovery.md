@@ -2,7 +2,7 @@
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
-**Outputs:** `results/exploratory/nature_discovery/` (17 CSVs, each with a manifest).
+**Outputs:** `results/exploratory/nature_discovery/` (18 CSVs, each with a manifest).
 **Serves:** Q8 (D1), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
 
 All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
@@ -161,7 +161,7 @@ Strongest leads, for the pre-registration and not to be read as results:
 | 1 | Nature concepts follow a near-fixed, mostly transitive order | Linearity null p < 0.001; 15 pairs at q < 0.05, each confirmed at surah level | High (descriptive) |
 | 2 | Earth-first reversals go with "for you" | p = 0.0009, post hoc; **failed the planned replication on 29 other pairs (D1c, p = 0.97)** | Weak (specific to sky/earth at most) |
 | 3 | No general He→We switch at vegetation | Three null tests, plus base rates | Moderate (3MS referent noise) |
-| 4 | "We" for interventions in history, "He" for cosmic acts | 18 lemmas at q < 0.05; 14 in the table after removing confounded ones; 12 of those keep q < 0.05 under the relative-clause check | Moderate–high (3MS referent noise) |
+| 4 | "We" for interventions in history, "He" for cosmic acts | 18 lemmas at q < 0.05; 14 in the table after removing confounded ones; 12 of those keep q < 0.05 under the relative-clause check; **planned within-verb test D2b supported (OR 1.91, p = 0.0001)** | Moderate–high (1P/3MS referent noise) |
 | 5 | Plural wind never punishes | 0/10 vs 5–10/19; planned test n.s. | Lead (small n; reading-dependent) |
 | 6 | Content does not predict the closing verb beyond the frame | CV + null p = 0.15 | Moderate (n = 184) |
 
@@ -225,3 +225,19 @@ been looked at.
 * **Decision rule:** the reading is supported if p < 0.05 in the main test.
 * The interpretation itself is post hoc (from the lemma table). This test is the planned check
   of it.
+
+**Result (run after the spec above was committed in c47e2ff): supported.**
+(`voice_narrative_test.csv`)
+
+* All tokens: 36 lemmas, 1,461 tokens. 1P share 63.1 % in narrative ayahs vs 41.9 % elsewhere.
+  CMH odds ratio 1.91 (null median 0.99); one-sided p = 0.0001.
+* After-relative tokens dropped: 35 lemmas, 1,179 tokens; 66.4 % vs 47.2 %; odds ratio 1.79;
+  p = 0.0002.
+
+The same verb is told in "We" more often when the ayah is narrative. This is the planned check of
+the post hoc reading in Finding 4, and it passed.
+
+**Caveat:** inside narratives, people also say "we" (a prophet and his followers, or a people
+answering). Some 1P tokens in narrative ayahs may therefore not be divine. Those would inflate the
+narrative 1P share. The referent sheet covers 3MS only, so a 1P referent check is still needed
+before this is cited.

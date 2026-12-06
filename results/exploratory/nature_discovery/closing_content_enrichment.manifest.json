@@ -2,7 +2,7 @@
   "dataset_name": "closing_content_enrichment.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/nature_discovery.py",
-  "built_at_utc": "2026-12-06T14:01:07+00:00",
+  "built_at_utc": "2026-12-06T14:03:26+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
