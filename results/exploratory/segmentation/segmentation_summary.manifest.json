@@ -2,7 +2,7 @@
   "dataset_name": "segmentation_summary.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/passage_segmentation.py",
-  "built_at_utc": "2026-11-29T08:01:57+00:00",
+  "built_at_utc": "2026-12-06T13:56:44+00:00",
   "inputs": [
     {
       "path": "data/processed/atlas/ayah_atlas.csv",
@@ -10,11 +10,11 @@
     },
     {
       "path": "results/exploratory/closing_formulas/closing_formulas.csv",
-      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+      "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
     },
     {
       "path": "results/exploratory/oaths/oath_series.csv",
-      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+      "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
     }
   ],
   "output_sha256": "a6a54b5d2f70336c69c1699fc1eefbaea3c95172d7f64679e960f052bf27b287",

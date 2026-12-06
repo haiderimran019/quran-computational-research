@@ -10,6 +10,8 @@ import unittest
 from collections import defaultdict
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTD = ROOT / "results/exploratory/verb_classes"
 CAND = OUTD / "verb_class_candidates.csv"
