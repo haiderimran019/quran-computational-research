@@ -2,7 +2,7 @@
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
-**Outputs:** `results/exploratory/nature_discovery/` (16 CSVs, each with a manifest).
+**Outputs:** `results/exploratory/nature_discovery/` (17 CSVs, each with a manifest).
 **Serves:** Q8 (D1), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
 
 All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
@@ -159,7 +159,7 @@ Strongest leads, for the pre-registration and not to be read as results:
 | # | Finding | Evidence | Confidence |
 |---|---|---|---|
 | 1 | Nature concepts follow a near-fixed, mostly transitive order | Linearity null p < 0.001; 15 pairs at q < 0.05, each confirmed at surah level | High (descriptive) |
-| 2 | Earth-first reversals go with "for you" | p = 0.0009, but post hoc | Lead |
+| 2 | Earth-first reversals go with "for you" | p = 0.0009, post hoc; **failed the planned replication on 29 other pairs (D1c, p = 0.97)** | Weak (specific to sky/earth at most) |
 | 3 | No general He→We switch at vegetation | Three null tests, plus base rates | Moderate (3MS referent noise) |
 | 4 | "We" for interventions in history, "He" for cosmic acts | 18 lemmas at q < 0.05; 14 in the table after removing confounded ones; 12 of those keep q < 0.05 under the relative-clause check | Moderate–high (3MS referent noise) |
 | 5 | Plural wind never punishes | 0/10 vs 5–10/19; planned test n.s. | Lead (small n; reading-dependent) |
@@ -169,9 +169,8 @@ Strongest leads, for the pre-registration and not to be read as results:
 
 * **Finding 4:** a sample check of the 3MS referents for the "He" lemmas (*aḥyā*, *sakhkhara*,
   *ʿadhdhaba*, *qadara*). Is the subject God? This is the B6 rule's validation sample.
-* **Finding 2:** decide whether to pre-register "earth-first ↔ addressee focus" with a definition
-  fixed in advance. It cannot be confirmed on the same ayahs; it needs an independent operational
-  check, for example the same test on *barr* / *baḥr* (land / sea) order.
+* **Finding 2:** the planned replication (D1c) failed, so do not cite it as a pattern. Keep it only
+  as a sky/earth case list.
 * **Finding 5:** check the qirāʾāt differences for the 29 wind tokens before citing the split.
 * The verb classes come from the A4 candidate list (LLM-proposed, partly reviewed). If they
   change, rerun D2.
@@ -195,3 +194,14 @@ been read.
 * **Decision rule:** the lead counts as replicated if p < 0.05 for *lakum*. Otherwise Finding 2
   stays specific to sky/earth.
 * **Dependence:** one ayah can supply several pairs. This is reported, not modelled.
+
+**Result (run after the spec above was committed in 5d5783a): not replicated.** 29 pairs, 521
+ordered instances from 253 ayahs (`earth_sky_replication.csv`).
+
+* *lakum*: reversed instances 9/112 (8.0 %), usual instances 55/409 (13.4 %). CMH odds ratio
+  0.49; the within-pair shuffle null has median 0.98; one-sided p = 0.97. The difference runs the
+  *wrong* way.
+* Any 2nd-person form: 58/112 vs 241/409, odds ratio 0.75, p = 0.90.
+
+By the decision rule, Finding 2 stays specific to sky/earth. It is not a general rule of nature
+word order, and with this result it is best treated as a possible chance pattern in one pair.

@@ -2,7 +2,7 @@
   "dataset_name": "voice_tests.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/nature_discovery.py",
-  "built_at_utc": "2026-12-06T13:51:12+00:00",
+  "built_at_utc": "2026-12-06T13:58:29+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -21,7 +21,7 @@
       "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
     }
   ],
-  "output_sha256": "11e9cd71c60506a2502a703afde16ddedf92867a4a032ddeda2b99d2f07a017b",
+  "output_sha256": "277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5",
   "row_count": 5,
   "key_columns": [
     "test"

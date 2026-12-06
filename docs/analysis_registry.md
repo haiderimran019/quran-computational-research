@@ -3,7 +3,7 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 160
+- Result datasets: 161
 - Producer families: 49
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
@@ -566,6 +566,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
   - `results/exploratory/nature_discovery/closing_content_enrichment.csv`
   - `results/exploratory/nature_discovery/closing_content_model.csv`
   - `results/exploratory/nature_discovery/earth_sky_ayahs.csv`
+  - `results/exploratory/nature_discovery/earth_sky_replication.csv`
   - `results/exploratory/nature_discovery/earth_sky_tests.csv`
   - `results/exploratory/nature_discovery/number_tone.csv`
   - `results/exploratory/nature_discovery/order_linearity.csv`
@@ -1622,7 +1623,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 13 rows x 3 columns
 - **Primary key candidate:** ['metric'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `68a455cea32fc54495536017dbb1f3224a4a3846dda34cdeeba534694e07bc9e`
+- **Source SHA-256:** `bda12f55bb80d73d9d17df7504442e6d1a1d3ef328e7543c1ea784bc42710aea`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1635,6 +1636,18 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** ['surah', 'ayah'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `467a6541cd6b19d7ca672e603c824c8cf4ed20520c7c2a16ad44b97f11e2cf18`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/earth_sky_replication.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 2 rows x 12 columns
+- **Primary key candidate:** ['feature'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `283cc486cd502da2f6da6038ba949aa0072b85f78e35421f643efcd9334bee61`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -1742,7 +1755,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Shape:** 5 rows x 7 columns
 - **Primary key candidate:** ['test'] (unique: True)
 - **Research class / validation:** inferential / analysis-output; not a validated feature dataset
-- **Source SHA-256:** `11e9cd71c60506a2502a703afde16ddedf92867a4a032ddeda2b99d2f07a017b`
+- **Source SHA-256:** `277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5`
 - **p-value columns:** ['p_value']
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name

@@ -368,6 +368,58 @@ def d1_above_below_tests(ab):
     return pd.DataFrame(out)
 
 
+def d1_replication(seqs, m, po, rng):
+    """D1c (specified in docs/nature_discovery.md before running): in pairs other than sky/earth,
+    do reversed-order instances carry lakum / 2nd person more often? CMH odds ratio stratified by
+    pair; p from shuffling reversed/usual labels within pair."""
+    g = m.groupby(["surah", "ayah"])
+    lakum = {k: any(r.startswith("PREFIX|l:P+ || STEM|POS:PRON|2MP") for r in grp.raw_morphology_analysis)
+             for k, grp in g}
+    second = {k: bool(grp.second_person.any()) for k, grp in g}
+    inst = []
+    for r in po.itertuples():
+        if {r.usual_first, r.usual_second} == {"sky", "earth"} or r.n_reversed == 0:
+            continue
+        for k, seq in seqs.items():
+            if r.usual_first in seq and r.usual_second in seq:
+                rev = seq.index(r.usual_second) < seq.index(r.usual_first)
+                inst.append((f"{r.usual_first}>{r.usual_second}", rev, lakum[k], second[k], k))
+    pairs = sorted({x[0] for x in inst})
+    by = {p: [x for x in inst if x[0] == p] for p in pairs}
+
+    def cmh(feature_idx, labels):
+        num = den = 0.0
+        for p in pairs:
+            xs, ls = by[p], labels[p]
+            n = len(xs)
+            a = sum(1 for x, l in zip(xs, ls) if l and x[feature_idx])
+            b = sum(1 for x, l in zip(xs, ls) if l and not x[feature_idx])
+            c = sum(1 for x, l in zip(xs, ls) if not l and x[feature_idx])
+            d = n - a - b - c
+            num += a * d / n
+            den += b * c / n
+        return num / den if den else np.inf
+
+    obs_labels = {p: [x[1] for x in by[p]] for p in pairs}
+    rows = []
+    for name, idx in [("has_lakum", 2), ("has_second_person", 3)]:
+        obs = cmh(idx, obs_labels)
+        null = np.empty(N_PERM)
+        for i in range(N_PERM):
+            null[i] = cmh(idx, {p: list(rng.permutation(obs_labels[p])) for p in pairs})
+        fin = null[np.isfinite(null)]
+        rev = [x for x in inst if x[1]]
+        usu = [x for x in inst if not x[1]]
+        rows.append({"feature": name, "pairs": len(pairs), "instances": len(inst),
+                     "distinct_ayahs": len({x[4] for x in inst}),
+                     "reversed_instances": len(rev), "reversed_with": sum(x[idx] for x in rev),
+                     "usual_instances": len(usu), "usual_with": sum(x[idx] for x in usu),
+                     "cmh_odds_ratio": obs, "null_median": float(np.median(fin)) if len(fin) else np.nan,
+                     "perm_p_one_sided": float((np.sum(null >= obs) + 1) / (N_PERM + 1)),
+                     "status": "planned: specified and committed before running (D1c)"})
+    return pd.DataFrame(rows)
+
+
 # ----------------------------------------------------------------------------- D2 voice
 def action_lemmas():
     vc = pd.read_csv(VERB_CLASSES)
@@ -666,6 +718,14 @@ DESC = {
                           "pairs_tied": "Tied pairs", "pair_sign_p": "Two-sided sign test over pairs (ties dropped)",
                           "instances": "Ayah instances summed over pairs", "instances_heavens_first": "Instances with heavens first",
                           "instance_binom_p": "Two-sided binomial p over instances (not independent)", "status": "Planning status"},
+    "replication": {"feature": "Address feature tested", "pairs": "Pairs used (sky/earth excluded, >= 1 reversal)",
+                    "instances": "Ordered pair instances", "distinct_ayahs": "Distinct ayahs behind them",
+                    "reversed_instances": "Instances in the less usual order", "reversed_with": "Reversed instances with the feature",
+                    "usual_instances": "Instances in the usual order", "usual_with": "Usual instances with the feature",
+                    "cmh_odds_ratio": "Mantel-Haenszel common odds ratio, stratified by pair",
+                    "null_median": "Median odds ratio over within-pair label shuffles (finite values)",
+                    "perm_p_one_sided": "Share of shuffles with an odds ratio >= observed, (k+1)/(N+1)",
+                    "status": "Planning status"},
     "voice_profile": {"verb_class": "A4 proposed verb class", "n_1P": "Active 1P tokens", "n_3MS": "Active 3MS tokens",
                       "share_1P": "n_1P / (n_1P + n_3MS)", "n_1P_nature": "1P tokens in nature ayahs",
                       "n_3MS_nature": "3MS tokens in nature ayahs", "share_1P_nature": "1P share in nature ayahs",
@@ -733,6 +793,7 @@ def main():
     es = d1_earth_sky(seqs, m, texts)
     write(es, "earth_sky_ayahs.csv", ["surah", "ayah"], "earth_sky", base)
     write(d1_earth_sky_tests(es), "earth_sky_tests.csv", ["feature"], "earth_sky_tests", base)
+    write(d1_replication(seqs, m, po, rng), "earth_sky_replication.csv", ["feature"], "replication", base)
     rank = d1_ranking(seqs, domain)
     write(rank, "order_ranking.csv", ["concept"], "ranking", base)
     ab = d1_above_below(seqs, domain)

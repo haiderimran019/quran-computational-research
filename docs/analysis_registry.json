@@ -2,7 +2,7 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 160,
+  "dataset_count": 161,
   "analysis_family_count": 49,
   "unmapped_dataset_count": 5,
   "analysis_families": [
@@ -1141,7 +1141,7 @@
       "producer_scripts": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e"
+          "sha256": "a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa"
         }
       ],
       "output_datasets": [
@@ -1150,6 +1150,7 @@
         "results/exploratory/nature_discovery/closing_content_enrichment.csv",
         "results/exploratory/nature_discovery/closing_content_model.csv",
         "results/exploratory/nature_discovery/earth_sky_ayahs.csv",
+        "results/exploratory/nature_discovery/earth_sky_replication.csv",
         "results/exploratory/nature_discovery/earth_sky_tests.csv",
         "results/exploratory/nature_discovery/number_tone.csv",
         "results/exploratory/nature_discovery/order_linearity.csv",
@@ -3828,7 +3829,7 @@
     {
       "dataset_name": "closing_content_model.csv",
       "file_path": "results/exploratory/nature_discovery/closing_content_model.csv",
-      "sha256": "68a455cea32fc54495536017dbb1f3224a4a3846dda34cdeeba534694e07bc9e",
+      "sha256": "bda12f55bb80d73d9d17df7504442e6d1a1d3ef328e7543c1ea784bc42710aea",
       "row_count": 13,
       "column_count": 3,
       "primary_key": [
@@ -3873,6 +3874,45 @@
       "primary_key": [
         "surah",
         "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "earth_sky_replication.csv",
+      "file_path": "results/exploratory/nature_discovery/earth_sky_replication.csv",
+      "sha256": "283cc486cd502da2f6da6038ba949aa0072b85f78e35421f643efcd9334bee61",
+      "row_count": 2,
+      "column_count": 12,
+      "primary_key": [
+        "feature"
       ],
       "primary_key_unique": true,
       "research_class": "exploratory",
@@ -4233,7 +4273,7 @@
     {
       "dataset_name": "voice_tests.csv",
       "file_path": "results/exploratory/nature_discovery/voice_tests.csv",
-      "sha256": "11e9cd71c60506a2502a703afde16ddedf92867a4a032ddeda2b99d2f07a017b",
+      "sha256": "277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5",
       "row_count": 5,
       "column_count": 7,
       "primary_key": [

@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 77 |
 | `raw` | 12 |
-| `results` | 160 |
+| `results` | 161 |
 | `validated` | 4 |
 
 ## Datasets
@@ -5859,7 +5859,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -5885,7 +5885,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -5916,7 +5916,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -5947,13 +5947,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
-- **SHA-256:** `68a455cea32fc54495536017dbb1f3224a4a3846dda34cdeeba534694e07bc9e`
+- **SHA-256:** `bda12f55bb80d73d9d17df7504442e6d1a1d3ef328e7543c1ea784bc42710aea`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -5971,7 +5971,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -5988,6 +5988,39 @@ this catalog is not a clean-release lockfile.
 | `has_lakum` | `bool` | The ayah holds the preposition l(i)- with a 2MP pronoun ('for you') | manifest |
 | `text` | `str` | Tanzil Uthmani text of the ayah | manifest |
 
+### `earth_sky_replication.csv`
+
+- **Path:** `results/exploratory/nature_discovery/earth_sky_replication.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2 × 12
+- **Primary key:** `feature`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `283cc486cd502da2f6da6038ba949aa0072b85f78e35421f643efcd9334bee61`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `feature` | `str` | Address feature tested | manifest |
+| `pairs` | `int64` | Pairs used (sky/earth excluded, >= 1 reversal) | manifest |
+| `instances` | `int64` | Ordered pair instances | manifest |
+| `distinct_ayahs` | `int64` | Distinct ayahs behind them | manifest |
+| `reversed_instances` | `int64` | Instances in the less usual order | manifest |
+| `reversed_with` | `int64` | Reversed instances with the feature | manifest |
+| `usual_instances` | `int64` | Instances in the usual order | manifest |
+| `usual_with` | `int64` | Usual instances with the feature | manifest |
+| `cmh_odds_ratio` | `float64` | Mantel-Haenszel common odds ratio, stratified by pair | manifest |
+| `null_median` | `float64` | Median odds ratio over within-pair label shuffles (finite values) | manifest |
+| `perm_p_one_sided` | `float64` | Share of shuffles with an odds ratio >= observed, (k+1)/(N+1) | manifest |
+| `status` | `str` | Planning status | manifest |
+
 ### `earth_sky_tests.csv`
 
 - **Path:** `results/exploratory/nature_discovery/earth_sky_tests.csv`
@@ -5998,7 +6031,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6029,7 +6062,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6065,7 +6098,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6089,7 +6122,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6118,7 +6151,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6154,7 +6187,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6183,7 +6216,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6216,7 +6249,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6250,13 +6283,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
-- **SHA-256:** `11e9cd71c60506a2502a703afde16ddedf92867a4a032ddeda2b99d2f07a017b`
+- **SHA-256:** `277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6278,7 +6311,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
@@ -6311,7 +6344,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `51422b29ad22b8d16fbe307798e7e93d5a301b4e325c7c296ba24c1d7c489f8e`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a8e34c48c8a3496013959f47cbbacb2d1a0cee8069d9c545377552b0d64babaa`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`

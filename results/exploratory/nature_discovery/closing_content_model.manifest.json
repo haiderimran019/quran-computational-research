@@ -2,7 +2,7 @@
   "dataset_name": "closing_content_model.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/nature_discovery.py",
-  "built_at_utc": "2026-12-06T13:51:25+00:00",
+  "built_at_utc": "2026-12-06T13:58:43+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -21,7 +21,7 @@
       "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
     }
   ],
-  "output_sha256": "68a455cea32fc54495536017dbb1f3224a4a3846dda34cdeeba534694e07bc9e",
+  "output_sha256": "bda12f55bb80d73d9d17df7504442e6d1a1d3ef328e7543c1ea784bc42710aea",
   "row_count": 13,
   "key_columns": [
     "metric"

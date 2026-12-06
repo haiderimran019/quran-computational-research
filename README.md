@@ -109,8 +109,8 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
   before earth in 201 of 222 ayahs, night before day in 40 of 42, sun before moon in 17 of 18,
   hearing before sight in 13 of 14. 82.6 % of ordered pairs follow their pair's majority
   direction, against 62.4 % when the order inside each ayah is shuffled (p < 0.001), with half
-  the expected intransitive triads. Earth-first reversals often say "for you" (*lakum*: 33 % vs
-  6.5 %); this was found after reading those ayahs, so it is a lead, not a result.
+  the expected intransitive triads. A post hoc lead (earth-first reversals say "for you",
+  *lakum*) failed a replication test fixed in advance on 29 other pairs, and is not claimed.
 - **"We" is the voice of intervention in history, "He" of cosmic acts** (D2). Sending, revealing,
   drowning, destroying and saving lean "We"; giving life and death, subjugating and originating
   lean "He" (BH q < 0.05; the 3MS referent is not yet resolved). The well-known switch to "We"
