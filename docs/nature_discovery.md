@@ -206,3 +206,22 @@ ordered instances from 253 ayahs (`earth_sky_replication.csv`).
 
 By the decision rule, Finding 2 stays specific to sky/earth. It is not a general rule of nature
 word order, and with this result it is best treated as a possible chance pattern in one pair.
+
+## D2b. Within-verb test of the "history" reading (specified before running)
+
+**Written and committed before any code for it was run (2026-12-06).** Finding 4 compares
+lemmas. If "We" really is the voice of intervention in history, then *within one verb* the 1P
+form should be more frequent in narrative ayahs than in non-narrative ones. That relation has not
+been looked at.
+
+* **Units:** active 1P/3MS tokens of the D2 action verbs. Strata: lemmas that have both persons
+  and both narrative states.
+* **Narrative cue:** the Task 2 cue, unchanged (fixed 2026-11-28): the ayah has a proper noun
+  other than *Allāh*, or the particle *idh* (lemma `<i*`).
+* **Hypothesis (one-sided):** P(1P | narrative) > P(1P | not narrative), within lemma.
+* **Statistic:** CMH common odds ratio stratified by lemma. **p value:** shuffle the narrative
+  labels within each lemma, 10,000 times, one-sided.
+* **Sensitivity:** the same with after-relative tokens dropped.
+* **Decision rule:** the reading is supported if p < 0.05 in the main test.
+* The interpretation itself is post hoc (from the lemma table). This test is the planned check
+  of it.
