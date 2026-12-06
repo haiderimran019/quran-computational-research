@@ -48,6 +48,7 @@ from sklearn.model_selection import GroupKFold
 from statsmodels.stats.multitest import multipletests
 
 from src.atlas.common import EXPLORATORY, PROCESSED, RAW, write_manifest
+from src.exploratory.closing_formulas import write_frozen_sample
 from src.exploratory.ml_scout_categories import CUES
 from src.exploratory.ml_scout_lexicon_gaps import LEX
 
@@ -527,6 +528,33 @@ def d2_voice(m, seqs, texts, rng):
     return t, sw, pd.DataFrame(tests), prof, lem
 
 
+REFERENT_LEMMAS = [">aHoyaA", ">amaAta", "sax~ara", "qadara", "Ea*~aba", "bada>a",
+                   ">arosala", ">aholaka", ">awoHaY`^", "A^taY", ">ugoriqu", ">anjaY`"]
+REFERENT_PER_LEMMA = 8
+REFERENT_HUMAN = ["referent_is_god", "referent_if_not", "notes"]
+
+
+def referent_sample(m, texts, rng):
+    """Review sheet for the 3MS referent of the D2 lemmas (B6 validation). Up to
+    REFERENT_PER_LEMMA active 3MS tokens per lemma, drawn with the fixed seed. Human columns
+    stay blank; the sheet is frozen once written (write_frozen_sample)."""
+    v = m[(m.part_of_speech == "V") & ~m.passive & (m.pgn == "3MS") & m.lemma.isin(REFERENT_LEMMAS)]
+    rows = []
+    for lemma in REFERENT_LEMMAS:
+        g = v[v.lemma == lemma].sort_values(["surah", "ayah", "word_position_in_ayah"])
+        take = sorted(rng.choice(len(g), size=min(REFERENT_PER_LEMMA, len(g)), replace=False))
+        for i in take:
+            r = g.iloc[i]
+            rows.append({"surah": int(r.surah), "ayah": int(r.ayah), "word": int(r.word_position_in_ayah),
+                         "lemma": lemma, "after_relative": bool(r.after_relative),
+                         "text": texts[(int(r.surah), int(r.ayah))]})
+    df = pd.DataFrame(rows)
+    df.insert(0, "review_id", [f"VR{i + 1:03d}" for i in range(len(df))])
+    for c in REFERENT_HUMAN:
+        df[c] = ""
+    return df
+
+
 # ----------------------------------------------------------------------------- D3 number & tone
 def ayah_cue_flags(m, punish, bless):
     lem = m.groupby(["surah", "ayah"]).lemma.apply(set)
@@ -806,6 +834,18 @@ def main():
     write(vt, "voice_tests.csv", ["test"], "tests", base + [VERB_CLASSES])
     write(prof, "voice_class_profile.csv", ["verb_class"], "voice_profile", base + [VERB_CLASSES])
     write(lem, "voice_lemma_profile.csv", ["lemma"], "voice_lemma", base + [VERB_CLASSES])
+
+    review = OUT.parents[2] / "docs/review/voice_referent_sample.csv"
+    rs = write_frozen_sample(review, referent_sample(m, texts, np.random.default_rng(SEED + 1)),
+                             ["surah", "ayah", "word", "lemma"], REFERENT_HUMAN)
+    write_manifest(review, rs, BUILDER, base, ["review_id"], {
+        "review_id": "Row id", "surah": "Surah", "ayah": "Ayah", "word": "Word position of the 3MS verb",
+        "lemma": "QAC verb lemma (Buckwalter)", "after_relative": "Verb follows a relative pronoun",
+        "text": "Tanzil Uthmani text of the ayah",
+        "referent_is_god": "HUMAN: yes / no / unclear: is the subject of this 3MS verb God?",
+        "referent_if_not": "HUMAN: who or what the subject is, if not God", "notes": "HUMAN: free notes"},
+        POLICY, extra={**STATUS, "note": "review sheet; human columns blank until labelled; frozen once written",
+                       "parameters": {"lemmas": REFERENT_LEMMAS, "per_lemma": REFERENT_PER_LEMMA, "seed": SEED + 1}})
 
     nt, wind = d3_number_tone(m, texts)
     write(nt, "number_tone.csv", ["lemma", "cue_variant"], "number_tone", base)

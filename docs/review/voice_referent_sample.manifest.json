@@ -1,0 +1,93 @@
+{
+  "dataset_name": "voice_referent_sample.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-06T14:00:53+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "20a63af77ecf508b406def4e06782df4331c0401ce911d5c659bdd59454b4b2d",
+  "row_count": 86,
+  "key_columns": [
+    "review_id"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "review_id": {
+      "dtype": "str",
+      "description": "Row id"
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah"
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah"
+    },
+    "word": {
+      "dtype": "int64",
+      "description": "Word position of the 3MS verb"
+    },
+    "lemma": {
+      "dtype": "str",
+      "description": "QAC verb lemma (Buckwalter)"
+    },
+    "after_relative": {
+      "dtype": "bool",
+      "description": "Verb follows a relative pronoun"
+    },
+    "text": {
+      "dtype": "str",
+      "description": "Tanzil Uthmani text of the ayah"
+    },
+    "referent_is_god": {
+      "dtype": "str",
+      "description": "HUMAN: yes / no / unclear: is the subject of this 3MS verb God?"
+    },
+    "referent_if_not": {
+      "dtype": "str",
+      "description": "HUMAN: who or what the subject is, if not God"
+    },
+    "notes": {
+      "dtype": "str",
+      "description": "HUMAN: free notes"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "note": "review sheet; human columns blank until labelled; frozen once written",
+  "parameters": {
+    "lemmas": [
+      ">aHoyaA",
+      ">amaAta",
+      "sax~ara",
+      "qadara",
+      "Ea*~aba",
+      "bada>a",
+      ">arosala",
+      ">aholaka",
+      ">awoHaY`^",
+      "A^taY",
+      ">ugoriqu",
+      ">anjaY`"
+    ],
+    "per_lemma": 8,
+    "seed": 20261207
+  }
+}

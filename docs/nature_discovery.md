@@ -167,8 +167,9 @@ Strongest leads, for the pre-registration and not to be read as results:
 
 ## Needs human review
 
-* **Finding 4:** a sample check of the 3MS referents for the "He" lemmas (*aḥyā*, *sakhkhara*,
-  *ʿadhdhaba*, *qadara*). Is the subject God? This is the B6 rule's validation sample.
+* **Finding 4:** label `docs/review/voice_referent_sample.csv` (86 sampled 3MS tokens of 12 verbs;
+  instructions in `docs/review/README.md`). This tells how far "He" really means God for each verb,
+  and doubles as the B6 rule's validation sample.
 * **Finding 2:** the planned replication (D1c) failed, so do not cite it as a pattern. Keep it only
   as a sky/earth case list.
 * **Finding 5:** check the qirāʾāt differences for the 29 wind tokens before citing the split.
