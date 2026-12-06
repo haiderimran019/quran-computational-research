@@ -175,3 +175,23 @@ Strongest leads, for the pre-registration and not to be read as results:
 * **Finding 5:** check the qirāʾāt differences for the 29 wind tokens before citing the split.
 * The verb classes come from the A4 candidate list (LLM-proposed, partly reviewed). If they
   change, rerun D2.
+
+## D1c. Replication of Finding 2 on other pairs (specified before running)
+
+**Written and committed before any code for it was run (2026-12-06).** It checks whether the
+post hoc earth/sky lead holds as a general rule, using pairs whose reversed instances have not
+been read.
+
+* **Hypothesis (one-sided):** when a pair of nature concepts appears in its *less usual* order,
+  the ayah is more likely to carry *lakum* (l(i)- + 2MP pronoun) than when the same pair appears
+  in its usual order.
+* **Units:** ordered pair instances (ayah × pair) for every pair in `pair_order.csv` (≥ 8
+  co-occurrences) **except sky/earth**, and only pairs with at least one reversed instance.
+* **Statistic:** Cochran–Mantel–Haenszel common odds ratio, stratified by pair, over the 2 × 2
+  table (reversed vs usual) × (*lakum* present vs absent).
+* **p value:** a permutation test that shuffles the reversed/usual labels within each pair,
+  10,000 shuffles, one-sided (odds ratio at least as large as observed). Secondary feature, same
+  test: any 2nd-person form.
+* **Decision rule:** the lead counts as replicated if p < 0.05 for *lakum*. Otherwise Finding 2
+  stays specific to sky/earth.
+* **Dependence:** one ayah can supply several pairs. This is reported, not modelled.
