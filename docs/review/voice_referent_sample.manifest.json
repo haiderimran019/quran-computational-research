@@ -2,7 +2,7 @@
   "dataset_name": "voice_referent_sample.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/nature_discovery.py",
-  "built_at_utc": "2026-12-07T04:27:21+00:00",
+  "built_at_utc": "2026-12-07T07:45:41+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",

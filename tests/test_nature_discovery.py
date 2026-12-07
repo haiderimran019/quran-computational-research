@@ -1,4 +1,4 @@
-"""Tests for src/exploratory/nature_discovery.py (EXPLORATORY build D1-D6).
+"""Tests for src/exploratory/nature_discovery.py (EXPLORATORY build D1-D7).
 
 Identity tests recompute key counts with plain csv loops written separately from the
 builder (no pandas, no shared helpers). Other tests check internal consistency and that
@@ -22,7 +22,8 @@ FILES = ["pair_order.csv", "order_linearity.csv", "order_ranking.csv", "earth_sk
          "voice_switches.csv", "voice_tests.csv", "voice_class_profile.csv", "voice_lemma_profile.csv", "voice_narrative_test.csv",
          "number_tone.csv", "wind_cases.csv", "closing_content_model.csv", "closing_content_enrichment.csv",
          "binomial_tokens.csv", "binomial_types.csv", "binomial_tests.csv", "binomial_ml.csv",
-         "binomial_lemma_semantics.csv", "binomial_semantic_tests.csv", "binomial_semantic_ml.csv"]
+         "binomial_lemma_semantics.csv", "binomial_semantic_tests.csv", "binomial_semantic_ml.csv",
+         "binomial_pair_relations.csv", "binomial_relation_tests.csv", "binomial_relation_metrics.csv"]
 
 
 def read(path):
@@ -115,6 +116,74 @@ class TestOutputs(unittest.TestCase):
             self.assertEqual(int(r["valence"]), int(val[r["lemma"]]["valence"]))
             self.assertEqual(r["sem_class_blind"], anim[r["lemma"]])
             self.assertIn(r["vertical"], {"high", "low", "none"})
+
+    def test_relation_consensus_recount(self):
+        """Recount H9-H11 from the raw coder files with plain csv loops (A/B mapped to Quranic order)."""
+        ref = ROOT / "data/reference"
+        inp = {r["pair_id"]: r for r in read(ref / "binomial_pair_relations_v1_input.csv")}
+        ca = {r["pair_id"]: r for r in read(ref / "binomial_pair_relations_v1_coderA.csv")}
+        cb = {r["pair_id"]: r for r in read(ref / "binomial_pair_relations_v1_coderB.csv")}
+        guess = {r["pair_id"]: r["guess"] for r in read(ref / "binomial_pair_relations_v1_guess.csv")}
+        self.assertEqual(len(inp), 564)
+        for d in (ca, cb):
+            self.assertEqual(set(d), set(inp))
+            for r in d.values():
+                for rel in ("earlier", "cause", "greater"):
+                    self.assertIn(r[rel], {"A", "B", "neither"})
+        self.assertEqual(set(guess), set(inp))
+        self.assertTrue(set(guess.values()) <= {"A", "B", "unknown"})
+        first = {r["type"]: r["first"] for r in read(OUT / "binomial_types.csv")}
+        self.assertEqual({r["type"] for r in inp.values()}, set(first))
+        tests = {(r["subset"], r["test"]): r for r in read(OUT / "binomial_relation_tests.csv") if r["unit"] == "type"}
+        for name, rel in (("H9_earlier_first", "earlier"), ("H10_cause_first", "cause"), ("H11_greater_first", "greater")):
+            k = n = 0
+            for pid, r in inp.items():
+                if ca[pid][rel] != cb[pid][rel] or ca[pid][rel] == "neither":
+                    continue
+                named = r["lemma_A"] if ca[pid][rel] == "A" else r["lemma_B"]
+                n += 1
+                k += named == first[r["type"]]
+            row = tests[("all_types", name)]
+            self.assertEqual((int(row["n_agree"]), int(row["n_decided"])), (k, n), name)
+        right = sum((inp[p]["lemma_A"] if g == "A" else inp[p]["lemma_B"]) == first[inp[p]["type"]]
+                    for p, g in guess.items() if g != "unknown")
+        met = {(r["metric"], r["subset"]): r for r in read(OUT / "binomial_relation_metrics.csv")}
+        answered = sum(g != "unknown" for g in guess.values())
+        self.assertEqual(int(float(met[("guess_answered", "all_types")]["value"])), answered)
+        if answered:
+            self.assertAlmostEqual(float(met[("guess_accuracy", "all_types")]["value"]), right / answered, places=9)
+
+    def test_relation_v2_clean_input(self):
+        """v2 input keeps v1 pair ids and carries no word forms (no 'and'); v2 codes cover every pair."""
+        ref = ROOT / "data/reference"
+        v1 = {r["pair_id"]: r for r in read(ref / "binomial_pair_relations_v1_input.csv")}
+        v2 = {r["pair_id"]: r for r in read(ref / "binomial_pair_relations_v2_clean_input.csv")}
+        self.assertEqual(set(v1), set(v2))
+        for pid, r in v2.items():
+            self.assertTrue(v1[pid]["gloss_A"].startswith(r["gloss_A"]))
+            self.assertTrue(v1[pid]["gloss_B"].startswith(r["gloss_B"]))
+            self.assertNotIn("(", r["gloss_A"] + r["gloss_B"])
+        for name, vals in (("v2_coderA", {"A", "B", "neither"}), ("v2_coderB", {"A", "B", "neither"}),
+                           ("v2_guess", {"A", "B", "unknown"})):
+            rows = read(ref / f"binomial_pair_relations_{name}.csv")
+            self.assertEqual({r["pair_id"] for r in rows}, set(v1))
+            for r in rows:
+                for k, v in r.items():
+                    if k != "pair_id":
+                        self.assertIn(v, vals)
+
+    def test_relation_tests_consistency(self):
+        rows = read(OUT / "binomial_relation_tests.csv")
+        prim = [r for r in rows if r["role"] == "primary"]
+        self.assertEqual(sorted(r["test"] for r in prim), ["H10_cause_first", "H11_greater_first", "H9_earlier_first"])
+        for r in rows:
+            self.assertLessEqual(int(r["n_agree"]), int(r["n_decided"]))
+            self.assertLessEqual(int(r["n_decided"]), int(r["n_types"]))
+        for r in prim:
+            self.assertGreaterEqual(float(r["q_primary"]) + 1e-12, float(r["binom_p"]))
+            self.assertIn(r["decision"], {"followed", "reversed", "no evidence either way"})
+            self.assertEqual(r["reliability"], "ok" if float(r["kappa_AB"]) >= 0.4 else "unreliable (kappa < 0.4)")
+
 
 class TestIdentity(unittest.TestCase):
     @classmethod

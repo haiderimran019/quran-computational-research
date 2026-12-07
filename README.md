@@ -131,6 +131,12 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
   about a quarter of these lemmas (κ = 0.62). With corrected classes, the animacy and
   concreteness shares are 0.47–0.49. Seven general constraints tested, none holds: each pair
   keeps its own fixed order (sky→earth but fear→hope).
+- **But time order does show up pair by pair** (D7, test fixed in advance, blind pair coding by
+  two LLM coders, κ = 0.82). When two nouns stand in a clear sequence, the earlier comes first in
+  27 of 33 pairs (q = 0.001): parents→children, morning→evening, this world→hereafter. Cause first
+  also passes (19/26, q = 0.04); greater first does not (q = 0.11). A clean recheck holds for
+  earlier first (20/26, p = 0.009). Caveats: few decided pairs, and LLM coders know the Quranic
+  order (a guesser was 96 % right), so human coders are needed before this counts as a finding.
 
 ## Human review
 

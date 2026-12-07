@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 262,
+  "dataset_count": 265,
   "datasets": [
     {
       "file_type": "csv",
@@ -7358,7 +7358,7 @@
         },
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         },
         {
           "file_path": "tests/test_oath_detector.py",
@@ -20697,6 +20697,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20706,7 +20714,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -20717,7 +20725,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20802,6 +20810,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20811,7 +20827,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -20822,7 +20838,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20907,6 +20923,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20916,7 +20940,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -20927,7 +20951,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20972,6 +20996,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20981,7 +21013,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -20992,7 +21024,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21003,6 +21035,403 @@
       },
       "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
       "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "binomial_pair_relations.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_pair_relations.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "type"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 564,
+      "column_count": 21,
+      "empty_header_columns": [],
+      "sha256": "d50eb482f96d7f7baf372c12804a3012a1bcd55f095ed0008ac5a66abe69bb52",
+      "column_definitions": {
+        "type": {
+          "dtype": "str",
+          "definition": "Unordered lemma pair",
+          "definition_source": "manifest"
+        },
+        "first": {
+          "dtype": "str",
+          "definition": "Lemma first in the majority order",
+          "definition_source": "manifest"
+        },
+        "second": {
+          "dtype": "str",
+          "definition": "Lemma second in the majority order",
+          "definition_source": "manifest"
+        },
+        "n_tokens": {
+          "dtype": "int64",
+          "definition": "Tokens of the type (both orders)",
+          "definition_source": "manifest"
+        },
+        "n_majority": {
+          "dtype": "int64",
+          "definition": "Tokens in the majority order",
+          "definition_source": "manifest"
+        },
+        "nature_pair": {
+          "dtype": "bool",
+          "definition": "Both lemmas are in the strict nature lexicon",
+          "definition_source": "manifest"
+        },
+        "pair_id": {
+          "dtype": "int64",
+          "definition": "Row id in the blind coding input",
+          "definition_source": "manifest"
+        },
+        "coderA_earlier": {
+          "dtype": "str",
+          "definition": "Coder A: member that comes earlier (first / second in majority order, or neither)",
+          "definition_source": "manifest"
+        },
+        "coderB_earlier": {
+          "dtype": "str",
+          "definition": "Coder B: member that comes earlier",
+          "definition_source": "manifest"
+        },
+        "consensus_earlier": {
+          "dtype": "str",
+          "definition": "Member both coders name, else undecided",
+          "definition_source": "manifest"
+        },
+        "coderA_cause": {
+          "dtype": "str",
+          "definition": "Coder A: member that causes or is the source of the other",
+          "definition_source": "manifest"
+        },
+        "coderB_cause": {
+          "dtype": "str",
+          "definition": "Coder B: causing member",
+          "definition_source": "manifest"
+        },
+        "consensus_cause": {
+          "dtype": "str",
+          "definition": "Member both coders name, else undecided",
+          "definition_source": "manifest"
+        },
+        "coderA_greater": {
+          "dtype": "str",
+          "definition": "Coder A: member greater in rank, power, size or scope",
+          "definition_source": "manifest"
+        },
+        "coderB_greater": {
+          "dtype": "str",
+          "definition": "Coder B: greater member",
+          "definition_source": "manifest"
+        },
+        "consensus_greater": {
+          "dtype": "str",
+          "definition": "Member both coders name, else undecided",
+          "definition_source": "manifest"
+        },
+        "guess": {
+          "dtype": "str",
+          "definition": "Coder G's guess of the Quranic first member (first / second in majority order, or unknown)",
+          "definition_source": "manifest"
+        },
+        "v2_consensus_earlier": {
+          "dtype": "str",
+          "definition": "v2 clean recheck (head gloss only, added after the run): consensus member, else undecided",
+          "definition_source": "manifest"
+        },
+        "v2_consensus_cause": {
+          "dtype": "str",
+          "definition": "v2 clean recheck: consensus causing member",
+          "definition_source": "manifest"
+        },
+        "v2_consensus_greater": {
+          "dtype": "str",
+          "definition": "v2 clean recheck: consensus greater member",
+          "definition_source": "manifest"
+        },
+        "v2_guess": {
+          "dtype": "str",
+          "definition": "v2 guesser G2 on head glosses: first / second / unknown",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
+        "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/binomial_pair_relations.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "binomial_relation_metrics.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_relation_metrics.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "metric",
+        "subset"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 38,
+      "column_count": 4,
+      "empty_header_columns": [],
+      "sha256": "973ae894d5e1d6c67fb9ac37a620e7aff734ecda213e5643ba992019a37b15fe",
+      "column_definitions": {
+        "metric": {
+          "dtype": "str",
+          "definition": "Metric name",
+          "definition_source": "manifest"
+        },
+        "subset": {
+          "dtype": "str",
+          "definition": "Relation or subset of types",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "float64",
+          "definition": "Value",
+          "definition_source": "manifest"
+        },
+        "n": {
+          "dtype": "int64",
+          "definition": "Units the value is computed on",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
+        "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/binomial_relation_metrics.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "binomial_relation_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_relation_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "subset",
+        "test",
+        "unit"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 35,
+      "column_count": 16,
+      "empty_header_columns": [],
+      "sha256": "33933ff987e64d1e8f6f1a1209942a8487bbc113a91925924d81f9be451c663c",
+      "column_definitions": {
+        "subset": {
+          "dtype": "str",
+          "definition": "all_types, single_token_types, guess_unknown_types, single_token_and_guess_unknown, nature_pairs, coderA_alone, coderB_alone, or v2_* (clean recheck)",
+          "definition_source": "manifest"
+        },
+        "test": {
+          "dtype": "str",
+          "definition": "Relation tested (H9-H11) or any_relation_first",
+          "definition_source": "manifest"
+        },
+        "unit": {
+          "dtype": "str",
+          "definition": "type (majority order) or token",
+          "definition_source": "manifest"
+        },
+        "coding": {
+          "dtype": "str",
+          "definition": "consensus of coders A and B, one coder alone, or v2_clean_consensus (head-gloss recheck, added after the run)",
+          "definition_source": "manifest"
+        },
+        "n_types": {
+          "dtype": "int64",
+          "definition": "Units in the subset",
+          "definition_source": "manifest"
+        },
+        "n_decided": {
+          "dtype": "int64",
+          "definition": "Units where the relation names a member",
+          "definition_source": "manifest"
+        },
+        "n_agree": {
+          "dtype": "int64",
+          "definition": "Units whose order puts that member first",
+          "definition_source": "manifest"
+        },
+        "share_agree": {
+          "dtype": "float64",
+          "definition": "n_agree / n_decided",
+          "definition_source": "manifest"
+        },
+        "binom_p": {
+          "dtype": "float64",
+          "definition": "Two-sided exact binomial p vs 0.5 (type unit only)",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "primary, sensitivity, secondary_descriptive or exploratory_recoded (v2, added after the run)",
+          "definition_source": "manifest"
+        },
+        "q_primary": {
+          "dtype": "float64",
+          "definition": "BH q over the three primary tests (H9-H11)",
+          "definition_source": "manifest"
+        },
+        "boot_ci_low": {
+          "dtype": "float64",
+          "definition": "Token unit: 2.5 % bootstrap (types resampled)",
+          "definition_source": "manifest"
+        },
+        "boot_ci_high": {
+          "dtype": "float64",
+          "definition": "Token unit: 97.5 % bootstrap",
+          "definition_source": "manifest"
+        },
+        "kappa_AB": {
+          "dtype": "float64",
+          "definition": "Cohen's kappa between coders A and B for the relation (three classes)",
+          "definition_source": "manifest"
+        },
+        "reliability": {
+          "dtype": "str",
+          "definition": "unreliable when kappa < 0.4 (spec rule)",
+          "definition_source": "manifest"
+        },
+        "decision": {
+          "dtype": "str",
+          "definition": "Primary rows: followed / reversed / no evidence either way",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
+        "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/binomial_relation_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
       "undocumented_columns": []
     },
     {
@@ -21043,6 +21472,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21052,7 +21489,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21063,7 +21500,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21160,6 +21597,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21169,7 +21614,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21180,7 +21625,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21277,6 +21722,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21286,7 +21739,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21297,7 +21750,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21424,6 +21877,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21433,7 +21894,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21444,7 +21905,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21559,6 +22020,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21568,7 +22037,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21579,7 +22048,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21666,6 +22135,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21675,7 +22152,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21686,7 +22163,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21736,6 +22213,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21745,7 +22230,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21756,7 +22241,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21822,6 +22307,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21831,7 +22324,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21842,7 +22335,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21937,6 +22430,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21946,7 +22447,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -21957,7 +22458,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22042,6 +22543,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22051,7 +22560,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22062,7 +22571,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22173,6 +22682,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22182,7 +22699,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22193,7 +22710,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22243,6 +22760,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22252,7 +22777,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22263,7 +22788,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22338,6 +22863,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22347,7 +22880,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22358,7 +22891,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22469,6 +23002,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22478,7 +23019,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22489,7 +23030,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22564,6 +23105,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22573,7 +23122,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22584,7 +23133,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22679,6 +23228,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22688,7 +23245,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22699,7 +23256,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22784,6 +23341,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22793,7 +23358,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22804,7 +23369,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22906,6 +23471,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22915,7 +23488,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -22926,7 +23499,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22996,6 +23569,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -23005,7 +23586,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -23016,7 +23597,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -23113,6 +23694,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -23122,7 +23711,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -23133,7 +23722,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -23215,6 +23804,14 @@
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
+        "data/reference/binomial_pair_relations_v1_coderA.csv",
+        "data/reference/binomial_pair_relations_v1_coderB.csv",
+        "data/reference/binomial_pair_relations_v1_guess.csv",
+        "data/reference/binomial_pair_relations_v1_input.csv",
+        "data/reference/binomial_pair_relations_v2_clean_input.csv",
+        "data/reference/binomial_pair_relations_v2_coderA.csv",
+        "data/reference/binomial_pair_relations_v2_coderB.csv",
+        "data/reference/binomial_pair_relations_v2_guess.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -23224,7 +23821,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+          "sha256": "c85411dfee18140393b8c79f2daa3799a43f44aa6c8c6d52f6c888554d01430e"
         }
       ],
       "audit_scripts": [],
@@ -23235,7 +23832,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+          "sha256": "b857ceed1be0e24a3bc8ff66aec2d4b5d869cada8c9d105a1c37996dfebd7515"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

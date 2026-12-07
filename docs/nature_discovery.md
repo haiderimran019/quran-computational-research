@@ -1,9 +1,9 @@
-# Nature discovery pack (D1–D6)
+# Nature discovery pack (D1–D7)
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
-**Outputs:** `results/exploratory/nature_discovery/` (25 CSVs, each with a manifest).
-**Serves:** Q8 (D1, D5, D6), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
+**Outputs:** `results/exploratory/nature_discovery/` (28 CSVs, each with a manifest).
+**Serves:** Q8 (D1, D5, D6, D7), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
 
 All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
 matched on QAC root + lemma + POS. That gives 1,733 nature ayahs, 642 of them with two or more
@@ -27,6 +27,7 @@ This matters for how much weight each p-value can carry.
 | D4 closing model | Closing-verb counts per formula type | Planned (frame-only vs frame + content, with a null that keeps the frame). |
 | D5 ordering tendencies | The D1 concept-level pair table; the number of candidate pairs only | **Planned.** The spec was committed (3374891) before the word-level features or the order direction were computed. |
 | D6 semantic ordering | D5 outputs, including the frequent pairs; lemma `lexname` counts only | **Planned.** Spec (7b7c5e0) and blind valence coding (7a1e096) were committed before the run. The blind class re-check was added afterwards. |
+| D7 pair-level relations | D5/D6 outputs, including the order of the frequent pairs | **Planned.** Spec, prompts and coding input (8f6c52a) committed before coding; coder outputs (dbde1b8) committed before the run. The v2 head-gloss recheck (62fa2cc, af0ba2f) was added after the run. |
 
 ## D1. Pair order (Q8)
 
@@ -168,6 +169,7 @@ Strongest leads, for the pre-registration and not to be read as results:
 | 6 | Content does not predict the closing verb beyond the frame | CV + null p = 0.15 | Moderate (n = 184) |
 | 7 | Noun pairs ("X wa-Y") are fixed in order (92 % of repeated pairs always in one order), but not by length, frequency, gender or number | D5, planned: all four q > 0.38; ML AUC 0.40 (p = 0.87) | Moderate–high for the negative (n = 107–519 types); syllable measure imperfect |
 | 8 | Nor does meaning, along lemma-level lines: animate-first, concrete-first and positive-first do not explain the order; pairs are frozen one by one | D6, planned: q = 0.08–0.76; blind class re-check 0.47–0.49; ML AUC 0.38 | Moderate for the negative (n = 81–133 types); one LLM coder per attribute; pair-level relations untested |
+| 9 | But a pair-level relation does: the **earlier** member comes first (parents→children, morning→evening, this world→hereafter, 3→4); cause first also passes; greater first does not | D7, planned: earlier 27/33 (q = 0.001), cause 19/26 (q = 0.04), greater 30/48 (q = 0.11); κ = 0.69–0.82; clean recheck: earlier 20/26 (p = 0.009), cause 13/18 (p = 0.10) | Lead–moderate: few decided pairs (26–33); LLM coders know the Quranic order (guesser 96 % right), so memorisation cannot be excluded; earlier and cause overlap (kinship) |
 
 ## Needs human review
 
@@ -499,3 +501,56 @@ binomial literature names three such relations:
 * **Known weaknesses:** LLM coders, English glosses without context (polysemy), and the fact that
   relations such as "greater" are culturally loaded. The single-token sensitivity is the
   cleanest check against memorisation.
+
+### D7 result (run 2026-12-07)
+
+Coder outputs were committed (dbde1b8) before anything was computed. Outputs:
+`binomial_pair_relations.csv`, `binomial_relation_tests.csv`, `binomial_relation_metrics.csv`.
+
+| Test (consensus of coders A and B) | Share | n decided | p | q | κ | Decision |
+|---|---|---|---|---|---|---|
+| **H9 earlier first** | 27/33 = 0.82 | 33 | 0.0003 | **0.001** | 0.82 | **followed** |
+| **H10 cause first** | 19/26 = 0.73 | 26 | 0.029 | **0.043** | 0.79 | **followed** |
+| H11 greater first | 30/48 = 0.63 | 48 | 0.11 | 0.11 | 0.69 | no evidence either way |
+
+* **Few pairs are decided.** Both coders were conservative, as instructed: only 83 of 564 types
+  have any relation both coders agree on. The tests rest on 26–48 types.
+* **What drives H9:** older before younger generation (forefathers→offspring, spouses→offspring,
+  mother→daughters, children→grandsons), morning→evening, this world→hereafter (14 tokens),
+  jinn→mankind, 3→4 and 7→8, wind→clouds, water→pasture. **Against:** evening→morning,
+  evening→sunrise, death→life, punishment→error, thunder→lightning, prostrating→standing.
+* **H9 and H10 are not independent:** the kinship pairs count as both earlier and cause.
+* **Sensitivity checks:** coder A alone and coder B alone give the same picture (earlier
+  0.81 / 0.82, cause 0.73 / 0.74, greater 0.57 / 0.62). On single-token types: earlier
+  19/24 (p = 0.007), cause 15/20 (p = 0.04), greater 23/35 (p = 0.09). Token level: earlier
+  0.82 (95 % CI 0.68–0.93), cause 0.79 (0.53–0.95). Secondary "any relation" score: 55/79 = 0.70
+  (p = 0.0006). Nature pairs, descriptive: greater first 8/8 (sky→earth, sun→moon,
+  earth→mountains); earlier and cause are near zero there.
+* **The leakage control failed, and this limits the result.** Coder G, asked to guess the Quranic
+  order, was right on 97.5 % of the 483 pairs it answered, and on 98 % of single-token types. G
+  also ignored the instruction to answer unknown unless it recalled the phrase. The "G unknown"
+  subset therefore has 0 decided `earlier` types and cannot be used.
+  * **Not in the spec: a gloss leak.** The v1 glosses carry sample word forms. "and" attaches to
+    the second noun, so in 225 pairs only the second gloss shows "and …", against 66 for the
+    first. G was just as accurate without that cue (97.9 %), so the leak is not the whole story.
+  * **v2 clean recheck (post hoc, `exploratory_recoded`):** head gloss only, no forms, same pairs
+    and A/B, three fresh coders (input 62fa2cc, coding af0ba2f, both committed before the
+    rerun). Earlier first 20/26 = 0.77 (p = 0.009), cause first 13/18 = 0.72 (p = 0.10), greater
+    first 32/52 = 0.62 (p = 0.13); κ = 0.63–0.75. v1 and v2 name the same member in 24 of 33
+    earlier pairs. On single-token types the v2 earlier share is 12/17 = 0.71 (p = 0.14).
+  * **The memory itself is real.** Guesser G2 on head glosses, told to answer only when it could
+    name the verse, was still right on 95.5 % of 447 pairs (96 % of single-token types). No
+    semantic rule in D5–D7 comes near that, so this is recall of the text, not inference. The
+    coders could in principle have been nudged by it. Two things argue against a strong effect:
+    the relations they coded are common sense (parents before children, 3 before 4), and 6 of
+    the 33 earlier codes go against the Quranic order.
+
+**Reading:** D5 and D6 found no general constraint. D7 finds a pair-level one: when two nouns
+stand in a clear time or generation sequence, the earlier one comes first in about four of five
+pairs. This is iconic ordering, the most widely reported binomial constraint across languages
+(Cooper & Ross 1975; Benor & Levy 2006). It applies to only about 6 % of the pairs (33 of 564).
+So it explains a small corner of the frozen order, not the bulk of it. Rank (greater first)
+leans the same way but does not reach significance. The weakness that matters is the coders: LLMs
+know the Quranic order almost perfectly, so a fully clean test needs **human coders who do not
+know the text**, or a coding of time relations from a lexical resource. Until then this is a lead
+with moderate support, not a finding. It says nothing about origin.
