@@ -450,3 +450,52 @@ earlier-in-time item first, or the greater item first. Testing that would need p
 coding fixed in advance, not lemma-level. Limitations: one coder per attribute (two for class),
 an LLM coder, and automatic glosses. This is a result about the text's style, and it says
 nothing about origin.
+
+## D7. Pair-level relations: earlier, cause, greater first? (specified before any coding or running)
+
+Written 2026-12-07. D5 and D6 tested seven general constraints on the order of noun pairs, and
+none holds, yet 92 % of repeated pairs never reverse. The remaining candidate is a relation
+**between the two members of each pair**. This cannot be read off either word alone. The
+binomial literature names three such relations:
+
+* iconic sequence, with the earlier item first (Cooper & Ross 1975; Benor & Levy 2006);
+* cause or source first;
+* power or rank, with the greater item first (Benor & Levy's "power").
+
+**What was already seen:** the D5 and D6 outputs, including the order of the frequent pairs
+(sky→earth, night→day, fear→hope, wealth→children). No pair-level relation has been coded.
+
+* **Units:** the 564 D5 majority-order types, one count each (`binomial_types.csv`).
+* **Coding:** blind and pair-level. The input is `data/reference/binomial_pair_relations_v1_input.csv`:
+  each pair is shown as A / B in a random order, by English gloss only, with no Arabic context.
+  The prompts are fixed in `data/reference/binomial_pair_relations_v1.README.md` and committed
+  with this spec. Two independent coders (A and B) code `earlier`, `cause` and `greater`. Each
+  answer is A, B or neither.
+* **Relation of a type:** the **consensus** of the two coders. A relation holds for a member only
+  if both coders name that member. Any disagreement or "neither" means the relation is undecided.
+* **Primary tests (two-sided, exact binomial vs 0.5, BH over the three):**
+  * **H9 earlier first**
+  * **H10 cause first**
+  * **H11 greater first**
+
+  Each is the share of decided types whose majority order puts the named member first. Decision
+  rule as in D5.
+* **Reliability:** Cohen's κ between coders A and B for each relation (three classes), reported
+  with the results. If κ < 0.4 for a relation, that relation's result is labelled unreliable
+  whatever its p.
+* **Leakage control:** an LLM coder may know famous Quranic phrases and code relations that fit
+  the order it remembers. Two controls:
+  * a third coder (G) guesses the Quranic order of each pair, or answers unknown. Its accuracy
+    on the pairs it answers is reported, overall and for single-token types;
+  * **sensitivity checks:** H9–H11 on (a) types with exactly 1 token (431 types, rarely
+    quoted), and (b) types where G answered unknown.
+* **Further sensitivity checks:** H9–H11 with coder A alone and coder B alone; a token-level share
+  with a 2,000-draw type bootstrap, as in D5.
+* **Secondary, descriptive:** the share of all 564 types where at least one relation is decided;
+  and an "any relation" score: among types with at least one decided relation and no conflict
+  between relations, the share whose order fits them.
+* **Expectations, from the literature only:** earlier first (strongest), then greater first;
+  cause first is untested in this form.
+* **Known weaknesses:** LLM coders, English glosses without context (polysemy), and the fact that
+  relations such as "greater" are culturally loaded. The single-token sensitivity is the
+  cleanest check against memorisation.
