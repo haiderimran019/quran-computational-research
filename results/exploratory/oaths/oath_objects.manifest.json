@@ -2,7 +2,7 @@
   "dataset_name": "oath_objects.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/oath_detector.py",
-  "built_at_utc": "2026-11-28T16:42:25+00:00",
+  "built_at_utc": "2026-11-29T09:44:10+00:00",
   "inputs": [
     {
       "path": "data/processed/morphology_word_dataset.csv",
@@ -11,9 +11,13 @@
     {
       "path": "data/reference/nature_science_lexicon_v1.csv",
       "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "results/exploratory/oaths/oath_series_human_decisions.csv",
+      "sha256": "4ca4831927ea32d1d0f6ee420e1020b17bccb457937cba4d12f279ce225384dc"
     }
   ],
-  "output_sha256": "e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3",
+  "output_sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0",
   "row_count": 121,
   "key_columns": [
     "series_id",
@@ -76,7 +80,7 @@
     },
     "speaker": {
       "dtype": "str",
-      "description": "divine / human / unclear (heuristic, see speaker_rule in oath_series.csv)"
+      "description": "divine / human / unclear: HEURISTIC rule output (see speaker_rule in oath_series.csv); not changed by decisions"
     },
     "position_in_series": {
       "dtype": "int64",
@@ -97,6 +101,22 @@
     "object_in_strict_nature_lexicon": {
       "dtype": "bool",
       "description": "Object head matches nature lexicon v1 (root+lemma+POS; gloss-dependent entries excluded)"
+    },
+    "speaker_final": {
+      "dtype": "str",
+      "description": "speaker after the user's decisions in oath_series_human_decisions.csv (= speaker when no decision): divine / human / unclear / other_created_being"
+    },
+    "oath_status": {
+      "dtype": "str",
+      "description": "oath (default for every detected series) / not_an_oath / reported_human_oath; set only by a human decision"
+    },
+    "decision_reason": {
+      "dtype": "str",
+      "description": "'field=value: reason' of each human decision on the series (blank if none)"
+    },
+    "decided_by": {
+      "dtype": "str",
+      "description": "Who decided (blank if no decision)"
     }
   },
   "status": "exploratory (not pre-registered)",
@@ -104,6 +124,19 @@
     "MAX_GAP": 2,
     "JAWAB_WINDOW": 3,
     "REOPEN_WINDOW": 5,
-    "NEAR": 2
+    "NEAR": 2,
+    "speakers_allowed": [
+      "divine",
+      "human",
+      "unclear",
+      "other_created_being"
+    ],
+    "oath_statuses": [
+      "oath",
+      "not_an_oath",
+      "reported_human_oath"
+    ],
+    "default_oath_status": "oath",
+    "n_human_decisions": 4
   }
 }

@@ -1,0 +1,12 @@
+metric,value
+cv_auc_observed,0.4006645907
+cv_auc_null_mean,0.4993807603
+cv_auc_null_p95,0.6190493495
+cv_auc_perm_p,0.8721278721
+n_tokens,1068
+n_types,572
+coef_d_syllables,0.06396660418
+coef_d_log_freq,0.07087136445
+coef_d_masculine,0.05583970834
+coef_d_singular,-0.6688590889
+intercept,0.03730079943

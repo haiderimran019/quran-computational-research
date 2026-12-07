@@ -1,0 +1,14 @@
+metric,value,note
+units,184,core closing formulas whose closed ayahs hold a strict nature concept
+classes,7,"$kr, *kr, Amn, Elm, Eql, fkr, other"
+logloss_prior,1.796467386,class frequencies only (in-sample)
+logloss_frame,1.570437053,"formula type only, 5-fold surah-grouped CV"
+logloss_content,1.957503907,nature concepts + domains only
+logloss_frame_content,1.709217034,both
+accuracy_frame,0.4565217391,
+accuracy_content,0.3260869565,
+accuracy_frame_content,0.3967391304,
+content_gain_logloss,-0.1387799802,logloss_frame - logloss_frame_content (> 0 = content helps)
+content_gain_null_mean,-0.1943966088,1000 shuffles of content rows within formula type
+content_gain_null_p95,-0.09782195356,
+content_gain_p_value,0.1668331668,one-sided

@@ -21,7 +21,8 @@ column list (ATLAS_COLS) that holds only rukū' and rhyme columns.
 
 Outputs (results/exploratory/closing_formulas/), each with a manifest:
   closing_formulas.csv                         one row per formula occurrence
-  closing_formula_type_counts.csv              counts per formula type
+  closing_formula_type_counts.csv              counts per formula type (with formula_tier)
+  closing_formula_tier_counts.csv              counts per formula_tier (core / secondary)
   closing_formula_verb_counts.csv              closing verb / head lemma counts (ayah-final rows)
   closing_formula_span_sensitivity.csv         closes-range length under other caps
   closing_formula_validation_sample.csv        50 detected rows for the human (blank my_* columns)
@@ -93,6 +94,22 @@ FORMULA_RULES = {
     "haythu_la": "COG: haythu + la + IMPF verb 2MP/3MP (min haythu la ya'lamun)",
     "bal_la": "COG: bal + la + IMPF verb 2MP/3MP (bal la yash'urun)",
 }
+# Tier decision (decided_by haider, 2026-11-29; see "Decisions" in docs/closing_formulas.md).
+# These five families are kept and detected exactly as before, but tagged "secondary": Q1 analyses
+# use the "core" cognition / belief formulas by default. The tier does not change any detection rule.
+SECONDARY_TYPES = ("a_la", "akthar_pcpl", "ma_la", "sawfa", "wa_antum")
+TIER_DECISION = {"decided_by": "haider", "decided_on": "2026-11-29",
+                 "secondary_types": list(SECONDARY_TYPES),
+                 "what": "formula_tier = secondary for the listed types, core for every other type; Q1 "
+                         "analyses use core only by default",
+                 "why": "user's scope decision, pending the human check of the frozen samples"}
+
+
+def formula_tier(ftype: str) -> str:
+    """'secondary' for the five context families, 'core' for every other formula type."""
+    return "secondary" if ftype in SECONDARY_TYPES else "core"
+
+
 FRAME_RULE = ("Frame: a frame noun (aya, 'ibra, dhikra, balagh) directly before the l:P word, or 2 "
               "words before it with one noun/adjective between. The l:P word must not carry wa-/fa-. "
               "If the 3 words before the frame noun are inna + fi + demonstrative, the formula starts at "
@@ -368,17 +385,19 @@ def load_atlas() -> pd.DataFrame:
     return a
 
 
-def write_frozen_sample(path, new: pd.DataFrame, key_cols: list, human_cols: list) -> pd.DataFrame:
+def write_frozen_sample(path, new: pd.DataFrame, key_cols: list, human_cols: list,
+                        id_col: str | None = "review_id") -> pd.DataFrame:
     """Write a human review sample without ever discarding human work.
 
-    If the file already exists, its rows must be the same (review_id + key_cols) as the
+    If the file already exists, its rows must be the same (id_col + key_cols) as the
     regenerated sample; otherwise the detector or pool changed after the sample was drawn,
     the hand-written judgements no longer pair with the rows, and we stop with an error
     (move the old sample aside deliberately to redraw). Existing human cells are kept.
+    id_col=None keys the rows on key_cols alone (for review files without a review_id).
     """
     if path.exists():
         old = pd.read_csv(path, dtype=str, keep_default_na=False)
-        cols = ["review_id", *key_cols]
+        cols = ([id_col] if id_col else []) + list(key_cols)
         if not old[cols].equals(new[cols].astype(str)):
             raise SystemExit(f"{path.name}: sample rows changed since it was drawn; the existing human "
                              "and LLM judgements would be re-paired with different rows. Move the old "
@@ -501,6 +520,8 @@ COLS = {
                   "surah-initial basmala occupies positions 1-4 of ayah 1).",
     "word_end": "word_position_in_ayah of the formula's last word.",
     "formula_type": "Rule family that matched; see FORMULA_RULES in the builder and docs/closing_formulas.md.",
+    "formula_tier": "core (cognition / belief formulas; the Q1 default) or secondary (a_la, akthar_pcpl, ma_la, "
+                    "sawfa, wa_antum: kept as context). User decision 2026-11-29; does not change detection.",
     "formula_text": "Tanzil Uthmani words word_start..word_end joined by spaces.",
     "frame_has_aya": "True if the frame noun is aya ('aAyap); False if another frame noun or none.",
     "frame_noun_lemma": "QAC lemma of the frame noun ('aAyap, Eiborap, *ikoraY`, bala`g) or empty.",
@@ -524,15 +545,39 @@ COLS = {
 }
 
 
+def add_tier(df: pd.DataFrame) -> pd.DataFrame:
+    """Insert formula_tier right after formula_type."""
+    df = df.copy()
+    df.insert(df.columns.get_loc("formula_type") + 1, "formula_tier", df.formula_type.map(formula_tier))
+    return df
+
+
+def tier_counts(df: pd.DataFrame) -> pd.DataFrame:
+    """Rows, ayah-final rows and distinct ayahs per formula_tier, plus ALL."""
+    out = []
+    for tier, g in [("core", df[df.formula_tier == "core"]), ("secondary", df[df.formula_tier == "secondary"]),
+                    ("ALL", df)]:
+        fin = g[g.is_ayah_final]
+        out.append({"formula_tier": tier, "n_types": int(g.formula_type.nunique()),
+                    "formula_types": "|".join(sorted(g.formula_type.unique())),
+                    "n_rows": len(g), "n_ayah_final": len(fin),
+                    "n_distinct_ayahs": len(set(zip(g.surah, g.ayah))),
+                    "n_distinct_ayahs_ayah_final": len(set(zip(fin.surah, fin.ayah))),
+                    "n_surahs_ayah_final": int(fin.surah.nunique()),
+                    "n_verb_2MP": int((g.verb_person == "2MP").sum()),
+                    "n_verb_3MP": int((g.verb_person == "3MP").sum())})
+    return pd.DataFrame(out)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ayahs = load_words()
     atlas = load_atlas()
-    df = add_ranges(detect(ayahs), atlas)
+    df = add_tier(add_ranges(detect(ayahs), atlas))
     params = {"cap_n": CAP_N, "persons": list(PERSONS), "frame_nouns": list(FRAME_NOUNS),
               "uli_faculties": list(ULI_FACULTIES), "formula_rules": FORMULA_RULES,
               "frame_rule": FRAME_RULE, "rule_priority": list(RULE_PRIORITY),
-              "atlas_columns_read": ATLAS_COLS}
+              "atlas_columns_read": ATLAS_COLS, "tier_decision": TIER_DECISION}
     inputs = [MORPH, ATLAS_CSV]
 
     p = OUT / "closing_formulas.csv"
@@ -555,13 +600,28 @@ def main():
     for c in tc.columns[1:]:
         tc[c] = tc[c].astype(int)
     tc["rule"] = tc.formula_type.map(FORMULA_RULES).fillna("all formula types")
+    tc.insert(1, "formula_tier", [formula_tier(t) if t != "ALL" else "all" for t in tc.formula_type])
     p = OUT / "closing_formula_type_counts.csv"
     tc.to_csv(p, index=False)
     _manifest(p, tc, [OUT / "closing_formulas.csv"], ["formula_type"], {
-        "formula_type": "Formula type, or ALL.", "n_rows": "Formula occurrences.",
+        "formula_type": "Formula type, or ALL.", "formula_tier": COLS["formula_tier"] + " 'all' on the ALL row.",
+        "n_rows": "Formula occurrences.",
         "n_ayah_final": "Occurrences that end their ayah.", "n_distinct_ayahs": "Distinct ayahs with the type.",
         "n_frame_has_aya": "Occurrences with the aya frame noun.", "n_verb_2MP": "Occurrences whose verb is 2MP.",
         "n_verb_3MP": "Occurrences whose verb is 3MP.", "rule": "Detection rule (plain text)."}, params)
+
+    # --- tier counts --------------------------------------------------------------
+    tt = tier_counts(df)
+    p = OUT / "closing_formula_tier_counts.csv"
+    tt.to_csv(p, index=False)
+    _manifest(p, tt, [OUT / "closing_formulas.csv"], ["formula_tier"], {
+        "formula_tier": "core, secondary, or ALL (both tiers). Q1 analyses use core by default.",
+        "n_types": "Formula types in the tier.", "formula_types": "The types in the tier (|-separated).",
+        "n_rows": "Formula occurrences.", "n_ayah_final": "Occurrences that end their ayah.",
+        "n_distinct_ayahs": "Distinct ayahs with a formula of the tier (an ayah may hold both tiers).",
+        "n_distinct_ayahs_ayah_final": "Distinct ayahs ending in a formula of the tier.",
+        "n_surahs_ayah_final": "Surahs with an ayah-final formula of the tier.",
+        "n_verb_2MP": "Occurrences whose verb is 2MP.", "n_verb_3MP": "Occurrences whose verb is 3MP."}, params)
 
     # --- verb / head counts, ayah-final rows ------------------------------------
     fin = df[df.is_ayah_final]
@@ -689,6 +749,7 @@ def main():
 
     pd.set_option("display.width", 250, "display.max_colwidth", 80, "display.max_rows", 200)
     print(tc.drop(columns="rule").to_string(index=False))
+    print(tt.drop(columns="formula_types").to_string(index=False))
     print(sens.to_string(index=False))
     if metrics:
         print(mt.drop(columns="definition").to_string(index=False))

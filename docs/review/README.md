@@ -87,3 +87,19 @@ every row, and seeing them first would anchor your labels.
 
 Afterwards, agreement is measured on the sample (and on the full sheet, if labelled): human vs
 AI, and human vs the blind key.
+
+## Divine-voice referent sample (`voice_referent_sample.csv`)
+
+Serves Q3 (Finding 4 in `docs/nature_discovery.md`) and is the validation sample for the B6
+divine-referent rule. 86 rows: up to 8 active 3MS ("He") tokens for each of 12 action verbs (*aḥyā*,
+*amāta*, *sakhkhara*, *qadara*, *ʿadhdhaba*, *badaʾa*, *arsala*, *ahlaka*, *awḥā*, *ātā*,
+*aghraqa*, *anjā*), drawn with a fixed seed. For each row, read the ayah and fill in:
+
+* `referent_is_god`: `yes`, `no` or `unclear`. Is the grammatical subject of the verb at `word`
+  God?
+* `referent_if_not`: who or what it is otherwise (e.g. Pharaoh, the wind, a prophet).
+* `notes`: anything else.
+
+The sheet is frozen: the builder (`src/exploratory/nature_discovery.py`) keeps your cells on
+rerun and stops if the sampled rows ever change. Revelation period and order are not shown and
+must not be consulted.

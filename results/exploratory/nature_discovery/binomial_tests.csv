@@ -1,0 +1,18 @@
+subset,test,unit,n_decided,n_agree,share_agree,binom_p,q_primary,role,boot_ci_low,boot_ci_high,decision
+all_nouns,H1_short_first,type,356,187,0.5252808989,0.3676108175,0.4901477567,primary,,,no evidence either way
+all_nouns,H2_frequent_first,type,519,279,0.5375722543,0.09521798625,0.380871945,primary,,,no evidence either way
+all_nouns,H3_masculine_first,type,193,87,0.4507772021,0.1949597353,0.3899194706,primary,,,no evidence either way
+all_nouns,H4_singular_first,type,107,54,0.5046728972,1,1,primary,,,no evidence either way
+all_nouns_types_n2plus,H1_short_first,type,83,42,0.5060240964,1,,sensitivity,,,
+all_nouns_types_n2plus,H2_frequent_first,type,127,72,0.5669291339,0.1554001001,,sensitivity,,,
+all_nouns_types_n2plus,H3_masculine_first,type,49,24,0.4897959184,1,,sensitivity,,,
+all_nouns_types_n2plus,H4_singular_first,type,25,11,0.44,0.6900379658,,sensitivity,,,
+nature_pairs,H1_short_first,type,28,16,0.5714285714,0.5715881884,,secondary_descriptive,,,
+nature_pairs,H2_frequent_first,type,42,20,0.4761904762,0.8776143288,,secondary_descriptive,,,
+nature_pairs,H3_masculine_first,type,17,8,0.4705882353,1,,secondary_descriptive,,,
+nature_pairs,H4_singular_first,type,15,10,0.6666666667,0.3017578125,,secondary_descriptive,,,
+all_nouns,H1_short_first_letters,type,357,203,0.568627451,0.01096903938,,sensitivity,,,
+all_nouns,H1_short_first,token,727,327,0.4497936726,,,sensitivity,0.309504495,0.6027499042,
+all_nouns,H2_frequent_first,token,1011,478,0.4727992087,,,sensitivity,0.3584412543,0.5862225527,
+all_nouns,H3_masculine_first,token,331,161,0.4864048338,,,sensitivity,0.3772979227,0.582748801,
+all_nouns,H4_singular_first,token,271,88,0.3247232472,,,sensitivity,0.1583306962,0.6363886114,

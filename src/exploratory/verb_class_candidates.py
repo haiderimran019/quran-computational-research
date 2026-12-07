@@ -20,6 +20,11 @@ Method
     Arabic meaning (table VERB_PROPOSALS below). QAC v0.4 has no glosses and
     uncleared gloss sources are not used, so gloss_qac stays empty.
 
+  * Class-level human decisions (hand-made input verb_class_human_decisions.csv, decided by
+    the user) are applied on top of the LLM proposals: llm_proposed_class keeps the proposal,
+    proposed_class is the class after the decisions, class_decision_id names the decision.
+    Per-lemma review (review_class, review_notes) stays blank for the human.
+
 Not read: any date or order of the surahs, protected data folders, review labels, gloss text.
 Output: results/exploratory/verb_classes/.
 """
@@ -37,6 +42,7 @@ from src.exploratory.ml_scout_lexicon_gaps import LEX, MORPH, ar, lexicon_token_
 TEXT = RAW / "quran-uthmani.txt"
 GAPS = ROOT / "results/exploratory/ml_scout/lexicon_gap_candidates.csv"
 OUT = ROOT / "results/exploratory/verb_classes"
+DECISIONS = OUT / "verb_class_human_decisions.csv"
 BUILDER = "src/exploratory/verb_class_candidates.py"
 POLICY = ("Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and "
           "confidence are LLM proposals awaiting human review. No glosses from outside sources, no "
@@ -46,11 +52,19 @@ GLOSS_SOURCE = "llm:claude-sonnet-5-5 (own gloss; QAC v0.4 has no glosses)"
 K = 5            # window: +/- K words in the same ayah
 MIN_WINDOW = 5   # keep lemmas with at least this many tokens in a window
 
-CLASSES = ["create", "send_down", "bring_forth", "sustain_provide", "subjugate", "destroy_punish",
-           "praise_prostrate", "revive_give_life", "move_flow", "other"]
+# Classes the LLM proposer used (VERB_PROPOSALS below is kept exactly as proposed).
+LLM_CLASSES = ["create", "send_down", "bring_forth", "sustain_provide", "subjugate", "destroy_punish",
+               "praise_prostrate", "revive_give_life", "move_flow", "other"]
 # revive_give_life (give life / cause death / raise) and move_flow (flow, run, enter, pass through)
-# are added because a few very frequent nature-linked verbs (ahya, mata, jara, wlj, slk) fit none of
-# the seven requested classes and would otherwise sit in "other".
+# were added by the proposer because a few very frequent nature-linked verbs (ahya, mata, jara, wlj,
+# slk) fit none of the seven requested classes and would otherwise sit in "other".
+# Classes after the user's decisions (2026-11-29, verb_class_human_decisions.csv): revive_give_life
+# kept; move_flow folded into natural_process ("natural processes / divine action", Step 8).
+CLASSES = ["create", "send_down", "bring_forth", "sustain_provide", "subjugate", "destroy_punish",
+           "praise_prostrate", "revive_give_life", "natural_process", "other"]
+DECISION_COLS = ["decision_id", "action", "class_from", "class_to", "decision", "reason", "decided_by",
+                 "decided_on"]
+ACTIONS = ("keep_class", "rename_class")
 
 # lemma_bw | class | confidence | brief own gloss | basis (own words)
 VERB_PROPOSALS = """
@@ -242,9 +256,52 @@ def load_proposals() -> pd.DataFrame:
                                      "proposed_class_basis"])
     if df.lemma_bw.duplicated().any():
         raise ValueError("duplicate lemma in VERB_PROPOSALS")
-    if not set(df.proposed_class) <= set(CLASSES):
+    if not set(df.proposed_class) <= set(LLM_CLASSES):
         raise ValueError("unknown class")
     return df
+
+
+def load_decisions(path=DECISIONS) -> pd.DataFrame:
+    """Read the hand-made class decisions (empty frame with the right columns if absent)."""
+    if not path.exists():
+        return pd.DataFrame(columns=DECISION_COLS)
+    d = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if list(d.columns) != DECISION_COLS:
+        raise ValueError(f"{path.name}: columns must be {DECISION_COLS}, got {list(d.columns)}")
+    return d
+
+
+def apply_decisions(prop: pd.DataFrame, dec: pd.DataFrame) -> pd.DataFrame:
+    """llm_proposed_class = the proposal; proposed_class = class after the decisions.
+
+    Fails loudly (ValueError) on an unknown action, a class_from the proposer never used, a
+    class_to outside CLASSES, keep_class with class_from != class_to, a blank reason / decided_by /
+    decided_on, a duplicate decision_id or two decisions on one class_from. After the decisions
+    every class must be in CLASSES.
+    """
+    for r in dec.itertuples(index=False):
+        if r.action not in ACTIONS:
+            raise ValueError(f"{r.decision_id}: unknown action {r.action!r}")
+        if r.class_from not in LLM_CLASSES:
+            raise ValueError(f"{r.decision_id}: unknown class_from {r.class_from!r}")
+        if r.class_to not in CLASSES:
+            raise ValueError(f"{r.decision_id}: unknown class_to {r.class_to!r}")
+        if r.action == "keep_class" and r.class_from != r.class_to:
+            raise ValueError(f"{r.decision_id}: keep_class must keep the class name")
+        for c in ("reason", "decided_by", "decided_on"):
+            if not getattr(r, c).strip():
+                raise ValueError(f"{r.decision_id}: blank {c}")
+    if dec.decision_id.duplicated().any() or dec.class_from.duplicated().any():
+        raise ValueError("duplicate decision_id or two decisions on one class")
+    out = prop.rename(columns={"proposed_class": "llm_proposed_class"}).copy()
+    to = dict(zip(dec.class_from, dec.class_to))
+    ids = dict(zip(dec.class_from, dec.decision_id))
+    out["proposed_class"] = out.llm_proposed_class.map(lambda c: to.get(c, c))
+    out["class_decision_id"] = out.llm_proposed_class.map(lambda c: ids.get(c, ""))
+    bad = sorted(set(out.proposed_class) - set(CLASSES))
+    if bad:
+        raise ValueError(f"classes left without a decision that are not in CLASSES: {bad}")
+    return out
 
 
 PGN = re.compile(r"^[123][MF]?[SDP]$")
@@ -316,14 +373,15 @@ def build():
     missing = sorted(set(df.lemma_bw) - set(prop.lemma_bw))
     if missing:
         raise ValueError(f"no proposal for kept lemmas: {missing}")
-    df = df.merge(prop, on="lemma_bw", how="left")
+    df = df.merge(apply_decisions(prop, load_decisions()), on="lemma_bw", how="left")
     df["gloss_qac"] = ""
     df["gloss_source"] = GLOSS_SOURCE
     df["review_class"] = ""
     df["review_notes"] = ""
     df = df.sort_values(["n_in_window", "lemma_bw"], ascending=[False, True]).reset_index(drop=True)
     cols = ["lemma_bw", "lemma_ar", "root", "n_total", "n_in_nature_ayahs", "n_in_window", "perf", "impf",
-            "impv", "share_1P", "share_3MS", "proposed_class", "proposed_class_basis", "confidence",
+            "impv", "share_1P", "share_3MS", "proposed_class", "llm_proposed_class", "class_decision_id",
+            "proposed_class_basis", "confidence",
             "gloss_qac", "proposed_gloss_en", "gloss_source", "example_1_ref", "example_1_text",
             "example_2_ref", "example_2_text", "lexicon_verb_entry", "review_class", "review_notes"]
     stats = {"verb_tokens": int(len(v)), "verb_lemmas": int(v.lemma.nunique()),
@@ -379,7 +437,9 @@ def main():
               "anchors": "strict nature tokens with POS other than V"}
     layer = {"dataset_layer": "results/exploratory", "status": "exploratory (not pre-registered)",
              "parameters": params}
-    inputs = [MORPH, LEX, TEXT]
+    inputs = [MORPH, LEX, TEXT] + ([DECISIONS] if DECISIONS.exists() else [])
+    params["classes"] = CLASSES
+    params["class_decisions"] = load_decisions().to_dict("records")
 
     d1 = {
         "lemma_bw": "QAC verb lemma, extended Buckwalter", "lemma_ar": "Lemma in Arabic script (display)",
@@ -390,7 +450,10 @@ def main():
         "impv": "Tokens with imperative (IMPV)",
         "share_1P": "Share of n_total whose verb person is 1P (we)",
         "share_3MS": "Share of n_total whose verb person is 3MS (he)",
-        "proposed_class": "LLM-proposed verb class (proposal, not a decision)",
+        "proposed_class": "Verb class: the LLM proposal after the user's class-level decisions "
+                          "(verb_class_human_decisions.csv); per-lemma review still pending",
+        "llm_proposed_class": "Class as proposed by the LLM, before any decision (move_flow survives only here)",
+        "class_decision_id": "decision_id in verb_class_human_decisions.csv that applies to the class (blank if none)",
         "proposed_class_basis": "Short reason in the proposer's own words",
         "confidence": "Proposer confidence in the class: high, medium or low",
         "gloss_qac": "Always empty: QAC v0.4 carries no glosses", "proposed_gloss_en": "Own brief English gloss by the proposer",
@@ -422,6 +485,17 @@ def main():
         frame.to_csv(path, index=False, float_format="%.10f")
         write_manifest(path, frame, BUILDER, inputs + ([GAPS] if name.endswith("overlap.csv") else []),
                        keys, desc, POLICY, extra=layer)
+    dec = load_decisions()
+    if DECISIONS.exists():
+        write_manifest(DECISIONS, dec, "hand-made (user decisions); validated and applied by " + BUILDER,
+                       [OUT / "verb_class_candidates.csv"], ["decision_id"], {
+                           "decision_id": "Stable id", "action": "keep_class or rename_class",
+                           "class_from": "Class as proposed by the LLM", "class_to": "Class after the decision",
+                           "decision": "What was decided", "reason": "Why",
+                           "decided_by": "Who decided", "decided_on": "Date (YYYY-MM-DD)"},
+                       "The user's class-level decisions on the LLM proposals; applied on top of them.",
+                       extra={"dataset_layer": "results/exploratory", "status": "exploratory (not pre-registered)",
+                              "note": "hand-made input, not produced by the builder"})
     print(stats)
     print(summ.to_string())
     print(f"overlap rows: {len(ov)}; distinct roots: {ov.root.nunique()}")

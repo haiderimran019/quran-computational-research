@@ -1,0 +1,88 @@
+{
+  "dataset_name": "order_ranking.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-07T03:12:47+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "8de5c9175cf1112390df6409e476839986562f3e39a3a381ca6494927f15ef7c",
+  "row_count": 61,
+  "key_columns": [
+    "concept"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "rank": {
+      "dtype": "int64",
+      "description": "Rank by Bradley-Terry strength (1 = tends to be mentioned first)"
+    },
+    "concept": {
+      "dtype": "str",
+      "description": "Concept id"
+    },
+    "domain": {
+      "dtype": "str",
+      "description": "Lexicon domain"
+    },
+    "bt_log_strength": {
+      "dtype": "float64",
+      "description": "log Bradley-Terry strength (geometric mean 0)"
+    },
+    "n_partners": {
+      "dtype": "int64",
+      "description": "Concepts it is paired with (pairs with >= 3 co-occurrences)"
+    },
+    "n_instances": {
+      "dtype": "int64",
+      "description": "Ordered pair instances it takes part in"
+    },
+    "share_first": {
+      "dtype": "float64",
+      "description": "Share of those where it comes first"
+    },
+    "well_supported": {
+      "dtype": "bool",
+      "description": "n_instances >= 20 and n_partners >= 3 (strength of the others rests on few ayahs)"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261206,
+    "n_perm": 10000,
+    "pair_min_n": 8,
+    "order_min_n": 3,
+    "water_plant_classes": [
+      "bring_forth",
+      "revive_give_life",
+      "send_down"
+    ],
+    "action_exclude": [
+      "other",
+      "praise_prostrate"
+    ],
+    "number_min": 3,
+    "lemma_min": 10,
+    "rank_min_instances": 20,
+    "closing_min_root": 10,
+    "closing_min_concept": 5,
+    "closing_perm": 1000,
+    "closing_folds": 5
+  }
+}

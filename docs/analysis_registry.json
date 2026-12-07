@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 141,
-  "analysis_family_count": 48,
+  "dataset_count": 166,
+  "analysis_family_count": 49,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -785,13 +785,14 @@
       "producer_scripts": [
         {
           "file_path": "src/exploratory/closing_formulas.py",
-          "sha256": "e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b"
+          "sha256": "4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c"
         }
       ],
       "output_datasets": [
         "results/exploratory/closing_formulas/closing_formula_recall_ai_judgement.csv",
         "results/exploratory/closing_formulas/closing_formula_recall_sample.csv",
         "results/exploratory/closing_formulas/closing_formula_span_sensitivity.csv",
+        "results/exploratory/closing_formulas/closing_formula_tier_counts.csv",
         "results/exploratory/closing_formulas/closing_formula_type_counts.csv",
         "results/exploratory/closing_formulas/closing_formula_validation_ai_judgement.csv",
         "results/exploratory/closing_formulas/closing_formula_validation_metrics.csv",
@@ -1136,11 +1137,88 @@
       }
     },
     {
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/nature_discovery/above_below_pairs.csv",
+        "results/exploratory/nature_discovery/above_below_tests.csv",
+        "results/exploratory/nature_discovery/binomial_ml.csv",
+        "results/exploratory/nature_discovery/binomial_tests.csv",
+        "results/exploratory/nature_discovery/binomial_tokens.csv",
+        "results/exploratory/nature_discovery/binomial_types.csv",
+        "results/exploratory/nature_discovery/closing_content_enrichment.csv",
+        "results/exploratory/nature_discovery/closing_content_model.csv",
+        "results/exploratory/nature_discovery/earth_sky_ayahs.csv",
+        "results/exploratory/nature_discovery/earth_sky_replication.csv",
+        "results/exploratory/nature_discovery/earth_sky_tests.csv",
+        "results/exploratory/nature_discovery/number_tone.csv",
+        "results/exploratory/nature_discovery/order_linearity.csv",
+        "results/exploratory/nature_discovery/order_ranking.csv",
+        "results/exploratory/nature_discovery/pair_order.csv",
+        "results/exploratory/nature_discovery/voice_class_profile.csv",
+        "results/exploratory/nature_discovery/voice_lemma_profile.csv",
+        "results/exploratory/nature_discovery/voice_narrative_test.csv",
+        "results/exploratory/nature_discovery/voice_switches.csv",
+        "results/exploratory/nature_discovery/voice_tests.csv",
+        "results/exploratory/nature_discovery/voice_transitions.csv",
+        "results/exploratory/nature_discovery/wind_cases.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); several tests post hoc; 3MS referent check pending",
+      "design": {
+        "analysis_question": "EXPLORATORY (D1-D5; Q8, Q3, Q6, Q1): order of co-occurring nature concepts, cross-linguistic ordering tendencies in noun binomials (D5), divine person (1P/3MS) of action verbs, singular/plural tone of nature nouns, and whether nature content predicts the closing-formula verb beyond the frame.",
+        "tested_variants": {
+          "D1": "pair binomial + surah sign test; linearity and 3-cycle null (within-ayah order shuffle); Bradley-Terry ranking; post hoc earth-first vs lakum",
+          "D2": "switch-rate Fisher; within-ayah person-label permutation; lemma binomial scan with relative-clause sensitivity",
+          "D3": "Task 2 cue lists (planned), +-1 ayah window, extended lists (not independent)",
+          "D4": "surah-grouped 5-fold logistic regression, frame vs frame+content, content shuffled within frame type",
+          "D5": "type-level exact binomial per constraint (short/frequent/masculine/singular first), BH over 4; token-level type bootstrap; GroupKFold logistic AUC with type-level label-flip null (spec committed before running)"
+        },
+        "null_model": "Within-ayah shuffles of concept order (D1) and of person labels (D2); content shuffled within formula type (D4); binomial/Fisher otherwise.",
+        "dependence_assumption": "Ayah instances are not independent (stock phrases repeat); D1 adds a surah-level sign test; D4 folds are whole surahs.",
+        "effect_estimates": [
+          "share in usual order",
+          "majority agreement",
+          "Bradley-Terry strength",
+          "Fisher odds ratios",
+          "1P shares",
+          "CV log-loss and accuracy"
+        ],
+        "confidence_intervals": "D5 token shares: type bootstrap 95 % CIs; otherwise permutation and exact p values.",
+        "multiplicity_scope": "BH within each table (pairs; lemmas; nouns per cue variant; enrichment cells). No correction across tables.",
+        "selection_and_normalization": "Strict lexicon (gloss-dependent entries excluded). Verb classes from the A4 candidate list. 3MS referent not resolved. Post hoc tests are labelled in the outputs and in docs/nature_discovery.md. No revelation period or order read.",
+        "review_status": "exploratory (not pre-registered); several tests post hoc; 3MS referent check pending"
+      }
+    },
+    {
       "analysis_family_id": "src/exploratory/oath_detector",
       "producer_scripts": [
         {
           "file_path": "src/exploratory/oath_detector.py",
-          "sha256": "7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752"
+          "sha256": "c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e"
         }
       ],
       "output_datasets": [
@@ -1148,7 +1226,8 @@
         "results/exploratory/oaths/oath_objects.csv",
         "results/exploratory/oaths/oath_qac_disagreements.csv",
         "results/exploratory/oaths/oath_series.csv",
-        "results/exploratory/oaths/oath_series_ai_check.csv"
+        "results/exploratory/oaths/oath_series_ai_check.csv",
+        "results/exploratory/oaths/oath_series_human_decisions.csv"
       ],
       "input_datasets": [
         {
@@ -1197,11 +1276,11 @@
         },
         {
           "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
-          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
         },
         {
           "file_path": "results/exploratory/oaths/oath_series.csv",
-          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+          "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
         }
       ],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
@@ -1244,12 +1323,13 @@
       "producer_scripts": [
         {
           "file_path": "src/exploratory/verb_class_candidates.py",
-          "sha256": "7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3"
+          "sha256": "85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796"
         }
       ],
       "output_datasets": [
         "results/exploratory/verb_classes/verb_class_candidates.csv",
         "results/exploratory/verb_classes/verb_class_gap_overlap.csv",
+        "results/exploratory/verb_classes/verb_class_human_decisions.csv",
         "results/exploratory/verb_classes/verb_class_summary.csv"
       ],
       "input_datasets": [
@@ -2827,11 +2907,42 @@
       "interval_columns": []
     },
     {
+      "dataset_name": "closing_formula_tier_counts.csv",
+      "file_path": "results/exploratory/closing_formulas/closing_formula_tier_counts.csv",
+      "sha256": "772dbf695978d4ce0d30d5325eb021a3d0424fc331dce610293a7229b55f50f2",
+      "row_count": 3,
+      "column_count": 10,
+      "primary_key": [
+        "formula_tier"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/closing_formulas.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_atlas.csv",
+          "sha256": "d2293e5276edf360a71af95f5f30d1ca4d49dd43fcd9a0048f5d6c10312a4e28"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "closing_formula_type_counts.csv",
       "file_path": "results/exploratory/closing_formulas/closing_formula_type_counts.csv",
-      "sha256": "71350e3aebc69787c2dcaacec2dcc18c360ab489b9af93ab81b6dedb33ad399e",
+      "sha256": "3aae980fb367c408fd634a01d394e73e76ca2a46b22d1fdc26edf6e381fc66ef",
       "row_count": 22,
-      "column_count": 8,
+      "column_count": 9,
       "primary_key": [
         "formula_type"
       ],
@@ -2986,9 +3097,9 @@
     {
       "dataset_name": "closing_formulas.csv",
       "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
-      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba",
+      "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d",
       "row_count": 473,
-      "column_count": 23,
+      "column_count": 24,
       "primary_key": [
         "surah",
         "ayah",
@@ -3597,6 +3708,902 @@
       "interval_columns": []
     },
     {
+      "dataset_name": "above_below_pairs.csv",
+      "file_path": "results/exploratory/nature_discovery/above_below_pairs.csv",
+      "sha256": "b59fa1db80bf118e4713ef1d30f19a2fa127f93aa4a77dcc7594b0133d0c6741",
+      "row_count": 11,
+      "column_count": 5,
+      "primary_key": [
+        "heavens_concept",
+        "terrestrial_concept"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "above_below_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/above_below_tests.csv",
+      "sha256": "7dcb6f98f4676683f10e6e9bcc0d93a7ced7c134e722d848dca8db772bb1d900",
+      "row_count": 3,
+      "column_count": 10,
+      "primary_key": [
+        "subset"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "instance_binom_p",
+        "pair_sign_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "binomial_ml.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_ml.csv",
+      "sha256": "9366cb71e401989fb186b7c4fc8cb7d10a980b55a87243a4048dc4378075220d",
+      "row_count": 11,
+      "column_count": 2,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "binomial_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_tests.csv",
+      "sha256": "31029b3bbbd8504cc3cf532e2df261f6770ae2e687126494cd0b14b7ea0376d7",
+      "row_count": 17,
+      "column_count": 12,
+      "primary_key": [
+        "subset",
+        "test",
+        "unit"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "binom_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "boot_ci_high",
+        "boot_ci_low"
+      ]
+    },
+    {
+      "dataset_name": "binomial_tokens.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_tokens.csv",
+      "sha256": "14984c41de83e6f08b291c61d357f24794dacb2a3b3fb2a0ead8d3cf8d048a2a",
+      "row_count": 1068,
+      "column_count": 18,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_first"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "binomial_types.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_types.csv",
+      "sha256": "efd63e82f48ea55437be58d0043cdbc49e365709c07600ee8ea988d50cdca64b",
+      "row_count": 564,
+      "column_count": 16,
+      "primary_key": [
+        "type"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_content_enrichment.csv",
+      "file_path": "results/exploratory/nature_discovery/closing_content_enrichment.csv",
+      "sha256": "ef425bb35c42565854abdd09b1b2d921b26df931468a0a1b3008b4888338fff2",
+      "row_count": 252,
+      "column_count": 10,
+      "primary_key": [
+        "feature_kind",
+        "feature",
+        "verb_root"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "fisher_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "closing_content_model.csv",
+      "file_path": "results/exploratory/nature_discovery/closing_content_model.csv",
+      "sha256": "092eaaddd662ad83f117ac3abfd2085eaf70bdd15cd4a343644426cd1cd81428",
+      "row_count": 13,
+      "column_count": 3,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "earth_sky_ayahs.csv",
+      "file_path": "results/exploratory/nature_discovery/earth_sky_ayahs.csv",
+      "sha256": "467a6541cd6b19d7ca672e603c824c8cf4ed20520c7c2a16ad44b97f11e2cf18",
+      "row_count": 222,
+      "column_count": 6,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "earth_sky_replication.csv",
+      "file_path": "results/exploratory/nature_discovery/earth_sky_replication.csv",
+      "sha256": "283cc486cd502da2f6da6038ba949aa0072b85f78e35421f643efcd9334bee61",
+      "row_count": 2,
+      "column_count": 12,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "earth_sky_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/earth_sky_tests.csv",
+      "sha256": "751883ab10d61cfb4d505446239170b91a48a65205a52ab7c6992fe0ecab9ad6",
+      "row_count": 2,
+      "column_count": 10,
+      "primary_key": [
+        "feature"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "fisher_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "number_tone.csv",
+      "file_path": "results/exploratory/nature_discovery/number_tone.csv",
+      "sha256": "5c2b82b14f6060e13a1a659d08c03e0ff36ead3859b4ed2c0dbafeee980088e3",
+      "row_count": 57,
+      "column_count": 15,
+      "primary_key": [
+        "lemma",
+        "cue_variant"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "bless_fisher_p",
+        "punish_fisher_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "order_linearity.csv",
+      "file_path": "results/exploratory/nature_discovery/order_linearity.csv",
+      "sha256": "9d1f0f353e44cff8a35b18c9cfcd90bb59f4e5940b7b59c742e447264e7df2d6",
+      "row_count": 9,
+      "column_count": 3,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "order_ranking.csv",
+      "file_path": "results/exploratory/nature_discovery/order_ranking.csv",
+      "sha256": "8de5c9175cf1112390df6409e476839986562f3e39a3a381ca6494927f15ef7c",
+      "row_count": 61,
+      "column_count": 8,
+      "primary_key": [
+        "concept"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "pair_order.csv",
+      "file_path": "results/exploratory/nature_discovery/pair_order.csv",
+      "sha256": "c4ee77da55147eec655a3b9672ed07dede891d0bcd09fa0f798e090422f7cf9d",
+      "row_count": 36,
+      "column_count": 15,
+      "primary_key": [
+        "usual_first",
+        "usual_second"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "binom_p",
+        "surah_sign_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "voice_class_profile.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_class_profile.csv",
+      "sha256": "7b9742c9618d2b1fc09a571a06ef2721d4ec032e3d6aea658608a12b1ac3e949",
+      "row_count": 8,
+      "column_count": 8,
+      "primary_key": [
+        "verb_class"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "voice_lemma_profile.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_lemma_profile.csv",
+      "sha256": "5e62b9d564e9f43b58211bb76fb9c955fb025b76b767cf88875d35405e7a21a9",
+      "row_count": 31,
+      "column_count": 12,
+      "primary_key": [
+        "lemma"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "binom_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "voice_narrative_test.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_narrative_test.csv",
+      "sha256": "7cfa77082b2bd5ef9df17030c2fcba8c1c6912e93cb6108369dfc25310782c8b",
+      "row_count": 2,
+      "column_count": 10,
+      "primary_key": [
+        "subset"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "voice_switches.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_switches.csv",
+      "sha256": "ad081d5685a0c66935fb688b3e4dda325d9926a726b83119be4b56fbb8b5a0a3",
+      "row_count": 35,
+      "column_count": 13,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_from"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "voice_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_tests.csv",
+      "sha256": "277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5",
+      "row_count": 5,
+      "column_count": 7,
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "p_value"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "voice_transitions.csv",
+      "file_path": "results/exploratory/nature_discovery/voice_transitions.csv",
+      "sha256": "48d8bc0f07ab54a841186ad4cacadc63eecc42383332b3b9dd6840242bff6cbf",
+      "row_count": 354,
+      "column_count": 12,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_from"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "wind_cases.csv",
+      "file_path": "results/exploratory/nature_discovery/wind_cases.csv",
+      "sha256": "f3a8d9a442b36f7b125de775d4d798399ed6030baef00c97ba6080e868119f5c",
+      "row_count": 29,
+      "column_count": 9,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "n1_concept_association.csv",
       "file_path": "results/exploratory/nature_engine/n1_concept_association.csv",
       "sha256": "90923c7833d0d496a38ac5a7d2db19b00fb8b661d144ab9e573ff3954c12af13",
@@ -3708,8 +4715,8 @@
     {
       "dataset_name": "oath_counts.csv",
       "file_path": "results/exploratory/oaths/oath_counts.csv",
-      "sha256": "c5d4441d74302617f81e51a3eae1679131b846b7e4b4593387e215bb4fd973fb",
-      "row_count": 50,
+      "sha256": "d50b31bdc30c36c3f6369ba9e2ff28d23d5425bd4137e243a288fadc176d2781",
+      "row_count": 67,
       "column_count": 3,
       "primary_key": [
         "metric"
@@ -3735,9 +4742,9 @@
     {
       "dataset_name": "oath_objects.csv",
       "file_path": "results/exploratory/oaths/oath_objects.csv",
-      "sha256": "e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3",
+      "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0",
       "row_count": 121,
-      "column_count": 18,
+      "column_count": 22,
       "primary_key": [
         "series_id",
         "position_in_series"
@@ -3763,9 +4770,9 @@
     {
       "dataset_name": "oath_qac_disagreements.csv",
       "file_path": "results/exploratory/oaths/oath_qac_disagreements.csv",
-      "sha256": "359efee2590d2191c775795350aecbd6976f5d8b975390528cf71c75b3066a82",
+      "sha256": "9288ae06aea6c5489112b8166fff0c728ec76083e5f304e66b66e7415c0085d9",
       "row_count": 61,
-      "column_count": 9,
+      "column_count": 11,
       "primary_key": [
         "surah",
         "ayah",
@@ -3792,9 +4799,9 @@
     {
       "dataset_name": "oath_series.csv",
       "file_path": "results/exploratory/oaths/oath_series.csv",
-      "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313",
+      "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3",
       "row_count": 77,
-      "column_count": 14,
+      "column_count": 18,
       "primary_key": [
         "series_id"
       ],
@@ -3844,6 +4851,34 @@
       "interval_columns": []
     },
     {
+      "dataset_name": "oath_series_human_decisions.csv",
+      "file_path": "results/exploratory/oaths/oath_series_human_decisions.csv",
+      "sha256": "4ca4831927ea32d1d0f6ee420e1020b17bccb457937cba4d12f279ce225384dc",
+      "row_count": 4,
+      "column_count": 6,
+      "primary_key": [
+        "series_id",
+        "decision_field"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_detector.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_detector",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "passages.csv",
       "file_path": "results/exploratory/segmentation/passages.csv",
       "sha256": "5ed4fc50262b293c7e278f2c472c36cb7505aea47f0c371124ca092c58444332",
@@ -3866,11 +4901,11 @@
         },
         {
           "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
-          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
         },
         {
           "file_path": "results/exploratory/oaths/oath_series.csv",
-          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+          "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
         }
       ],
       "analysis_family_id": "src/exploratory/passage_segmentation",
@@ -3902,11 +4937,11 @@
         },
         {
           "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
-          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
         },
         {
           "file_path": "results/exploratory/oaths/oath_series.csv",
-          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+          "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
         }
       ],
       "analysis_family_id": "src/exploratory/passage_segmentation",
@@ -3939,11 +4974,11 @@
         },
         {
           "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
-          "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
         },
         {
           "file_path": "results/exploratory/oaths/oath_series.csv",
-          "sha256": "ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313"
+          "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
         }
       ],
       "analysis_family_id": "src/exploratory/passage_segmentation",
@@ -3955,9 +4990,9 @@
     {
       "dataset_name": "verb_class_candidates.csv",
       "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
-      "sha256": "d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96",
+      "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022",
       "row_count": 176,
-      "column_count": 24,
+      "column_count": 26,
       "primary_key": [
         "lemma_bw"
       ],
@@ -3988,7 +5023,7 @@
     {
       "dataset_name": "verb_class_gap_overlap.csv",
       "file_path": "results/exploratory/verb_classes/verb_class_gap_overlap.csv",
-      "sha256": "5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd",
+      "sha256": "06aa5483c41ac1428a46f520de04a9716624904ab86044b045f03cc01ab05f4f",
       "row_count": 57,
       "column_count": 9,
       "primary_key": [
@@ -4019,9 +5054,40 @@
       ]
     },
     {
+      "dataset_name": "verb_class_human_decisions.csv",
+      "file_path": "results/exploratory/verb_classes/verb_class_human_decisions.csv",
+      "sha256": "22324c6a4509611c6c651b7af56f944591fe4f662687b2e02a39045a1a2a3fed",
+      "row_count": 2,
+      "column_count": 8,
+      "primary_key": [
+        "decision_id"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/verb_class_candidates.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/ml_scout/lexicon_gap_candidates.csv",
+          "sha256": "48c4009fab5ced2c2692644094c22b94f15a055fbe60b3e7696de09f52c12b5f"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/verb_class_candidates",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "verb_class_summary.csv",
       "file_path": "results/exploratory/verb_classes/verb_class_summary.csv",
-      "sha256": "0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7",
+      "sha256": "ec99f4fb612ad283648d17dde770efb9ef48e22bf0452c3433bc5aaa3a4d830d",
       "row_count": 10,
       "column_count": 16,
       "primary_key": [

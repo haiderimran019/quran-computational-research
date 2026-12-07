@@ -1,0 +1,52 @@
+{
+  "dataset_name": "oath_series_human_decisions.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "hand-made (user decisions); validated and applied by src/exploratory/oath_detector.py",
+  "built_at_utc": "2026-11-29T09:44:10+00:00",
+  "inputs": [
+    {
+      "path": "results/exploratory/oaths/oath_series.csv",
+      "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
+    }
+  ],
+  "output_sha256": "4ca4831927ea32d1d0f6ee420e1020b17bccb457937cba4d12f279ce225384dc",
+  "row_count": 4,
+  "key_columns": [
+    "series_id",
+    "decision_field"
+  ],
+  "provenance_policy": "The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "series_id": {
+      "dtype": "str",
+      "description": "Series id from oath_series.csv (must exist)"
+    },
+    "decision_field": {
+      "dtype": "str",
+      "description": "speaker or oath_status"
+    },
+    "decided_value": {
+      "dtype": "str",
+      "description": "speaker: divine / human / unclear / other_created_being; oath_status: oath / not_an_oath / reported_human_oath"
+    },
+    "reason": {
+      "dtype": "str",
+      "description": "Why (the user's words)"
+    },
+    "decided_by": {
+      "dtype": "str",
+      "description": "Who decided"
+    },
+    "decided_on": {
+      "dtype": "str",
+      "description": "Date (YYYY-MM-DD)"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "note": "hand-made input, not produced by the builder"
+}

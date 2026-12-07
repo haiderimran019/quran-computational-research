@@ -495,5 +495,83 @@ class FrozenSampleGuardTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), before)
 
 
+class FormulaTierTests(unittest.TestCase):
+    """User decision 2026-11-29: five families are 'secondary', every other type 'core'.
+    The expected mapping is written out here, not imported from the builder."""
+
+    SECONDARY = {"a_la", "sawfa", "ma_la", "wa_antum", "akthar_pcpl"}
+
+    def test_tier_column_matches_decision(self):
+        _need(CSV)
+        df = pd.read_csv(CSV)
+        cols = list(df.columns)
+        self.assertEqual(cols[cols.index("formula_type") + 1], "formula_tier")
+        for t, tier in zip(df.formula_type, df.formula_tier):
+            self.assertEqual(tier, "secondary" if t in self.SECONDARY else "core", t)
+        self.assertEqual(set(df.formula_type[df.formula_tier == "secondary"]), self.SECONDARY)
+
+    def test_tier_counts_recomputed(self):
+        _need(CSV)
+        rows = list(csv_rows(CSV))
+        tt = pd.read_csv(OUT / "closing_formula_tier_counts.csv").set_index("formula_tier")
+        self.assertEqual(list(tt.index), ["core", "secondary", "ALL"])
+        for tier in ("core", "secondary", "ALL"):
+            sel = [r for r in rows if tier == "ALL" or r["formula_tier"] == tier]
+            fin = [r for r in sel if r["is_ayah_final"] == "True"]
+            self.assertEqual(tt.loc[tier, "n_rows"], len(sel), tier)
+            self.assertEqual(tt.loc[tier, "n_ayah_final"], len(fin), tier)
+            self.assertEqual(tt.loc[tier, "n_distinct_ayahs"], len({(r["surah"], r["ayah"]) for r in sel}), tier)
+            self.assertEqual(tt.loc[tier, "n_distinct_ayahs_ayah_final"],
+                             len({(r["surah"], r["ayah"]) for r in fin}), tier)
+            self.assertEqual(tt.loc[tier, "n_surahs_ayah_final"], len({r["surah"] for r in fin}), tier)
+            self.assertEqual(tt.loc[tier, "n_types"], len({r["formula_type"] for r in sel}), tier)
+        self.assertEqual(tt.loc["core", "n_rows"] + tt.loc["secondary", "n_rows"], tt.loc["ALL", "n_rows"])
+        self.assertEqual(set(tt.loc["secondary", "formula_types"].split("|")), self.SECONDARY)
+
+    def test_type_counts_carry_tier(self):
+        _need(CSV)
+        tc = pd.read_csv(OUT / "closing_formula_type_counts.csv")
+        for t, tier in zip(tc.formula_type, tc.formula_tier):
+            exp = "all" if t == "ALL" else ("secondary" if t in self.SECONDARY else "core")
+            self.assertEqual(tier, exp, t)
+
+    def test_tier_does_not_touch_detection_or_samples(self):
+        """The frozen samples and judgement files keep their columns (no tier column added)."""
+        _need(CSV)
+        vs = pd.read_csv(OUT / "closing_formula_validation_sample.csv", nrows=0).columns
+        self.assertEqual(list(vs), ["review_id", "surah", "ayah", "word_start", "word_end", "formula_type",
+                                    "formula_text", "ayah_text", "is_ayah_final", "closes_ayah_start",
+                                    "closes_ayah_end", "my_correct", "my_notes"])
+        from src.exploratory.closing_formulas import SECONDARY_TYPES, formula_tier
+        self.assertEqual(set(SECONDARY_TYPES), self.SECONDARY)
+        self.assertEqual(formula_tier("laalla"), "core")
+        self.assertEqual(formula_tier("sawfa"), "secondary")
+
+
+class FrozenGuardWithoutReviewIdTests(unittest.TestCase):
+    def test_id_col_none_keys_on_key_cols(self):
+        import tempfile
+        from src.exploratory.closing_formulas import write_frozen_sample
+        mk = lambda pos: pd.DataFrame({"surah": [1, 1], "ayah": [2, 3], "word_position_in_ayah": pos,
+                                       "my_verdict": "", "my_notes": ""})
+        keys = ["surah", "ayah", "word_position_in_ayah"]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "dis.csv"
+            write_frozen_sample(path, mk([4, 5]), keys, ["my_verdict", "my_notes"], id_col=None)
+            f = pd.read_csv(path, dtype=str, keep_default_na=False)
+            f.loc[1, "my_verdict"] = "qac"
+            f.to_csv(path, index=False)
+            write_frozen_sample(path, mk([4, 5]), keys, ["my_verdict", "my_notes"], id_col=None)
+            self.assertEqual(list(pd.read_csv(path, dtype=str, keep_default_na=False).my_verdict), ["", "qac"])
+            with self.assertRaises(SystemExit):
+                write_frozen_sample(path, mk([4, 6]), keys, ["my_verdict", "my_notes"], id_col=None)
+
+
+def csv_rows(path):
+    import csv
+    with open(path, encoding="utf-8", newline="") as fh:
+        yield from csv.DictReader(fh)
+
+
 if __name__ == "__main__":
     unittest.main()

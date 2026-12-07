@@ -1,0 +1,344 @@
+# Nature discovery pack (D1–D5)
+
+**Status:** exploratory, not pre-registered. Written 2026-12-06.
+**Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
+**Outputs:** `results/exploratory/nature_discovery/` (22 CSVs, each with a manifest).
+**Serves:** Q8 (D1, D5), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
+
+All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
+matched on QAC root + lemma + POS. That gives 1,733 nature ayahs, 642 of them with two or more
+concepts. No revelation period or order, no `data/restricted/`, no glosses or tafsir text is
+read; the tests check that no manifest lists such an input. The patterns are observations about
+the text, not evidence about its origin. Reruns produce byte-identical outputs (seed 20261206).
+
+## What was seen before each test was written
+
+This matters for how much weight each p-value can carry.
+
+| Test | Seen before writing it | Status |
+|---|---|---|
+| D1 pair order, linearity null | Ordered pair counts for the top 30 pairs (sky/earth, night/day, sun/moon, hearing/sight) | The binomial tests describe what was seen. The linearity score and its null were written afterwards; they are not tuned to any pair. |
+| D1 earth-first reversals vs "for you" (*lakum*) | The text of the 21 earth-first ayahs | **Post hoc.** The idea came from reading them (*jaʿala lakumu l-arḍa …*). |
+| D1 heavens before terrestrial | sky > earth and sky > water | **Partly post hoc.** |
+| D2 switches at water/vegetation verbs | The list of 22 He→We switches among action verbs (6:99, 20:53, 27:60, 35:27 …) | Direction from the classical reading of 6:99 / 27:60, chosen after seeing the list. |
+| D2 lemma scan | Nothing about lemmas | Planned before the lemma counts were computed. The relative-clause check was added after seeing *khalaqa*. |
+| D3 Task 2 cue lists | Nothing (the lists were fixed on 2026-11-28 for Task 2 and are used unchanged) | Planned. |
+| D3 extended cue lists | Written knowing the classical claim about *rīḥ* / *riyāḥ*, before the wind table was printed | **Not independent.** Its punishment words (*ṣarṣar*, *ʿaqīm*, *ʿāṣif*) are words of the punishment-wind ayahs themselves. |
+| D4 closing model | Closing-verb counts per formula type | Planned (frame-only vs frame + content, with a null that keeps the frame). |
+| D5 ordering tendencies | The D1 concept-level pair table; the number of candidate pairs only | **Planned.** The spec was committed (3374891) before the word-level features or the order direction were computed. |
+
+## D1. Pair order (Q8)
+
+For each nature ayah the concepts are listed in order of first mention; every pair of concepts
+in the same ayah is one ordered instance.
+
+**Finding 1: the order of nature concepts is close to fixed.**
+
+* Sky comes before earth in **201 of 222** ayahs. The reversed order is in the majority in only
+  1 surah, against 59 surahs where sky comes first. Surah-level sign test q = 4 × 10⁻¹⁵.
+* Night comes before day in 40 of 42 ayahs. Sun before moon: 17 of 18. Hearing before sight:
+  13 of 14. Creation before sky: 52 of 60, and before earth: 52 of 62. "Gives life" before
+  death: 19 of 25. Water before plant growth: 8 of 8.
+* 15 pairs have BH q < 0.05 (`pair_order.csv`). Every one also passes a surah-level sign test,
+  which counts each surah once, so a stock phrase repeated inside one surah cannot drive it.
+* **Linearity.** Over all pairs with ≥ 3 co-occurrences (1,334 ordered instances), 82.6 % follow
+  their pair's majority direction. A null that keeps each ayah's set of concepts but shuffles their
+  order gives 62.4 % (99th percentile 64.5 %; p < 0.001 over 1,000 shuffles). The majority
+  "who-comes-first" tournament has **13 intransitive triads**, against 27.9 expected under the
+  null (p = 0.011). The order is not only fixed pair by pair: the pairs also tend to fit one
+  consistent overall order.
+* `order_ranking.csv` turns the pair counts into a Bradley–Terry ranking. Among the
+  well-supported concepts (≥ 20 instances, ≥ 3 partners), creation, sky and night lead; earth sits
+  in the middle; moon, plant growth, fruit and sight come late.
+
+**No general "above before below" rule.** Of 11 pairs of a heavens concept with a terrestrial
+concept, 8 put the heavens concept first, but the sign test over pairs is not significant
+(p = 0.23). Without *samāʾ* (sky) the rule reverses: sun, moon and "worlds" come *after* earth in
+all 3 such pairs. The top-down order belongs to the word *samāʾ*, mostly in the stock pair
+*al-samāwāt wa-l-arḍ*. It is not a principle that covers the heavens in general.
+
+**Finding 2 (post hoc): when earth comes first, the ayah is about "you".** The 21 earth-first
+ayahs contain *lakum* ("for you") in 7 cases (33 %). The 201 sky-first ayahs contain it in 13
+(6.5 %): odds ratio 7.2, Fisher p = 0.0009. Any 2nd-person form gives a weaker version (71 % vs
+49 %, p = 0.07). Examples: 2:22, 20:53 and 40:64 (*jaʿala lakumu l-arḍa …*). Other earth-first
+ayahs are about the reach of God's knowledge (3:5, 10:61, 14:38, 34:2: "nothing in the earth nor
+in the sky"), challenges to idols (35:40, 46:4) and eschatology (14:48, 39:67). The hypothesis
+was formed after reading these ayahs, so it is a lead, not a result. It matches a line of
+argument in the classical *mutashābih al-lafẓī* literature. That literature is context only and
+does not validate the pattern (research rule 8).
+
+## D2. Divine voice (Q3)
+
+Unit: active verbs in 1P ("We") or 3MS ("He") whose lemma has an A4 action class (create,
+send_down, bring_forth, sustain_provide, subjugate, destroy_punish, revive_give_life,
+natural_process). A 3MS verb may have a subject other than God; the referent rule (B6) does not
+exist yet, so treat every 3MS count as an upper bound for "He = God".
+
+**Finding 3 (negative): the famous switch to "We" at vegetation is not a general pattern.**
+6:99 (*anzala … fa-akhrajnā*), 20:53, 27:60 and 35:27 are real He→We switches at a water or
+vegetation verb. But:
+
+* Person switches are no more frequent in nature ayahs than elsewhere (9.0 % vs 12.2 % of
+  consecutive action-verb pairs; p = 0.43).
+* In ayahs that mix We and He, the water/vegetation verbs are 1P no more often than a
+  within-ayah shuffle of person labels gives (21 vs 20.0 expected; p = 0.40; nature ayahs only:
+  p = 0.29).
+* Across the whole text, water/vegetation verbs are 1P 46 % of the time, against 44 % for other
+  action verbs (p = 0.45). *akhraja* ("bring forth") is mostly "He" (20 We / 37 He). *anbata*
+  ("cause to grow") leans "We" (8 / 3), but there are too few tokens to test (q = 0.22).
+
+**Finding 4: "We" is the voice of intervention in history, "He" the voice of cosmic acts.**
+The lemma scan (`voice_lemma_profile.csv`, 31 lemmas with ≥ 10 tokens, binomial against the
+overall 1P share of 0.45, BH-adjusted):
+
+| Leans "We" (q < 0.05) | 1P share | Leans "He" (q < 0.05) | 1P share |
+|---|---|---|---|
+| *aghraqa* (drown) | 0.93 | *aḥyā* (give life) | 0.19 |
+| *makkana* (establish) | 0.85 | *amāta* (cause to die) | 0.11 |
+| *ahlaka* (destroy) | 0.80 | *sakhkhara* (subjugate) | 0.18 |
+| *arsala* (send) | 0.79 | *qadara* (have power, determine) | 0.13 |
+| *anjā* (save) | 0.76 | *ʿadhdhaba* (punish) | 0.15 |
+| *adhāqa* (cause to taste) | 0.73 | *badaʾa* (originate) | 0.09 |
+| *awḥā* (reveal, inspire) | 0.70 | | |
+| *ātā* (give) | 0.60 | | |
+
+Sending messengers, revealing, drowning and destroying peoples, saving the believers: the acts
+of the prophetic narratives are told mainly in "We". Giving life and death, subjugating nature,
+originating creation: these are told mainly in "He".
+
+**Confound found and reported.** 62 of the 151 *khalaqa* ("create") tokens come straight after
+a relative pronoun (*huwa lladhī khalaqa* …), where the grammar forces the 3rd person. With those
+tokens dropped, *khalaqa* falls to 0.43 "We", no longer different from the average (q = 0.27).
+*khalaqa* should therefore **not** be listed as a "He" verb. The other lemmas in the table keep
+their direction under the same check (`share_1P_not_after_relative`). *anjā* and *adhāqa* slip
+to q = 0.05 and 0.07, and *mattaʿa* (grant enjoyment; 0.90 "We", q = 0.016) to q = 0.13. Two
+more lemmas are left out of the table: *aṣāba* (strike) is 95 % 3MS, but most of its subjects
+are not God (calamity, evil); *kharaja* (go out) is intransitive, so its subject is never God.
+
+## D3. Number and tone (Q6)
+
+**Finding 5: plural *riyāḥ* never comes with punishment; most punishment winds are singular
+*rīḥ*.** QAC's number feature splits the lemma *riyH* into 19 singular and 10 plural tokens
+(`wind_cases.csv` lists all 29 with text).
+
+* Planned Task 2 cue lists, same ayah: singular 5/19 with a punishment cue, plural 0/10
+  (Fisher p = 0.13). With a ±1-ayah window: 8/19 vs 2/10 (p = 0.41). Not significant with the
+  planned lists.
+* Extended lists (not independent, see above): 10/19 vs 0/10 (p = 0.005). Plural with a
+  mercy/good-news cue: 5/10 (*bushran bayna yaday raḥmatihi*, 7:57, 25:48, 27:63; 30:46).
+* Reading the 19 singular tokens: the punishment winds of ʿĀd and others (41:16, 46:24, 51:41,
+  54:19, 69:6) and the destroying winds of the parables (3:117, 14:18, 17:69) are all singular.
+  The non-punishment singulars are Solomon's subjected wind (21:81, 34:12, 38:36), the scent of
+  Joseph (12:94), "your strength" (8:46), the good wind of 10:22 that turns into a storm, 42:33,
+  22:31, 30:51 and 33:9.
+* Caveat: the readings (qirāʾāt) differ on *rīḥ*/*riyāḥ* in several of these places. QAC follows
+  Ḥafṣ, so the split is a property of that reading.
+
+No other noun shows a number–tone link after BH correction (`number_tone.csv`; the next lowest is
+*samāʾ*, where singular has more blessing cues: 12/120 vs 5/190, p = 0.009, q = 0.17).
+
+## D4. Closing formula (Q1)
+
+184 core closing formulas close at least one ayah that holds a strict nature concept. Label: the
+closing verb's root (*ʿlm*, *shkr*, *ʿql*, *dhkr*, *ʾmn*, *fkr*, other). Model: logistic
+regression, 5-fold cross-validation grouped by surah.
+
+**Finding 6 (negative at this size): the nature content does not predict the closing verb once
+the formula's frame is known.** Frame type alone: log-loss 1.57, accuracy 46 %. Frame + content:
+1.71 and 40 %. The model gets worse because there are few units and many features. Against a
+null that shuffles content within frame type, the gain is not significant (p = 0.15). No single
+concept × verb cell survives BH (lowest q = 0.11).
+
+Strongest leads, for the pre-registration and not to be read as results:
+
+* "Gives life" (*aḥyā* the earth by rain) → *yaʿqilūn* ("who reason"): 7 of 15, lift 3.9.
+* Plants and fruit → *yatafakkarūn* ("who reflect"): botany 5/18, lift 4.6; fruit 4/11, lift 6.1.
+* Cosmology content is rarely closed with *shakara* ("give thanks"): 1/57, lift 0.13.
+
+## How the findings stand
+
+| # | Finding | Evidence | Confidence |
+|---|---|---|---|
+| 1 | Nature concepts follow a near-fixed, mostly transitive order | Linearity null p < 0.001; 15 pairs at q < 0.05, each confirmed at surah level | High (descriptive) |
+| 2 | Earth-first reversals go with "for you" | p = 0.0009, post hoc; **failed the planned replication on 29 other pairs (D1c, p = 0.97)** | Weak (specific to sky/earth at most) |
+| 3 | No general He→We switch at vegetation | Three null tests, plus base rates | Moderate (3MS referent noise) |
+| 4 | "We" for interventions in history, "He" for cosmic acts | 18 lemmas at q < 0.05; 14 in the table after removing confounded ones; 12 of those keep q < 0.05 under the relative-clause check; **planned within-verb test D2b supported (OR 1.91, p = 0.0001)** | Moderate–high (1P/3MS referent noise) |
+| 5 | Plural wind never punishes | 0/10 vs 5–10/19; planned test n.s. | Lead (small n; reading-dependent) |
+| 6 | Content does not predict the closing verb beyond the frame | CV + null p = 0.15 | Moderate (n = 184) |
+| 7 | Noun pairs ("X wa-Y") are fixed in order (92 % of repeated pairs always in one order), but not by length, frequency, gender or number | D5, planned: all four q > 0.38; ML AUC 0.40 (p = 0.87) | Moderate–high for the negative (n = 107–519 types); syllable measure imperfect |
+
+## Needs human review
+
+* **Finding 4:** label `docs/review/voice_referent_sample.csv` (86 sampled 3MS tokens of 12 verbs;
+  instructions in `docs/review/README.md`). This tells how far "He" really means God for each verb,
+  and doubles as the B6 rule's validation sample.
+* **Finding 2:** the planned replication (D1c) failed, so do not cite it as a pattern. Keep it only
+  as a sky/earth case list.
+* **Finding 5:** check the qirāʾāt differences for the 29 wind tokens before citing the split.
+* The verb classes come from the A4 candidate list (LLM-proposed, partly reviewed). If they
+  change, rerun D2.
+
+## D1c. Replication of Finding 2 on other pairs (specified before running)
+
+**Written and committed before any code for it was run (2026-12-06).** It checks whether the
+post hoc earth/sky lead holds as a general rule, using pairs whose reversed instances have not
+been read.
+
+* **Hypothesis (one-sided):** when a pair of nature concepts appears in its *less usual* order,
+  the ayah is more likely to carry *lakum* (l(i)- + 2MP pronoun) than when the same pair appears
+  in its usual order.
+* **Units:** ordered pair instances (ayah × pair) for every pair in `pair_order.csv` (≥ 8
+  co-occurrences) **except sky/earth**, and only pairs with at least one reversed instance.
+* **Statistic:** Cochran–Mantel–Haenszel common odds ratio, stratified by pair, over the 2 × 2
+  table (reversed vs usual) × (*lakum* present vs absent).
+* **p value:** a permutation test that shuffles the reversed/usual labels within each pair,
+  10,000 shuffles, one-sided (odds ratio at least as large as observed). Secondary feature, same
+  test: any 2nd-person form.
+* **Decision rule:** the lead counts as replicated if p < 0.05 for *lakum*. Otherwise Finding 2
+  stays specific to sky/earth.
+* **Dependence:** one ayah can supply several pairs. This is reported, not modelled.
+
+**Result (run after the spec above was committed in 5d5783a): not replicated.** 29 pairs, 521
+ordered instances from 253 ayahs (`earth_sky_replication.csv`).
+
+* *lakum*: reversed instances 9/112 (8.0 %), usual instances 55/409 (13.4 %). CMH odds ratio
+  0.49; the within-pair shuffle null has median 0.98; one-sided p = 0.97. The difference runs the
+  *wrong* way.
+* Any 2nd-person form: 58/112 vs 241/409, odds ratio 0.75, p = 0.90.
+
+By the decision rule, Finding 2 stays specific to sky/earth. It is not a general rule of nature
+word order, and with this result it is best treated as a possible chance pattern in one pair.
+
+## D2b. Within-verb test of the "history" reading (specified before running)
+
+**Written and committed before any code for it was run (2026-12-06).** Finding 4 compares
+lemmas. If "We" really is the voice of intervention in history, then *within one verb* the 1P
+form should be more frequent in narrative ayahs than in non-narrative ones. That relation has not
+been looked at.
+
+* **Units:** active 1P/3MS tokens of the D2 action verbs. Strata: lemmas that have both persons
+  and both narrative states.
+* **Narrative cue:** the Task 2 cue, unchanged (fixed 2026-11-28): the ayah has a proper noun
+  other than *Allāh*, or the particle *idh* (lemma `<i*`).
+* **Hypothesis (one-sided):** P(1P | narrative) > P(1P | not narrative), within lemma.
+* **Statistic:** CMH common odds ratio stratified by lemma. **p value:** shuffle the narrative
+  labels within each lemma, 10,000 times, one-sided.
+* **Sensitivity:** the same with after-relative tokens dropped.
+* **Decision rule:** the reading is supported if p < 0.05 in the main test.
+* The interpretation itself is post hoc (from the lemma table). This test is the planned check
+  of it.
+
+**Result (run after the spec above was committed in c47e2ff): supported.**
+(`voice_narrative_test.csv`)
+
+* All tokens: 36 lemmas, 1,461 tokens. 1P share 63.1 % in narrative ayahs vs 41.9 % elsewhere.
+  CMH odds ratio 1.91 (null median 0.99); one-sided p = 0.0001.
+* After-relative tokens dropped: 35 lemmas, 1,179 tokens; 66.4 % vs 47.2 %; odds ratio 1.79;
+  p = 0.0002.
+
+The same verb is told in "We" more often when the ayah is narrative. This is the planned check of
+the post hoc reading in Finding 4, and it passed.
+
+**Caveat:** inside narratives, people also say "we" (a prophet and his followers, or a people
+answering). Some 1P tokens in narrative ayahs may therefore not be divine. Those would inflate the
+narrative 1P share. The referent sheet covers 3MS only, so a 1P referent check is still needed
+before this is cited.
+
+## D5. Why this order? Cross-linguistic ordering constraints on "X wa-Y" pairs (specified before running)
+
+Written 2026-12-07, before any D5 code was run. Q8 / Finding 1 shows that nature pairs have a
+near-fixed order. Here the question is what explains the order. Studies of "X and Y" pairs
+(binomials) in many languages (Cooper & Ross 1975; Benor & Levy 2006; Mollin 2014) report four
+recurring tendencies:
+
+* the shorter word comes first (fewer syllables);
+* the more frequent word comes first;
+* the masculine word comes first;
+* the singular comes first.
+
+Whether Quranic binomials follow these tendencies has not been looked at in this repo.
+
+**What was already seen:** the D1 concept-level pair table (e.g. sky before earth 201/222, night
+before day, sun before moon). The word-level features below (syllables, frequency, gender,
+number) have not been computed or looked at for any pair. Only the number of candidate pairs was
+counted, to check feasibility: 1,068 tokens in 572 types. The order direction was not looked at.
+
+* **Units, all nouns:** word *i* and word *i*+1 in the same ayah, where:
+  * both have stem POS exactly `N` (proper nouns and adjectives excluded);
+  * word *i*+1 carries the prefix `w:CONJ`;
+  * the two words have the same case (NOM, ACC or GEN), as a check that they are really
+    coordinated;
+  * the two lemmas differ.
+
+  A **type** is the unordered lemma pair. A token is one occurrence in one order.
+* **Features:**
+  * **Syllables** (primary length measure): the number of `a`, `i`, `u` and `` ` `` (dagger alif)
+    in the Buckwalter lemma. For example, `samaA^'` gives 2 and `>aroD` gives 1.
+  * **Letters** (sensitivity check only): the lemma's length after the characters
+    ``a i u o ~ F N K ` ^ # _ 2 [ @ . ,`` are removed.
+  * **Frequency:** the number of tokens with that lemma in the whole corpus.
+  * **Gender:** the most common `M`/`F` tag on the lemma's tokens.
+  * **Number:** taken from each token: singular (no number tag, or `MS`/`FS`) vs plural
+    (`MP`/`FP`/`P`). Duals are excluded from H4.
+* **Primary tests (H1–H4, two-sided):**
+  * Each type counts once, in its majority order. Ties are dropped.
+  * For each constraint, only types where it tells the two words apart are used. The statistic is
+    the share of those types whose majority order agrees with the constraint, tested against 0.5
+    with an exact binomial test.
+  * The four tests are BH-corrected together. H1 is short first, H2 frequent first, H3 masculine
+    first, and H4 singular first. For H4, a type's number is the majority number of each member in
+    its majority-order tokens.
+* **Sensitivity checks:**
+  * H1 using letters instead of syllables;
+  * H1–H4 on types with at least 2 tokens;
+  * a token-level count, with 95 % CIs from a bootstrap that resamples types (2,000 draws).
+* **Secondary, nature subset:** types where both lemmas are in the strict lexicon. H1–H4 are
+  computed the same way and reported as descriptive (low power).
+* **Secondary, ML:** one row per token, with a fixed random orientation (seed). The label is
+  "the member shown as A comes first". The features are the A−B differences in syllables, log
+  frequency, masculine (0/1) and singular (0/1).
+  * Model: logistic regression with 5-fold GroupKFold by type.
+  * Reported: the mean held-out AUC, and a p value from shuffling labels by type 1,000 times. The
+    coefficients are also reported, from a fit on all tokens.
+* **Decision rule:** a constraint is "followed" if q < 0.05 with a share above 0.5, and "reversed"
+  if q < 0.05 with a share below 0.5. Otherwise there is no evidence either way.
+* **Expectations, from the literature only:** short first and frequent first.
+
+**Result (run after the spec above was committed in 3374891): none of the four tendencies is
+followed.** (`binomial_tokens.csv`, `binomial_types.csv`, `binomial_tests.csv`, `binomial_ml.csv`)
+
+Found: 1,068 tokens in 572 types; 564 types have a majority order.
+
+| Constraint (primary, one count per type) | Types told apart | Agree | Share (95 % CI) | q | Decision |
+|---|---|---|---|---|---|
+| H1 short first (syllables) | 356 | 187 | 0.53 (0.47–0.58) | 0.49 | no evidence either way |
+| H2 frequent first | 519 | 279 | 0.54 (0.49–0.58) | 0.38 | no evidence either way |
+| H3 masculine first | 193 | 87 | 0.45 (0.38–0.52) | 0.39 | no evidence either way |
+| H4 singular first | 107 | 54 | 0.50 (0.41–0.60) | 1.00 | no evidence either way |
+
+* **Sensitivity checks:**
+  * Types with at least 2 tokens show the same picture (shares 0.44–0.57; all p > 0.15).
+  * Counting tokens instead of types, the shares drop: 0.45, 0.47, 0.49 and **0.32 for singular
+    first**. This happens because the most common pairs go against the tendencies. In
+    *as-samāwāt wa-l-arḍ* the plural, rarer and longer word comes first. The bootstrap CIs over
+    types are wide (for example 0.16–0.64 for H4).
+  * H1 counted in letters instead of syllables: 0.57 (p = 0.011, uncorrected). This is the only
+    nominal hit, and only in a sensitivity check.
+  * **Weakness of the syllable count:** it misses long vowels written without a short vowel before
+    them. For example, `A^xir` (*ākhira*) counts as 1. The letters count does not have this
+    problem, so H1 should be read as unclear rather than refuted.
+* **Nature pairs (descriptive):** 15–42 types per test, shares 0.47–0.67, all p > 0.3.
+* **ML:** a grouped CV logistic model on the four feature differences does not predict order.
+  Held-out AUC is 0.40, against a null mean of 0.50 (p = 0.87).
+* **Not in the spec, descriptive:** the pairs are very fixed. Of the 133 types with at least 2
+  tokens, 123 (92 %) always appear in the same order. Examples: sky→earth 126/127, night→day
+  21/21, sun→moon 15/15, this world→the hereafter 14/14, hearing→sight 11/11, book→wisdom 10/10,
+  the unseen→the witnessed 10/10.
+
+**Reading:** Quranic noun pairs are fixed in order, but the order does not follow the length,
+frequency, gender or number tendencies reported for other languages. With 356–519 types, a share
+of 0.60 or more for short first or frequent first is ruled out (upper CI 0.58). The data are
+therefore consistent with an order set by meaning, as Finding 1 suggests: heaven before earth,
+the unseen before the witnessed. That reading has **not** been tested here, because a semantic
+ranking would need its own coding fixed in advance. This is a negative result about form, and it
+says nothing about origin.

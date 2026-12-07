@@ -94,7 +94,8 @@ as an interim, unverified secondary ordering (`data/processed/revelation/`).
 
 ## Exploratory findings so far
 
-All exploratory and not pre-registered. Details in `results/exploratory/ml_scout/`.
+All exploratory and not pre-registered. Details in `results/exploratory/ml_scout/` and
+`results/exploratory/nature_discovery/`.
 
 - **Nature words group by role, not by science category.** Embeddings built from the Qur'an's
   own co-occurrences place sun, moon, star, night and day together, and maṭar (rain) near
@@ -104,6 +105,27 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
   (silhouette under 0.1), so these are tendencies.
 - **Style alone recovers the Makki/Madani split** (surah AUC 0.93; 0.92 without proper nouns
   and the disjoined letters), but ayah length does most of the work.
+- **Nature concepts come in a near-fixed order** (`docs/nature_discovery.md`, D1). Sky comes
+  before earth in 201 of 222 ayahs, night before day in 40 of 42, sun before moon in 17 of 18,
+  hearing before sight in 13 of 14. 82.6 % of ordered pairs follow their pair's majority
+  direction, against 62.4 % when the order inside each ayah is shuffled (p < 0.001), with half
+  the expected intransitive triads. A post hoc lead (earth-first reversals say "for you",
+  *lakum*) failed a replication test fixed in advance on 29 other pairs, and is not claimed.
+- **"We" is the voice of intervention in history, "He" of cosmic acts** (D2). Sending, revealing,
+  drowning, destroying and saving lean "We"; giving life and death, subjugating and originating
+  lean "He" (BH q < 0.05). A within-verb test fixed in advance agrees: the same verb is in
+  "We" 63 % of the time in narrative ayahs vs 42 % elsewhere (p = 0.0001). Referents are not yet
+  checked by hand. The well-known switch to "We"
+  at vegetation (6:99, 27:60) is not a general pattern: three tests are null.
+- **Plural wind (*riyāḥ*) is never near punishment; the punishment winds are singular** (D3,
+  0/10 vs 5–10/19; small n, not significant with the planned cue list). Nature content does not
+  predict the closing formula beyond its frame (D4, p = 0.15).
+- **The order of "X and Y" pairs is fixed, but not by form** (D5, test fixed in advance). Of 133
+  noun pairs that occur more than once, 92 % always come in the same order. Yet none of the
+  ordering tendencies found in other languages (shorter, more frequent, masculine or singular
+  word first) holds: shares 0.45–0.54 over 107–519 pair types, all q > 0.38. An ML model on the
+  same features does no better than chance. The order seems to be set by meaning (heaven before
+  earth, the unseen before the witnessed), but that has not been tested yet.
 
 ## Human review
 

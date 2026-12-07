@@ -1,0 +1,3 @@
+decision_id,action,class_from,class_to,decision,reason,decided_by,decided_on
+VC01,keep_class,revive_give_life,revive_give_life,keep revive_give_life as its own class,"user's decision on the open review question in docs/verb_class_candidates.md (whether revive_give_life stays a class): it stays a class of its own",haider,2026-11-29
+VC02,rename_class,move_flow,natural_process,"fold move_flow into the general natural-process class: the verbs proposed as move_flow get class natural_process (""natural processes / divine action"", the Step 8 process category)","user's decision: the move_flow verbs are natural processes and belong to the Step 8 ""natural processes / divine action"" category",haider,2026-11-29

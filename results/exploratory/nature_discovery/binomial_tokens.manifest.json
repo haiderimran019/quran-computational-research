@@ -1,0 +1,137 @@
+{
+  "dataset_name": "binomial_tokens.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-07T03:13:10+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    }
+  ],
+  "output_sha256": "14984c41de83e6f08b291c61d357f24794dacb2a3b3fb2a0ead8d3cf8d048a2a",
+  "row_count": 1068,
+  "key_columns": [
+    "surah",
+    "ayah",
+    "word_first"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah"
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah"
+    },
+    "word_first": {
+      "dtype": "int64",
+      "description": "Word position of the first noun"
+    },
+    "lemma_first": {
+      "dtype": "str",
+      "description": "QAC lemma of the first noun (Buckwalter)"
+    },
+    "lemma_second": {
+      "dtype": "str",
+      "description": "QAC lemma of the second noun (w:CONJ prefix)"
+    },
+    "case": {
+      "dtype": "str",
+      "description": "Shared case (NOM / ACC / GEN)"
+    },
+    "number_first": {
+      "dtype": "str",
+      "description": "Number of the first noun token (singular / dual / plural)"
+    },
+    "number_second": {
+      "dtype": "str",
+      "description": "Number of the second noun token"
+    },
+    "type": {
+      "dtype": "str",
+      "description": "Unordered lemma pair"
+    },
+    "syll_first": {
+      "dtype": "int64",
+      "description": "Syllables (a, i, u, dagger alif) in the first lemma"
+    },
+    "letters_first": {
+      "dtype": "int64",
+      "description": "Letters in the first lemma (diacritics removed)"
+    },
+    "freq_first": {
+      "dtype": "int64",
+      "description": "Corpus token count of the first lemma"
+    },
+    "gender_first": {
+      "dtype": "str",
+      "description": "Majority M/F tag of the first lemma (blank if tied or none)"
+    },
+    "syll_second": {
+      "dtype": "int64",
+      "description": "Syllables in the second lemma"
+    },
+    "letters_second": {
+      "dtype": "int64",
+      "description": "Letters in the second lemma"
+    },
+    "freq_second": {
+      "dtype": "int64",
+      "description": "Corpus token count of the second lemma"
+    },
+    "gender_second": {
+      "dtype": "str",
+      "description": "Majority M/F tag of the second lemma"
+    },
+    "nature_pair": {
+      "dtype": "bool",
+      "description": "Both lemmas are in the strict nature lexicon"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261206,
+    "n_perm": 10000,
+    "pair_min_n": 8,
+    "order_min_n": 3,
+    "water_plant_classes": [
+      "bring_forth",
+      "revive_give_life",
+      "send_down"
+    ],
+    "action_exclude": [
+      "other",
+      "praise_prostrate"
+    ],
+    "number_min": 3,
+    "lemma_min": 10,
+    "rank_min_instances": 20,
+    "closing_min_root": 10,
+    "closing_min_concept": 5,
+    "closing_perm": 1000,
+    "closing_folds": 5
+  },
+  "d5_parameters": {
+    "seed": 20261208,
+    "bootstrap": 2000,
+    "perm": 1000,
+    "folds": 5,
+    "spec_commit": "3374891"
+  }
+}

@@ -1,0 +1,4 @@
+formula_tier,n_types,formula_types,n_rows,n_ayah_final,n_distinct_ayahs,n_distinct_ayahs_ayah_final,n_surahs_ayah_final,n_verb_2MP,n_verb_3MP
+core,16,afala|akthar_la|aya_frame|bal_la|haythu_la|kana_cond|laalla|lakin_la|li_group|li_kull|li_man|li_qawm|li_uli|qalilan_ma|qawm_pred|uli_other,368,333,363,333,53,136,176
+secondary,5,a_la|akthar_pcpl|ma_la|sawfa|wa_antum,105,88,105,88,29,52,37
+ALL,21,a_la|afala|akthar_la|akthar_pcpl|aya_frame|bal_la|haythu_la|kana_cond|laalla|lakin_la|li_group|li_kull|li_man|li_qawm|li_uli|ma_la|qalilan_ma|qawm_pred|sawfa|uli_other|wa_antum,473,421,460,421,56,188,213

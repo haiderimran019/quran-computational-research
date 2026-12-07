@@ -2,14 +2,14 @@
   "dataset_name": "closing_formula_type_counts.csv",
   "dataset_layer": "results/exploratory",
   "builder": "src/exploratory/closing_formulas.py",
-  "built_at_utc": "2026-11-28T16:42:21+00:00",
+  "built_at_utc": "2026-11-29T08:02:29+00:00",
   "inputs": [
     {
       "path": "results/exploratory/closing_formulas/closing_formulas.csv",
-      "sha256": "379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba"
+      "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
     }
   ],
-  "output_sha256": "71350e3aebc69787c2dcaacec2dcc18c360ab489b9af93ab81b6dedb33ad399e",
+  "output_sha256": "3aae980fb367c408fd634a01d394e73e76ca2a46b22d1fdc26edf6e381fc66ef",
   "row_count": 22,
   "key_columns": [
     "formula_type"
@@ -24,6 +24,10 @@
     "formula_type": {
       "dtype": "str",
       "description": "Formula type, or ALL."
+    },
+    "formula_tier": {
+      "dtype": "str",
+      "description": "core (cognition / belief formulas; the Q1 default) or secondary (a_la, akthar_pcpl, ma_la, sawfa, wa_antum: kept as context). User decision 2026-11-29; does not change detection. 'all' on the ALL row."
     },
     "n_rows": {
       "dtype": "int64",
@@ -110,6 +114,19 @@
       "ruku_global_start",
       "rhy_rhyme_consonant",
       "rhy_rhyme_pre_vowel"
-    ]
+    ],
+    "tier_decision": {
+      "decided_by": "haider",
+      "decided_on": "2026-11-29",
+      "secondary_types": [
+        "a_la",
+        "akthar_pcpl",
+        "ma_la",
+        "sawfa",
+        "wa_antum"
+      ],
+      "what": "formula_tier = secondary for the listed types, core for every other type; Q1 analyses use core only by default",
+      "why": "user's scope decision, pending the human check of the frozen samples"
+    }
   }
 }

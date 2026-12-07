@@ -1,0 +1,4 @@
+subset,pairs,pairs_heavens_first,pairs_terrestrial_first,pairs_tied,pair_sign_p,instances,instances_heavens_first,instance_binom_p,status
+all_pairs,11,8,3,0,0.2265625,293,252,3.288980679e-38,partly post hoc: sky-before-earth was seen before this test was written
+without_sky_earth,10,7,3,0,0.34375,71,51,0.0003031634136,partly post hoc: sky-before-earth was seen before this test was written
+without_sky,3,0,3,0,0.25,15,0,6.103515625e-05,partly post hoc: sky-before-earth was seen before this test was written

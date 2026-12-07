@@ -48,6 +48,7 @@ Does the phenomenon in a nature verse predict its closing formula (*yatafakkarū
 * **Exists:** word positions and lemmas (QAC); lexicon concepts; Task 2 shows the cognition verb
   *yatafakkaru* and *ʿaqala* sit in the sign cue list.
 * **Now also exists (scout-builds, exploratory):** `results/exploratory/closing_formulas/` (A1, `docs/closing_formulas.md`): 473 closing-formula occurrences in 21 rule families, each with verb lemma/root/person and a heuristic range of the ayahs it closes; precision and recall are LLM-judged estimates awaiting your check. `results/exploratory/segmentation/passages.csv` (A3, baseline) gives passages for linking passage-closing formulas.
+* **Now also exists (nature discovery, exploratory):** D4 in `docs/nature_discovery.md`: across 184 core formulas, nature content does not predict the closing verb root beyond the frame type (surah-grouped CV, null p = 0.15). Leads for the pre-registration: *aḥyā* the earth → *yaʿqilūn*, plants/fruit → *yatafakkarūn* (lowest q = 0.11).
 * **Missing:** a closing-formula extractor (final 1–6 words, with the frame); a rule for formulas
   that close a *passage* rather than the ayah holding the nature word (link a formula back to the
   nature ayahs it closes).
@@ -77,6 +78,7 @@ Which phenomena go with "We" vs "He"?
 * **Exists:** person-gender-number on every verb and pronoun suffix (QAC). Task 2 found voice and
   addressee to be the main axis of variation among nature ayahs (cluster 3 = 1P divine action).
 * **Now also exists (scout-builds, exploratory):** Closing formulas carry the verb person (2MP vs 3MP), a cue for address shifts (A1). Passage segmentation (A3, baseline) gives units within which person shifts can be compared.
+* **Now also exists (nature discovery, exploratory):** D2: lemma-level 1P/3MS profile of action verbs (`voice_lemma_profile.csv`); within-ayah switches (`voice_switches.csv`). The switch to "We" at vegetation is not a general pattern; "We" leans to interventions in history, "He" to cosmic acts. 3MS referents not yet resolved.
 * **Missing:** a speaker column per mention; a rule for when a 1P/3MS verb refers to God (prophets
   and people also say "we"); an iltifāt detector across consecutive ayahs.
 * **Manual labels:** yes, a validation sample for divine vs non-divine referent.
@@ -122,6 +124,7 @@ Rhetorical questions and polemic that use nature.
 * **Exists:** QAC lemmas. QAC uses **one lemma (`riyH`) for both *rīḥ* and *riyāḥ***, so the
   singular/plural split needs the surface form or the number feature. *maṭar* (`m~aTar`) and
   *ghayth* (`gayov`) are separate lemmas.
+* **Now also exists (nature discovery, exploratory):** D3: all 29 *riyH* tokens with number and cue flags (`wind_cases.csv`); plural 0/10 with a punishment cue vs singular 5/19 (planned cues, p = 0.13).
 * **Missing:** a number column per mention; tone labels (from the rhetorical-function annotation).
 * **Manual labels:** yes (tone). Counts are small (single digits for *ghayth*), so results will be
   descriptive case lists, not statistics.
@@ -147,6 +150,8 @@ Rhetorical questions and polemic that use nature.
   `n1_concept_association.csv` and `n2_motifs.csv` (strongest edge earth~sky), which use the
   gloss rules.
 * **Now also exists (scout-builds, exploratory):** Oath series (A2) give ordered sequences of sworn-by objects. A3 passage segmentation (baseline; rhyme + rukūʿ + formula + oath boundaries) gives units for sequence counting.
+* **Now also exists (nature discovery, exploratory):** D1 on the strict lexicon: `pair_order.csv` (15 pairs at q < 0.05, all confirmed by a surah-level sign test), a within-ayah shuffle null for overall linearity (p < 0.001) and a Bradley–Terry ranking.
+* **Now also exists (nature discovery, exploratory):** D5, a test fixed in advance: "X wa-Y" noun pairs (1,068 tokens, 572 types) are almost always in one order (92 % of repeated types), but not by length, frequency, gender or number (all q > 0.38). A semantic ordering hypothesis is the next candidate for pre-registration.
 * **Missing:** passage segmentation; ordered-sequence extraction; rebuild on the strict lexicon.
 * **Manual labels:** no (but the null model must be designed before testing).
 

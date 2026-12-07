@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 77 |
 | `raw` | 12 |
-| `results` | 141 |
+| `results` | 166 |
 | `validated` | 4 |
 
 ## Datasets
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -5078,7 +5078,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5102,7 +5102,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5130,7 +5130,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5153,27 +5153,59 @@ this catalog is not a clean-release lockfile.
 | `n_rule_cap` | `int64` | Formula ayahs whose start was set by rule cap. | manifest |
 | `n_rule_surah_start` | `int64` | Formula ayahs whose start was set by rule surah_start. | manifest |
 
+### `closing_formula_tier_counts.csv`
+
+- **Path:** `results/exploratory/closing_formulas/closing_formula_tier_counts.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 3 × 10
+- **Primary key:** `formula_tier`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/closing_formulas.py`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_closing_formulas.py`
+- **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.
+- **SHA-256:** `772dbf695978d4ce0d30d5325eb021a3d0424fc331dce610293a7229b55f50f2`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `formula_tier` | `str` | core, secondary, or ALL (both tiers). Q1 analyses use core by default. | manifest |
+| `n_types` | `int64` | Formula types in the tier. | manifest |
+| `formula_types` | `str` | The types in the tier (\|-separated). | manifest |
+| `n_rows` | `int64` | Formula occurrences. | manifest |
+| `n_ayah_final` | `int64` | Occurrences that end their ayah. | manifest |
+| `n_distinct_ayahs` | `int64` | Distinct ayahs with a formula of the tier (an ayah may hold both tiers). | manifest |
+| `n_distinct_ayahs_ayah_final` | `int64` | Distinct ayahs ending in a formula of the tier. | manifest |
+| `n_surahs_ayah_final` | `int64` | Surahs with an ayah-final formula of the tier. | manifest |
+| `n_verb_2MP` | `int64` | Occurrences whose verb is 2MP. | manifest |
+| `n_verb_3MP` | `int64` | Occurrences whose verb is 3MP. | manifest |
+
 ### `closing_formula_type_counts.csv`
 
 - **Path:** `results/exploratory/closing_formulas/closing_formula_type_counts.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 22 × 8
+- **Rows × columns:** 22 × 9
 - **Primary key:** `formula_type`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.
-- **SHA-256:** `71350e3aebc69787c2dcaacec2dcc18c360ab489b9af93ab81b6dedb33ad399e`
+- **SHA-256:** `3aae980fb367c408fd634a01d394e73e76ca2a46b22d1fdc26edf6e381fc66ef`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
 | `formula_type` | `str` | Formula type, or ALL. | manifest |
+| `formula_tier` | `str` | core (cognition / belief formulas; the Q1 default) or secondary (a_la, akthar_pcpl, ma_la, sawfa, wa_antum: kept as context). User decision 2026-11-29; does not change detection. 'all' on the ALL row. | manifest |
 | `n_rows` | `int64` | Formula occurrences. | manifest |
 | `n_ayah_final` | `int64` | Occurrences that end their ayah. | manifest |
 | `n_distinct_ayahs` | `int64` | Distinct ayahs with the type. | manifest |
@@ -5192,7 +5224,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5216,7 +5248,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5245,7 +5277,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5279,7 +5311,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
@@ -5300,19 +5332,19 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `results/exploratory/closing_formulas/closing_formulas.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 473 × 23
+- **Rows × columns:** 473 × 24
 - **Primary key:** `surah`, `ayah`, `word_start`, `word_end`, `formula_type`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/closing_formulas.py`
-- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `e753f1e15284474d778c86a17adc068cbb82f2d3326f743bc6ebd61c0c4c714b`
+- **Builder code SHA-256:** `src/exploratory/closing_formulas.py`: `4fd4f496a9a15b5e08a99e46315d747b718a5a3abbf8be6158854ffe4e42fc3c`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_closing_formulas.py`
 - **Source datasets:** `data/processed/atlas/ayah_atlas.csv`, `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory. Closing formulas detected from QAC v0.4 tags only; passage ranges are a heuristic. No dating or sequence-of-descent data, no access-limited data, no gloss text.
-- **SHA-256:** `379bbcce66df2ef0ad873b832accbe348410bbf5c5fdd13703e938afc73ca0ba`
+- **SHA-256:** `88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -5321,6 +5353,7 @@ this catalog is not a clean-release lockfile.
 | `word_start` | `int64` | word_position_in_ayah of the formula's first word (QAC/Tanzil words; the unannotated surah-initial basmala occupies positions 1-4 of ayah 1). | manifest |
 | `word_end` | `int64` | word_position_in_ayah of the formula's last word. | manifest |
 | `formula_type` | `str` | Rule family that matched; see FORMULA_RULES in the builder and docs/closing_formulas.md. | manifest |
+| `formula_tier` | `str` | core (cognition / belief formulas; the Q1 default) or secondary (a_la, akthar_pcpl, ma_la, sawfa, wa_antum: kept as context). User decision 2026-11-29; does not change detection. | manifest |
 | `formula_text` | `str` | Tanzil Uthmani words word_start..word_end joined by spaces. | manifest |
 | `frame_has_aya` | `bool` | True if the frame noun is aya ('aAyap); False if another frame noun or none. | manifest |
 | `frame_noun_lemma` | `str` | QAC lemma of the frame noun ('aAyap, Eiborap, *ikoraY`, bala`g) or empty. | manifest |
@@ -5816,6 +5849,684 @@ this catalog is not a clean-release lockfile.
 | `beats_chance_clearly` | `bool` | surah_auc_mean > null p95 and p < 0.01 | manifest |
 | `auc_change_vs_style_full` | `float64` | surah_auc_mean minus the style_full value for the same unit | manifest |
 
+### `above_below_pairs.csv`
+
+- **Path:** `results/exploratory/nature_discovery/above_below_pairs.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 11 × 5
+- **Primary key:** `heavens_concept`, `terrestrial_concept`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `b59fa1db80bf118e4713ef1d30f19a2fa127f93aa4a77dcc7594b0133d0c6741`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `heavens_concept` | `str` | Concept of domain cosmology_astronomy | manifest |
+| `terrestrial_concept` | `str` | Concept of domain earth_science, botany or zoology | manifest |
+| `n_ayahs` | `int64` | Ayahs holding both | manifest |
+| `n_heavens_first` | `int64` | Ayahs where the heavens concept comes first | manifest |
+| `share_heavens_first` | `float64` | n_heavens_first / n_ayahs | manifest |
+
+### `above_below_tests.csv`
+
+- **Path:** `results/exploratory/nature_discovery/above_below_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 3 × 10
+- **Primary key:** `subset`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `7dcb6f98f4676683f10e6e9bcc0d93a7ced7c134e722d848dca8db772bb1d900`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `subset` | `str` | Pairs included | manifest |
+| `pairs` | `int64` | Pairs | manifest |
+| `pairs_heavens_first` | `int64` | Pairs with heavens first in the majority | manifest |
+| `pairs_terrestrial_first` | `int64` | Pairs with the terrestrial concept first in the majority | manifest |
+| `pairs_tied` | `int64` | Tied pairs | manifest |
+| `pair_sign_p` | `float64` | Two-sided sign test over pairs (ties dropped) | manifest |
+| `instances` | `int64` | Ayah instances summed over pairs | manifest |
+| `instances_heavens_first` | `int64` | Instances with heavens first | manifest |
+| `instance_binom_p` | `float64` | Two-sided binomial p over instances (not independent) | manifest |
+| `status` | `str` | Planning status | manifest |
+
+### `binomial_ml.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_ml.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 11 × 2
+- **Primary key:** `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `9366cb71e401989fb186b7c4fc8cb7d10a980b55a87243a4048dc4378075220d`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `metric` | `str` | Metric name | manifest |
+| `value` | `float64` | Value | manifest |
+
+### `binomial_tests.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 17 × 12
+- **Primary key:** `subset`, `test`, `unit`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `31029b3bbbd8504cc3cf532e2df261f6770ae2e687126494cd0b14b7ea0376d7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `subset` | `str` | all_nouns, all_nouns_types_n2plus or nature_pairs | manifest |
+| `test` | `str` | Constraint tested | manifest |
+| `unit` | `str` | type (one per type, majority order) or token | manifest |
+| `n_decided` | `int64` | Units where the constraint tells the members apart | manifest |
+| `n_agree` | `int64` | Units whose order agrees with the constraint | manifest |
+| `share_agree` | `float64` | n_agree / n_decided | manifest |
+| `binom_p` | `float64` | Two-sided exact binomial p vs 0.5 (type unit only) | manifest |
+| `q_primary` | `float64` | BH q over the four primary tests | manifest |
+| `role` | `str` | primary, sensitivity or secondary_descriptive | manifest |
+| `boot_ci_low` | `float64` | Token unit: 2.5 % bootstrap (types resampled) | manifest |
+| `boot_ci_high` | `float64` | Token unit: 97.5 % bootstrap (types resampled) | manifest |
+| `decision` | `str` | Primary rows: followed / reversed / no evidence either way | manifest |
+
+### `binomial_tokens.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_tokens.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 1,068 × 18
+- **Primary key:** `surah`, `ayah`, `word_first`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `14984c41de83e6f08b291c61d357f24794dacb2a3b3fb2a0ead8d3cf8d048a2a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah | manifest |
+| `ayah` | `int64` | Ayah | manifest |
+| `word_first` | `int64` | Word position of the first noun | manifest |
+| `lemma_first` | `str` | QAC lemma of the first noun (Buckwalter) | manifest |
+| `lemma_second` | `str` | QAC lemma of the second noun (w:CONJ prefix) | manifest |
+| `case` | `str` | Shared case (NOM / ACC / GEN) | manifest |
+| `number_first` | `str` | Number of the first noun token (singular / dual / plural) | manifest |
+| `number_second` | `str` | Number of the second noun token | manifest |
+| `type` | `str` | Unordered lemma pair | manifest |
+| `syll_first` | `int64` | Syllables (a, i, u, dagger alif) in the first lemma | manifest |
+| `letters_first` | `int64` | Letters in the first lemma (diacritics removed) | manifest |
+| `freq_first` | `int64` | Corpus token count of the first lemma | manifest |
+| `gender_first` | `str` | Majority M/F tag of the first lemma (blank if tied or none) | manifest |
+| `syll_second` | `int64` | Syllables in the second lemma | manifest |
+| `letters_second` | `int64` | Letters in the second lemma | manifest |
+| `freq_second` | `int64` | Corpus token count of the second lemma | manifest |
+| `gender_second` | `str` | Majority M/F tag of the second lemma | manifest |
+| `nature_pair` | `bool` | Both lemmas are in the strict nature lexicon | manifest |
+
+### `binomial_types.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_types.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 564 × 16
+- **Primary key:** `type`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `efd63e82f48ea55437be58d0043cdbc49e365709c07600ee8ea988d50cdca64b`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `type` | `str` | Unordered lemma pair | manifest |
+| `first` | `str` | Lemma first in the majority order | manifest |
+| `second` | `str` | Lemma second in the majority order | manifest |
+| `n_tokens` | `int64` | Tokens of the type (both orders) | manifest |
+| `n_majority` | `int64` | Tokens in the majority order | manifest |
+| `nature_pair` | `bool` | Both lemmas are in the strict nature lexicon | manifest |
+| `syll_first` | `int64` | Syllables of the first lemma | manifest |
+| `syll_second` | `int64` | Syllables of the second lemma | manifest |
+| `letters_first` | `int64` | Letters of the first lemma | manifest |
+| `letters_second` | `int64` | Letters of the second lemma | manifest |
+| `freq_first` | `int64` | Corpus count of the first lemma | manifest |
+| `freq_second` | `int64` | Corpus count of the second lemma | manifest |
+| `gender_first` | `str` | Majority gender of the first lemma | manifest |
+| `gender_second` | `str` | Majority gender of the second lemma | manifest |
+| `number_first` | `str` | Majority number of the first member in majority-order tokens | manifest |
+| `number_second` | `str` | Majority number of the second member in majority-order tokens | manifest |
+
+### `closing_content_enrichment.csv`
+
+- **Path:** `results/exploratory/nature_discovery/closing_content_enrichment.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 252 × 10
+- **Primary key:** `feature_kind`, `feature`, `verb_root`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `ef425bb35c42565854abdd09b1b2d921b26df931468a0a1b3008b4888338fff2`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `feature_kind` | `str` | concept or domain | manifest |
+| `feature` | `str` | Concept id or domain | manifest |
+| `verb_root` | `str` | Closing verb root (rare roots pooled as other) | manifest |
+| `n_with_feature` | `int64` | Units with the feature | manifest |
+| `n_with_feature_and_root` | `int64` | Units with the feature and this root | manifest |
+| `n_root` | `int64` | Units with this root | manifest |
+| `lift` | `float64` | P(root \| feature) / P(root) | manifest |
+| `odds_ratio` | `float64` | Fisher odds ratio | manifest |
+| `fisher_p` | `float64` | Two-sided Fisher p | manifest |
+| `fisher_q` | `float64` | BH q over the whole table | manifest |
+
+### `closing_content_model.csv`
+
+- **Path:** `results/exploratory/nature_discovery/closing_content_model.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 13 × 3
+- **Primary key:** `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `092eaaddd662ad83f117ac3abfd2085eaf70bdd15cd4a343644426cd1cd81428`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `metric` | `str` | Metric name | manifest |
+| `value` | `float64` | Value | manifest |
+| `note` | `str` | How it was computed | manifest |
+
+### `earth_sky_ayahs.csv`
+
+- **Path:** `results/exploratory/nature_discovery/earth_sky_ayahs.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 222 × 6
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `467a6541cd6b19d7ca672e603c824c8cf4ed20520c7c2a16ad44b97f11e2cf18`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah | manifest |
+| `ayah` | `int64` | Ayah | manifest |
+| `order` | `str` | earth_first or sky_first (first mention) | manifest |
+| `has_second_person` | `bool` | A word in the ayah carries a 2nd-person verb or pronoun (QAC features) | manifest |
+| `has_lakum` | `bool` | The ayah holds the preposition l(i)- with a 2MP pronoun ('for you') | manifest |
+| `text` | `str` | Tanzil Uthmani text of the ayah | manifest |
+
+### `earth_sky_replication.csv`
+
+- **Path:** `results/exploratory/nature_discovery/earth_sky_replication.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2 × 12
+- **Primary key:** `feature`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `283cc486cd502da2f6da6038ba949aa0072b85f78e35421f643efcd9334bee61`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `feature` | `str` | Address feature tested | manifest |
+| `pairs` | `int64` | Pairs used (sky/earth excluded, >= 1 reversal) | manifest |
+| `instances` | `int64` | Ordered pair instances | manifest |
+| `distinct_ayahs` | `int64` | Distinct ayahs behind them | manifest |
+| `reversed_instances` | `int64` | Instances in the less usual order | manifest |
+| `reversed_with` | `int64` | Reversed instances with the feature | manifest |
+| `usual_instances` | `int64` | Instances in the usual order | manifest |
+| `usual_with` | `int64` | Usual instances with the feature | manifest |
+| `cmh_odds_ratio` | `float64` | Mantel-Haenszel common odds ratio, stratified by pair | manifest |
+| `null_median` | `float64` | Median odds ratio over within-pair label shuffles (finite values) | manifest |
+| `perm_p_one_sided` | `float64` | Share of shuffles with an odds ratio >= observed, (k+1)/(N+1) | manifest |
+| `status` | `str` | Planning status | manifest |
+
+### `earth_sky_tests.csv`
+
+- **Path:** `results/exploratory/nature_discovery/earth_sky_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 2 × 10
+- **Primary key:** `feature`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `751883ab10d61cfb4d505446239170b91a48a65205a52ab7c6992fe0ecab9ad6`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `feature` | `str` | Feature tested | manifest |
+| `earth_first_with` | `int64` | Earth-first ayahs with the feature | manifest |
+| `earth_first_n` | `int64` | Earth-first ayahs | manifest |
+| `sky_first_with` | `int64` | Sky-first ayahs with the feature | manifest |
+| `sky_first_n` | `int64` | Sky-first ayahs | manifest |
+| `share_earth_first` | `float64` | Share among earth-first | manifest |
+| `share_sky_first` | `float64` | Share among sky-first | manifest |
+| `odds_ratio` | `float64` | Fisher odds ratio | manifest |
+| `fisher_p` | `float64` | Two-sided Fisher exact p | manifest |
+| `status` | `str` | Whether the test was planned | manifest |
+
+### `number_tone.csv`
+
+- **Path:** `results/exploratory/nature_discovery/number_tone.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 57 × 15
+- **Primary key:** `lemma`, `cue_variant`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `5c2b82b14f6060e13a1a659d08c03e0ff36ead3859b4ed2c0dbafeee980088e3`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `lemma` | `str` | QAC noun lemma | manifest |
+| `concept` | `str` | Strict concept id | manifest |
+| `cue_variant` | `str` | Cue list and context window | manifest |
+| `n_singular` | `int64` | Singular tokens | manifest |
+| `singular_punish` | `int64` | Singular tokens with a punishment cue in context | manifest |
+| `singular_bless` | `int64` | Singular tokens with a blessing cue in context | manifest |
+| `n_plural` | `int64` | Plural tokens | manifest |
+| `plural_punish` | `int64` | Plural tokens with a punishment cue | manifest |
+| `plural_bless` | `int64` | Plural tokens with a blessing cue | manifest |
+| `punish_odds_sing_vs_plur` | `float64` | Fisher odds ratio, punishment cue, singular vs plural | manifest |
+| `punish_fisher_p` | `float64` | Two-sided Fisher p | manifest |
+| `bless_odds_sing_vs_plur` | `float64` | Fisher odds ratio, blessing cue | manifest |
+| `bless_fisher_p` | `float64` | Two-sided Fisher p | manifest |
+| `punish_fisher_q` | `float64` | BH q within cue variant | manifest |
+| `bless_fisher_q` | `float64` | BH q within cue variant | manifest |
+
+### `order_linearity.csv`
+
+- **Path:** `results/exploratory/nature_discovery/order_linearity.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 9 × 3
+- **Primary key:** `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `9d1f0f353e44cff8a35b18c9cfcd90bb59f4e5940b7b59c742e447264e7df2d6`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `metric` | `str` | Metric name | manifest |
+| `value` | `float64` | Value | manifest |
+| `note` | `str` | How it was computed | manifest |
+
+### `order_ranking.csv`
+
+- **Path:** `results/exploratory/nature_discovery/order_ranking.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 61 × 8
+- **Primary key:** `concept`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `8de5c9175cf1112390df6409e476839986562f3e39a3a381ca6494927f15ef7c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `rank` | `int64` | Rank by Bradley-Terry strength (1 = tends to be mentioned first) | manifest |
+| `concept` | `str` | Concept id | manifest |
+| `domain` | `str` | Lexicon domain | manifest |
+| `bt_log_strength` | `float64` | log Bradley-Terry strength (geometric mean 0) | manifest |
+| `n_partners` | `int64` | Concepts it is paired with (pairs with >= 3 co-occurrences) | manifest |
+| `n_instances` | `int64` | Ordered pair instances it takes part in | manifest |
+| `share_first` | `float64` | Share of those where it comes first | manifest |
+| `well_supported` | `bool` | n_instances >= 20 and n_partners >= 3 (strength of the others rests on few ayahs) | manifest |
+
+### `pair_order.csv`
+
+- **Path:** `results/exploratory/nature_discovery/pair_order.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 36 × 15
+- **Primary key:** `usual_first`, `usual_second`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `c4ee77da55147eec655a3b9672ed07dede891d0bcd09fa0f798e090422f7cf9d`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `usual_first` | `str` | Concept id that comes first in most co-occurrences | manifest |
+| `usual_second` | `str` | The other concept id | manifest |
+| `domain_first` | `str` | Lexicon domain of usual_first | manifest |
+| `domain_second` | `str` | Lexicon domain of usual_second | manifest |
+| `n_ayahs` | `int64` | Ayahs holding both concepts | manifest |
+| `n_usual_order` | `int64` | Ayahs where usual_first is mentioned first | manifest |
+| `n_reversed` | `int64` | Ayahs where usual_second is mentioned first | manifest |
+| `share_usual_order` | `float64` | n_usual_order / n_ayahs | manifest |
+| `binom_p` | `float64` | Two-sided binomial p against 0.5 (ayahs treated as independent; stock phrases repeat) | manifest |
+| `n_surahs_usual` | `int64` | Surahs where the usual order is in the majority | manifest |
+| `n_surahs_reversed` | `int64` | Surahs where the reversed order is in the majority | manifest |
+| `n_surahs_tied` | `int64` | Surahs with equal counts | manifest |
+| `surah_sign_p` | `float64` | Two-sided sign test over surahs (ties dropped) | manifest |
+| `binom_q` | `float64` | Benjamini-Hochberg q of binom_p over the pairs listed | manifest |
+| `surah_sign_q` | `float64` | BH q of surah_sign_p | manifest |
+
+### `voice_class_profile.csv`
+
+- **Path:** `results/exploratory/nature_discovery/voice_class_profile.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 8 × 8
+- **Primary key:** `verb_class`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `7b9742c9618d2b1fc09a571a06ef2721d4ec032e3d6aea658608a12b1ac3e949`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `verb_class` | `str` | A4 proposed verb class | manifest |
+| `n_1P` | `int64` | Active 1P tokens | manifest |
+| `n_3MS` | `int64` | Active 3MS tokens | manifest |
+| `share_1P` | `float64` | n_1P / (n_1P + n_3MS) | manifest |
+| `n_1P_nature` | `int64` | 1P tokens in nature ayahs | manifest |
+| `n_3MS_nature` | `int64` | 3MS tokens in nature ayahs | manifest |
+| `share_1P_nature` | `float64` | 1P share in nature ayahs | manifest |
+| `top_lemmas_1P` | `str` | Most frequent 1P lemmas (QAC Buckwalter) with counts | manifest |
+
+### `voice_lemma_profile.csv`
+
+- **Path:** `results/exploratory/nature_discovery/voice_lemma_profile.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 31 × 12
+- **Primary key:** `lemma`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `5e62b9d564e9f43b58211bb76fb9c955fb025b76b767cf88875d35405e7a21a9`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `lemma` | `str` | QAC verb lemma (Buckwalter) | manifest |
+| `verb_class` | `str` | A4 proposed class | manifest |
+| `n_1P` | `int64` | Active 1P tokens | manifest |
+| `n_3MS` | `int64` | Active 3MS tokens | manifest |
+| `share_1P` | `float64` | n_1P / (n_1P + n_3MS) | manifest |
+| `binom_p` | `float64` | Two-sided binomial p against overall_share_1P | manifest |
+| `n_after_relative` | `int64` | Tokens right after a relative pronoun (alladhi, man ...), where 3rd person is forced | manifest |
+| `share_1P_not_after_relative` | `float64` | 1P share with those tokens dropped (sensitivity) | manifest |
+| `binom_p_not_after_relative` | `float64` | Two-sided binomial p of the sensitivity share against the overall 1P share with after-relative tokens dropped | manifest |
+| `binom_q` | `float64` | BH q over listed lemmas | manifest |
+| `binom_q_not_after_relative` | `float64` | BH q of binom_p_not_after_relative | manifest |
+| `overall_share_1P` | `float64` | 1P share over all active 1P/3MS action verbs | manifest |
+
+### `voice_narrative_test.csv`
+
+- **Path:** `results/exploratory/nature_discovery/voice_narrative_test.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2 × 10
+- **Primary key:** `subset`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `7cfa77082b2bd5ef9df17030c2fcba8c1c6912e93cb6108369dfc25310782c8b`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `subset` | `str` | Tokens included | manifest |
+| `lemmas` | `int64` | Lemma strata (both persons and both narrative states) | manifest |
+| `tokens` | `int64` | Verb tokens in those strata | manifest |
+| `narrative_tokens` | `int64` | Tokens in narrative ayahs | manifest |
+| `share_1P_narrative` | `float64` | Pooled 1P share in narrative ayahs | manifest |
+| `share_1P_not_narrative` | `float64` | Pooled 1P share elsewhere | manifest |
+| `cmh_odds_ratio` | `float64` | Mantel-Haenszel odds ratio (1P vs narrative), stratified by lemma | manifest |
+| `null_median` | `float64` | Median odds ratio over within-lemma shuffles of the narrative label | manifest |
+| `perm_p_one_sided` | `float64` | (k+1)/(N+1), shuffles with odds ratio >= observed | manifest |
+| `status` | `str` | Planning status | manifest |
+
+### `voice_switches.csv`
+
+- **Path:** `results/exploratory/nature_discovery/voice_switches.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 35 × 13
+- **Primary key:** `surah`, `ayah`, `word_from`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `ad081d5685a0c66935fb688b3e4dda325d9926a726b83119be4b56fbb8b5a0a3`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah | manifest |
+| `ayah` | `int64` | Ayah | manifest |
+| `word_from` | `int64` | Word position of the first verb | manifest |
+| `word_to` | `int64` | Word position of the next action verb | manifest |
+| `person_from` | `str` | Person of the first verb (1P/3MS) | manifest |
+| `person_to` | `str` | Person of the next verb | manifest |
+| `lemma_from` | `str` | QAC lemma of the first verb | manifest |
+| `lemma_to` | `str` | QAC lemma of the next verb | manifest |
+| `class_from` | `str` | A4 proposed class of the first verb | manifest |
+| `class_to` | `str` | A4 proposed class of the next verb | manifest |
+| `is_switch` | `bool` | person_from != person_to | manifest |
+| `nature_ayah` | `bool` | The ayah holds a strict nature concept | manifest |
+| `text` | `str` | Tanzil Uthmani text of the ayah | manifest |
+
+### `voice_tests.csv`
+
+- **Path:** `results/exploratory/nature_discovery/voice_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 5 × 7
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Test name | manifest |
+| `observed` | `float64` | Observed value | manifest |
+| `comparison` | `float64` | Null mean or comparison value | manifest |
+| `statistic` | `float64` | Test statistic (see note) | manifest |
+| `p_value` | `float64` | p value (see note for sidedness) | manifest |
+| `n` | `int64` | Units in the test | manifest |
+| `note` | `str` | Definition | manifest |
+
+### `voice_transitions.csv`
+
+- **Path:** `results/exploratory/nature_discovery/voice_transitions.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 354 × 12
+- **Primary key:** `surah`, `ayah`, `word_from`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `48d8bc0f07ab54a841186ad4cacadc63eecc42383332b3b9dd6840242bff6cbf`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah | manifest |
+| `ayah` | `int64` | Ayah | manifest |
+| `word_from` | `int64` | Word position of the first verb | manifest |
+| `word_to` | `int64` | Word position of the next action verb | manifest |
+| `person_from` | `str` | Person of the first verb (1P/3MS) | manifest |
+| `person_to` | `str` | Person of the next verb | manifest |
+| `lemma_from` | `str` | QAC lemma of the first verb | manifest |
+| `lemma_to` | `str` | QAC lemma of the next verb | manifest |
+| `class_from` | `str` | A4 proposed class of the first verb | manifest |
+| `class_to` | `str` | A4 proposed class of the next verb | manifest |
+| `is_switch` | `bool` | person_from != person_to | manifest |
+| `nature_ayah` | `bool` | The ayah holds a strict nature concept | manifest |
+
+### `wind_cases.csv`
+
+- **Path:** `results/exploratory/nature_discovery/wind_cases.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 29 × 9
+- **Primary key:** `surah`, `ayah`, `word`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `f3a8d9a442b36f7b125de775d4d798399ed6030baef00c97ba6080e868119f5c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah | manifest |
+| `ayah` | `int64` | Ayah | manifest |
+| `word` | `int64` | Word position | manifest |
+| `number` | `str` | singular / plural (QAC) | manifest |
+| `punish_cue_task2` | `bool` | Ayah has a Task 2 punishment cue | manifest |
+| `bless_cue_task2` | `bool` | Ayah has a Task 2 blessing cue | manifest |
+| `punish_cue_ext` | `bool` | Ayah has an extended punishment cue | manifest |
+| `bless_cue_ext` | `bool` | Ayah has an extended blessing cue | manifest |
+| `text` | `str` | Tanzil Uthmani text | manifest |
+
 ### `n1_concept_association.csv`
 
 - **Path:** `results/exploratory/nature_engine/n1_concept_association.csv`
@@ -5972,19 +6683,19 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `results/exploratory/oaths/oath_counts.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 50 × 3
+- **Rows × columns:** 67 × 3
 - **Primary key:** `metric`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/oath_detector.py`
-- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752`
+- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.
-- **SHA-256:** `c5d4441d74302617f81e51a3eae1679131b846b7e4b4593387e215bb4fd973fb`
+- **SHA-256:** `d50b31bdc30c36c3f6369ba9e2ff28d23d5425bd4137e243a288fadc176d2781`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -5996,19 +6707,19 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `results/exploratory/oaths/oath_objects.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 121 × 18
+- **Rows × columns:** 121 × 22
 - **Primary key:** `series_id`, `position_in_series`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/oath_detector.py`
-- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752`
+- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_oath_detector.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.
-- **SHA-256:** `e01200f526a1617f2cd610e7e510b45f54c0fe114ea73b930dc49c13b5caadc3`
+- **SHA-256:** `c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6024,30 +6735,34 @@ this catalog is not a clean-release lockfile.
 | `object_form` | `str` | al (definite article) / indefinite (QAC INDEF) / proper_noun / pronoun_suffix / construct (head of a genitive construct) / relative_ma | manifest |
 | `oath_particle` | `str` | w (wa-), f (fa- joining a series), t (ta-), bi (after uqsimu/aqsama/halafa), la (la-ʿamru) | manifest |
 | `oath_type` | `str` | waw_series / kalla_waw / waw_allah / ta_allah / la_uqsimu / rabb / amr / human_aqsama / human_halafa | manifest |
-| `speaker` | `str` | divine / human / unclear (heuristic, see speaker_rule in oath_series.csv) | manifest |
+| `speaker` | `str` | divine / human / unclear: HEURISTIC rule output (see speaker_rule in oath_series.csv); not changed by decisions | manifest |
 | `position_in_series` | `int64` | 1-based order of the object within its series | manifest |
 | `object_role` | `str` | primary (first object of an ayah, or the bi- object) / attached (wa- chain in the same ayah) | manifest |
 | `qac_tag_on_word` | `str` | QAC tag of the particle on this word: w:P / w:CONJ / w:REM / f:CONJ / f:REM / ta / bi / l:EMPH / none | manifest |
 | `detector_rule` | `str` | Rule that produced the row | manifest |
 | `object_in_strict_nature_lexicon` | `bool` | Object head matches nature lexicon v1 (root+lemma+POS; gloss-dependent entries excluded) | manifest |
+| `speaker_final` | `str` | speaker after the user's decisions in oath_series_human_decisions.csv (= speaker when no decision): divine / human / unclear / other_created_being | manifest |
+| `oath_status` | `str` | oath (default for every detected series) / not_an_oath / reported_human_oath; set only by a human decision | manifest |
+| `decision_reason` | `str` | 'field=value: reason' of each human decision on the series (blank if none) | manifest |
+| `decided_by` | `str` | Who decided (blank if no decision) | manifest |
 
 ### `oath_qac_disagreements.csv`
 
 - **Path:** `results/exploratory/oaths/oath_qac_disagreements.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 61 × 9
+- **Rows × columns:** 61 × 11
 - **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/oath_detector.py`
-- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752`
+- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_oath_detector.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.
-- **SHA-256:** `359efee2590d2191c775795350aecbd6976f5d8b975390528cf71c75b3066a82`
+- **SHA-256:** `9288ae06aea6c5489112b8166fff0c728ec76083e5f304e66b66e7415c0085d9`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6060,24 +6775,26 @@ this catalog is not a clean-release lockfile.
 | `qac_tag_on_word` | `str` | QAC tag on the wa-/fa- prefix | manifest |
 | `kind` | `str` | detector_oath_qac_not_wP / qac_wP_detector_not_oath | manifest |
 | `reason` | `str` | Why they disagree (rule family) | manifest |
+| `my_verdict` | `float64` | HUMAN: detector / qac / unsure (who is right on this word); blank until reviewed, kept on rerun | manifest |
+| `my_notes` | `float64` | HUMAN: free notes; blank until reviewed, kept on rerun | manifest |
 
 ### `oath_series.csv`
 
 - **Path:** `results/exploratory/oaths/oath_series.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 77 × 14
+- **Rows × columns:** 77 × 18
 - **Primary key:** `series_id`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/oath_detector.py`
-- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752`
+- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_oath_detector.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.
-- **SHA-256:** `ddfe1aa5ecebfeba2f2f6ba3f2ed45859ddd662946be5725619d80d61afbb313`
+- **SHA-256:** `fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6087,7 +6804,7 @@ this catalog is not a clean-release lockfile.
 | `ayah_end` | `int64` | Last ayah holding an object of the series (opener ayah if none) | manifest |
 | `n_objects` | `int64` | Number of sworn-by objects (0 for oath verbs without a bi- object) | manifest |
 | `oath_type` | `str` | waw_series / kalla_waw / waw_allah / ta_allah / la_uqsimu / rabb / amr / human_aqsama / human_halafa | manifest |
-| `speaker` | `str` | divine / human / unclear (heuristic, see speaker_rule in oath_series.csv) | manifest |
+| `speaker` | `str` | divine / human / unclear: HEURISTIC rule output (see speaker_rule in oath_series.csv); not changed by decisions | manifest |
 | `speaker_rule` | `str` | Heuristic rule that set the speaker | manifest |
 | `opener_word_position` | `int64` | Word position of the opener (particle word or oath verb) | manifest |
 | `opener_surface` | `str` | Tanzil word of the opener | manifest |
@@ -6095,6 +6812,10 @@ this catalog is not a clean-release lockfile.
 | `opener_qac_wP` | `bool` | True if QAC tags the opener w:P | manifest |
 | `jawab_ayah` | `float64` | Ayah of the first answer (jawab) marker found (heuristic; empty if none) | manifest |
 | `jawab_marker` | `str` | inna / la / qad / ma / in / neg / none (heuristic) | manifest |
+| `speaker_final` | `str` | speaker after the user's decisions in oath_series_human_decisions.csv (= speaker when no decision): divine / human / unclear / other_created_being | manifest |
+| `oath_status` | `str` | oath (default for every detected series) / not_an_oath / reported_human_oath; set only by a human decision | manifest |
+| `decision_reason` | `str` | 'field=value: reason' of each human decision on the series (blank if none) | manifest |
+| `decided_by` | `str` | Who decided (blank if no decision) | manifest |
 
 ### `oath_series_ai_check.csv`
 
@@ -6106,7 +6827,7 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/oath_detector.py`
-- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `7bb12e4fa830ef9fc3b95825d9ab831a9db5f216e20303e3e15e169488bc2752`
+- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_oath_detector.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`
@@ -6121,6 +6842,33 @@ this catalog is not a clean-release lockfile.
 | `ai_speaker_ok` | `str` | AI reader's view of the speaker label: yes / no / uncertain | manifest |
 | `ai_jawab_ok` | `str` | AI reader's view of jawab_ayah/jawab_marker: yes / partly / no / uncertain / na | manifest |
 | `ai_note` | `str` | AI reader's note after reading the Arabic (no third-party text) | manifest |
+
+### `oath_series_human_decisions.csv`
+
+- **Path:** `results/exploratory/oaths/oath_series_human_decisions.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 4 × 6
+- **Primary key:** `series_id`, `decision_field`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/oath_detector.py`
+- **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule.
+- **SHA-256:** `4ca4831927ea32d1d0f6ee420e1020b17bccb457937cba4d12f279ce225384dc`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `series_id` | `str` | Series id from oath_series.csv (must exist) | manifest |
+| `decision_field` | `str` | speaker or oath_status | manifest |
+| `decided_value` | `str` | speaker: divine / human / unclear / other_created_being; oath_status: oath / not_an_oath / reported_human_oath | manifest |
+| `reason` | `str` | Why (the user's words) | manifest |
+| `decided_by` | `str` | Who decided | manifest |
+| `decided_on` | `str` | Date (YYYY-MM-DD) | manifest |
 
 ### `passages.csv`
 
@@ -6214,19 +6962,19 @@ this catalog is not a clean-release lockfile.
 
 - **Path:** `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Layer / class:** `results` / `exploratory`
-- **Rows × columns:** 176 × 24
+- **Rows × columns:** 176 × 26
 - **Primary key:** `lemma_bw`
 - **Key declaration / uniqueness:** manifest / True
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/verb_class_candidates.py`
-- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3`
+- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.
-- **SHA-256:** `d5300acca23428680994a8ac9e764180edeb55f9ed36f63544ddcae1fb55aa96`
+- **SHA-256:** `e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6241,7 +6989,9 @@ this catalog is not a clean-release lockfile.
 | `impv` | `int64` | Tokens with imperative (IMPV) | manifest |
 | `share_1P` | `float64` | Share of n_total whose verb person is 1P (we) | manifest |
 | `share_3MS` | `float64` | Share of n_total whose verb person is 3MS (he) | manifest |
-| `proposed_class` | `str` | LLM-proposed verb class (proposal, not a decision) | manifest |
+| `proposed_class` | `str` | Verb class: the LLM proposal after the user's class-level decisions (verb_class_human_decisions.csv); per-lemma review still pending | manifest |
+| `llm_proposed_class` | `str` | Class as proposed by the LLM, before any decision (move_flow survives only here) | manifest |
+| `class_decision_id` | `str` | decision_id in verb_class_human_decisions.csv that applies to the class (blank if none) | manifest |
 | `proposed_class_basis` | `str` | Short reason in the proposer's own words | manifest |
 | `confidence` | `str` | Proposer confidence in the class: high, medium or low | manifest |
 | `gloss_qac` | `float64` | Always empty: QAC v0.4 carries no glosses | manifest |
@@ -6265,13 +7015,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/verb_class_candidates.py`
-- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3`
+- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
 - **Source datasets:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.
-- **SHA-256:** `5c609d4768f99502de679cc5b8c7eeae258092cb000b12a3e6e2af702ca914bd`
+- **SHA-256:** `06aa5483c41ac1428a46f520de04a9716624904ab86044b045f03cc01ab05f4f`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -6282,8 +7032,37 @@ this catalog is not a clean-release lockfile.
 | `gap_root_frequency` | `int64` | Root frequency in that file | manifest |
 | `gap_domain_guess` | `str` | Task 1 domain guess for the root | manifest |
 | `n_in_window` | `int64` | Tokens within +/-5 words of a strict nature word in the same ayah (approximate link; QAC has no syntax) | manifest |
-| `proposed_class` | `str` | LLM-proposed verb class (proposal, not a decision) | manifest |
+| `proposed_class` | `str` | Verb class: the LLM proposal after the user's class-level decisions (verb_class_human_decisions.csv); per-lemma review still pending | manifest |
 | `confidence` | `str` | Proposer confidence in the class: high, medium or low | manifest |
+
+### `verb_class_human_decisions.csv`
+
+- **Path:** `results/exploratory/verb_classes/verb_class_human_decisions.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2 × 8
+- **Primary key:** `decision_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/verb_class_candidates.py`
+- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_verb_class_candidates.py`
+- **Source datasets:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** The user's class-level decisions on the LLM proposals; applied on top of them.
+- **SHA-256:** `22324c6a4509611c6c651b7af56f944591fe4f662687b2e02a39045a1a2a3fed`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `decision_id` | `str` | Stable id | manifest |
+| `action` | `str` | keep_class or rename_class | manifest |
+| `class_from` | `str` | Class as proposed by the LLM | manifest |
+| `class_to` | `str` | Class after the decision | manifest |
+| `decision` | `str` | What was decided | manifest |
+| `reason` | `str` | Why | manifest |
+| `decided_by` | `str` | Who decided | manifest |
+| `decided_on` | `str` | Date (YYYY-MM-DD) | manifest |
 
 ### `verb_class_summary.csv`
 
@@ -6295,13 +7074,13 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/verb_class_candidates.py`
-- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `7437fad15a7dcdbfabebaa439669fb4e9af659eafd65e80924ce6d1762c7e0f3`
+- **Builder code SHA-256:** `src/exploratory/verb_class_candidates.py`: `85f630bf3ddc3c97e3f5b1f6717d51b3f60d799b88f335d396f74e29e48f8796`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`, `results/exploratory/ml_scout/lexicon_gap_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory verb-class candidates. QAC morphology and Tanzil text only; classes, glosses and confidence are LLM proposals awaiting human review. No glosses from outside sources, no protected data, no ordering or dating of surahs. Not a finding.
-- **SHA-256:** `0405bc8133f32fbe281b9b8cc829e9c31339ba123fa5ac5d655a87cf5172e3d7`
+- **SHA-256:** `ec99f4fb612ad283648d17dde770efb9ef48e22bf0452c3433bc5aaa3a4d830d`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
