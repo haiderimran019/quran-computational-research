@@ -172,6 +172,34 @@ class TestOutputs(unittest.TestCase):
                     if k != "pair_id":
                         self.assertIn(v, vals)
 
+    def test_human_sheet(self):
+        """D7h sheet: every decided type plus equal controls, blind glosses that match the key."""
+        rev = ROOT / "docs/review"
+        sheet = read(rev / "d7_pair_relations_human.csv")
+        key = {r["review_id"]: r for r in read(rev / "d7_pair_relations_human_key.csv")}
+        self.assertEqual(len(sheet), 190)
+        self.assertEqual({r["review_id"] for r in sheet}, set(key))
+        man = json.loads((rev / "d7_pair_relations_human.manifest.json").read_text())
+        self.assertEqual(man["output_sha256"], hashlib.sha256((rev / "d7_pair_relations_human.csv").read_bytes()).hexdigest())
+        decided = set()
+        for r in read(OUT / "binomial_pair_relations.csv"):
+            if any(r[p + "consensus_" + rel] != "undecided" for p in ("", "v2_") for rel in ("earlier", "cause", "greater")):
+                decided.add(r["pair_id"])
+        sets = Counter(k["set"] for k in key.values())
+        self.assertEqual(sets["llm_decided"], len(decided))
+        self.assertEqual(sets["control"], len(decided))
+        self.assertEqual({k["pair_id"] for k in key.values() if k["set"] == "llm_decided"}, decided)
+        self.assertFalse({k["pair_id"] for k in key.values() if k["set"] == "control"} & decided)
+        gl = {r["pair_id"]: r for r in read(ROOT / "data/reference/binomial_pair_relations_v2_clean_input.csv")}
+        for r in sheet:
+            k = key[r["review_id"]]
+            g = gl[k["pair_id"]]
+            want = (g["gloss_A"], g["gloss_B"]) if k["a_is_input_A"] == "True" else (g["gloss_B"], g["gloss_A"])
+            self.assertEqual((r["word_A"], r["word_B"]), want)
+            for c in ("earlier", "cause", "greater"):
+                self.assertIn(r[c], {"", "A", "B", "neither"})
+            self.assertIn(r["recognise"], {"", "yes", "no"})
+
     def test_relation_tests_consistency(self):
         rows = read(OUT / "binomial_relation_tests.csv")
         prim = [r for r in rows if r["role"] == "primary"]

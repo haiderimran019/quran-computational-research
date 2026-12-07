@@ -554,3 +554,38 @@ leans the same way but does not reach significance. The weakness that matters is
 know the Quranic order almost perfectly, so a fully clean test needs **human coders who do not
 know the text**, or a coding of time relations from a lexical resource. Until then this is a lead
 with moderate support, not a finding. It says nothing about origin.
+
+## D7h. Human replication of D7 (specified before any human coding)
+
+Written 2026-12-07, after the D7 run. D7's weak point is that LLM coders know the Quranic order.
+D7h repeats the coding with **people**, preferably people who do not know the Quran well.
+
+* **Sheet:** `docs/review/d7_pair_relations_human.csv`, 190 rows, drawn by the builder (seed
+  20261211) and frozen once written:
+  * all 95 types with a decided relation in v1 or v2 (`llm_decided`);
+  * 95 random undecided types as controls, so coders cannot tell which pairs matter.
+
+  Each row shows head glosses only (no Arabic, no word forms), the A/B order is redrawn, and the
+  rows are shuffled. The key (`d7_pair_relations_human_key.csv`) maps each row to the D7 pair
+  and is not shown to coders. Instructions are in `docs/review/README.md`.
+* **Coders:** at least two, working independently, each on their own copy:
+  `d7_pair_relations_human_coder1.csv`, `..._coder2.csv`. Each records their familiarity with
+  the Quran (none / some / high) in `docs/review/d7_human_coders.md`.
+* **Coding:** the D7 prompt unchanged (earlier, cause, greater: A, B or neither; be
+  conservative), plus `recognise` (yes / no): does the pair sound like a phrase from a text you
+  know?
+* **Primary test (one test, no correction):** **H9 earlier first** on the consensus of the human
+  coders, over all 190 rows. A relation holds only where all coders name the same member.
+  Mapped through the key to the Quranic majority order: exact two-sided binomial vs 0.5.
+  **Supported** if p < 0.05 and share > 0.5; **reversed** if p < 0.05 and share < 0.5;
+  otherwise not replicated.
+* **Reliability:** Cohen's κ between coders per relation (Fleiss' κ if more than two). If
+  κ < 0.4 for earlier, the result is labelled unreliable whatever its p.
+* **Secondary, descriptive:** H10 cause first and H11 greater first, the same way. Agreement of
+  the human consensus with the LLM v1 consensus.
+* **Sensitivity checks:** H9 (a) without rows any coder marks `recognise = yes`, (b) on
+  `llm_decided` rows only, (c) on control rows only.
+* **What it changes:** if H9 is supported, and still leans the same way without the recognised
+  rows, Finding 9 moves from lead to moderate. If not, Finding 9 is downgraded to "LLM coders
+  only".
+* **Scoring code** is not written yet. It will be added after coding, implementing exactly this.

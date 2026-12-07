@@ -1,0 +1,103 @@
+{
+  "dataset_name": "d7_pair_relations_human.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-07T08:09:06+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v1_input.csv",
+      "sha256": "09885be5b7358c3cf28c11c14d5c3000a6fb8a3a71ed9e40c73c405f4102d264"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v1_coderA.csv",
+      "sha256": "7534500bd5b121ad1403776d5e26c9548fa6329a2f26ece41a8fe64bc4e317a2"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v1_coderB.csv",
+      "sha256": "5411b3b282bf54e0495c93db1f8757b940d13206cbfdf144ba1d47d1f99b9c00"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v1_guess.csv",
+      "sha256": "7bad75f82698377418a82d29f8a00c5401dce5f3ad135625b5d9b2a4d2fa5857"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v2_clean_input.csv",
+      "sha256": "f32f156fb6daf023d17ebdbafdf7c0f45d30479666e57a7cf8589c381e1164ee"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v2_coderA.csv",
+      "sha256": "f800ad472e691d4228a18d914ab80de00ff00cc66fed0c828623cf8d7b18bcee"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v2_coderB.csv",
+      "sha256": "67fd587781c264fb763bf4eadc3750e2cd0ba7f0e4a1e7c91cb43cb8215dd702"
+    },
+    {
+      "path": "data/reference/binomial_pair_relations_v2_guess.csv",
+      "sha256": "2d3362ba9fb062466a434295d9d43ab00cf1ac37153049bb766bcaee29ee8108"
+    }
+  ],
+  "output_sha256": "f8c721166e2d213f513fe89946551f150c4eb861e51493d5d293ace0800bfff1",
+  "row_count": 190,
+  "key_columns": [
+    "review_id"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "review_id": {
+      "dtype": "str",
+      "description": "Row id (RP001...)"
+    },
+    "word_A": {
+      "dtype": "str",
+      "description": "English meaning of the first word shown"
+    },
+    "word_B": {
+      "dtype": "str",
+      "description": "English meaning of the second word shown"
+    },
+    "earlier": {
+      "dtype": "str",
+      "description": "HUMAN: A, B or neither: which typically comes first in time or in a sequence"
+    },
+    "cause": {
+      "dtype": "str",
+      "description": "HUMAN: A, B or neither: which typically causes or is the source of the other"
+    },
+    "greater": {
+      "dtype": "str",
+      "description": "HUMAN: A, B or neither: which is clearly greater in rank, power, size or scope"
+    },
+    "recognise": {
+      "dtype": "str",
+      "description": "HUMAN: yes / no: do you recognise this pair as a phrase from a text you know"
+    },
+    "notes": {
+      "dtype": "str",
+      "description": "HUMAN: free notes"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "note": "D7h human coding sheet; human columns blank until coded; frozen once written",
+  "parameters": {
+    "seed": 20261211,
+    "spec": "docs/nature_discovery.md section D7h"
+  }
+}

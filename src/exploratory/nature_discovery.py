@@ -1295,6 +1295,40 @@ def d7_tests(bt, pr, rng):
     return t, pd.DataFrame(mt)
 
 
+# Human replication sheet (D7h). Drawn after the D7 run; the spec for scoring it is in
+# docs/nature_discovery.md, section D7h, committed with the sheet before any human coding.
+D7H_SEED = SEED + 5
+D7H_HUMAN = ["earlier", "cause", "greater", "recognise", "notes"]
+
+
+def d7_human_sheet(pr):
+    """Every type with a decided relation in v1 or v2, plus as many random undecided types as
+    controls. Head glosses only; rows shuffled and A/B redrawn, so the sheet shows neither the
+    Quranic order nor which pairs the LLM coders decided."""
+    rng = np.random.default_rng(D7H_SEED)
+    rels = [r for _, r in RELATIONS]
+    p = pr.sort_values("pair_id").reset_index(drop=True)
+    dec = ((p[["consensus_" + r for r in rels]] != "undecided").any(axis=1) |
+           (p[["v2_consensus_" + r for r in rels]] != "undecided").any(axis=1)).to_numpy()
+    ctrl = rng.choice(np.flatnonzero(~dec), size=int(dec.sum()), replace=False)
+    pick = np.sort(np.concatenate([np.flatnonzero(dec), ctrl]))
+    d = p.iloc[pick].reset_index(drop=True)
+    d["set"] = np.where(dec[pick], "llm_decided", "control")
+    gl = pd.read_csv(PAIR_IN2, keep_default_na=False).set_index("pair_id")
+    swap = rng.random(len(d)) < 0.5
+    ga, gb = gl.gloss_A.reindex(d.pair_id).to_numpy(), gl.gloss_B.reindex(d.pair_id).to_numpy()
+    d["word_A"] = np.where(swap, gb, ga)
+    d["word_B"] = np.where(swap, ga, gb)
+    d["a_is_input_A"] = ~swap
+    d = d.iloc[rng.permutation(len(d))].reset_index(drop=True)
+    d["review_id"] = [f"RP{i + 1:03d}" for i in range(len(d))]
+    sheet = d[["review_id", "word_A", "word_B"]].copy()
+    for c in D7H_HUMAN:
+        sheet[c] = ""
+    key = d[["review_id", "pair_id", "set", "a_is_input_A"]].copy()
+    return sheet, key
+
+
 # ----------------------------------------------------------------------------- writing
 DESC = {
     "binomial_tokens": {
@@ -1547,6 +1581,25 @@ def main():
     t7, mt7 = d7_tests(bt, pr, d7_rng)
     write(t7, "binomial_relation_tests.csv", ["subset", "test", "unit"], "binomial_relation_tests", d7in, d7x, D7_POLICY)
     write(mt7, "binomial_relation_metrics.csv", ["metric", "subset"], "binomial_relation_metrics", d7in, d7x, D7_POLICY)
+    sheet_p = OUT.parents[2] / "docs/review/d7_pair_relations_human.csv"
+    key_p = OUT.parents[2] / "docs/review/d7_pair_relations_human_key.csv"
+    hs, hk = d7_human_sheet(pr)
+    hs = write_frozen_sample(sheet_p, hs, ["word_A", "word_B"], D7H_HUMAN)
+    hk = write_frozen_sample(key_p, hk, ["pair_id", "set", "a_is_input_A"], [])
+    hpar = {**STATUS, "note": "D7h human coding sheet; human columns blank until coded; frozen once written",
+            "parameters": {"seed": D7H_SEED, "spec": "docs/nature_discovery.md section D7h"}}
+    write_manifest(sheet_p, hs, BUILDER, d7in, ["review_id"], {
+        "review_id": "Row id (RP001...)", "word_A": "English meaning of the first word shown",
+        "word_B": "English meaning of the second word shown",
+        "earlier": "HUMAN: A, B or neither: which typically comes first in time or in a sequence",
+        "cause": "HUMAN: A, B or neither: which typically causes or is the source of the other",
+        "greater": "HUMAN: A, B or neither: which is clearly greater in rank, power, size or scope",
+        "recognise": "HUMAN: yes / no: do you recognise this pair as a phrase from a text you know",
+        "notes": "HUMAN: free notes"}, D7_POLICY, extra=hpar)
+    write_manifest(key_p, hk, BUILDER, d7in, ["review_id"], {
+        "review_id": "Row id in the human sheet", "pair_id": "pair_id in the D7 coding inputs",
+        "set": "llm_decided (a relation decided in v1 or v2) or control (random undecided type)",
+        "a_is_input_A": "True if word_A is the coding input's A member"}, D7_POLICY, extra=hpar)
 
     pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_colwidth", 60)
     print(po.head(25).to_string())
