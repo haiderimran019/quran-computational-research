@@ -1,4 +1,4 @@
-"""Tests for src/exploratory/nature_discovery.py (EXPLORATORY build D1-D4).
+"""Tests for src/exploratory/nature_discovery.py (EXPLORATORY build D1-D6).
 
 Identity tests recompute key counts with plain csv loops written separately from the
 builder (no pandas, no shared helpers). Other tests check internal consistency and that
@@ -21,7 +21,8 @@ FILES = ["pair_order.csv", "order_linearity.csv", "order_ranking.csv", "earth_sk
          "earth_sky_tests.csv", "earth_sky_replication.csv", "above_below_pairs.csv", "above_below_tests.csv", "voice_transitions.csv",
          "voice_switches.csv", "voice_tests.csv", "voice_class_profile.csv", "voice_lemma_profile.csv", "voice_narrative_test.csv",
          "number_tone.csv", "wind_cases.csv", "closing_content_model.csv", "closing_content_enrichment.csv",
-         "binomial_tokens.csv", "binomial_types.csv", "binomial_tests.csv", "binomial_ml.csv"]
+         "binomial_tokens.csv", "binomial_types.csv", "binomial_tests.csv", "binomial_ml.csv",
+         "binomial_lemma_semantics.csv", "binomial_semantic_tests.csv", "binomial_semantic_ml.csv"]
 
 
 def read(path):
@@ -83,6 +84,37 @@ class TestOutputs(unittest.TestCase):
             self.assertGreater(2 * int(r["n_majority"]), int(r["n_tokens"]))
         self.assertEqual(sum(int(r["n_tokens"]) for r in types) <= len(read(OUT / "binomial_tokens.csv")), True)
 
+
+    def test_semantic_tests_consistency(self):
+        rows = read(OUT / "binomial_semantic_tests.csv")
+        prim = [r for r in rows if r["role"] == "primary"]
+        self.assertEqual(sorted(r["test"] for r in prim), ["H5_animate_first", "H6_concrete_first", "H7_positive_first"])
+        for r in rows:
+            self.assertLessEqual(int(r["n_agree"]), int(r["n_decided"]))
+        for r in prim:
+            self.assertGreaterEqual(float(r["q_primary"]) + 1e-12, float(r["binom_p"]))
+            self.assertIn(r["decision"], {"followed", "reversed", "no evidence either way"})
+
+    def test_semantic_inputs_frozen(self):
+        """Every pair lemma has exactly one blind valence/vertical code and one blind class."""
+        ref = ROOT / "data/reference"
+        sem = read(OUT / "binomial_lemma_semantics.csv")
+        val = {r["lemma"]: r for r in read(ref / "binomial_lemma_semantics_v1.csv")}
+        anim = {r["lemma"]: r["sem_class"] for r in read(ref / "binomial_lemma_animacy_v1.csv")}
+        lemmas = {r["lemma_first"] for r in read(OUT / "binomial_tokens.csv")} | \
+                 {r["lemma_second"] for r in read(OUT / "binomial_tokens.csv")}
+        self.assertEqual({r["lemma"] for r in sem}, lemmas)
+        typed = {r["first"] for r in read(OUT / "binomial_types.csv")} | \
+                {r["second"] for r in read(OUT / "binomial_types.csv")}
+        self.assertEqual(set(val), typed)          # coding covers every lemma of a majority-order type
+        self.assertEqual(set(anim), typed)
+        self.assertLessEqual(len(lemmas - typed), 2)  # the rest occur only in tied (dropped) types
+        for r in sem:
+            if r["lemma"] not in typed:
+                continue
+            self.assertEqual(int(r["valence"]), int(val[r["lemma"]]["valence"]))
+            self.assertEqual(r["sem_class_blind"], anim[r["lemma"]])
+            self.assertIn(r["vertical"], {"high", "low", "none"})
 
 class TestIdentity(unittest.TestCase):
     @classmethod

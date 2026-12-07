@@ -1,9 +1,9 @@
-# Nature discovery pack (D1–D5)
+# Nature discovery pack (D1–D6)
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
-**Outputs:** `results/exploratory/nature_discovery/` (22 CSVs, each with a manifest).
-**Serves:** Q8 (D1, D5), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
+**Outputs:** `results/exploratory/nature_discovery/` (25 CSVs, each with a manifest).
+**Serves:** Q8 (D1, D5, D6), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
 
 All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
 matched on QAC root + lemma + POS. That gives 1,733 nature ayahs, 642 of them with two or more
@@ -26,6 +26,7 @@ This matters for how much weight each p-value can carry.
 | D3 extended cue lists | Written knowing the classical claim about *rīḥ* / *riyāḥ*, before the wind table was printed | **Not independent.** Its punishment words (*ṣarṣar*, *ʿaqīm*, *ʿāṣif*) are words of the punishment-wind ayahs themselves. |
 | D4 closing model | Closing-verb counts per formula type | Planned (frame-only vs frame + content, with a null that keeps the frame). |
 | D5 ordering tendencies | The D1 concept-level pair table; the number of candidate pairs only | **Planned.** The spec was committed (3374891) before the word-level features or the order direction were computed. |
+| D6 semantic ordering | D5 outputs, including the frequent pairs; lemma `lexname` counts only | **Planned.** Spec (7b7c5e0) and blind valence coding (7a1e096) were committed before the run. The blind class re-check was added afterwards. |
 
 ## D1. Pair order (Q8)
 
@@ -166,6 +167,7 @@ Strongest leads, for the pre-registration and not to be read as results:
 | 5 | Plural wind never punishes | 0/10 vs 5–10/19; planned test n.s. | Lead (small n; reading-dependent) |
 | 6 | Content does not predict the closing verb beyond the frame | CV + null p = 0.15 | Moderate (n = 184) |
 | 7 | Noun pairs ("X wa-Y") are fixed in order (92 % of repeated pairs always in one order), but not by length, frequency, gender or number | D5, planned: all four q > 0.38; ML AUC 0.40 (p = 0.87) | Moderate–high for the negative (n = 107–519 types); syllable measure imperfect |
+| 8 | Nor does meaning, along lemma-level lines: animate-first, concrete-first and positive-first do not explain the order; pairs are frozen one by one | D6, planned: q = 0.08–0.76; blind class re-check 0.47–0.49; ML AUC 0.38 | Moderate for the negative (n = 81–133 types); one LLM coder per attribute; pair-level relations untested |
 
 ## Needs human review
 
@@ -396,3 +398,55 @@ lexicographer class (`lexname`) of the 615 pair lemmas was counted; nothing was 
   weaker in the literature.
 * **Known weakness:** the WordNet mapping is automatic (many tokens use a first-sense guess), so
   class errors add noise and bias the tests toward 0.5, not away from it.
+
+**Result (run after the spec above was committed in 7b7c5e0 and the blind coding in 7a1e096):
+meaning does not explain the order either, at least not along these three lines.**
+(`binomial_lemma_semantics.csv`, `binomial_semantic_tests.csv`, `binomial_semantic_ml.csv`)
+
+| Constraint (primary, one count per type) | Types told apart | Agree | Share | p | q | Decision |
+|---|---|---|---|---|---|---|
+| H5 animate first (WordNet class) | 106 | 42 | 0.40 | 0.041 | 0.084 | no evidence either way |
+| H6 concrete first (WordNet class) | 98 | 47 | 0.48 | 0.76 | 0.76 | no evidence either way |
+| H7 positive first (blind valence) | 133 | 78 | 0.59 | 0.056 | 0.084 | no evidence either way |
+
+* **Sensitivity checks:** dropping types with 5 or more tokens gives the same shares (0.39, 0.48,
+  0.58). Token-level shares: 0.39 (95 % CI 0.29–0.50), 0.49 (0.37–0.62), 0.59 (0.49–0.68).
+* **Secondary:**
+  * **H8 high first:** only 3 types pair a "high" with a "low" member (2 agree). At token level
+    this is 127/131, but that is almost all *as-samāwāt wa-l-arḍ*, which was already known from
+    D1. With the ordinal version (high > none > low), 27/52 types agree (0.52).
+  * **ML:** adding the three semantic differences to the D5 form model does not help. Held-out
+    AUC is 0.38 (null mean 0.50, p = 0.92). Semantic features alone, not in the spec, give 0.43
+    (p = 0.61).
+* **Not in the spec: the WordNet classes are too noisy for H5–H6.** Reading the types behind H5
+  showed many wrong classes. For example, "mother" is filed under `noun.cognition`, "angels"
+  under `noun.artifact`, "evening" under `noun.animal`, and "cattle" under
+  `noun.communication`. So a second independent agent coded animate / concrete / abstract
+  blind, from the same shuffled lemma list (`data/reference/binomial_lemma_animacy_v1.csv`,
+  committed before this check was run).
+  * The WordNet class and the blind class agree on 76 % of the 550 classified lemmas
+    (Cohen's κ = 0.62).
+  * With the blind classes, H5 animate first is 42/85 = 0.49 (p = 1.0) and H6 concrete first is
+    38/81 = 0.47 (p = 0.66). The nominal "inanimate first" lean of the WordNet H5 is therefore an
+    artefact of class errors.
+  * This check was added after the run, so it is labelled `exploratory_recoded`. It points the
+    same way as the primary tests: no evidence either way.
+* **Valence, descriptive:** most of the positive-first lean comes from a positive word before a
+  neutral one, for example paradise→springs 7/7 and bearers of good news→warner. Among clear
+  opposites (+1 vs −1) the order splits 7 positive-first to 10 negative-first, for example
+  fear→hope 4/4 and darkness→light.
+* **Coverage gap:** two lemmas (`>abokam`, `s~ar~aA^'`) occur only in types whose two orders are
+  tied. They were not in the coding list. They count as neutral / unclassified in the token-level
+  checks and do not enter any type-level test.
+
+**Reading:** across D5 and D6, seven candidate explanations from the binomial literature were
+tested on the same 564 types: four formal (length, frequency, gender, number) and three
+semantic (animacy, concreteness, valence). None explains the order. Yet 92 % of repeated pairs
+never reverse. Within this repo, the order of Quranic noun pairs is therefore **frozen per
+pair, not driven by any general constraint we can measure**. Each pair seems to have its own
+fixed order: sky→earth, but fear→hope, night→day, wealth→children. What remains open is
+whether a pair-specific semantic relation explains it, such as cause before effect, the
+earlier-in-time item first, or the greater item first. Testing that would need pair-level
+coding fixed in advance, not lemma-level. Limitations: one coder per attribute (two for class),
+an LLM coder, and automatic glosses. This is a result about the text's style, and it says
+nothing about origin.

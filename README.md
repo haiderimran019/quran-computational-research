@@ -124,8 +124,13 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
   noun pairs that occur more than once, 92 % always come in the same order. Yet none of the
   ordering tendencies found in other languages (shorter, more frequent, masculine or singular
   word first) holds: shares 0.45–0.54 over 107–519 pair types, all q > 0.38. An ML model on the
-  same features does no better than chance. The order seems to be set by meaning (heaven before
-  earth, the unseen before the witnessed), but that has not been tested yet.
+  same features does no better than chance.
+- **Nor is the order set by broad meaning classes** (D6, test fixed in advance, blind lemma
+  coding). Animate-first, concrete-first and positive-first all fail (shares 0.40–0.59, all
+  q ≥ 0.08). A second blind coder showed that the repo's automatic WordNet classes are wrong for
+  about a quarter of these lemmas (κ = 0.62). With corrected classes, the animacy and
+  concreteness shares are 0.47–0.49. Seven general constraints tested, none holds: each pair
+  keeps its own fixed order (sky→earth but fear→hope).
 
 ## Human review
 

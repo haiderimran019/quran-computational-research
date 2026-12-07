@@ -1,0 +1,24 @@
+subset,test,unit,n_decided,n_agree,share_agree,binom_p,role,q_primary,boot_ci_low,boot_ci_high,decision
+all_nouns,H5_animate_first,type,106,42,0.3962264151,0.04087197061,primary,0.08404182276,,,no evidence either way
+all_nouns,H6_concrete_first,type,98,47,0.4795918367,0.7620362195,primary,0.7620362195,,,no evidence either way
+all_nouns,H7_positive_first,type,133,78,0.5864661654,0.05602788184,primary,0.08404182276,,,no evidence either way
+all_nouns,H8_high_first_strict,type,3,2,0.6666666667,1,secondary_descriptive,,,,
+all_nouns,H8_high_first_ordinal,type,52,27,0.5192307692,0.8898839653,secondary_descriptive,,,,
+types_under5_tokens,H5_animate_first,type,102,40,0.3921568627,0.03706676744,sensitivity,,,,
+types_under5_tokens,H6_concrete_first,type,95,46,0.4842105263,0.8375560707,sensitivity,,,,
+types_under5_tokens,H7_positive_first,type,131,76,0.5801526718,0.08016994071,sensitivity,,,,
+types_under5_tokens,H8_high_first_strict,type,2,1,0.5,1,secondary_descriptive,,,,
+types_under5_tokens,H8_high_first_ordinal,type,46,24,0.5217391304,0.8829959121,secondary_descriptive,,,,
+nature_pairs,H5_animate_first,type,8,3,0.375,0.7265625,secondary_descriptive,,,,
+nature_pairs,H6_concrete_first,type,8,1,0.125,0.0703125,secondary_descriptive,,,,
+nature_pairs,H7_positive_first,type,6,3,0.5,1,secondary_descriptive,,,,
+nature_pairs,H8_high_first_strict,type,2,1,0.5,1,secondary_descriptive,,,,
+nature_pairs,H8_high_first_ordinal,type,10,6,0.6,0.75390625,secondary_descriptive,,,,
+all_nouns,H5_animate_first_blindclass,type,85,42,0.4941176471,1,exploratory_recoded,,,,
+all_nouns,H6_concrete_first_blindclass,type,81,38,0.4691358025,0.6569924676,exploratory_recoded,,,,
+types_under5_tokens,H5_animate_first_blindclass,type,83,42,0.5060240964,1,exploratory_recoded,,,,
+types_under5_tokens,H6_concrete_first_blindclass,type,76,34,0.4473684211,0.422191105,exploratory_recoded,,,,
+all_nouns,H5_animate_first,token,160,63,0.39375,,sensitivity,,0.2897588012,0.5,
+all_nouns,H6_concrete_first,token,142,70,0.4929577465,,sensitivity,,0.3716216216,0.6160736833,
+all_nouns,H7_positive_first,token,188,110,0.585106383,,sensitivity,,0.4892443899,0.6764987142,
+all_nouns,H8_high_first_strict,token,131,127,0.9694656489,,sensitivity,,0,1,

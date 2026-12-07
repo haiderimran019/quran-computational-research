@@ -1,4 +1,4 @@
-"""Nature discovery pack (build D1-D5). EXPLORATORY, not pre-registered.
+"""Nature discovery pack (build D1-D6). EXPLORATORY, not pre-registered.
 
 Four descriptive analyses of how the Qur'an handles nature words, each with a null
 model. All use the STRICT lexicon (data/reference/nature_science_lexicon_v1.csv minus
@@ -34,6 +34,10 @@ D4  Closing formula (Q1). Does the nature content of the ayahs a closing formula
 D5  Ordering tendencies (Q8). Adjacent "N wa-N" noun pairs (same case, different lemma):
     does the majority order follow short-first, frequent-first, masculine-first or
     singular-first? Spec committed before running (docs/nature_discovery.md, D5).
+
+D6  Semantic ordering constraints on the D5 binomials: animate-first, concrete-first
+    (WordNet class of each lemma) and positive-first (blind lemma-level valence coding).
+    Spec committed before running (docs/nature_discovery.md, D6).
 
 Outputs: results/exploratory/nature_discovery/*.csv, each with a manifest.
 """
@@ -960,6 +964,166 @@ def d5_ml(b, rng):
     return pd.DataFrame(rows)
 
 
+# ----------------------------------------------------------------------------- D6
+# Spec committed before running: docs/nature_discovery.md, section D6 (commit 7b7c5e0).
+D6_SEED = SEED + 3
+SEMDOM = PROCESSED / "world" / "word_semantic_domains.csv"
+LEMMA_SEM = PROCESSED.parent / "reference" / "binomial_lemma_semantics_v1.csv"
+# Added after the run (not in the spec): blind class coding, because the WordNet classes proved noisy.
+LEMMA_ANIM = PROCESSED.parent / "reference" / "binomial_lemma_animacy_v1.csv"
+ANIMATE = {"noun.person", "noun.animal"}
+CONCRETE = {"noun.artifact", "noun.body", "noun.food", "noun.object", "noun.location", "noun.plant",
+            "noun.substance", "noun.phenomenon"}
+ABSTRACT = {"noun.act", "noun.attribute", "noun.communication", "noun.state", "noun.cognition", "noun.event",
+            "noun.feeling", "noun.quantity", "noun.possession", "noun.process", "noun.relation", "noun.time",
+            "noun.motive", "noun.shape"}
+SEM_TESTS = [("H5_animate_first", "animate"), ("H6_concrete_first", "concrete"),
+             ("H7_positive_first", "valence")]
+D6_POLICY = POLICY.replace("no glosses or tafsir", "D6 uses the repo's automatic WordNet class per lemma "
+                           "and a blind lemma-level valence/vertical coding; no tafsir")
+VERT = {"high": 1, "none": 0, "low": -1}
+
+
+def d6_lemma_semantics(lemmas):
+    """Majority WordNet lexname per lemma (ties: alphabetical), class, level, blind valence/vertical."""
+    w = pd.read_csv(SEMDOM, usecols=["lemma", "lexname"], keep_default_na=False)
+    w = w[w.lemma.isin(lemmas) & (w.lexname != "")]
+    cnt = w.groupby(["lemma", "lexname"]).size().reset_index(name="n")
+    cnt = cnt.sort_values(["lemma", "n", "lexname"], ascending=[True, False, True])
+    top = cnt.drop_duplicates("lemma").set_index("lemma")
+    code = pd.read_csv(LEMMA_SEM, keep_default_na=False).set_index("lemma")
+    rows = []
+    for x in sorted(lemmas):
+        lx = top.lexname.get(x, "")
+        cls = ("animate" if lx in ANIMATE else "concrete" if lx in CONCRETE else
+               "abstract" if lx in ABSTRACT else "unclassified")
+        rows.append({"lemma": x, "lexname": lx, "lexname_share": (top.n.get(x, 0) /
+                     max(1, int(cnt.n[cnt.lemma == x].sum()))) if lx else np.nan,
+                     "sem_class": cls, "animacy_level": {"animate": 3, "concrete": 2, "abstract": 1}.get(cls, 0),
+                     "gloss_used": code.gloss_used.get(x, ""), "valence": int(code.valence.get(x, 0)),
+                     "vertical": code.vertical.get(x, "none")})
+    out = pd.DataFrame(rows)
+    anim = pd.read_csv(LEMMA_ANIM, keep_default_na=False).set_index("lemma").sem_class
+    out["sem_class_blind"] = out.lemma.map(anim).fillna("")
+    out["animacy_level_blind"] = out.sem_class_blind.map({"animate": 3, "concrete": 2, "abstract": 1}).fillna(0).astype(int)
+    return out
+
+
+def sem_agree(df, sem, kind):
+    """+1 order agrees, -1 against, 0 undecided; df has first/second lemma columns."""
+    s = sem.set_index("lemma")
+    a, b = df.iloc[:, 0].to_numpy(), df.iloc[:, 1].to_numpy()
+    if kind in ("animate", "concrete", "animate_blind", "concrete_blind"):
+        col = "animacy_level_blind" if kind.endswith("_blind") else "animacy_level"
+        la, lb = s[col].reindex(a).to_numpy(), s[col].reindex(b).to_numpy()
+        if kind.startswith("animate"):
+            ok = ((la == 3) & np.isin(lb, [1, 2])) | ((lb == 3) & np.isin(la, [1, 2]))
+        else:
+            ok = ((la == 2) & (lb == 1)) | ((la == 1) & (lb == 2))
+        return np.where(ok, np.sign(la - lb), 0).astype(int)
+    if kind == "valence":
+        return np.sign(s.valence.reindex(a).to_numpy() - s.valence.reindex(b).to_numpy()).astype(int)
+    va = s.vertical.reindex(a).map(VERT).to_numpy()
+    vb = s.vertical.reindex(b).map(VERT).to_numpy()
+    if kind == "vertical_strict":
+        return np.where(np.abs(va - vb) == 2, np.sign(va - vb), 0).astype(int)
+    return np.sign(va - vb).astype(int)
+
+
+def d6_tests(b, ty, sem, rng):
+    rows = []
+
+    def add(subset, test, agree, role):
+        agree = np.asarray(agree)
+        k, n = int((agree > 0).sum()), int((agree != 0).sum())
+        rows.append({"subset": subset, "test": test, "unit": "type", "n_decided": n, "n_agree": k,
+                     "share_agree": k / n if n else np.nan,
+                     "binom_p": binomtest(k, n, 0.5).pvalue if n else np.nan, "role": role})
+
+    tcols = ["first", "second"]
+    for sub, d, role in [("all_nouns", ty, "primary"), ("types_under5_tokens", ty[ty.n_tokens < 5], "sensitivity"),
+                         ("nature_pairs", ty[ty.nature_pair], "secondary_descriptive")]:
+        for name, kind in SEM_TESTS:
+            add(sub, name, sem_agree(d[tcols], sem, kind), role)
+        add(sub, "H8_high_first_strict", sem_agree(d[tcols], sem, "vertical_strict"), "secondary_descriptive")
+        add(sub, "H8_high_first_ordinal", sem_agree(d[tcols], sem, "vertical"), "secondary_descriptive")
+    for sub, d in [("all_nouns", ty), ("types_under5_tokens", ty[ty.n_tokens < 5])]:
+        add(sub, "H5_animate_first_blindclass", sem_agree(d[tcols], sem, "animate_blind"), "exploratory_recoded")
+        add(sub, "H6_concrete_first_blindclass", sem_agree(d[tcols], sem, "concrete_blind"), "exploratory_recoded")
+    t = pd.DataFrame(rows)
+    prim = (t.role == "primary").to_numpy()
+    t["q_primary"] = np.nan
+    t.loc[prim, "q_primary"] = bh(t.loc[prim, "binom_p"])
+    t["boot_ci_low"] = np.nan
+    t["boot_ci_high"] = np.nan
+    bcols = ["lemma_first", "lemma_second"]
+    tarr = b.type.to_numpy()
+    types = np.unique(tarr)
+    idx = {x: np.flatnonzero(tarr == x) for x in types}
+    draws = [np.concatenate([idx[x] for x in rng.choice(types, len(types))]) for _ in range(D5_BOOT)]
+    boot = []
+    for name, kind in SEM_TESTS + [("H8_high_first_strict", "vertical_strict")]:
+        ag = sem_agree(b[bcols], sem, kind)
+        dec = ag != 0
+        sims = []
+        for pick in draws:
+            a2 = ag[pick]
+            d2 = a2 != 0
+            sims.append((a2[d2] > 0).mean() if d2.any() else np.nan)
+        lo, hi = np.nanpercentile(sims, [2.5, 97.5])
+        boot.append({"subset": "all_nouns", "test": name, "unit": "token", "n_decided": int(dec.sum()),
+                     "n_agree": int((ag[dec] > 0).sum()), "share_agree": (ag[dec] > 0).mean(),
+                     "binom_p": np.nan, "role": "sensitivity", "q_primary": np.nan,
+                     "boot_ci_low": lo, "boot_ci_high": hi})
+    t = pd.concat([t, pd.DataFrame(boot)], ignore_index=True)
+    t["decision"] = ""
+    pm = t.role == "primary"
+    t.loc[pm, "decision"] = np.where(t.loc[pm, "q_primary"] < 0.05,
+                                     np.where(t.loc[pm, "share_agree"] > 0.5, "followed", "reversed"),
+                                     "no evidence either way")
+    return t
+
+
+def d6_ml(b, sem, rng):
+    from sklearn.metrics import roc_auc_score
+    flip = rng.random(len(b)) < 0.5
+    X = d5_features(b, flip)
+    s = sem.set_index("lemma")
+    A = np.where(flip, b.lemma_second, b.lemma_first)
+    B = np.where(flip, b.lemma_first, b.lemma_second)
+    la, lb = s.animacy_level.reindex(A).to_numpy(), s.animacy_level.reindex(B).to_numpy()
+    X["d_animacy"] = np.where((la > 0) & (lb > 0), la - lb, 0)
+    X["d_valence"] = s.valence.reindex(A).to_numpy() - s.valence.reindex(B).to_numpy()
+    X["d_vertical"] = s.vertical.reindex(A).map(VERT).to_numpy() - s.vertical.reindex(B).map(VERT).to_numpy()
+    y = (~flip).astype(int)
+    groups = b.type.to_numpy()
+    folds = list(GroupKFold(D5_FOLDS).split(X, y, groups))
+    ug, inv = np.unique(groups, return_inverse=True)
+    null_flips = [(rng.random(len(ug)) < 0.5)[inv] for _ in range(D5_PERM)]
+    rows = []
+    for label, cols in [("form_plus_semantic", list(X.columns)),
+                        ("semantic_only", ["d_animacy", "d_valence", "d_vertical"])]:
+        Xs = X[cols]
+
+        def cv_auc(yy):
+            aucs = []
+            for tr, te in folds:
+                mdl = LogisticRegression(max_iter=1000).fit(Xs.iloc[tr], yy[tr])
+                aucs.append(roc_auc_score(yy[te], mdl.predict_proba(Xs.iloc[te])[:, 1]))
+            return float(np.mean(aucs))
+
+        obs = cv_auc(y)
+        null = np.array([cv_auc(np.where(f, 1 - y, y)) for f in null_flips])
+        full = LogisticRegression(max_iter=1000).fit(Xs, y)
+        rows += [{"model": label, "metric": "cv_auc_observed", "value": obs},
+                 {"model": label, "metric": "cv_auc_null_mean", "value": float(null.mean())},
+                 {"model": label, "metric": "cv_auc_null_p95", "value": float(np.percentile(null, 95))},
+                 {"model": label, "metric": "cv_auc_perm_p", "value": (1 + int((null >= obs).sum())) / (1 + len(null))}]
+        rows += [{"model": label, "metric": "coef_" + c, "value": float(v)} for c, v in zip(cols, full.coef_[0])]
+    rows += [{"model": "all", "metric": "n_tokens", "value": len(b)}, {"model": "all", "metric": "n_types", "value": len(ug)}]
+    return pd.DataFrame(rows)
+
+
 # ----------------------------------------------------------------------------- writing
 DESC = {
     "binomial_tokens": {
@@ -982,6 +1146,22 @@ DESC = {
         "gender_first": "Majority gender of the first lemma", "gender_second": "Majority gender of the second lemma",
         "number_first": "Majority number of the first member in majority-order tokens",
         "number_second": "Majority number of the second member in majority-order tokens"},
+    "binomial_lemma_semantics": {
+        "lemma": "QAC noun lemma in a D5 binomial", "lexname": "Majority WordNet lexicographer class over the lemma's tokens",
+        "lexname_share": "Share of the lemma's classified tokens with that class", "sem_class": "animate, concrete, abstract or unclassified (D6 spec)",
+        "animacy_level": "3 animate, 2 concrete, 1 abstract, 0 unclassified", "gloss_used": "Blind coder's short gloss",
+        "valence": "Blind coding: +1 positive, 0 neutral, -1 negative", "vertical": "Blind coding: high, low or none",
+        "sem_class_blind": "Second blind coding of animate / concrete / abstract (added after the run)",
+        "animacy_level_blind": "3 animate, 2 concrete, 1 abstract from sem_class_blind"},
+    "binomial_semantic_tests": {
+        "subset": "all_nouns, types_under5_tokens or nature_pairs", "test": "Semantic constraint tested",
+        "unit": "type (one per type, majority order) or token", "n_decided": "Units where the constraint tells the members apart",
+        "n_agree": "Units whose order agrees with the constraint", "share_agree": "n_agree / n_decided",
+        "binom_p": "Two-sided exact binomial p vs 0.5 (type unit only)", "q_primary": "BH q over the three primary tests (H5-H7)",
+        "role": "primary, sensitivity, secondary_descriptive or exploratory_recoded (blind classes, added after the run)", "boot_ci_low": "Token unit: 2.5 % bootstrap (types resampled)",
+        "boot_ci_high": "Token unit: 97.5 % bootstrap (types resampled)", "decision": "Primary rows: followed / reversed / no evidence either way"},
+    "binomial_semantic_ml": {"model": "form_plus_semantic (spec) or semantic_only (added, descriptive)",
+                             "metric": "Metric name", "value": "Value"},
     "binomial_tests": {
         "subset": "all_nouns, all_nouns_types_n2plus or nature_pairs", "test": "Constraint tested",
         "unit": "type (one per type, majority order) or token", "n_decided": "Units where the constraint tells the members apart",
@@ -1079,13 +1259,13 @@ DESC = {
 }
 
 
-def write(df, name, keys, desc_key, inputs, extra=None):
+def write(df, name, keys, desc_key, inputs, extra=None, policy=None):
     out = OUT / name
     df.to_csv(out, index=False, float_format="%.10g")
     desc = dict(DESC["voice_transitions" if desc_key == "voice_switches" else desc_key])
     if "text" in df.columns and "text" not in desc:
         desc["text"] = "Tanzil Uthmani text of the ayah"
-    write_manifest(out, df, BUILDER, inputs, keys, desc, POLICY,
+    write_manifest(out, df, BUILDER, inputs, keys, desc, policy or POLICY,
                    extra={**STATUS, "parameters": PARAMS, **(extra or {})})
 
 
@@ -1151,6 +1331,17 @@ def main():
     bml = d5_ml(bt, d5_rng)
     write(bml, "binomial_ml.csv", ["metric"], "metric", base, d5x)
 
+    d6_rng = np.random.default_rng(D6_SEED)
+    d6x = {"d6_parameters": {"seed": D6_SEED, "bootstrap": D5_BOOT, "perm": D5_PERM, "folds": D5_FOLDS,
+                             "spec_commit": "7b7c5e0"}}
+    sem = d6_lemma_semantics(set(bt.lemma_first) | set(bt.lemma_second))
+    d6in = base + [SEMDOM, LEMMA_SEM, LEMMA_ANIM]
+    write(sem, "binomial_lemma_semantics.csv", ["lemma"], "binomial_lemma_semantics", d6in, d6x, D6_POLICY)
+    s6 = d6_tests(bt, ty, sem, d6_rng)
+    write(s6, "binomial_semantic_tests.csv", ["subset", "test", "unit"], "binomial_semantic_tests", d6in, d6x, D6_POLICY)
+    m6 = d6_ml(bt, sem, d6_rng)
+    write(m6, "binomial_semantic_ml.csv", ["model", "metric"], "binomial_semantic_ml", d6in, d6x, D6_POLICY)
+
     pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_colwidth", 60)
     print(po.head(25).to_string())
     print(pd.read_csv(OUT / "order_linearity.csv").to_string())
@@ -1165,6 +1356,9 @@ def main():
     print(enr.head(15).to_string())
     print(bts.to_string())
     print(bml.to_string())
+    print(sem.sem_class.value_counts().to_string())
+    print(s6.to_string())
+    print(m6.to_string())
 
 
 if __name__ == "__main__":

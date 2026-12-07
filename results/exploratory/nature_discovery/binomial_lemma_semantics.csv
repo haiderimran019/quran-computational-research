@@ -1,0 +1,618 @@
+lemma,lexname,lexname_share,sem_class,animacy_level,gloss_used,valence,vertical,sem_class_blind,animacy_level_blind
+$aAhid,noun.person,0.9,animate,3,witness,0,none,animate,3
+$aYo',noun.artifact,1,concrete,2,thing,0,none,abstract,1
+$afatayon,noun.body,1,concrete,2,lips,0,none,concrete,2
+$aha`dap,noun.communication,1,abstract,1,testimony witnessed,0,none,abstract,1
+$ahiyd,noun.person,0.7142857143,animate,3,witness,0,none,animate,3
+$ahiyq,noun.act,1,abstract,1,wailing,-1,none,abstract,1
+$ahor,noun.time,1,abstract,1,month,0,none,abstract,1
+$ajar,noun.plant,0.8571428571,concrete,2,trees,0,none,concrete,2
+$amaA^}il,noun.location,1,concrete,2,left,0,none,abstract,1
+$amos,noun.object,1,concrete,2,sun,0,high,concrete,2
+$aqiy~,adj.all,0.5,unclassified,0,wretched,-1,none,animate,3
+$araAb,noun.food,1,concrete,2,drink,0,none,concrete,2
+$ar~,noun.act,1,abstract,1,evil,-1,none,abstract,1
+$ayobap,noun.body,1,concrete,2,gray hair,0,none,concrete,2
+$ifaA^',noun.process,1,abstract,1,healing,1,none,abstract,1
+$iqaAq,noun.act,0.5714285714,abstract,1,schism,-1,none,abstract,1
+$iroEap,noun.group,1,unclassified,0,law,0,none,abstract,1
+$uEuwb,noun.group,1,unclassified,0,nations,0,none,animate,3
+$~afoE,noun.state,1,abstract,1,even number,0,none,abstract,1
+$~iEor,noun.animal,0.5,animate,3,hair or poetry,0,none,concrete,2
+$~imaAl,noun.location,1,concrete,2,left,0,none,abstract,1
+$~itaA^',noun.time,1,abstract,1,winter,0,none,abstract,1
+'aAyap,noun.communication,0.9895287958,abstract,1,sign verse,1,none,abstract,1
+*ahab,noun.attribute,1,abstract,1,gold,0,none,concrete,2
+*akar,noun.animal,1,animate,3,male,0,none,animate,3
+*anb,noun.act,1,abstract,1,sin,-1,none,abstract,1
+*ikor,noun.animal,0.9210526316,animate,3,remembrance,1,none,abstract,1
+*ikoraY`,noun.communication,0.9090909091,abstract,1,reminder,1,none,abstract,1
+*il~ap,noun.state,1,abstract,1,humiliation,-1,none,abstract,1
+*ur~iy~a`t,noun.person,1,animate,3,offspring,0,none,animate,3
+*ur~iy~ap,noun.animal,0.8928571429,animate,3,offspring,0,none,animate,3
+*uw,noun.person,0.5862068966,animate,3,possessor,0,none,animate,3
+*~a`kiriyn,noun.group,1,unclassified,0,those who remember,1,none,animate,3
+<i$oraAq,noun.attribute,1,abstract,1,sunrise,0,none,abstract,1
+<iHosa`n,noun.act,1,abstract,1,kindness,1,none,abstract,1
+<iSor,noun.cognition,0.6666666667,abstract,1,burden or covenant,0,none,abstract,1
+<iboka`r,noun.time,1,abstract,1,morning,0,none,abstract,1
+<ikoraAm,noun.communication,1,abstract,1,honor,1,none,abstract,1
+<imaAm,noun.location,1,concrete,2,leader,0,none,animate,3
+<ins,noun.group,0.5555555556,unclassified,0,mankind,0,none,animate,3
+<insa`n,noun.animal,0.8309859155,animate,3,man,0,none,animate,3
+<isoraAf,noun.act,1,abstract,1,excess,-1,none,abstract,1
+<isotaboraq,noun.artifact,1,concrete,2,brocade,1,none,concrete,2
+<ivom,noun.act,1,abstract,1,sin,-1,none,abstract,1
+<iyma`n,noun.cognition,1,abstract,1,faith,1,none,abstract,1
+<iytaA'N,noun.communication,1,abstract,1,giving,1,none,abstract,1
+>a$ad~,noun.person,0.5454545455,animate,3,stronger,0,none,abstract,1
+>a*FY,noun.act,1,abstract,1,hurt,-1,none,abstract,1
+>aDal~,noun.person,1,animate,3,more astray,-1,none,abstract,1
+>aEoZam,adj.all,1,unclassified,0,greater,0,none,abstract,1
+>aEojamiY~,adj.all,0.5,unclassified,0,foreign,0,none,abstract,1
+>aEomaY`,noun.group,0.8095238095,unclassified,0,blind,-1,none,animate,3
+>aHobaAr,noun.person,1,animate,3,rabbis scholars,0,none,animate,3
+>aHosan,noun.act,0.7222222222,abstract,1,best,1,none,abstract,1
+>aSam~,noun.person,1,animate,3,deaf,-1,none,animate,3
+>aSiyl,noun.animal,1,animate,3,evening,0,none,abstract,1
+>aSowaAf,noun.artifact,1,concrete,2,wool,0,none,concrete,2
+>aTogaY`,noun.person,1,animate,3,more rebellious,-1,none,abstract,1
+>aZolam,noun.person,0.75,animate,3,more unjust,-1,none,abstract,1
+>abN,noun.person,0.9782608696,animate,3,father,0,none,animate,3
+>abokam,noun.person,1,animate,3,,0,none,,0
+>aboqaY`^,noun.person,0.8333333333,animate,3,more lasting,0,none,abstract,1
+>aboraS,noun.person,1,animate,3,leper,-1,none,animate,3
+>ab~,noun.animal,1,animate,3,grass,0,none,concrete,2
+>ahol,noun.group,0.6535433071,unclassified,0,people,0,none,animate,3
+>ajal,noun.attribute,1,abstract,1,term,0,none,abstract,1
+>ajor,noun.act,1,abstract,1,reward,1,none,abstract,1
+>akol,noun.act,1,abstract,1,eating,0,none,abstract,1
+>akomah,noun.object,1,concrete,2,born blind,-1,none,animate,3
+>akovar,noun.person,0.7777777778,animate,3,most,0,none,abstract,1
+>akowaAb,noun.artifact,0.75,concrete,2,cups,0,none,concrete,2
+>ama`na`t,noun.possession,1,abstract,1,trusts,0,none,abstract,1
+>amap,noun.group,0.5,unclassified,0,bondwoman,0,none,animate,3
+>amor,noun.cognition,0.4518072289,abstract,1,matter command,0,none,abstract,1
+>ankaAl,noun.artifact,1,concrete,2,shackles,-1,none,concrete,2
+>aqorab,noun.person,0.6666666667,animate,3,nearer relatives,0,none,animate,3
+>aroD,noun.object,0.8893709328,concrete,2,earth,0,low,concrete,2
+>asiyr,noun.person,1,animate,3,captives,0,none,animate,3
+>asoliHat,noun.artifact,1,concrete,2,weapons,0,none,concrete,2
+>ava`v,noun.artifact,1,concrete,2,furnishings,0,none,concrete,2
+>avar,noun.artifact,0.5,concrete,2,footsteps,0,none,concrete,2
+>avol,noun.plant,1,concrete,2,tamarisks,0,none,concrete,2
+>awobaAr,noun.substance,1,concrete,2,fur,0,none,concrete,2
+>aw~al,noun.person,0.7625,animate,3,first,0,none,abstract,1
+>ax,noun.person,1,animate,3,brother,0,none,animate,3
+>axofaY,noun.person,1,animate,3,more hidden,0,none,abstract,1
+>azola`m,noun.communication,1,abstract,1,divining arrows,-1,none,concrete,2
+>um~,noun.cognition,0.9411764706,abstract,1,mother,0,none,animate,3
+>unvaY`,noun.animal,0.9166666667,animate,3,female,0,none,animate,3
+>uwliY,noun.animal,1,animate,3,those men,0,none,animate,3
+>uxot,noun.person,1,animate,3,sister,0,none,animate,3
+A^baA',noun.person,0.984375,animate,3,forefathers,0,none,animate,3
+A^xar,noun.event,0.6285714286,abstract,1,other,0,none,abstract,1
+A^xir,noun.event,0.8636363636,abstract,1,hereafter last,0,none,abstract,1
+DaEof,noun.attribute,1,abstract,1,weakness,-1,none,abstract,1
+Dala`l,noun.attribute,1,abstract,1,error straying,-1,none,abstract,1
+Dar~aA^',noun.state,1,abstract,1,hardship,-1,none,abstract,1
+DiraAr,noun.state,1,abstract,1,harm,-1,none,abstract,1
+DiyaA^',noun.attribute,1,abstract,1,shining light,1,none,concrete,2
+DuHFY,noun.time,1,abstract,1,forenoon,0,none,abstract,1
+D~afaAdiE,noun.animal,1,animate,3,frogs,0,none,animate,3
+Ea$iY~,noun.state,1,abstract,1,evening,0,none,abstract,1
+Ea$iyrat,noun.group,0.6666666667,unclassified,0,kindred,0,none,animate,3
+Ea*aAb,noun.event,0.9968944099,abstract,1,punishment,-1,none,abstract,1
+EaAkif,noun.act,0.3333333333,abstract,1,devoted secluded,0,none,animate,3
+EaSof,noun.state,1,abstract,1,straw,0,none,concrete,2
+EaZiym,adj.all,0.8666666667,unclassified,0,great,0,none,abstract,1
+Ea`mil,noun.person,0.9166666667,animate,3,workers,0,none,animate,3
+Eabod,noun.person,1,animate,3,servants slaves,0,none,animate,3
+EaboqariY~,noun.person,1,animate,3,carpets,0,none,concrete,2
+Eada`wap,noun.attribute,1,abstract,1,enmity,-1,none,abstract,1
+Eadas,noun.food,1,concrete,2,lentils,0,none,concrete,2
+Eadol,noun.attribute,1,abstract,1,justice,1,none,abstract,1
+Eadow,noun.act,1,abstract,1,enmity,-1,none,abstract,1
+Eaduw~,noun.group,0.98,unclassified,0,enemy,-1,none,animate,3
+Eahod,noun.communication,0.724137931,abstract,1,covenant,0,none,abstract,1
+EalaAniyap,noun.attribute,1,abstract,1,openly,0,none,abstract,1
+Eala`ma`t,noun.location,1,concrete,2,landmarks,0,none,concrete,2
+Eam~,noun.person,1,animate,3,paternal uncles,0,none,animate,3
+Eam~a`t,noun.person,1,animate,3,paternal aunts,0,none,animate,3
+Earabiy~,adj.pert,0.9090909091,unclassified,0,Arabic,0,none,abstract,1
+Earo$,noun.act,1,abstract,1,throne,0,high,concrete,2
+Eayon,noun.artifact,0.5263157895,concrete,2,eyes springs,0,none,concrete,2
+EiSiy~,noun.group,1,unclassified,0,staffs,0,none,concrete,2
+EiSoyaAn,noun.attribute,1,abstract,1,disobedience,-1,none,abstract,1
+Eilom,noun.artifact,1,concrete,2,knowledge,1,none,abstract,1
+Einab,noun.food,0.5454545455,concrete,2,grapes,0,none,concrete,2
+Eiz~ap,noun.communication,0.7777777778,abstract,1,honor might,1,none,abstract,1
+Eudowa`n,noun.act,1,abstract,1,aggression,-1,none,abstract,1
+Euluw~,noun.attribute,1,abstract,1,haughtiness height,-1,high,abstract,1
+Eumorap,noun.act,1,abstract,1,Umrah,1,none,abstract,1
+Eunuq,noun.artifact,1,concrete,2,neck,0,none,concrete,2
+Eutuw~,noun.attribute,0.5,abstract,1,insolence,-1,none,abstract,1
+HaSiyd,noun.act,0.5,abstract,1,mown harvest,0,none,concrete,2
+HaSuwr,,,unclassified,0,chaste,1,none,animate,3
+Ha`fiZ,noun.person,1,animate,3,guardians,1,none,animate,3
+Ha`fiZa`t,noun.person,1,animate,3,women who guard,1,none,animate,3
+Habol,noun.artifact,1,concrete,2,rope,0,none,concrete,2
+Hab~,noun.cognition,1,abstract,1,grain,0,none,concrete,2
+HadaA^}iq,noun.artifact,1,concrete,2,gardens,0,none,concrete,2
+Hafadap,noun.person,1,animate,3,grandsons,0,none,animate,3
+Haj~,noun.act,1,abstract,1,Hajj pilgrimage,1,none,abstract,1
+Hala`l,noun.food,1,concrete,2,lawful,1,none,abstract,1
+Hamiym,noun.substance,0.5,concrete,2,boiling water,-1,none,concrete,2
+Hamol,noun.artifact,0.5714285714,concrete,2,burden load,0,none,concrete,2
+Hamuwlap,noun.artifact,1,concrete,2,beasts of burden,0,none,animate,3
+Haq~,noun.artifact,0.8612244898,concrete,2,truth,1,none,abstract,1
+HaraAm,adj.all,0.6071428571,unclassified,0,sacred forbidden,0,none,abstract,1
+Hariyr,noun.artifact,1,concrete,2,silk,1,none,concrete,2
+Harov,noun.act,1,abstract,1,harvest field,0,none,concrete,2
+Har~,noun.person,1,animate,3,heat,0,none,concrete,2
+Hasana`t,noun.act,0.3333333333,abstract,1,good deeds,1,none,abstract,1
+Hasanap,noun.artifact,0.8928571429,concrete,2,good,1,none,abstract,1
+Haviyv,,,unclassified,0,rapidly,0,none,abstract,1
+Hawol,noun.act,1,abstract,1,around,0,none,abstract,1
+Hayaw`p,noun.state,1,abstract,1,life,0,none,abstract,1
+Hay~,noun.group,0.9583333333,unclassified,0,living,0,none,animate,3
+Hazan,noun.cognition,1,abstract,1,sorrow,-1,none,abstract,1
+HijaArap,noun.object,1,concrete,2,stones,0,none,concrete,2
+Hijor,noun.artifact,0.8,concrete,2,forbidden partition,0,none,abstract,1
+Hikomap,noun.attribute,1,abstract,1,wisdom,1,none,abstract,1
+HimaAr,noun.animal,1,animate,3,donkey,0,none,animate,3
+HisaAb,noun.communication,0.7179487179,abstract,1,reckoning account,0,none,abstract,1
+Hiyn,noun.time,1,abstract,1,time,0,none,abstract,1
+Hukom,noun.act,1,abstract,1,wisdom judgment,1,none,abstract,1
+HusonaY`,noun.act,0.5,abstract,1,the best,1,none,abstract,1
+Huzon,noun.cognition,1,abstract,1,grief,-1,none,abstract,1
+SaAbir,noun.quantity,0.5555555556,abstract,1,patient ones,1,none,animate,3
+SaAdiq,noun.attribute,0.6666666667,abstract,1,truthful,1,none,animate,3
+Sa`Hibap,noun.person,1,animate,3,companion wife,0,none,animate,3
+Sa`liH,noun.attribute,0.9230769231,abstract,1,righteous,1,none,abstract,1
+Sabor,noun.attribute,1,abstract,1,patience,1,none,abstract,1
+Sador,noun.animal,1,animate,3,breasts,0,none,concrete,2
+Sagiyr,noun.attribute,1,abstract,1,small,0,none,abstract,1
+Salaw`p,noun.act,0.9879518072,abstract,1,prayer,1,none,abstract,1
+Sawa`miE,noun.artifact,1,concrete,2,monasteries,0,none,concrete,2
+Sibog,noun.feeling,1,abstract,1,relish,0,none,concrete,2
+Sidoq,noun.attribute,0.5714285714,abstract,1,truth,1,none,abstract,1
+Sid~iyq,noun.person,1,animate,3,truthful one,1,none,animate,3
+Sihor,noun.act,1,abstract,1,in-law relationship,0,none,abstract,1
+SinowaAn,noun.plant,1,concrete,2,clustered palms,0,none,concrete,2
+S~a`^}ima`t,noun.act,1,abstract,1,women who fast,1,none,animate,3
+S~a`^}imiyn,noun.act,1,abstract,1,men who fast,1,none,animate,3
+S~a`bira`t,noun.person,1,animate,3,patient women,1,none,animate,3
+S~a`diqa`t,noun.person,1,animate,3,truthful women,1,none,animate,3
+S~ayof,noun.time,1,abstract,1,summer,0,none,abstract,1
+S~ulob,noun.act,0.5,abstract,1,loins,0,none,concrete,2
+TaAEap,noun.act,1,abstract,1,obedience,1,none,abstract,1
+TaA^}if,noun.cognition,0.5,abstract,1,circumambulator,0,none,animate,3
+TaEaAm,noun.food,1,concrete,2,food,0,none,concrete,2
+TaEom,noun.cognition,1,abstract,1,taste,0,none,abstract,1
+TamaE,noun.act,1,abstract,1,hope,1,none,abstract,1
+Tarof,noun.act,1,abstract,1,gaze,0,none,abstract,1
+TawoE,,,unclassified,0,willingly,0,none,abstract,1
+Tayor,noun.animal,1,animate,3,birds,0,high,animate,3
+Tay~ib,adj.all,0.5,unclassified,0,good pure,1,none,abstract,1
+Tugoya`n,noun.attribute,1,abstract,1,transgression,-1,none,abstract,1
+T~aAlib,noun.person,1,animate,3,seeker,0,none,animate,3
+T~aAriq,noun.person,1,animate,3,night star,0,high,abstract,1
+T~a`guwt,noun.person,0.875,animate,3,false deities,-1,none,animate,3
+T~uwfaAn,noun.phenomenon,1,concrete,2,flood,-1,none,concrete,2
+ZaAlim,noun.person,0.8139534884,animate,3,wrongdoers,-1,none,animate,3
+Za`hir,noun.communication,0.5,abstract,1,apparent,0,none,abstract,1
+Za`hirap,noun.Tops,1,unclassified,0,apparent,0,none,abstract,1
+Zahor,noun.artifact,1,concrete,2,back,0,none,concrete,2
+Zil~,noun.artifact,0.7142857143,concrete,2,shade,0,none,concrete,2
+Zulom,noun.act,0.95,abstract,1,injustice,-1,none,abstract,1
+Zuluma`t,noun.substance,0.8571428571,concrete,2,darkness,-1,none,concrete,2
+ba$iyr,noun.communication,0.7777777778,abstract,1,bearer of good news,1,none,animate,3
+ba>osaA^',noun.state,1,abstract,1,adversity,-1,none,abstract,1
+baATin,noun.location,1,concrete,2,interior,0,none,abstract,1
+baATinap,,,unclassified,0,hidden,0,none,abstract,1
+baAb,noun.artifact,1,concrete,2,gate,0,none,concrete,2
+baArid,noun.attribute,1,abstract,1,cool,0,none,abstract,1
+baHor,noun.object,1,concrete,2,sea,0,none,concrete,2
+baSal,noun.food,1,concrete,2,onions,0,none,concrete,2
+baSar,noun.cognition,1,abstract,1,sight,0,none,abstract,1
+baSiyr,noun.person,0.4705882353,animate,3,All-Seer,0,none,animate,3
+baTar,,,unclassified,0,boastfully,-1,none,abstract,1
+ba`Til,noun.attribute,1,abstract,1,falsehood,-1,none,abstract,1
+bagoDaA^',noun.state,1,abstract,1,hatred,-1,none,abstract,1
+bagoy,noun.act,0.6,abstract,1,oppression,-1,none,abstract,1
+banaAt,noun.person,1,animate,3,daughters,0,none,animate,3
+ban~aA^',noun.person,1,animate,3,builder,0,none,animate,3
+baqar,noun.animal,1,animate,3,cows,0,none,animate,3
+baqol,noun.plant,1,concrete,2,herbs,0,none,concrete,2
+barod,noun.act,1,abstract,1,coolness,0,none,abstract,1
+baroq,noun.event,0.8,abstract,1,lightning,0,high,concrete,2
+barozax,noun.body,1,concrete,2,barrier,0,none,concrete,2
+bar~,noun.object,0.5454545455,concrete,2,land,0,low,concrete,2
+bav~,noun.act,1,abstract,1,suffering,-1,none,abstract,1
+bay~inap,noun.cognition,0.7857142857,abstract,1,clear proofs,1,none,abstract,1
+bidaAr,,,unclassified,0,hastily,0,none,abstract,1
+bigaAl,noun.person,1,animate,3,mules,0,none,animate,3
+bir~,noun.attribute,1,abstract,1,righteousness,1,none,abstract,1
+biyaE,noun.act,1,abstract,1,churches,0,none,concrete,2
+bi}or,noun.artifact,1,concrete,2,well,0,low,concrete,2
+bu$oraY`,noun.communication,0.9333333333,abstract,1,glad tidings,1,none,abstract,1
+buhota`n,noun.communication,1,abstract,1,slander,-1,none,abstract,1
+bukiy~,noun.act,1,abstract,1,weeping,0,none,abstract,1
+bunaY~,noun.attribute,1,abstract,1,children,0,none,animate,3
+daA^b~ap,noun.animal,1,animate,3,creature,0,none,animate,3
+daA^}im,noun.possession,1,abstract,1,everlasting,0,none,abstract,1
+daAr,noun.location,0.8958333333,concrete,2,home,0,none,concrete,2
+dam,noun.attribute,1,abstract,1,blood,0,none,concrete,2
+darajap,noun.attribute,0.6111111111,abstract,1,degree rank,1,high,abstract,1
+difo',noun.attribute,1,abstract,1,warmth,0,none,abstract,1
+diyn,noun.cognition,1,abstract,1,religion,0,none,abstract,1
+duEaA^',noun.act,0.9545454545,abstract,1,call prayer,0,none,abstract,1
+dubur,noun.body,1,concrete,2,backs,0,none,concrete,2
+dusur,noun.body,1,concrete,2,nails,0,none,concrete,2
+d~uhon,noun.body,1,concrete,2,oil,0,none,concrete,2
+d~unoyaA,adj.all,0.6434782609,unclassified,0,the world,0,low,abstract,1
+faHo$aA^',noun.attribute,1,abstract,1,immorality,-1,none,abstract,1
+faSol,noun.act,0.8888888889,abstract,1,judgment,0,none,abstract,1
+fa`Hi$ap,noun.act,1,abstract,1,immorality,-1,none,abstract,1
+fa`kihap,noun.plant,1,concrete,2,fruits,0,none,concrete,2
+faqiyr,noun.person,0.8333333333,animate,3,poor,0,none,animate,3
+faro$,noun.food,1,concrete,2,small livestock,0,none,animate,3
+faroE,noun.artifact,1,concrete,2,branches,0,high,concrete,2
+faroj,noun.body,1,concrete,2,chastity,0,none,abstract,1
+farov,noun.location,1,concrete,2,bowels,0,none,concrete,2
+fiD~ap,noun.possession,1,abstract,1,silver,0,none,concrete,2
+fiSaAl,noun.person,1,animate,3,weaning,0,none,abstract,1
+fira`$,noun.artifact,1,concrete,2,couches resting place,0,none,concrete,2
+fu&aAd,noun.body,1,concrete,2,heart,0,none,concrete,2
+fujuwr,noun.act,1,abstract,1,wickedness,-1,none,abstract,1
+fulok,noun.artifact,1,concrete,2,ships,0,none,concrete,2
+furoqaAn,noun.communication,1,abstract,1,criterion,1,none,abstract,1
+fusuwq,noun.act,1,abstract,1,wickedness,-1,none,abstract,1
+fuwm,noun.substance,1,concrete,2,garlic,0,none,concrete,2
+gaDab,noun.act,1,abstract,1,wrath,-1,none,abstract,1
+ga`rimiyn,noun.state,1,abstract,1,debtors,0,none,animate,3
+gadaw`p,noun.time,1,abstract,1,morning,0,none,abstract,1
+ganam,noun.animal,1,animate,3,sheep,0,none,animate,3
+garaAbiyb,noun.attribute,1,abstract,1,intensely black,0,none,abstract,1
+gas~aAq,noun.state,1,abstract,1,purulence,-1,none,concrete,2
+gaw~aAS,noun.animal,1,animate,3,diver,0,none,animate,3
+gayob,noun.cognition,0.9791666667,abstract,1,the unseen,0,none,abstract,1
+gayor,noun.quantity,0.2857142857,abstract,1,other than,0,none,abstract,1
+gil~,noun.artifact,1,concrete,2,malice fetters,-1,none,concrete,2
+guduw~,noun.time,0.8,abstract,1,mornings,0,none,abstract,1
+haAdiy,noun.person,1,animate,3,guide,1,none,animate,3
+hadoy,noun.Tops,0.5714285714,unclassified,0,sacrificial animal,0,none,animate,3
+hudFY,noun.communication,0.9764705882,abstract,1,guidance,1,none,abstract,1
+huzuw,noun.communication,1,abstract,1,ridicule,-1,none,abstract,1
+jaAr,noun.object,1,concrete,2,neighbor,0,none,animate,3
+jaHiym,noun.event,1,abstract,1,hellfire,-1,low,concrete,2
+jabal,noun.object,1,concrete,2,mountains,0,high,concrete,2
+jahor,noun.attribute,0.4,abstract,1,public,0,none,abstract,1
+jala`l,noun.attribute,1,abstract,1,majesty,1,none,abstract,1
+jamiyE,noun.animal,0.25,animate,3,all,0,none,abstract,1
+jamoE,noun.act,1,abstract,1,gathering hosts,0,none,animate,3
+janaY,noun.act,1,abstract,1,fruit,0,none,concrete,2
+janb,noun.body,1,concrete,2,side,0,none,concrete,2
+jan~ap,noun.artifact,0.6598639456,concrete,2,paradise,1,high,concrete,2
+jaraAd,noun.animal,1,animate,3,locusts,-1,none,animate,3
+jawaAb2,noun.communication,1,abstract,1,reservoirs,0,none,concrete,2
+jazaA^',noun.possession,0.5714285714,abstract,1,recompense,0,none,abstract,1
+jibaAh,noun.body,1,concrete,2,foreheads,0,none,concrete,2
+jibot,noun.cognition,1,abstract,1,superstition,-1,none,abstract,1
+jihaAd,noun.act,1,abstract,1,striving,1,none,abstract,1
+jin~,noun.person,1,animate,3,jinn,0,none,animate,3
+jin~ap,noun.artifact,1,concrete,2,jinn or madness,0,none,abstract,1
+jisom,noun.Tops,0.5,unclassified,0,body,0,none,concrete,2
+juluwd,noun.body,0.8888888889,concrete,2,skins,0,none,concrete,2
+jund,noun.person,0.6896551724,animate,3,hosts troops,0,none,animate,3
+juwE,noun.state,1,abstract,1,hunger,-1,none,abstract,1
+kaAfir,noun.person,1,animate,3,disbeliever,-1,none,animate,3
+ka`Zimiyn,,,unclassified,0,restrainers of anger,1,none,animate,3
+ka`firuwn,noun.person,0.9426229508,animate,3,disbelievers,-1,none,animate,3
+kabiyr,adj.all,0.8,unclassified,0,great,0,none,abstract,1
+kahof,noun.object,1,concrete,2,cave,0,none,concrete,2
+kala`m,noun.communication,1,abstract,1,words,0,none,abstract,1
+kanz,noun.group,1,unclassified,0,treasure,0,none,concrete,2
+karoh,noun.act,1,abstract,1,unwillingly,0,none,abstract,1
+kaviyr,noun.quantity,0.6666666667,abstract,1,many,0,none,abstract,1
+kawokab,noun.object,1,concrete,2,star,0,high,concrete,2
+kayol,noun.food,1,concrete,2,measure,0,none,abstract,1
+kibar,noun.time,1,abstract,1,old age,0,none,abstract,1
+kisowat,noun.artifact,1,concrete,2,clothing,0,none,concrete,2
+kita`b,noun.artifact,1,concrete,2,scripture book,1,none,concrete,2
+kubaraA^',noun.group,1,unclassified,0,great men,0,none,animate,3
+kufor,noun.cognition,0.972972973,abstract,1,disbelief,-1,none,abstract,1
+kul~,noun.Tops,1,unclassified,0,every,0,none,abstract,1
+laEib,noun.attribute,1,abstract,1,play,0,none,abstract,1
+laEonap,noun.communication,1,abstract,1,curse,-1,none,abstract,1
+laHom,noun.body,0.6666666667,concrete,2,flesh,0,none,concrete,2
+lahow,noun.act,0.8,abstract,1,amusement,0,none,abstract,1
+lawoH,noun.artifact,1,concrete,2,tablets,0,none,concrete,2
+lawon,noun.attribute,1,abstract,1,color,0,none,abstract,1
+layol,noun.state,1,abstract,1,night,0,none,concrete,2
+libaAs,noun.artifact,1,concrete,2,clothing,0,none,concrete,2
+liqaA^',noun.act,1,abstract,1,meeting,0,none,abstract,1
+lisaAn,noun.body,0.68,concrete,2,tongue,0,none,concrete,2
+lu&olu&,noun.communication,1,abstract,1,pearls,1,none,concrete,2
+ma$ohuwd,,,unclassified,0,witnessed,0,none,abstract,1
+ma$oriq,noun.relation,0.6363636364,abstract,1,east,0,none,abstract,1
+ma>owaY`,noun.location,1,concrete,2,abode,0,none,concrete,2
+maA^',noun.food,1,concrete,2,water,0,none,concrete,2
+maAl,noun.possession,1,abstract,1,wealth,0,none,concrete,2
+maEoSiyat,noun.act,1,abstract,1,disobedience,-1,none,abstract,1
+maHoruwm,,,unclassified,0,deprived,0,none,animate,3
+maSiyr,noun.event,1,abstract,1,destination,0,none,abstract,1
+maToluwb,noun.attribute,1,abstract,1,the sought,0,none,animate,3
+magorib,noun.location,1,concrete,2,west,0,none,abstract,1
+majorY`,noun.act,1,abstract,1,course,0,none,abstract,1
+malak,noun.artifact,1,concrete,2,angels,1,high,animate,3
+mamaAt,noun.event,0.6666666667,abstract,1,death dying,-1,none,abstract,1
+mana`fiE,noun.possession,1,abstract,1,benefits,1,none,abstract,1
+man~,noun.animal,0.5,animate,3,manna or reproach,0,none,concrete,2
+maqaAm,noun.act,0.9285714286,abstract,1,standing place,0,none,concrete,2
+maqot,noun.attribute,1,abstract,1,hatred,-1,none,abstract,1
+maro',noun.person,1,animate,3,man,0,none,animate,3
+maroEaY`,noun.location,1,concrete,2,pasture,0,none,concrete,2
+marojaAn,noun.animal,1,animate,3,coral,1,none,concrete,2
+masojid,noun.artifact,1,concrete,2,mosque,1,none,concrete,2
+masokanap,noun.state,1,abstract,1,misery poverty,-1,none,abstract,1
+mata`E,noun.artifact,1,concrete,2,provision enjoyment,0,none,abstract,1
+maval,noun.communication,0.9886363636,abstract,1,example,0,none,abstract,1
+mavonaY`,noun.quantity,0.6666666667,abstract,1,two pairs,0,none,abstract,1
+mawa`liy,noun.person,1,animate,3,friends,0,none,animate,3
+mawoquw*ap,noun.act,1,abstract,1,beaten-dead animal,-1,none,animate,3
+mawot,noun.event,0.98,abstract,1,death,-1,none,abstract,1
+mayosir,noun.person,1,animate,3,gambling,-1,none,abstract,1
+mayotap,noun.Tops,0.5,unclassified,0,carrion,-1,none,animate,3
+mikoyaAl,noun.artifact,1,concrete,2,measure,0,none,abstract,1
+minohaAj,noun.attribute,1,abstract,1,clear way,0,none,abstract,1
+misokiyn,noun.person,0.9565217391,animate,3,needy,0,none,animate,3
+mivol,noun.communication,1,abstract,1,like,0,none,abstract,1
+miyzaAn,noun.artifact,1,concrete,2,balance scales,0,none,concrete,2
+mu$orik,noun.person,1,animate,3,polytheist,-1,none,animate,3
+mu$orika`t,noun.person,1,animate,3,polytheist women,-1,none,animate,3
+mu$otabih,,,unclassified,0,resembling,0,none,abstract,1
+mu&omin,noun.person,0.9076923077,animate,3,believers,1,none,animate,3
+muEotar~,noun.group,1,unclassified,0,needy who ask,0,none,animate,3
+muHosin,noun.person,1,animate,3,good-doers,1,none,animate,3
+muS~ad~iqa`t,noun.group,1,unclassified,0,charity-giving women,1,none,animate,3
+muS~ad~iqiyn,noun.group,1,unclassified,0,charity givers,1,none,animate,3
+muba$~ir,noun.person,1,animate,3,bearers of glad tidings,1,none,animate,3
+mubaArak,adj.all,1,unclassified,0,blessed,1,none,abstract,1
+muhaAjir,noun.person,0.8571428571,animate,3,emigrants,0,none,animate,3
+mukaA^',noun.event,1,abstract,1,whistling,0,none,abstract,1
+mulok,noun.artifact,0.9375,concrete,2,dominion,0,none,abstract,1
+mun*ir,noun.person,1,animate,3,warner,0,none,animate,3
+muna`fiqa`t,noun.person,1,animate,3,hypocrite women,-1,none,animate,3
+muna`fiquwn,noun.person,0.8148148148,animate,3,hypocrites,-1,none,animate,3
+munfiqiyn,,,unclassified,0,those who spend,1,none,animate,3
+munkar,noun.person,1,animate,3,wrong,-1,none,abstract,1
+munoxaniqap,noun.event,1,abstract,1,strangled animal,-1,none,animate,3
+muqaAm,noun.act,1,abstract,1,resting place,0,none,concrete,2
+muqaS~iriyn,,,unclassified,0,shortened,0,none,abstract,1
+murojifuwn,noun.communication,1,abstract,1,rumor spreaders,-1,none,animate,3
+murosaY`,noun.act,0.3333333333,abstract,1,anchorage,0,none,abstract,1
+musolima`t,adj.all,0.5,unclassified,0,Muslim women,1,none,animate,3
+musotagofiriyn,noun.feeling,1,abstract,1,seekers of forgiveness,1,none,animate,3
+musotaqar~,noun.location,0.5,concrete,2,dwelling place,0,none,concrete,2
+musotawodaE,noun.artifact,1,concrete,2,place of storage,0,none,concrete,2
+muta$a`bih,adj.all,0.3333333333,unclassified,0,similar,0,none,abstract,1
+mutaSad~iqa`t,noun.group,1,unclassified,0,charity-giving women,1,none,animate,3
+mutaSad~iqiyn,noun.group,1,unclassified,0,charitable men,1,none,animate,3
+mutarad~iyap,noun.time,1,abstract,1,animal killed by fall,-1,none,animate,3
+mutawaf~iy,noun.person,1,animate,3,taker of souls,0,none,animate,3
+muxal~aqap,,,unclassified,0,formed,0,none,abstract,1
+m~a$orab,noun.artifact,1,concrete,2,drinking place,0,none,concrete,2
+m~aEiyn,noun.attribute,0.75,abstract,1,flowing spring,0,none,concrete,2
+m~aEoruwf,noun.act,0.8947368421,abstract,1,right kindness,1,none,abstract,1
+m~aHoyaA,noun.attribute,1,abstract,1,living,0,none,abstract,1
+m~agofirap,noun.feeling,1,abstract,1,forgiveness,1,none,abstract,1
+m~araD,noun.state,1,abstract,1,disease,-1,none,abstract,1
+m~ariyD,noun.person,1,animate,3,sick,-1,none,animate,3
+m~awad~ap,noun.attribute,0.75,abstract,1,affection,1,none,abstract,1
+m~awoEiZap,noun.communication,1,abstract,1,admonition,1,none,abstract,1
+m~awoEid,noun.act,0.5833333333,abstract,1,appointment,0,none,abstract,1
+m~ay~it,noun.person,0.8947368421,animate,3,the dead,0,none,animate,3
+m~u&omina`t,noun.person,0.8947368421,animate,3,believing women,1,none,animate,3
+m~uEaT~alap,,,unclassified,0,abandoned,0,none,abstract,1
+m~utaja`wira`t,,,unclassified,0,neighboring,0,none,abstract,1
+na*iyr,noun.person,0.775862069,animate,3,warner,0,none,animate,3
+naAfilap,noun.artifact,1,concrete,2,additional,0,none,abstract,1
+naAr,noun.event,1,abstract,1,the Fire,-1,low,concrete,2
+naDorap,noun.phenomenon,1,concrete,2,radiance,1,none,abstract,1
+naEiym,noun.cognition,0.7058823529,abstract,1,bliss,1,none,abstract,1
+naSiyr,noun.person,1,animate,3,helper,1,none,animate,3
+naSor,noun.event,1,abstract,1,help victory,1,none,abstract,1
+nabaAt,noun.Tops,1,unclassified,0,vegetation,0,none,concrete,2
+nafos,noun.act,0.6305084746,abstract,1,soul self,0,none,abstract,1
+nahaAr,noun.time,1,abstract,1,day,0,none,abstract,1
+nahar,noun.object,1,concrete,2,rivers,0,none,concrete,2
+naqoS,noun.attribute,1,abstract,1,loss,-1,none,abstract,1
+nasab,noun.attribute,0.6666666667,abstract,1,lineage,0,none,abstract,1
+nasol,noun.person,1,animate,3,progeny,0,none,animate,3
+nawom,noun.state,1,abstract,1,sleep,0,none,abstract,1
+naxol,noun.body,0.9090909091,concrete,2,date palms,0,none,concrete,2
+nidaA^',noun.cognition,0.5,abstract,1,call,0,none,abstract,1
+nifaAq,noun.attribute,1,abstract,1,hypocrisy,-1,none,abstract,1
+nisaA^',noun.person,1,animate,3,women,0,none,animate,3
+nuSob,noun.act,1,abstract,1,distress,-1,none,abstract,1
+nuSub,noun.act,1,abstract,1,idol altars,-1,none,concrete,2
+nufuwr,noun.feeling,1,abstract,1,aversion,-1,none,abstract,1
+nusuk,noun.attribute,1,abstract,1,rites of sacrifice,1,none,abstract,1
+nuwr,noun.state,1,abstract,1,light,1,none,concrete,2
+n~aAs,noun.group,1,unclassified,0,people,0,none,animate,3
+n~aEam,noun.communication,1,abstract,1,cattle,0,none,animate,3
+n~aTiyHap,noun.artifact,1,concrete,2,gored animal,-1,none,animate,3
+n~abiY~,noun.person,1,animate,3,prophet,1,none,animate,3
+n~ajom,noun.object,1,concrete,2,stars,0,high,concrete,2
+n~awaY`,noun.plant,1,concrete,2,date-seed,0,none,concrete,2
+n~awa`SiY,noun.body,1,concrete,2,forelocks,0,none,concrete,2
+n~axiyl,noun.body,1,concrete,2,date palms,0,none,concrete,2
+n~ubuw~ap,noun.cognition,1,abstract,1,prophethood,1,none,abstract,1
+qaA^}im,noun.artifact,1,concrete,2,standing,0,none,abstract,1
+qaAbil,noun.person,1,animate,3,acceptor,1,none,animate,3
+qaAniE,noun.group,1,unclassified,0,needy not asking,0,none,animate,3
+qaAnit,noun.group,1,unclassified,0,devoutly obedient,1,none,animate,3
+qaDob,noun.person,1,animate,3,green fodder,0,none,concrete,2
+qaSor,noun.artifact,1,concrete,2,palaces,0,none,concrete,2
+qa`nita`t,adj.all,0.5,unclassified,0,obedient women,1,none,animate,3
+qabaA^}il,noun.group,1,unclassified,0,tribes,0,none,animate,3
+qadam,noun.animal,1,animate,3,feet,0,low,concrete,2
+qala`^}id,noun.person,1,animate,3,garlands,0,none,concrete,2
+qalam,noun.artifact,1,concrete,2,pen,0,none,concrete,2
+qaliyl,adj.all,0.3857142857,unclassified,0,little,0,none,abstract,1
+qalob,noun.act,0.8560606061,abstract,1,hearts,0,none,concrete,2
+qamar,noun.object,1,concrete,2,moon,0,high,concrete,2
+qaraAr,noun.act,1,abstract,1,resting place,0,none,abstract,1
+qawol,noun.communication,1,abstract,1,word,0,none,abstract,1
+qawom,noun.group,1,unclassified,0,people,0,none,animate,3
+qinTaAr,noun.quantity,1,abstract,1,heap of wealth,0,none,concrete,2
+qiradap,noun.animal,1,animate,3,apes,0,none,animate,3
+qis~iysiyn,noun.person,1,animate,3,priests,0,none,animate,3
+qiv~aA^},noun.plant,1,concrete,2,cucumbers,0,none,concrete,2
+quEuwd,noun.act,1,abstract,1,sitting,0,none,abstract,1
+quduwr,noun.artifact,1,concrete,2,cooking pots,0,none,concrete,2
+qum~al,noun.state,1,abstract,1,lice,-1,none,animate,3
+quro'aAn,noun.cognition,1,abstract,1,Quran,1,none,abstract,1
+qurobaY`,noun.person,0.9333333333,animate,3,relatives,0,none,animate,3
+quw~ap,noun.attribute,0.9,abstract,1,strength,0,none,abstract,1
+ra>ofap,noun.act,1,abstract,1,compassion,1,none,abstract,1
+ra>os,noun.animal,1,animate,3,head,0,high,concrete,2
+raAfiE,noun.attribute,1,abstract,1,one who raises,0,none,animate,3
+raAkiE,noun.person,1,animate,3,those who bow,1,none,animate,3
+raEod,noun.event,1,abstract,1,thunder,0,high,concrete,2
+raHomap,noun.act,1,abstract,1,mercy,1,none,abstract,1
+rab~,noun.person,0.9917948718,animate,3,Lord,1,none,animate,3
+rab~a`niy~in,noun.person,1,animate,3,rabbis,0,none,animate,3
+ragab,noun.feeling,1,abstract,1,hope,1,none,abstract,1
+rahab,noun.feeling,1,abstract,1,fear,-1,none,abstract,1
+rahobaAniy~ap,noun.attribute,1,abstract,1,monasticism,0,none,abstract,1
+rajil,noun.artifact,1,concrete,2,infantry,0,none,animate,3
+rajul,noun.person,0.7931034483,animate,3,man,0,none,animate,3
+raqabap,noun.artifact,1,concrete,2,slave neck,0,none,animate,3
+rasuwl,noun.person,1,animate,3,messenger,1,none,animate,3
+rawaAH,noun.act,1,abstract,1,afternoon,0,none,abstract,1
+rawa`siY,noun.object,1,concrete,2,firm mountains,0,high,concrete,2
+ri'oy,noun.act,1,abstract,1,appearance,0,none,abstract,1
+riDowa`n,noun.feeling,0.9230769231,abstract,1,divine pleasure,1,none,abstract,1
+rijaAl,noun.group,0.9285714286,unclassified,0,men,0,none,animate,3
+rijol,noun.artifact,1,concrete,2,feet,0,low,concrete,2
+rijos,noun.act,1,abstract,1,filth,-1,none,abstract,1
+rimaAH,noun.person,1,animate,3,spears,0,none,concrete,2
+risaAlap,noun.communication,1,abstract,1,divine message,1,none,abstract,1
+riy$,noun.animal,1,animate,3,adornment,0,none,abstract,1
+riyH,noun.act,1,abstract,1,wind,0,none,concrete,2
+rizoq,noun.state,1,abstract,1,provision,1,none,abstract,1
+ri}aA^',noun.animal,1,animate,3,showing off,-1,none,abstract,1
+ruba`E,noun.quantity,1,abstract,1,four,0,none,abstract,1
+rufa`t,noun.substance,1,concrete,2,crumbled particles,0,none,concrete,2
+ruhoba`n,noun.person,1,animate,3,monks,0,none,animate,3
+ruwH,noun.attribute,0.7142857143,abstract,1,spirit,0,none,abstract,1
+r~aqiym,noun.communication,1,abstract,1,inscription,0,none,concrete,2
+r~awoH,noun.act,1,abstract,1,mercy rest,1,none,abstract,1
+r~ayoHaAn,noun.food,1,concrete,2,scented plants,0,none,concrete,2
+r~iEaA^',noun.person,1,animate,3,shepherds,0,none,animate,3
+r~um~aAn,noun.food,1,concrete,2,pomegranates,0,none,concrete,2
+saAEap,noun.attribute,1,abstract,1,the Hour,0,none,abstract,1
+saA^}il,noun.person,1,animate,3,askers,0,none,animate,3
+saA^}iq,noun.person,1,animate,3,driver,0,none,animate,3
+saAjid,adj.all,1,unclassified,0,prostrating,1,none,animate,3
+saEiyd,noun.plant,1,concrete,2,glad,1,none,animate,3
+saEiyr,noun.process,0.5625,abstract,1,blazing fire,-1,low,concrete,2
+saHaAb,noun.artifact,1,concrete,2,clouds,0,high,concrete,2
+sabiyl,noun.act,1,abstract,1,way,0,none,abstract,1
+saboE,noun.quantity,1,abstract,1,seven,0,none,abstract,1
+saboEap,noun.artifact,1,concrete,2,seven,0,none,abstract,1
+sakan,noun.act,1,abstract,1,rest tranquility,1,none,abstract,1
+sakar,noun.act,1,abstract,1,intoxicant,-1,none,concrete,2
+sala`m,noun.communication,1,abstract,1,peace,1,none,abstract,1
+salaf,noun.communication,1,abstract,1,precedent,0,none,abstract,1
+samaA^',noun.location,0.7806451613,concrete,2,sky heavens,0,high,concrete,2
+samiyE,noun.act,0.4130434783,abstract,1,All-Hearer,0,none,animate,3
+samoE,noun.act,1,abstract,1,hearing,0,none,abstract,1
+samuwm,noun.phenomenon,1,concrete,2,scorching wind,-1,none,concrete,2
+sara`biyl,noun.artifact,1,concrete,2,garments,0,none,concrete,2
+sawo'a`t,noun.group,1,unclassified,0,shameful parts,-1,none,abstract,1
+say~i_#aAt,noun.act,0.9444444444,abstract,1,evil deeds,-1,none,abstract,1
+say~id,noun.communication,1,abstract,1,chief noble,0,none,animate,3
+silosilap,noun.act,0.6666666667,abstract,1,chains,-1,none,concrete,2
+siniyn,noun.time,0.9090909091,abstract,1,years,0,none,abstract,1
+siraAj,noun.artifact,1,concrete,2,lamp,0,none,concrete,2
+sir~,noun.animal,0.5454545455,animate,3,secret,0,none,abstract,1
+suEur,noun.attribute,1,abstract,1,madness,-1,none,abstract,1
+suboHa`n,noun.state,1,abstract,1,glory be,1,none,abstract,1
+suloTa`n,noun.person,1,animate,3,authority,0,none,abstract,1
+sundus,noun.artifact,1,concrete,2,fine silk,1,none,concrete,2
+surur,noun.artifact,1,concrete,2,thrones couches,0,none,concrete,2
+suruwr,noun.act,1,abstract,1,happiness,1,none,abstract,1
+suw^',noun.attribute,1,abstract,1,evil,-1,none,abstract,1
+s~aAriq,noun.person,1,animate,3,thief,-1,none,animate,3
+s~aAriqap,noun.person,1,animate,3,female thief,-1,none,animate,3
+s~alowaY`,noun.food,1,concrete,2,quails,0,none,animate,3
+s~ar~aA^',noun.attribute,1,abstract,1,,0,none,,0
+s~uwq,noun.act,1,abstract,1,markets legs,0,none,concrete,2
+ta*okirap,noun.communication,1,abstract,1,reminder,1,none,abstract,1
+ta*okiyr,noun.communication,1,abstract,1,reminding,1,none,abstract,1
+taDar~uE,noun.communication,1,abstract,1,humbly,1,none,abstract,1
+taHiy~ap,noun.communication,1,abstract,1,greeting,1,none,abstract,1
+taSodiyap,noun.communication,1,abstract,1,clapping,0,none,abstract,1
+taSoriyf,noun.act,1,abstract,1,directing,0,none,abstract,1
+tafaAxur,noun.communication,1,abstract,1,boasting,-1,none,abstract,1
+tafoSiyl,noun.act,0.8,abstract,1,detailed explanation,0,none,abstract,1
+taforiyq,noun.event,1,abstract,1,division,-1,none,abstract,1
+tagay~uZ,,,unclassified,0,raging,-1,none,abstract,1
+taqowaY,noun.attribute,1,abstract,1,piety,1,none,abstract,1
+tasobiyH,noun.communication,1,abstract,1,glorification,1,none,abstract,1
+tasoliym,noun.state,0.6666666667,abstract,1,submission,1,none,abstract,1
+tawofiyq,noun.act,0.5,abstract,1,success reconciliation,1,none,abstract,1
+turaAb,noun.location,1,concrete,2,dust,0,low,concrete,2
+t~araA^}ib,noun.artifact,1,concrete,2,ribs,0,none,concrete,2
+t~iyn,noun.food,1,concrete,2,fig,0,none,concrete,2
+vaAbit,noun.cognition,1,abstract,1,firm,0,none,abstract,1
+vaAmin,noun.quantity,1,abstract,1,eight,0,none,abstract,1
+vamara`t,noun.plant,1,concrete,2,fruits,0,none,concrete,2
+vaqiyl,adj.all,0.8,unclassified,0,heavy,0,none,abstract,1
+vula`v,noun.quantity,1,abstract,1,three,0,none,abstract,1
+waAlid,noun.Tops,0.7857142857,unclassified,0,parents,0,none,animate,3
+waHoY,noun.communication,0.6666666667,abstract,1,revelation,1,none,abstract,1
+wa`liday,noun.person,1,animate,3,parents,0,none,animate,3
+wajoh,noun.artifact,0.9295774648,concrete,2,face,0,none,concrete,2
+walad,noun.person,1,animate,3,child,0,none,animate,3
+waliyd,noun.person,1,animate,3,children,0,none,animate,3
+wator,noun.animal,1,animate,3,odd number,0,none,abstract,1
+wayol,noun.feeling,1,abstract,1,woe,-1,none,abstract,1
+xaA$iE,noun.group,0.25,unclassified,0,humbled,0,none,abstract,1
+xaAl,noun.person,1,animate,3,maternal uncles,0,none,animate,3
+xa`la`t,noun.person,1,animate,3,maternal aunts,0,none,animate,3
+xabiyv,noun.person,1,animate,3,bad evil,-1,none,abstract,1
+xafiyf,adj.all,0.5,unclassified,0,light weight,0,none,abstract,1
+xaloq,noun.act,1,abstract,1,creation,0,none,abstract,1
+xamor,noun.food,1,concrete,2,wine,-1,none,concrete,2
+xawof,noun.feeling,1,abstract,1,fear,-1,none,abstract,1
+xayol,noun.animal,1,animate,3,horses,0,none,animate,3
+xayor,noun.attribute,0.8314606742,abstract,1,good better,1,none,abstract,1
+xinziyr,noun.animal,1,animate,3,swine,-1,none,animate,3
+xiyfap,noun.feeling,1,abstract,1,fear,-1,none,abstract,1
+xuDor,noun.attribute,0.8,abstract,1,green,0,none,abstract,1
+xufoyap,noun.animal,1,animate,3,secretly,0,none,abstract,1
+xulod,noun.animal,1,animate,3,eternity,0,none,abstract,1
+yaAquwt,noun.possession,1,abstract,1,rubies,1,none,concrete,2
+yad,noun.animal,1,animate,3,hand,0,none,concrete,2
+yamiyn,noun.act,0.4769230769,abstract,1,right hand oaths,0,none,abstract,1
+yatiym,noun.animal,0.9130434783,animate,3,orphans,0,none,animate,3
+yawom,noun.time,1,abstract,1,day,0,none,abstract,1
+zaAn,noun.person,1,animate,3,fornicator,-1,none,animate,3
+zaAniyap,noun.person,1,animate,3,fornicatress,-1,none,animate,3
+zafiyr,noun.act,1,abstract,1,sighing,-1,none,abstract,1
+zakaw`p,noun.state,0.6666666667,abstract,1,zakah,1,none,abstract,1
+zaroE,noun.plant,0.6,concrete,2,crops,0,none,concrete,2
+zawoj,noun.group,0.6842105263,unclassified,0,spouse pair,0,none,abstract,1
+ziyaAdap,noun.act,1,abstract,1,increase,0,none,abstract,1
+ziynap,noun.artifact,1,concrete,2,adornment,0,none,abstract,1
+zubur,noun.communication,0.8571428571,abstract,1,scriptures,0,none,concrete,2
+z~ayotuwn,noun.food,1,concrete,2,olives,0,none,concrete,2
+z~uwr,noun.act,1,abstract,1,falsehood,-1,none,abstract,1
+{bon,noun.person,1,animate,3,son,0,none,animate,3
+{mora>at,noun.person,1,animate,3,woman wife,0,none,animate,3
+{xotila`f,noun.act,0.8571428571,abstract,1,alternation,0,none,abstract,1

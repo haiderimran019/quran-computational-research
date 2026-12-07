@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 259,
+  "dataset_count": 262,
   "datasets": [
     {
       "file_type": "csv",
@@ -7358,7 +7358,7 @@
         },
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         },
         {
           "file_path": "tests/test_oath_detector.py",
@@ -20693,7 +20693,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20703,7 +20706,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -20714,7 +20717,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20795,7 +20798,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20805,7 +20811,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -20816,7 +20822,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20827,6 +20833,111 @@
       },
       "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
       "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "binomial_lemma_semantics.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_lemma_semantics.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "lemma"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 617,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "cebcc93027155e8bede8ad905efcafa9f4d50b2a1f8aa6b663c003ec94bb1680",
+      "column_definitions": {
+        "lemma": {
+          "dtype": "str",
+          "definition": "QAC noun lemma in a D5 binomial",
+          "definition_source": "manifest"
+        },
+        "lexname": {
+          "dtype": "str",
+          "definition": "Majority WordNet lexicographer class over the lemma's tokens",
+          "definition_source": "manifest"
+        },
+        "lexname_share": {
+          "dtype": "float64",
+          "definition": "Share of the lemma's classified tokens with that class",
+          "definition_source": "manifest"
+        },
+        "sem_class": {
+          "dtype": "str",
+          "definition": "animate, concrete, abstract or unclassified (D6 spec)",
+          "definition_source": "manifest"
+        },
+        "animacy_level": {
+          "dtype": "int64",
+          "definition": "3 animate, 2 concrete, 1 abstract, 0 unclassified",
+          "definition_source": "manifest"
+        },
+        "gloss_used": {
+          "dtype": "str",
+          "definition": "Blind coder's short gloss",
+          "definition_source": "manifest"
+        },
+        "valence": {
+          "dtype": "int64",
+          "definition": "Blind coding: +1 positive, 0 neutral, -1 negative",
+          "definition_source": "manifest"
+        },
+        "vertical": {
+          "dtype": "str",
+          "definition": "Blind coding: high, low or none",
+          "definition_source": "manifest"
+        },
+        "sem_class_blind": {
+          "dtype": "str",
+          "definition": "Second blind coding of animate / concrete / abstract (added after the run)",
+          "definition_source": "manifest"
+        },
+        "animacy_level_blind": {
+          "dtype": "int64",
+          "definition": "3 animate, 2 concrete, 1 abstract from sem_class_blind",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
+        "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/binomial_lemma_semantics.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
       "undocumented_columns": []
     },
     {
@@ -20857,7 +20968,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20867,7 +20981,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -20878,7 +20992,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -20889,6 +21003,194 @@
       },
       "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
       "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "binomial_semantic_ml.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_semantic_ml.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "model",
+        "metric"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 20,
+      "column_count": 3,
+      "empty_header_columns": [],
+      "sha256": "00c33deadd6666667ff8e86fc7784c5499872579348c0c5d7d0e88cedd52e114",
+      "column_definitions": {
+        "model": {
+          "dtype": "str",
+          "definition": "form_plus_semantic (spec) or semantic_only (added, descriptive)",
+          "definition_source": "manifest"
+        },
+        "metric": {
+          "dtype": "str",
+          "definition": "Metric name",
+          "definition_source": "manifest"
+        },
+        "value": {
+          "dtype": "float64",
+          "definition": "Value",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
+        "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/binomial_semantic_ml.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "binomial_semantic_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_semantic_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "subset",
+        "test",
+        "unit"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 23,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "7fde40ac77bcbf52bf05b1177fc23abd4a107b9321a0b0b8068abb86d314f0e1",
+      "column_definitions": {
+        "subset": {
+          "dtype": "str",
+          "definition": "all_nouns, types_under5_tokens or nature_pairs",
+          "definition_source": "manifest"
+        },
+        "test": {
+          "dtype": "str",
+          "definition": "Semantic constraint tested",
+          "definition_source": "manifest"
+        },
+        "unit": {
+          "dtype": "str",
+          "definition": "type (one per type, majority order) or token",
+          "definition_source": "manifest"
+        },
+        "n_decided": {
+          "dtype": "int64",
+          "definition": "Units where the constraint tells the members apart",
+          "definition_source": "manifest"
+        },
+        "n_agree": {
+          "dtype": "int64",
+          "definition": "Units whose order agrees with the constraint",
+          "definition_source": "manifest"
+        },
+        "share_agree": {
+          "dtype": "float64",
+          "definition": "n_agree / n_decided",
+          "definition_source": "manifest"
+        },
+        "binom_p": {
+          "dtype": "float64",
+          "definition": "Two-sided exact binomial p vs 0.5 (type unit only)",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "primary, sensitivity, secondary_descriptive or exploratory_recoded (blind classes, added after the run)",
+          "definition_source": "manifest"
+        },
+        "q_primary": {
+          "dtype": "float64",
+          "definition": "BH q over the three primary tests (H5-H7)",
+          "definition_source": "manifest"
+        },
+        "boot_ci_low": {
+          "dtype": "float64",
+          "definition": "Token unit: 2.5 % bootstrap (types resampled)",
+          "definition_source": "manifest"
+        },
+        "boot_ci_high": {
+          "dtype": "float64",
+          "definition": "Token unit: 97.5 % bootstrap (types resampled)",
+          "definition_source": "manifest"
+        },
+        "decision": {
+          "dtype": "str",
+          "definition": "Primary rows: followed / reversed / no evidence either way",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
+        "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
+        "results/exploratory/closing_formulas/closing_formulas.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_discovery.py",
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_discovery/binomial_semantic_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "inferential",
       "undocumented_columns": []
     },
     {
@@ -20971,7 +21273,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -20981,7 +21286,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -20992,7 +21297,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21115,7 +21420,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21125,7 +21433,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21136,7 +21444,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21247,7 +21555,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21257,7 +21568,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21268,7 +21579,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21351,7 +21662,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21361,7 +21675,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21372,7 +21686,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21418,7 +21732,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21428,7 +21745,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21439,7 +21756,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21501,7 +21818,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21511,7 +21831,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21522,7 +21842,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21613,7 +21933,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21623,7 +21946,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21634,7 +21957,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21715,7 +22038,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21725,7 +22051,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21736,7 +22062,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21843,7 +22169,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21853,7 +22182,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21864,7 +22193,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -21910,7 +22239,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -21920,7 +22252,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -21931,7 +22263,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22002,7 +22334,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22012,7 +22347,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22023,7 +22358,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22130,7 +22465,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22140,7 +22478,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22151,7 +22489,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22222,7 +22560,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22232,7 +22573,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22243,7 +22584,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22334,7 +22675,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22344,7 +22688,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22355,7 +22699,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22436,7 +22780,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22446,7 +22793,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22457,7 +22804,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22555,7 +22902,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22565,7 +22915,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22576,7 +22926,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22642,7 +22992,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22652,7 +23005,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22663,7 +23016,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22756,7 +23109,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22766,7 +23122,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22777,7 +23133,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -22855,7 +23211,10 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
+        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
+        "data/reference/binomial_lemma_animacy_v1.csv",
+        "data/reference/binomial_lemma_semantics_v1.csv",
         "results/exploratory/closing_formulas/closing_formulas.csv",
         "results/exploratory/verb_classes/verb_class_candidates.csv"
       ],
@@ -22865,7 +23224,7 @@
       "builder_script_hashes": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
+          "sha256": "7d2f3c5deab96e04772918e0b4c8d9157f8b3ec6014099f17ca7498e5fa039c4"
         }
       ],
       "audit_scripts": [],
@@ -22876,7 +23235,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_nature_discovery.py",
-          "sha256": "6a502f61e567a82f357bb50c45b1531afaa060861edfcee748085a6bcaa21a4d"
+          "sha256": "f246722bb62bf8f809613d88e5bf7c54b44fc91ff211f587c1f45a7ca80d9abc"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

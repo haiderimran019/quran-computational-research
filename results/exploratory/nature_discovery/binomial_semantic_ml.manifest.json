@@ -1,0 +1,88 @@
+{
+  "dataset_name": "binomial_semantic_ml.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_discovery.py",
+  "built_at_utc": "2026-12-07T04:28:06+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    },
+    {
+      "path": "data/processed/world/word_semantic_domains.csv",
+      "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
+    },
+    {
+      "path": "data/reference/binomial_lemma_semantics_v1.csv",
+      "sha256": "d5a3078cbcfed5f893f3255bad100baca985c44de40c8e2d7df8335ec8e731da"
+    },
+    {
+      "path": "data/reference/binomial_lemma_animacy_v1.csv",
+      "sha256": "85aab5395ef45f839cfe3f6ffb2d1e960fee5def9c08f00cdb15885fc91b54fb"
+    }
+  ],
+  "output_sha256": "00c33deadd6666667ff8e86fc7784c5499872579348c0c5d7d0e88cedd52e114",
+  "row_count": 20,
+  "key_columns": [
+    "model",
+    "metric"
+  ],
+  "provenance_policy": "Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "model": {
+      "dtype": "str",
+      "description": "form_plus_semantic (spec) or semantic_only (added, descriptive)"
+    },
+    "metric": {
+      "dtype": "str",
+      "description": "Metric name"
+    },
+    "value": {
+      "dtype": "float64",
+      "description": "Value"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "parameters": {
+    "seed": 20261206,
+    "n_perm": 10000,
+    "pair_min_n": 8,
+    "order_min_n": 3,
+    "water_plant_classes": [
+      "bring_forth",
+      "revive_give_life",
+      "send_down"
+    ],
+    "action_exclude": [
+      "other",
+      "praise_prostrate"
+    ],
+    "number_min": 3,
+    "lemma_min": 10,
+    "rank_min_instances": 20,
+    "closing_min_root": 10,
+    "closing_min_concept": 5,
+    "closing_perm": 1000,
+    "closing_folds": 5
+  },
+  "d6_parameters": {
+    "seed": 20261209,
+    "bootstrap": 2000,
+    "perm": 1000,
+    "folds": 5,
+    "spec_commit": "7b7c5e0"
+  }
+}
