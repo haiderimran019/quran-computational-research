@@ -342,3 +342,57 @@ therefore consistent with an order set by meaning, as Finding 1 suggests: heaven
 the unseen before the witnessed. That reading has **not** been tested here, because a semantic
 ranking would need its own coding fixed in advance. This is a negative result about form, and it
 says nothing about origin.
+
+## D6. Does meaning set the order? Semantic constraints on "X wa-Y" pairs (specified before running)
+
+Written 2026-12-07, before any D6 code was run. D5 found that Quranic noun pairs keep a fixed
+order, but not by length, frequency, gender or number. The studies that report those formal
+tendencies also report semantic ones (Cooper & Ross 1975 "Me First"; Bock & Warren 1985
+"conceptual accessibility"; Benor & Levy 2006). Three of them can be coded from data already
+in the repo, or with a blind lemma-level coding:
+
+* **animate before inanimate** (people and animals before things);
+* **concrete before abstract** (Bock & Warren: more imageable first);
+* **positive before negative** (Cooper & Ross; Benor & Levy).
+
+**What was already seen:** the D5 outputs, including the most frequent pair types and their order
+(sky→earth, night→day, sun→moon, dunyā→ākhira, hearing→sight, book→wisdom, unseen→witnessed). The
+semantic labels below have not been joined to the pairs. As a feasibility check only, the WordNet
+lexicographer class (`lexname`) of the 615 pair lemmas was counted; nothing was split by order.
+
+* **Units:** the D5 types and tokens, unchanged (`binomial_tokens.csv`, `binomial_types.csv`).
+* **Semantic class of a lemma:** the most common non-empty `lexname` over all of the lemma's tokens
+  in `data/processed/world/word_semantic_domains.csv` (an automatic Arabic WordNet / gloss
+  mapping built earlier, independent of word order). Ties go to the alphabetically first class.
+  * animate: `noun.person`, `noun.animal`
+  * concrete inanimate: `noun.artifact`, `noun.body`, `noun.food`, `noun.object`,
+    `noun.location`, `noun.plant`, `noun.substance`, `noun.phenomenon`
+  * abstract: `noun.act`, `noun.attribute`, `noun.communication`, `noun.state`,
+    `noun.cognition`, `noun.event`, `noun.feeling`, `noun.quantity`, `noun.possession`,
+    `noun.process`, `noun.relation`, `noun.time`, `noun.motive`, `noun.shape`
+  * unclassified (dropped from H5–H6): anything else (`noun.group`, `noun.Tops`, adjectives, empty).
+* **Valence of a lemma:** coded +1 / 0 / −1 by an independent agent that sees only a shuffled list of
+  single lemmas with their most common English gloss and root. It never sees pairs, order, or any
+  result file. The coding file and its prompt are saved in
+  `data/reference/binomial_lemma_semantics_v1.csv` and committed before the run. The same pass
+  also codes vertical position (high / low / none), used only as a secondary test.
+* **Primary tests (two-sided, one count per type in its majority order, ties dropped):**
+  * **H5 animate first:** types with one animate and one inanimate (concrete or abstract) member.
+  * **H6 concrete first:** types with one concrete inanimate and one abstract member.
+  * **H7 positive first:** types whose members have different valence; "agree" means the
+    higher-valence member comes first.
+  * Exact binomial test against 0.5; BH over the three tests. Decision rule as in D5.
+* **Sensitivity checks:**
+  * H5–H7 after dropping every type with 5 or more tokens (this removes the frequent pairs that
+    were already seen in D5);
+  * token-level shares with a 2,000-draw type bootstrap, as in D5.
+* **Secondary:**
+  * **H8 high before low** (vertical position, blind-coded), descriptive;
+  * **ML:** the D5 grouped CV logistic model with three semantic differences added (animacy
+    level 3/2/1 for animate/concrete/abstract with unclassified as missing → 0 difference,
+    valence, vertical), 5-fold GroupKFold by type, AUC and a 1,000-shuffle by-type null, compared
+    with D5's form-only AUC of 0.40.
+* **Expectations, from the literature only:** animate first and positive first; concrete first is
+  weaker in the literature.
+* **Known weakness:** the WordNet mapping is automatic (many tokens use a first-sense guess), so
+  class errors add noise and bias the tests toward 0.5, not away from it.
