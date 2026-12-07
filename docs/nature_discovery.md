@@ -1,9 +1,9 @@
-# Nature discovery pack (D1–D4)
+# Nature discovery pack (D1–D5)
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
-**Outputs:** `results/exploratory/nature_discovery/` (18 CSVs, each with a manifest).
-**Serves:** Q8 (D1), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
+**Outputs:** `results/exploratory/nature_discovery/` (22 CSVs, each with a manifest).
+**Serves:** Q8 (D1, D5), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
 
 All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
 matched on QAC root + lemma + POS. That gives 1,733 nature ayahs, 642 of them with two or more
@@ -25,6 +25,7 @@ This matters for how much weight each p-value can carry.
 | D3 Task 2 cue lists | Nothing (the lists were fixed on 2026-11-28 for Task 2 and are used unchanged) | Planned. |
 | D3 extended cue lists | Written knowing the classical claim about *rīḥ* / *riyāḥ*, before the wind table was printed | **Not independent.** Its punishment words (*ṣarṣar*, *ʿaqīm*, *ʿāṣif*) are words of the punishment-wind ayahs themselves. |
 | D4 closing model | Closing-verb counts per formula type | Planned (frame-only vs frame + content, with a null that keeps the frame). |
+| D5 ordering tendencies | The D1 concept-level pair table; the number of candidate pairs only | **Planned.** The spec was committed (3374891) before the word-level features or the order direction were computed. |
 
 ## D1. Pair order (Q8)
 
@@ -164,6 +165,7 @@ Strongest leads, for the pre-registration and not to be read as results:
 | 4 | "We" for interventions in history, "He" for cosmic acts | 18 lemmas at q < 0.05; 14 in the table after removing confounded ones; 12 of those keep q < 0.05 under the relative-clause check; **planned within-verb test D2b supported (OR 1.91, p = 0.0001)** | Moderate–high (1P/3MS referent noise) |
 | 5 | Plural wind never punishes | 0/10 vs 5–10/19; planned test n.s. | Lead (small n; reading-dependent) |
 | 6 | Content does not predict the closing verb beyond the frame | CV + null p = 0.15 | Moderate (n = 184) |
+| 7 | Noun pairs ("X wa-Y") are fixed in order (92 % of repeated pairs always in one order), but not by length, frequency, gender or number | D5, planned: all four q > 0.38; ML AUC 0.40 (p = 0.87) | Moderate–high for the negative (n = 107–519 types); syllable measure imperfect |
 
 ## Needs human review
 
@@ -301,3 +303,42 @@ counted, to check feasibility: 1,068 tokens in 572 types. The order direction wa
 * **Decision rule:** a constraint is "followed" if q < 0.05 with a share above 0.5, and "reversed"
   if q < 0.05 with a share below 0.5. Otherwise there is no evidence either way.
 * **Expectations, from the literature only:** short first and frequent first.
+
+**Result (run after the spec above was committed in 3374891): none of the four tendencies is
+followed.** (`binomial_tokens.csv`, `binomial_types.csv`, `binomial_tests.csv`, `binomial_ml.csv`)
+
+Found: 1,068 tokens in 572 types; 564 types have a majority order.
+
+| Constraint (primary, one count per type) | Types told apart | Agree | Share (95 % CI) | q | Decision |
+|---|---|---|---|---|---|
+| H1 short first (syllables) | 356 | 187 | 0.53 (0.47–0.58) | 0.49 | no evidence either way |
+| H2 frequent first | 519 | 279 | 0.54 (0.49–0.58) | 0.38 | no evidence either way |
+| H3 masculine first | 193 | 87 | 0.45 (0.38–0.52) | 0.39 | no evidence either way |
+| H4 singular first | 107 | 54 | 0.50 (0.41–0.60) | 1.00 | no evidence either way |
+
+* **Sensitivity checks:**
+  * Types with at least 2 tokens show the same picture (shares 0.44–0.57; all p > 0.15).
+  * Counting tokens instead of types, the shares drop: 0.45, 0.47, 0.49 and **0.32 for singular
+    first**. This happens because the most common pairs go against the tendencies. In
+    *as-samāwāt wa-l-arḍ* the plural, rarer and longer word comes first. The bootstrap CIs over
+    types are wide (for example 0.16–0.64 for H4).
+  * H1 counted in letters instead of syllables: 0.57 (p = 0.011, uncorrected). This is the only
+    nominal hit, and only in a sensitivity check.
+  * **Weakness of the syllable count:** it misses long vowels written without a short vowel before
+    them. For example, `A^xir` (*ākhira*) counts as 1. The letters count does not have this
+    problem, so H1 should be read as unclear rather than refuted.
+* **Nature pairs (descriptive):** 15–42 types per test, shares 0.47–0.67, all p > 0.3.
+* **ML:** a grouped CV logistic model on the four feature differences does not predict order.
+  Held-out AUC is 0.40, against a null mean of 0.50 (p = 0.87).
+* **Not in the spec, descriptive:** the pairs are very fixed. Of the 133 types with at least 2
+  tokens, 123 (92 %) always appear in the same order. Examples: sky→earth 126/127, night→day
+  21/21, sun→moon 15/15, this world→the hereafter 14/14, hearing→sight 11/11, book→wisdom 10/10,
+  the unseen→the witnessed 10/10.
+
+**Reading:** Quranic noun pairs are fixed in order, but the order does not follow the length,
+frequency, gender or number tendencies reported for other languages. With 356–519 types, a share
+of 0.60 or more for short first or frequent first is ruled out (upper CI 0.58). The data are
+therefore consistent with an order set by meaning, as Finding 1 suggests: heaven before earth,
+the unseen before the witnessed. That reading has **not** been tested here, because a semantic
+ranking would need its own coding fixed in advance. This is a negative result about form, and it
+says nothing about origin.

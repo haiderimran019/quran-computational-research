@@ -1,4 +1,4 @@
-"""Nature discovery pack (build D1-D4). EXPLORATORY, not pre-registered.
+"""Nature discovery pack (build D1-D5). EXPLORATORY, not pre-registered.
 
 Four descriptive analyses of how the Qur'an handles nature words, each with a null
 model. All use the STRICT lexicon (data/reference/nature_science_lexicon_v1.csv minus
@@ -30,6 +30,10 @@ D4  Closing formula (Q1). Does the nature content of the ayahs a closing formula
     predict the formula's verb root, beyond the formula's frame type? Grouped (surah)
     cross-validated logistic regression: frame only vs frame + content, with a null that
     shuffles content rows within frame type.
+
+D5  Ordering tendencies (Q8). Adjacent "N wa-N" noun pairs (same case, different lemma):
+    does the majority order follow short-first, frequent-first, masculine-first or
+    singular-first? Spec committed before running (docs/nature_discovery.md, D5).
 
 Outputs: results/exploratory/nature_discovery/*.csv, each with a manifest.
 """
@@ -751,8 +755,240 @@ def d4_closing(seqs, domain, rng):
     return metrics, enr
 
 
+# ----------------------------------------------------------------------------- D5
+# Spec committed before running: docs/nature_discovery.md, section D5 (commit 3374891).
+D5_SEED = SEED + 2
+D5_BOOT = 2000
+D5_PERM = 1000
+D5_FOLDS = 5
+LETTER_DROP = set("aiuo~FNK`^#_2[@.,")
+CASES = ("NOM", "ACC", "GEN")
+CONSTRAINTS = [("H1_short_first", "syll"), ("H2_frequent_first", "freq"),
+               ("H3_masculine_first", "masc"), ("H4_singular_first", "sing")]
+
+
+def syllables(lemma):
+    """Vowel nuclei in a Buckwalter lemma: a, i, u and dagger alif."""
+    return sum(ch in "aiu`" for ch in lemma)
+
+
+def letters(lemma):
+    return sum(ch not in LETTER_DROP for ch in lemma)
+
+
+def tok_gender(f):
+    for t in f:
+        if t in ("M", "MS", "MD", "MP"):
+            return "M"
+        if t in ("F", "FS", "FD", "FP"):
+            return "F"
+    return ""
+
+
+def tok_number(f):
+    s = set(f)
+    return "plural" if s & PLURAL else "dual" if s & DUAL else "singular"
+
+
+def d5_binomials(m):
+    """Adjacent N + w:CONJ N tokens in one ayah, same case, different lemmas."""
+    feats = m.grammatical_features.fillna("").str.split("|").tolist()
+    lem = m.lemma.fillna("").tolist()
+    pos = m.part_of_speech.fillna("").tolist()
+    key = list(zip(m.surah, m.ayah))
+    wpos = m.word_position_in_ayah.tolist()
+    case = [next((c for c in CASES if c in f), "") for f in feats]
+    freq = Counter(x for x in lem if x)
+    gcount = defaultdict(Counter)
+    for x, f in zip(lem, feats):
+        g = tok_gender(f)
+        if x and g:
+            gcount[x][g] += 1
+    gender = {x: ("M" if c["M"] > c["F"] else "F" if c["F"] > c["M"] else "") for x, c in gcount.items()}
+    nature = set(m.lemma[m.concepts.str.len() > 0])
+    rows = []
+    for i in range(len(m) - 1):
+        j = i + 1
+        if key[i] != key[j] or wpos[j] != wpos[i] + 1 or pos[i] != "N" or pos[j] != "N":
+            continue
+        if "w:CONJ+" not in feats[j] or not lem[i] or not lem[j] or lem[i] == lem[j]:
+            continue
+        if not case[i] or case[i] != case[j]:
+            continue
+        rows.append({"surah": key[i][0], "ayah": key[i][1], "word_first": int(wpos[i]),
+                     "lemma_first": lem[i], "lemma_second": lem[j], "case": case[i],
+                     "number_first": tok_number(feats[i]), "number_second": tok_number(feats[j])})
+    b = pd.DataFrame(rows)
+    b["type"] = [" + ".join(sorted(t)) for t in zip(b.lemma_first, b.lemma_second)]
+    for side in ("first", "second"):
+        L = b["lemma_" + side]
+        b["syll_" + side] = L.map(syllables)
+        b["letters_" + side] = L.map(letters)
+        b["freq_" + side] = L.map(freq)
+        b["gender_" + side] = L.map(lambda x: gender.get(x, ""))
+    b["nature_pair"] = b.lemma_first.isin(nature) & b.lemma_second.isin(nature)
+    return b
+
+
+def d5_types(b):
+    """One row per type in its majority order (ties dropped)."""
+    out = []
+    for t, g in b.groupby("type", sort=True):
+        c = Counter(g.lemma_first)
+        n = len(g)
+        top, n_top = max(c.items(), key=lambda kv: (kv[1], kv[0]))
+        if n_top * 2 == n:
+            continue
+        maj = g[g.lemma_first == top]
+        r = maj.iloc[0]
+        out.append({"type": t, "first": top, "second": r.lemma_second, "n_tokens": n, "n_majority": n_top,
+                    "nature_pair": bool(r.nature_pair),
+                    "syll_first": r.syll_first, "syll_second": r.syll_second,
+                    "letters_first": r.letters_first, "letters_second": r.letters_second,
+                    "freq_first": r.freq_first, "freq_second": r.freq_second,
+                    "gender_first": r.gender_first, "gender_second": r.gender_second,
+                    "number_first": Counter(maj.number_first).most_common(1)[0][0],
+                    "number_second": Counter(maj.number_second).most_common(1)[0][0]})
+    return pd.DataFrame(out)
+
+
+def constraint_agree(df, kind, length="syll"):
+    """+1 order agrees with the constraint, -1 goes against it, 0 constraint undecided."""
+    if kind == "syll":
+        return np.sign(df[length + "_second"].to_numpy() - df[length + "_first"].to_numpy())
+    if kind == "freq":
+        return np.sign(df.freq_first.to_numpy() - df.freq_second.to_numpy())
+    if kind == "masc":
+        a, b = df.gender_first.to_numpy(), df.gender_second.to_numpy()
+        ok = np.isin(a, ["M", "F"]) & np.isin(b, ["M", "F"]) & (a != b)
+        return np.where(ok, np.where(a == "M", 1, -1), 0)
+    a, b = df.number_first.to_numpy(), df.number_second.to_numpy()
+    ok = np.isin(a, ["singular", "plural"]) & np.isin(b, ["singular", "plural"]) & (a != b)
+    return np.where(ok, np.where(a == "singular", 1, -1), 0)
+
+
+def d5_tests(b, ty, rng):
+    rows = []
+
+    def add(subset, test, agree):
+        agree = np.asarray(agree)
+        k, n = int((agree > 0).sum()), int((agree != 0).sum())
+        rows.append({"subset": subset, "test": test, "unit": "type", "n_decided": n, "n_agree": k,
+                     "share_agree": k / n if n else np.nan,
+                     "binom_p": binomtest(k, n, 0.5).pvalue if n else np.nan})
+
+    for sub, d in [("all_nouns", ty), ("all_nouns_types_n2plus", ty[ty.n_tokens >= 2]),
+                   ("nature_pairs", ty[ty.nature_pair])]:
+        for name, kind in CONSTRAINTS:
+            add(sub, name, constraint_agree(d, kind))
+    add("all_nouns", "H1_short_first_letters", constraint_agree(ty, "syll", "letters"))
+    t = pd.DataFrame(rows)
+    prim = ((t.subset == "all_nouns") & t.test.isin([c[0] for c in CONSTRAINTS])).to_numpy()
+    t["q_primary"] = np.nan
+    t.loc[prim, "q_primary"] = bh(t.loc[prim, "binom_p"])
+    t["role"] = np.where(prim, "primary", np.where(t.subset == "nature_pairs", "secondary_descriptive",
+                                                   "sensitivity"))
+    t["boot_ci_low"] = np.nan
+    t["boot_ci_high"] = np.nan
+
+    tarr = b.type.to_numpy()
+    types = np.unique(tarr)
+    idx = {x: np.flatnonzero(tarr == x) for x in types}
+    draws = [np.concatenate([idx[x] for x in rng.choice(types, len(types))]) for _ in range(D5_BOOT)]
+    boot = []
+    for name, kind in CONSTRAINTS:
+        ag = np.asarray(constraint_agree(b, kind))
+        dec = ag != 0
+        sims = []
+        for pick in draws:
+            a2 = ag[pick]
+            d2 = a2 != 0
+            sims.append((a2[d2] > 0).mean() if d2.any() else np.nan)
+        lo, hi = np.nanpercentile(sims, [2.5, 97.5])
+        boot.append({"subset": "all_nouns", "test": name, "unit": "token", "n_decided": int(dec.sum()),
+                     "n_agree": int((ag[dec] > 0).sum()), "share_agree": (ag[dec] > 0).mean(),
+                     "binom_p": np.nan, "q_primary": np.nan, "role": "sensitivity",
+                     "boot_ci_low": lo, "boot_ci_high": hi})
+    t = pd.concat([t, pd.DataFrame(boot)], ignore_index=True)
+    t["decision"] = ""
+    pm = t.role == "primary"
+    t.loc[pm, "decision"] = np.where(t.loc[pm, "q_primary"] < 0.05,
+                                     np.where(t.loc[pm, "share_agree"] > 0.5, "followed", "reversed"),
+                                     "no evidence either way")
+    return t
+
+
+def d5_features(b, flip):
+    def pick(col, a_side):
+        f, s = b[col + "_first"].to_numpy(), b[col + "_second"].to_numpy()
+        return np.where(flip, s, f) if a_side else np.where(flip, f, s)
+    return pd.DataFrame({
+        "d_syllables": pick("syll", True) - pick("syll", False),
+        "d_log_freq": np.log(pick("freq", True).astype(float)) - np.log(pick("freq", False).astype(float)),
+        "d_masculine": (pick("gender", True) == "M").astype(int) - (pick("gender", False) == "M").astype(int),
+        "d_singular": ((pick("number", True) == "singular").astype(int)
+                       - (pick("number", False) == "singular").astype(int)),
+    })
+
+
+def d5_ml(b, rng):
+    from sklearn.metrics import roc_auc_score
+    flip = rng.random(len(b)) < 0.5
+    X = d5_features(b, flip)
+    y = (~flip).astype(int)             # 1 = the member shown as A comes first
+    groups = b.type.to_numpy()
+    folds = list(GroupKFold(D5_FOLDS).split(X, y, groups))
+
+    def cv_auc(yy):
+        aucs = []
+        for tr, te in folds:
+            mdl = LogisticRegression(max_iter=1000).fit(X.iloc[tr], yy[tr])
+            aucs.append(roc_auc_score(yy[te], mdl.predict_proba(X.iloc[te])[:, 1]))
+        return float(np.mean(aucs))
+
+    obs = cv_auc(y)
+    ug, inv = np.unique(groups, return_inverse=True)
+    null = np.array([cv_auc(np.where((rng.random(len(ug)) < 0.5)[inv], 1 - y, y)) for _ in range(D5_PERM)])
+    full = LogisticRegression(max_iter=1000).fit(X, y)
+    rows = [{"metric": "cv_auc_observed", "value": obs},
+            {"metric": "cv_auc_null_mean", "value": float(null.mean())},
+            {"metric": "cv_auc_null_p95", "value": float(np.percentile(null, 95))},
+            {"metric": "cv_auc_perm_p", "value": (1 + int((null >= obs).sum())) / (1 + len(null))},
+            {"metric": "n_tokens", "value": len(b)}, {"metric": "n_types", "value": len(ug)}]
+    rows += [{"metric": "coef_" + c, "value": float(v)} for c, v in zip(X.columns, full.coef_[0])]
+    rows.append({"metric": "intercept", "value": float(full.intercept_[0])})
+    return pd.DataFrame(rows)
+
+
 # ----------------------------------------------------------------------------- writing
 DESC = {
+    "binomial_tokens": {
+        "surah": "Surah", "ayah": "Ayah", "word_first": "Word position of the first noun",
+        "lemma_first": "QAC lemma of the first noun (Buckwalter)", "lemma_second": "QAC lemma of the second noun (w:CONJ prefix)",
+        "case": "Shared case (NOM / ACC / GEN)", "number_first": "Number of the first noun token (singular / dual / plural)",
+        "number_second": "Number of the second noun token", "type": "Unordered lemma pair",
+        "syll_first": "Syllables (a, i, u, dagger alif) in the first lemma", "syll_second": "Syllables in the second lemma",
+        "letters_first": "Letters in the first lemma (diacritics removed)", "letters_second": "Letters in the second lemma",
+        "freq_first": "Corpus token count of the first lemma", "freq_second": "Corpus token count of the second lemma",
+        "gender_first": "Majority M/F tag of the first lemma (blank if tied or none)", "gender_second": "Majority M/F tag of the second lemma",
+        "nature_pair": "Both lemmas are in the strict nature lexicon"},
+    "binomial_types": {
+        "type": "Unordered lemma pair", "first": "Lemma first in the majority order", "second": "Lemma second in the majority order",
+        "n_tokens": "Tokens of the type (both orders)", "n_majority": "Tokens in the majority order",
+        "nature_pair": "Both lemmas are in the strict nature lexicon",
+        "syll_first": "Syllables of the first lemma", "syll_second": "Syllables of the second lemma",
+        "letters_first": "Letters of the first lemma", "letters_second": "Letters of the second lemma",
+        "freq_first": "Corpus count of the first lemma", "freq_second": "Corpus count of the second lemma",
+        "gender_first": "Majority gender of the first lemma", "gender_second": "Majority gender of the second lemma",
+        "number_first": "Majority number of the first member in majority-order tokens",
+        "number_second": "Majority number of the second member in majority-order tokens"},
+    "binomial_tests": {
+        "subset": "all_nouns, all_nouns_types_n2plus or nature_pairs", "test": "Constraint tested",
+        "unit": "type (one per type, majority order) or token", "n_decided": "Units where the constraint tells the members apart",
+        "n_agree": "Units whose order agrees with the constraint", "share_agree": "n_agree / n_decided",
+        "binom_p": "Two-sided exact binomial p vs 0.5 (type unit only)", "q_primary": "BH q over the four primary tests",
+        "role": "primary, sensitivity or secondary_descriptive", "boot_ci_low": "Token unit: 2.5 % bootstrap (types resampled)",
+        "boot_ci_high": "Token unit: 97.5 % bootstrap (types resampled)", "decision": "Primary rows: followed / reversed / no evidence either way"},
     "pair_order": {
         "usual_first": "Concept id that comes first in most co-occurrences", "usual_second": "The other concept id",
         "domain_first": "Lexicon domain of usual_first", "domain_second": "Lexicon domain of usual_second",
@@ -903,6 +1139,18 @@ def main():
     write(enr, "closing_content_enrichment.csv", ["feature_kind", "feature", "verb_root"], "enrichment",
           base + [CLOSING])
 
+    d5_rng = np.random.default_rng(D5_SEED)
+    d5x = {"d5_parameters": {"seed": D5_SEED, "bootstrap": D5_BOOT, "perm": D5_PERM, "folds": D5_FOLDS,
+                             "spec_commit": "3374891"}}
+    bt = d5_binomials(m)
+    ty = d5_types(bt)
+    write(bt, "binomial_tokens.csv", ["surah", "ayah", "word_first"], "binomial_tokens", base, d5x)
+    write(ty, "binomial_types.csv", ["type"], "binomial_types", base, d5x)
+    bts = d5_tests(bt, ty, d5_rng)
+    write(bts, "binomial_tests.csv", ["subset", "test", "unit"], "binomial_tests", base, d5x)
+    bml = d5_ml(bt, d5_rng)
+    write(bml, "binomial_ml.csv", ["metric"], "metric", base, d5x)
+
     pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_colwidth", 60)
     print(po.head(25).to_string())
     print(pd.read_csv(OUT / "order_linearity.csv").to_string())
@@ -915,6 +1163,8 @@ def main():
     print(nt[nt.cue_variant == "task2_cues_ayah"].drop(columns="cue_variant").to_string())
     print(cm.to_string())
     print(enr.head(15).to_string())
+    print(bts.to_string())
+    print(bml.to_string())
 
 
 if __name__ == "__main__":

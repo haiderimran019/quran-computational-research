@@ -3,7 +3,7 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 162
+- Result datasets: 166
 - Producer families: 49
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
@@ -563,6 +563,10 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Outputs:**
   - `results/exploratory/nature_discovery/above_below_pairs.csv`
   - `results/exploratory/nature_discovery/above_below_tests.csv`
+  - `results/exploratory/nature_discovery/binomial_ml.csv`
+  - `results/exploratory/nature_discovery/binomial_tests.csv`
+  - `results/exploratory/nature_discovery/binomial_tokens.csv`
+  - `results/exploratory/nature_discovery/binomial_types.csv`
   - `results/exploratory/nature_discovery/closing_content_enrichment.csv`
   - `results/exploratory/nature_discovery/closing_content_model.csv`
   - `results/exploratory/nature_discovery/earth_sky_ayahs.csv`
@@ -579,12 +583,12 @@ This registry inventories result CSVs and records reviewed methods; it does not 
   - `results/exploratory/nature_discovery/voice_tests.csv`
   - `results/exploratory/nature_discovery/voice_transitions.csv`
   - `results/exploratory/nature_discovery/wind_cases.csv`
-- **Question:** EXPLORATORY (D1-D4; Q8, Q3, Q6, Q1): order of co-occurring nature concepts, divine person (1P/3MS) of action verbs, singular/plural tone of nature nouns, and whether nature content predicts the closing-formula verb beyond the frame.
-- **Tested variants:** {'D1': 'pair binomial + surah sign test; linearity and 3-cycle null (within-ayah order shuffle); Bradley-Terry ranking; post hoc earth-first vs lakum', 'D2': 'switch-rate Fisher; within-ayah person-label permutation; lemma binomial scan with relative-clause sensitivity', 'D3': 'Task 2 cue lists (planned), +-1 ayah window, extended lists (not independent)', 'D4': 'surah-grouped 5-fold logistic regression, frame vs frame+content, content shuffled within frame type'}
+- **Question:** EXPLORATORY (D1-D5; Q8, Q3, Q6, Q1): order of co-occurring nature concepts, cross-linguistic ordering tendencies in noun binomials (D5), divine person (1P/3MS) of action verbs, singular/plural tone of nature nouns, and whether nature content predicts the closing-formula verb beyond the frame.
+- **Tested variants:** {'D1': 'pair binomial + surah sign test; linearity and 3-cycle null (within-ayah order shuffle); Bradley-Terry ranking; post hoc earth-first vs lakum', 'D2': 'switch-rate Fisher; within-ayah person-label permutation; lemma binomial scan with relative-clause sensitivity', 'D3': 'Task 2 cue lists (planned), +-1 ayah window, extended lists (not independent)', 'D4': 'surah-grouped 5-fold logistic regression, frame vs frame+content, content shuffled within frame type', 'D5': 'type-level exact binomial per constraint (short/frequent/masculine/singular first), BH over 4; token-level type bootstrap; GroupKFold logistic AUC with type-level label-flip null (spec committed before running)'}
 - **Null model:** Within-ayah shuffles of concept order (D1) and of person labels (D2); content shuffled within formula type (D4); binomial/Fisher otherwise.
 - **Dependence assumptions:** Ayah instances are not independent (stock phrases repeat); D1 adds a surah-level sign test; D4 folds are whole surahs.
 - **Effect estimates:** ['share in usual order', 'majority agreement', 'Bradley-Terry strength', 'Fisher odds ratios', '1P shares', 'CV log-loss and accuracy']
-- **Confidence intervals:** None; permutation and exact p values.
+- **Confidence intervals:** D5 token shares: type bootstrap 95 % CIs; otherwise permutation and exact p values.
 - **Multiplicity scope:** BH within each table (pairs; lemmas; nouns per cue variant; enrichment cells). No correction across tables.
 - **Selection / normalization:** Strict lexicon (gloss-dependent entries excluded). Verb classes from the A4 candidate list. 3MS referent not resolved. Post hoc tests are labelled in the outputs and in docs/nature_discovery.md. No revelation period or order read.
 
@@ -1602,6 +1606,54 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Research class / validation:** inferential / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `7dcb6f98f4676683f10e6e9bcc0d93a7ced7c134e722d848dca8db772bb1d900`
 - **p-value columns:** ['instance_binom_p', 'pair_sign_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/binomial_ml.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 11 rows x 2 columns
+- **Primary key candidate:** ['metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `9366cb71e401989fb186b7c4fc8cb7d10a980b55a87243a4048dc4378075220d`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/binomial_tests.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 17 rows x 12 columns
+- **Primary key candidate:** ['subset', 'test', 'unit'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `31029b3bbbd8504cc3cf532e2df261f6770ae2e687126494cd0b14b7ea0376d7`
+- **p-value columns:** ['binom_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['boot_ci_high', 'boot_ci_low']
+
+### `results/exploratory/nature_discovery/binomial_tokens.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 1068 rows x 18 columns
+- **Primary key candidate:** ['surah', 'ayah', 'word_first'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `14984c41de83e6f08b291c61d357f24794dacb2a3b3fb2a0ead8d3cf8d048a2a`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/binomial_types.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 564 rows x 16 columns
+- **Primary key candidate:** ['type'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `efd63e82f48ea55437be58d0043cdbc49e365709c07600ee8ea988d50cdca64b`
+- **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name

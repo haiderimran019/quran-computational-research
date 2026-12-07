@@ -20,7 +20,8 @@ LEXF = ROOT / "data/reference/nature_science_lexicon_v1.csv"
 FILES = ["pair_order.csv", "order_linearity.csv", "order_ranking.csv", "earth_sky_ayahs.csv",
          "earth_sky_tests.csv", "earth_sky_replication.csv", "above_below_pairs.csv", "above_below_tests.csv", "voice_transitions.csv",
          "voice_switches.csv", "voice_tests.csv", "voice_class_profile.csv", "voice_lemma_profile.csv", "voice_narrative_test.csv",
-         "number_tone.csv", "wind_cases.csv", "closing_content_model.csv", "closing_content_enrichment.csv"]
+         "number_tone.csv", "wind_cases.csv", "closing_content_model.csv", "closing_content_enrichment.csv",
+         "binomial_tokens.csv", "binomial_types.csv", "binomial_tests.csv", "binomial_ml.csv"]
 
 
 def read(path):
@@ -70,6 +71,17 @@ class TestOutputs(unittest.TestCase):
             for r in read(OUT / name):
                 p = float(r.get("p_value") or r.get("fisher_p"))
                 self.assertTrue(0 <= p <= 1, (name, r))
+
+    def test_binomial_tests_consistency(self):
+        for r in read(OUT / "binomial_tests.csv"):
+            self.assertLessEqual(int(r["n_agree"]), int(r["n_decided"]))
+            if r["role"] == "primary":
+                self.assertGreaterEqual(float(r["q_primary"]) + 1e-12, float(r["binom_p"]))
+                self.assertIn(r["decision"], {"followed", "reversed", "no evidence either way"})
+        types = read(OUT / "binomial_types.csv")
+        for r in types:
+            self.assertGreater(2 * int(r["n_majority"]), int(r["n_tokens"]))
+        self.assertEqual(sum(int(r["n_tokens"]) for r in types) <= len(read(OUT / "binomial_tokens.csv")), True)
 
 
 class TestIdentity(unittest.TestCase):
@@ -127,6 +139,29 @@ class TestIdentity(unittest.TestCase):
         sw = read(OUT / "voice_switches.csv")
         self.assertTrue(any(r["surah"] == "6" and r["ayah"] == "99" and r["person_from"] == "3MS"
                             and r["person_to"] == "1P" and r["lemma_to"] == ">axoraja" for r in sw))
+
+    def test_binomial_tokens(self):
+        """Adjacent N + w:CONJ N, same case, different lemma: recount and check sky/earth order."""
+        def case(f):
+            return next((c for c in ("NOM", "ACC", "GEN") if c in f), "")
+        found = []
+        ws = self.words
+        for x, y in zip(ws, ws[1:]):
+            if (x["surah"], x["ayah"]) != (y["surah"], y["ayah"]):
+                continue
+            if int(y["word_position_in_ayah"]) != int(x["word_position_in_ayah"]) + 1:
+                continue
+            if x["part_of_speech"] != "N" or y["part_of_speech"] != "N" or "w:CONJ+" not in feats(y):
+                continue
+            if not x["lemma"] or not y["lemma"] or x["lemma"] == y["lemma"]:
+                continue
+            if not case(feats(x)) or case(feats(x)) != case(feats(y)):
+                continue
+            found.append((x["lemma"], y["lemma"]))
+        rows = read(OUT / "binomial_tokens.csv")
+        self.assertEqual(len(rows), len(found))
+        self.assertEqual(Counter((r["lemma_first"], r["lemma_second"]) for r in rows), Counter(found))
+        self.assertGreater(Counter(found)[("samaA^'", ">aroD")], 10 * Counter(found)[(">aroD", "samaA^'")])
 
 
 if __name__ == "__main__":

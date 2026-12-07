@@ -151,6 +151,7 @@ Rhetorical questions and polemic that use nature.
   gloss rules.
 * **Now also exists (scout-builds, exploratory):** Oath series (A2) give ordered sequences of sworn-by objects. A3 passage segmentation (baseline; rhyme + rukūʿ + formula + oath boundaries) gives units for sequence counting.
 * **Now also exists (nature discovery, exploratory):** D1 on the strict lexicon: `pair_order.csv` (15 pairs at q < 0.05, all confirmed by a surah-level sign test), a within-ayah shuffle null for overall linearity (p < 0.001) and a Bradley–Terry ranking.
+* **Now also exists (nature discovery, exploratory):** D5, a test fixed in advance: "X wa-Y" noun pairs (1,068 tokens, 572 types) are almost always in one order (92 % of repeated types), but not by length, frequency, gender or number (all q > 0.38). A semantic ordering hypothesis is the next candidate for pre-registration.
 * **Missing:** passage segmentation; ordered-sequence extraction; rebuild on the strict lexicon.
 * **Manual labels:** no (but the null model must be designed before testing).
 

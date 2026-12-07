@@ -2,7 +2,7 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 162,
+  "dataset_count": 166,
   "analysis_family_count": 49,
   "unmapped_dataset_count": 5,
   "analysis_families": [
@@ -1141,12 +1141,16 @@
       "producer_scripts": [
         {
           "file_path": "src/exploratory/nature_discovery.py",
-          "sha256": "f9879aac2983dfdb359a5fbf0ed10da28bd2d07d7fd3560042c7318b9a7684b7"
+          "sha256": "a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3"
         }
       ],
       "output_datasets": [
         "results/exploratory/nature_discovery/above_below_pairs.csv",
         "results/exploratory/nature_discovery/above_below_tests.csv",
+        "results/exploratory/nature_discovery/binomial_ml.csv",
+        "results/exploratory/nature_discovery/binomial_tests.csv",
+        "results/exploratory/nature_discovery/binomial_tokens.csv",
+        "results/exploratory/nature_discovery/binomial_types.csv",
         "results/exploratory/nature_discovery/closing_content_enrichment.csv",
         "results/exploratory/nature_discovery/closing_content_model.csv",
         "results/exploratory/nature_discovery/earth_sky_ayahs.csv",
@@ -1185,12 +1189,13 @@
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
       "metadata_review_status": "exploratory (not pre-registered); several tests post hoc; 3MS referent check pending",
       "design": {
-        "analysis_question": "EXPLORATORY (D1-D4; Q8, Q3, Q6, Q1): order of co-occurring nature concepts, divine person (1P/3MS) of action verbs, singular/plural tone of nature nouns, and whether nature content predicts the closing-formula verb beyond the frame.",
+        "analysis_question": "EXPLORATORY (D1-D5; Q8, Q3, Q6, Q1): order of co-occurring nature concepts, cross-linguistic ordering tendencies in noun binomials (D5), divine person (1P/3MS) of action verbs, singular/plural tone of nature nouns, and whether nature content predicts the closing-formula verb beyond the frame.",
         "tested_variants": {
           "D1": "pair binomial + surah sign test; linearity and 3-cycle null (within-ayah order shuffle); Bradley-Terry ranking; post hoc earth-first vs lakum",
           "D2": "switch-rate Fisher; within-ayah person-label permutation; lemma binomial scan with relative-clause sensitivity",
           "D3": "Task 2 cue lists (planned), +-1 ayah window, extended lists (not independent)",
-          "D4": "surah-grouped 5-fold logistic regression, frame vs frame+content, content shuffled within frame type"
+          "D4": "surah-grouped 5-fold logistic regression, frame vs frame+content, content shuffled within frame type",
+          "D5": "type-level exact binomial per constraint (short/frequent/masculine/singular first), BH over 4; token-level type bootstrap; GroupKFold logistic AUC with type-level label-flip null (spec committed before running)"
         },
         "null_model": "Within-ayah shuffles of concept order (D1) and of person labels (D2); content shuffled within formula type (D4); binomial/Fisher otherwise.",
         "dependence_assumption": "Ayah instances are not independent (stock phrases repeat); D1 adds a surah-level sign test; D4 folds are whole surahs.",
@@ -1202,7 +1207,7 @@
           "1P shares",
           "CV log-loss and accuracy"
         ],
-        "confidence_intervals": "None; permutation and exact p values.",
+        "confidence_intervals": "D5 token shares: type bootstrap 95 % CIs; otherwise permutation and exact p values.",
         "multiplicity_scope": "BH within each table (pairs; lemmas; nouns per cue variant; enrichment cells). No correction across tables.",
         "selection_and_normalization": "Strict lexicon (gloss-dependent entries excluded). Verb classes from the A4 candidate list. 3MS referent not resolved. Post hoc tests are labelled in the outputs and in docs/nature_discovery.md. No revelation period or order read.",
         "review_status": "exploratory (not pre-registered); several tests post hoc; 3MS referent check pending"
@@ -3780,6 +3785,171 @@
         "instance_binom_p",
         "pair_sign_p"
       ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "binomial_ml.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_ml.csv",
+      "sha256": "9366cb71e401989fb186b7c4fc8cb7d10a980b55a87243a4048dc4378075220d",
+      "row_count": 11,
+      "column_count": 2,
+      "primary_key": [
+        "metric"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "binomial_tests.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_tests.csv",
+      "sha256": "31029b3bbbd8504cc3cf532e2df261f6770ae2e687126494cd0b14b7ea0376d7",
+      "row_count": 17,
+      "column_count": 12,
+      "primary_key": [
+        "subset",
+        "test",
+        "unit"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [
+        "binom_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "boot_ci_high",
+        "boot_ci_low"
+      ]
+    },
+    {
+      "dataset_name": "binomial_tokens.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_tokens.csv",
+      "sha256": "14984c41de83e6f08b291c61d357f24794dacb2a3b3fb2a0ead8d3cf8d048a2a",
+      "row_count": 1068,
+      "column_count": 18,
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_first"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "binomial_types.csv",
+      "file_path": "results/exploratory/nature_discovery/binomial_types.csv",
+      "sha256": "efd63e82f48ea55437be58d0043cdbc49e365709c07600ee8ea988d50cdca64b",
+      "row_count": 564,
+      "column_count": 16,
+      "primary_key": [
+        "type"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/nature_discovery.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/raw/quran-uthmani.txt",
+          "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+        },
+        {
+          "file_path": "results/exploratory/closing_formulas/closing_formulas.csv",
+          "sha256": "88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/nature_discovery",
+      "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
       "interval_columns": []

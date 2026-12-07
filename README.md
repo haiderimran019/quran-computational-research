@@ -120,6 +120,12 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
 - **Plural wind (*riyāḥ*) is never near punishment; the punishment winds are singular** (D3,
   0/10 vs 5–10/19; small n, not significant with the planned cue list). Nature content does not
   predict the closing formula beyond its frame (D4, p = 0.15).
+- **The order of "X and Y" pairs is fixed, but not by form** (D5, test fixed in advance). Of 133
+  noun pairs that occur more than once, 92 % always come in the same order. Yet none of the
+  ordering tendencies found in other languages (shorter, more frequent, masculine or singular
+  word first) holds: shares 0.45–0.54 over 107–519 pair types, all q > 0.38. An ML model on the
+  same features does no better than chance. The order seems to be set by meaning (heaven before
+  earth, the unseen before the witnessed), but that has not been tested yet.
 
 ## Human review
 
