@@ -32,3 +32,14 @@ Output: `binomial_pair_relations_v1_coderA.csv` and `..._coderB.csv`, with colum
 
 Output: `binomial_pair_relations_v1_guess.csv`, with columns `pair_id,guess` and values in
 {A,B,unknown}.
+
+## v2 clean recheck (added after the v1 run, post hoc)
+
+The v1 run showed that the leakage guesser G got the Quranic order right in 97.5 % of the pairs
+it answered, 98 % even for single-token types. The v1 glosses carry sample word forms such as
+"(and the earth | ...)", and the conjunction "and" attaches to the second noun: in 225 pairs only
+the second member's gloss shows "and", against 66 for the first. `binomial_pair_relations_v2_clean_input.csv`
+keeps the same pair_id and the same A/B assignment, but gives only the head gloss (text before the
+first " (") and drops the `type` and lemma columns. Fresh coders A2, B2 and G2 get the v1 prompts unchanged.
+Outputs: `binomial_pair_relations_v2_coderA.csv`, `_v2_coderB.csv`, `_v2_guess.csv`. The v2 results
+are a robustness check labelled exploratory_recoded; the v1 consensus stays the spec's primary result.
