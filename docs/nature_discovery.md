@@ -241,3 +241,63 @@ the post hoc reading in Finding 4, and it passed.
 answering). Some 1P tokens in narrative ayahs may therefore not be divine. Those would inflate the
 narrative 1P share. The referent sheet covers 3MS only, so a 1P referent check is still needed
 before this is cited.
+
+## D5. Why this order? Cross-linguistic ordering constraints on "X wa-Y" pairs (specified before running)
+
+Written 2026-12-07, before any D5 code was run. Q8 / Finding 1 shows that nature pairs have a
+near-fixed order. Here the question is what explains the order. Studies of "X and Y" pairs
+(binomials) in many languages (Cooper & Ross 1975; Benor & Levy 2006; Mollin 2014) report four
+recurring tendencies:
+
+* the shorter word comes first (fewer syllables);
+* the more frequent word comes first;
+* the masculine word comes first;
+* the singular comes first.
+
+Whether Quranic binomials follow these tendencies has not been looked at in this repo.
+
+**What was already seen:** the D1 concept-level pair table (e.g. sky before earth 201/222, night
+before day, sun before moon). The word-level features below (syllables, frequency, gender,
+number) have not been computed or looked at for any pair. Only the number of candidate pairs was
+counted, to check feasibility: 1,068 tokens in 572 types. The order direction was not looked at.
+
+* **Units, all nouns:** word *i* and word *i*+1 in the same ayah, where:
+  * both have stem POS exactly `N` (proper nouns and adjectives excluded);
+  * word *i*+1 carries the prefix `w:CONJ`;
+  * the two words have the same case (NOM, ACC or GEN), as a check that they are really
+    coordinated;
+  * the two lemmas differ.
+
+  A **type** is the unordered lemma pair. A token is one occurrence in one order.
+* **Features:**
+  * **Syllables** (primary length measure): the number of `a`, `i`, `u` and `` ` `` (dagger alif)
+    in the Buckwalter lemma. For example, `samaA^'` gives 2 and `>aroD` gives 1.
+  * **Letters** (sensitivity check only): the lemma's length after the characters
+    ``a i u o ~ F N K ` ^ # _ 2 [ @ . ,`` are removed.
+  * **Frequency:** the number of tokens with that lemma in the whole corpus.
+  * **Gender:** the most common `M`/`F` tag on the lemma's tokens.
+  * **Number:** taken from each token: singular (no number tag, or `MS`/`FS`) vs plural
+    (`MP`/`FP`/`P`). Duals are excluded from H4.
+* **Primary tests (H1–H4, two-sided):**
+  * Each type counts once, in its majority order. Ties are dropped.
+  * For each constraint, only types where it tells the two words apart are used. The statistic is
+    the share of those types whose majority order agrees with the constraint, tested against 0.5
+    with an exact binomial test.
+  * The four tests are BH-corrected together. H1 is short first, H2 frequent first, H3 masculine
+    first, and H4 singular first. For H4, a type's number is the majority number of each member in
+    its majority-order tokens.
+* **Sensitivity checks:**
+  * H1 using letters instead of syllables;
+  * H1–H4 on types with at least 2 tokens;
+  * a token-level count, with 95 % CIs from a bootstrap that resamples types (2,000 draws).
+* **Secondary, nature subset:** types where both lemmas are in the strict lexicon. H1–H4 are
+  computed the same way and reported as descriptive (low power).
+* **Secondary, ML:** one row per token, with a fixed random orientation (seed). The label is
+  "the member shown as A comes first". The features are the A−B differences in syllables, log
+  frequency, masculine (0/1) and singular (0/1).
+  * Model: logistic regression with 5-fold GroupKFold by type.
+  * Reported: the mean held-out AUC, and a p value from shuffling labels by type 1,000 times. The
+    coefficients are also reported, from a fit on all tokens.
+* **Decision rule:** a constraint is "followed" if q < 0.05 with a share above 0.5, and "reversed"
+  if q < 0.05 with a share below 0.5. Otherwise there is no evidence either way.
+* **Expectations, from the literature only:** short first and frequent first.
