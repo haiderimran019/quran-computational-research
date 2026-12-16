@@ -172,7 +172,7 @@ Rhetorical questions and polemic that use nature.
 
 ## Predictions to pre-register (NOT to be checked now)
 
-These are written down now so they cannot be invented after seeing the data. Each will be
+These are written down now so they cannot be invented after seeing the data. **A full draft now exists:** `docs/natural_world_preregistration.md` (DRAFT, 2026-12-16; C1–C3 primary, P1 becomes C2). Each will be
 operationalised in `docs/natural_world_preregistration.md` (Step 12) before any period or order
 data is joined.
 
