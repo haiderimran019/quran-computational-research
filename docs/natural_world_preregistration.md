@@ -150,4 +150,31 @@ The owner accepted the recommended answer to each open question (2026-12-16):
 
 ## Deviations
 
-None yet.
+**2026-12-16, implementation clarifications (written with the code, before any real run).**
+These fill details the frozen text leaves open; none changes a hypothesis, a direction, a
+statistic or a decision rule.
+* **S4 and Holm.** S4 is an equivalence test decided by its 90 % CI; it has no single p value,
+  so "Holm within S1–S4" is applied over S1–S3, and S4 keeps its own rule.
+* **S1 p value.** The Spearman test's own two-sided p is used. The length-adjusted share is the
+  surah's observed nature share minus the mean expected share of its ayahs, the expected share
+  being the whole-text nature rate of each ayah's length decile (the saturated logistic model on
+  length bands).
+* **S2 outcome.** Per oath object: the object is in the strict nature lexicon **and** the final
+  speaker is divine. The statistic is the difference in that share, Madani minus Makki; if one
+  period has no oath objects, S2 is reported as "not testable".
+* **S3.** D8's units and window (PERF/IMPF verb tokens, ±5 words, lemma strata), the within-lemma
+  OR computed separately for Makki and Madani tokens; the statistic is log OR (Makki) minus log
+  OR (Madani).
+* **S4.** D1's ordered pair instances (first position of each concept in an ayah); pairs with at
+  least 3 instances and a strict whole-text majority; the share of instances in the majority
+  order, Madani minus Makki.
+* **Sensitivity (a).** Only claims with an ayah range and a place class of Medina or Mecca
+  override the surah label; "other_or_journey" claims are left at the surah label.
+* **Sensitivity (f).** Van Elteren-type stratified AUC (Madani > Makki) over surah mean-ayah-length
+  tertiles, p from 10,000 label permutations within tertiles. Surahs without nature ayahs drop
+  out of C2/C3.
+* **Ruling frame, vocative.** The three words *ayyuhā*, *alladhīna*, *āmanū* must be consecutive
+  word positions in the ayah.
+* **Development labels.** 28 of 114 surahs drawn with seed 777, a random order and no exception
+  claims. The development outputs are kept in `results/confirmatory/natural_world_period_scrambled/`
+  and are not results.

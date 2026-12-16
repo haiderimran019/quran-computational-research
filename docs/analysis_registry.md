@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 179
-- Producer families: 51
+- Result datasets: 181
+- Producer families: 52
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -331,6 +331,24 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** Not reviewed.
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
+
+### `src/confirmatory/natural_world_period`
+
+- **Producer(s):** `src/confirmatory/natural_world_period.py`
+- **Review:** pre-registered (frozen f6897f8); real run pending
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Outputs:**
+  - `results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv`
+  - `results/confirmatory/natural_world_period_scrambled/period_tests.csv`
+- **Question:** CONFIRMATORY (pre-registered, docs/natural_world_preregistration.md, frozen f6897f8): Madani vs Makki surahs within ayah-length deciles: C1 share of nature ayahs (OR < 1), C2 ruling frame among nature ayahs (OR > 1), C3 appeal to observation among nature ayahs (OR < 1); secondary S1-S4. The _scrambled outputs are a development run on random labels, not a result.
+- **Tested variants:** {'primary': 'C1-C3, CMH OR within length deciles', 'sensitivity': 'exceptions applied, exact length, non-narrative, leave one surah out, without sky/earth-only, surah-level van Elteren, full lexicon (not run)', 'secondary': 'S1 Spearman trend in Makki surahs (Noldeke as sensitivity), S2 nature oaths, S3 D8 aspect effect by period, S4 equivalence of pair order'}
+- **Null model:** Period labels permuted across the 114 surahs (28 Madani kept); within length tertiles for the surah-level version.
+- **Dependence assumptions:** Ayahs share their surah label, so labels are permuted and resampled at surah level.
+- **Effect estimates:** ['CMH odds ratio', 'difference in log OR', 'difference in share', 'Spearman rho', 'stratified AUC']
+- **Confidence intervals:** Bootstrap of surahs drawn separately within Makki and Madani (2,000): 95 % for C1-C3, 90 % for the S4 equivalence.
+- **Multiplicity scope:** Holm over C1-C3; Holm over S1-S3; S4 decided by its equivalence CI; sensitivities not decisive.
+- **Selection / normalization:** Strict lexicon only. Inputs checked against hashes frozen in the pre-registration before the real labels are read. Default run uses scrambled labels and opens no revelation file.
 
 ### `src/est_block_permutation_continuity`
 
@@ -1126,6 +1144,30 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** ['fdr_adjusted_p', 'significant_fdr_05']
 - **Possible effect-summary columns:** ['observed_residual_correlation']
 - **Interval columns:** None detected by name
+
+### `results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 21 rows x 10 columns
+- **Primary key candidate:** ['test', 'variant'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `3b40f5261e0021c333cfa78e209913b3a95b652ae160352e3bbf605b30153dd2`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/confirmatory/natural_world_period_scrambled/period_tests.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 8 rows x 19 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `9c746d3b9f4fb661ee10678864f99e1b085a097e64aa26d0074a62ea15f9986d`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_level', 'ci_low']
 
 ### `results/continuity_detrending_robustness.csv`
 

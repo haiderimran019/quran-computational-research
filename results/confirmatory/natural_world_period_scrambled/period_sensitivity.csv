@@ -1,0 +1,22 @@
+test,variant,statistic,estimate,p_two_sided,n_units,n_madani_units,share_madani,share_makki,detail
+C1,a_exceptions_applied,CMH odds ratio,1.13545,0.258674,6236,1427,0.295725,0.27303,
+C1,b_exact_length,CMH odds ratio,1.14847,0.233977,6236,1427,0.295725,0.27303,
+C1,c_non_narrative,CMH odds ratio,1.11551,0.341666,5237,1213,0.294312,0.275348,
+C1,e_without_sky_earth_only,CMH odds ratio,1.14602,0.229677,5928,1355,0.258303,0.235513,
+C1,d_leave_one_surah_out,CMH odds ratio,,,6236,1427,,,min 1.1005 (without surah 4); max 1.2087 (without surah 9)
+C1,f_surah_level_van_elteren,"stratified AUC (Madani > Makki), length tertiles",0.614662,0.0735926,114,28,,,surahs as units
+C1,g_full_lexicon,,,,0,0,,,"not run (pre-registration section 9, decision 2)"
+C2,a_exceptions_applied,CMH odds ratio,1.08421,0.751425,1735,422,0.118483,0.108149,
+C2,b_exact_length,CMH odds ratio,1.25406,0.371663,1735,422,0.118483,0.108149,
+C2,c_non_narrative,CMH odds ratio,1.00059,0.998,1465,357,0.10084,0.100181,
+C2,e_without_sky_earth_only,CMH odds ratio,1.10361,0.69743,1427,350,0.12,0.10585,
+C2,d_leave_one_surah_out,CMH odds ratio,,,1735,422,,,min 0.9396 (without surah 7); max 1.1952 (without surah 6)
+C2,f_surah_level_van_elteren,"stratified AUC (Madani > Makki), length tertiles",0.502402,0.966003,103,25,,,surahs as units
+C2,g_full_lexicon,,,,0,0,,,"not run (pre-registration section 9, decision 2)"
+C3,a_exceptions_applied,CMH odds ratio,1.5706,0.0493951,1735,422,0.149289,0.0974867,
+C3,b_exact_length,CMH odds ratio,1.51437,0.0587941,1735,422,0.149289,0.0974867,
+C3,c_non_narrative,CMH odds ratio,1.65145,0.0593941,1465,357,0.151261,0.0974729,
+C3,e_without_sky_earth_only,CMH odds ratio,1.76733,0.0263974,1427,350,0.157143,0.0928505,
+C3,d_leave_one_surah_out,CMH odds ratio,,,1735,422,,,min 1.4778 (without surah 46); max 1.7139 (without surah 9)
+C3,f_surah_level_van_elteren,"stratified AUC (Madani > Makki), length tertiles",0.642239,0.0212979,103,25,,,surahs as units
+C3,g_full_lexicon,,,,0,0,,,"not run (pre-registration section 9, decision 2)"

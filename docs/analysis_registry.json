@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 179,
-  "analysis_family_count": 51,
+  "dataset_count": 181,
+  "analysis_family_count": 52,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -610,6 +610,72 @@
         "multiplicity_scope": "Not reviewed.",
         "selection_and_normalization": "Not reviewed.",
         "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/confirmatory/natural_world_period",
+      "producer_scripts": [
+        {
+          "file_path": "src/confirmatory/natural_world_period.py",
+          "sha256": "5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808"
+        }
+      ],
+      "output_datasets": [
+        "results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv",
+        "results/confirmatory/natural_world_period_scrambled/period_tests.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/revelation/noldeke_order_interim.csv",
+          "sha256": "0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        },
+        {
+          "file_path": "data/validated/surah_revelation_exceptions.csv",
+          "sha256": "8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_objects.csv",
+          "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "pre-registered (frozen f6897f8); real run pending",
+      "design": {
+        "analysis_question": "CONFIRMATORY (pre-registered, docs/natural_world_preregistration.md, frozen f6897f8): Madani vs Makki surahs within ayah-length deciles: C1 share of nature ayahs (OR < 1), C2 ruling frame among nature ayahs (OR > 1), C3 appeal to observation among nature ayahs (OR < 1); secondary S1-S4. The _scrambled outputs are a development run on random labels, not a result.",
+        "tested_variants": {
+          "primary": "C1-C3, CMH OR within length deciles",
+          "sensitivity": "exceptions applied, exact length, non-narrative, leave one surah out, without sky/earth-only, surah-level van Elteren, full lexicon (not run)",
+          "secondary": "S1 Spearman trend in Makki surahs (Noldeke as sensitivity), S2 nature oaths, S3 D8 aspect effect by period, S4 equivalence of pair order"
+        },
+        "null_model": "Period labels permuted across the 114 surahs (28 Madani kept); within length tertiles for the surah-level version.",
+        "dependence_assumption": "Ayahs share their surah label, so labels are permuted and resampled at surah level.",
+        "effect_estimates": [
+          "CMH odds ratio",
+          "difference in log OR",
+          "difference in share",
+          "Spearman rho",
+          "stratified AUC"
+        ],
+        "confidence_intervals": "Bootstrap of surahs drawn separately within Makki and Madani (2,000): 95 % for C1-C3, 90 % for the S4 equivalence.",
+        "multiplicity_scope": "Holm over C1-C3; Holm over S1-S3; S4 decided by its equivalence CI; sensitivities not decisive.",
+        "selection_and_normalization": "Strict lexicon only. Inputs checked against hashes frozen in the pre-registration before the real labels are read. Default run uses scrambled labels and opens no revelation file.",
+        "review_status": "pre-registered (frozen f6897f8); real run pending"
       }
     },
     {
@@ -2517,6 +2583,113 @@
         "observed_residual_correlation"
       ],
       "interval_columns": []
+    },
+    {
+      "dataset_name": "period_sensitivity.csv",
+      "file_path": "results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv",
+      "sha256": "3b40f5261e0021c333cfa78e209913b3a95b652ae160352e3bbf605b30153dd2",
+      "row_count": 21,
+      "column_count": 10,
+      "primary_key": [
+        "test",
+        "variant"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/confirmatory/natural_world_period.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/revelation/noldeke_order_interim.csv",
+          "sha256": "0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        },
+        {
+          "file_path": "data/validated/surah_revelation_exceptions.csv",
+          "sha256": "8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_objects.csv",
+          "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0"
+        }
+      ],
+      "analysis_family_id": "src/confirmatory/natural_world_period",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "period_tests.csv",
+      "file_path": "results/confirmatory/natural_world_period_scrambled/period_tests.csv",
+      "sha256": "9c746d3b9f4fb661ee10678864f99e1b085a097e64aa26d0074a62ea15f9986d",
+      "row_count": 8,
+      "column_count": 19,
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/confirmatory/natural_world_period.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_word_dataset.csv",
+          "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+        },
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/revelation/noldeke_order_interim.csv",
+          "sha256": "0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846"
+        },
+        {
+          "file_path": "data/validated/surah_revelation.csv",
+          "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+        },
+        {
+          "file_path": "data/validated/surah_revelation_exceptions.csv",
+          "sha256": "8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_objects.csv",
+          "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0"
+        }
+      ],
+      "analysis_family_id": "src/confirmatory/natural_world_period",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "ci_high",
+        "ci_level",
+        "ci_low"
+      ]
     },
     {
       "dataset_name": "continuity_detrending_robustness.csv",
