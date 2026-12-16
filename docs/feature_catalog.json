@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 276,
+  "dataset_count": 278,
   "datasets": [
     {
       "file_type": "csv",
@@ -17268,6 +17268,262 @@
         "null_sd",
         "significant_fdr_05"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "period_sensitivity.csv",
+      "file_path": "results/confirmatory/natural_world_period/period_sensitivity.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test",
+        "variant"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 21,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "c6c85986f484aa554f27cb6e0a456659fa83cfa799e061db542bebe775e50969",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6)",
+          "definition_source": "manifest"
+        },
+        "variant": {
+          "dtype": "str",
+          "definition": "Sensitivity analysis (pre-registration section 5, a-g)",
+          "definition_source": "manifest"
+        },
+        "statistic": {
+          "dtype": "str",
+          "definition": "What the estimate is",
+          "definition_source": "manifest"
+        },
+        "estimate": {
+          "dtype": "float64",
+          "definition": "Point estimate",
+          "definition_source": "manifest"
+        },
+        "p_two_sided": {
+          "dtype": "float64",
+          "definition": "Two-sided p: surah-label permutation (10,000); Spearman p for S1",
+          "definition_source": "manifest"
+        },
+        "n_units": {
+          "dtype": "int64",
+          "definition": "Units in the test",
+          "definition_source": "manifest"
+        },
+        "n_madani_units": {
+          "dtype": "int64",
+          "definition": "Of those, units labelled Madani",
+          "definition_source": "manifest"
+        },
+        "share_madani": {
+          "dtype": "float64",
+          "definition": "Outcome share among Madani units (pooled)",
+          "definition_source": "manifest"
+        },
+        "share_makki": {
+          "dtype": "float64",
+          "definition": "Outcome share among Makki units (pooled)",
+          "definition_source": "manifest"
+        },
+        "detail": {
+          "dtype": "str",
+          "definition": "Notes",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv",
+        "data/processed/revelation/noldeke_order_interim.csv",
+        "data/validated/surah_revelation.csv",
+        "data/validated/surah_revelation_exceptions.csv",
+        "results/exploratory/oaths/oath_objects.csv"
+      ],
+      "builder_scripts": [
+        "src/confirmatory/natural_world_period.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/confirmatory/natural_world_period.py",
+          "sha256": "5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_natural_world_period.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_natural_world_period.py",
+          "sha256": "ea9698b8c92703cb732fb9d1c184aae2152df5b01ae8c1936697983456cf6d0b"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/confirmatory/natural_world_period/period_sensitivity.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time."
+      },
+      "limitations": "Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "period_tests.csv",
+      "file_path": "results/confirmatory/natural_world_period/period_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 8,
+      "column_count": 19,
+      "empty_header_columns": [],
+      "sha256": "dda28b676e15efb74ab70adc7ec9ff95da083f0def20fb13bdeecacbbedc178c",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6)",
+          "definition_source": "manifest"
+        },
+        "family": {
+          "dtype": "str",
+          "definition": "primary / secondary / secondary (equivalence) / secondary sensitivity",
+          "definition_source": "manifest"
+        },
+        "units": {
+          "dtype": "str",
+          "definition": "Units of the test",
+          "definition_source": "manifest"
+        },
+        "outcome": {
+          "dtype": "str",
+          "definition": "Outcome variable (pre-registration section 3)",
+          "definition_source": "manifest"
+        },
+        "n_units": {
+          "dtype": "int64",
+          "definition": "Units in the test",
+          "definition_source": "manifest"
+        },
+        "n_madani_units": {
+          "dtype": "float64",
+          "definition": "Of those, units labelled Madani",
+          "definition_source": "manifest"
+        },
+        "share_madani": {
+          "dtype": "float64",
+          "definition": "Outcome share among Madani units (pooled)",
+          "definition_source": "manifest"
+        },
+        "share_makki": {
+          "dtype": "float64",
+          "definition": "Outcome share among Makki units (pooled)",
+          "definition_source": "manifest"
+        },
+        "statistic": {
+          "dtype": "str",
+          "definition": "What the estimate is",
+          "definition_source": "manifest"
+        },
+        "estimate": {
+          "dtype": "float64",
+          "definition": "Point estimate",
+          "definition_source": "manifest"
+        },
+        "ci_low": {
+          "dtype": "float64",
+          "definition": "Lower CI bound (stratified surah bootstrap)",
+          "definition_source": "manifest"
+        },
+        "ci_high": {
+          "dtype": "float64",
+          "definition": "Upper CI bound",
+          "definition_source": "manifest"
+        },
+        "ci_level": {
+          "dtype": "float64",
+          "definition": "CI level (0.95 primary, 0.90 for the S4 equivalence)",
+          "definition_source": "manifest"
+        },
+        "p_two_sided": {
+          "dtype": "float64",
+          "definition": "Two-sided p: surah-label permutation (10,000); Spearman p for S1",
+          "definition_source": "manifest"
+        },
+        "p_holm": {
+          "dtype": "float64",
+          "definition": "Holm-adjusted p within the family (C1-C3; S1-S3)",
+          "definition_source": "manifest"
+        },
+        "predicted": {
+          "dtype": "str",
+          "definition": "Direction stated in the pre-registration",
+          "definition_source": "manifest"
+        },
+        "verdict": {
+          "dtype": "str",
+          "definition": "Decision rule of the pre-registration",
+          "definition_source": "manifest"
+        },
+        "negligible": {
+          "dtype": "object",
+          "definition": "True if the OR lies between 0.9 and 1.1 (described as negligible)",
+          "definition_source": "manifest"
+        },
+        "detail": {
+          "dtype": "str",
+          "definition": "Notes",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv",
+        "data/processed/revelation/noldeke_order_interim.csv",
+        "data/validated/surah_revelation.csv",
+        "data/validated/surah_revelation_exceptions.csv",
+        "results/exploratory/oaths/oath_objects.csv"
+      ],
+      "builder_scripts": [
+        "src/confirmatory/natural_world_period.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/confirmatory/natural_world_period.py",
+          "sha256": "5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_natural_world_period.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_natural_world_period.py",
+          "sha256": "ea9698b8c92703cb732fb9d1c184aae2152df5b01ae8c1936697983456cf6d0b"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/confirmatory/natural_world_period/period_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time."
+      },
+      "limitations": "Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
     },
     {
       "file_type": "csv",

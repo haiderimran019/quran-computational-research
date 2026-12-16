@@ -1,13 +1,33 @@
 # Findings so far (plain-language summary)
 
-**Last updated:** 2026-12-16. **Status of everything here: exploratory.** No finding has been
-tested against a committed pre-registration yet. The patterns are observations about the text,
+**Last updated:** 2026-12-16. **Three findings are now confirmed** by a pre-registered test
+(the section right below). Everything else here is exploratory. The patterns are observations about the text,
 not evidence of its origin (research rule 2). Numbers, methods and caveats are in
 [nature_discovery.md](nature_discovery.md); this page is the short version.
 
-The second half of the main question, *does the use of nature change across revelation?*, has
-**not** been looked at. That is on purpose: revelation period and order stay hidden until the
-pre-registration (Step 12) is written.
+## Confirmed: how nature changes between Makki and Madani surahs (pre-registered)
+
+Predictions written and frozen first ([natural_world_preregistration.md](natural_world_preregistration.md),
+f6897f8), code committed before the real labels were read (621c017), run once (d06c996).
+Compared at the same ayah length.
+
+| # | Confirmed finding | Evidence | Strength |
+|---|---|---|---|
+| C3 | **The argument *from* nature is a Makki form.** In Madani surahs, nature verses say "have you not seen …?" or "look at …" about half as often. | OR 0.52 (CI 0.34–0.76), Holm p = 0.008; holds in every check, including surah by surah | Strong |
+| C2 | **In Madani surahs, nature comes inside rulings.** Nature verses are framed as "O you who believe …" or as commands to "you all" about twice as often. | OR 1.98 (CI 1.38–2.97), Holm p = 0.03; holds in every ayah-level check, not at surah level | Moderate |
+| C1 | **At the same verse length, Makki verses mention nature more.** Raw shares point the other way (Madani verses are longer), so this is only an "equal length" statement. | OR 0.78 (CI 0.63–0.97), Holm p = 0.03; not at surah level | Weak–moderate |
+
+Also from the same run:
+* **Reversed:** within Makki surahs, nature does **not** fade along the traditional (Tanzil)
+  order; it rises (ρ = +0.28). With Nöldeke's order there is no clear trend, so this depends on
+  the order used.
+* **Same in both periods:** the fixed order of nature pairs (Finding 1), and the imperfect lean
+  near nature (Finding 10).
+* **Not confirmed:** nature oaths. The Madani surahs have none among their 12 oath objects, but
+  the numbers are too small for the test.
+
+The exploratory findings below were found without any period data.
+
 
 ## Strongest
 

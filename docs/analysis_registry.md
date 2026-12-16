@@ -3,7 +3,7 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 181
+- Result datasets: 183
 - Producer families: 52
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
@@ -335,10 +335,12 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 ### `src/confirmatory/natural_world_period`
 
 - **Producer(s):** `src/confirmatory/natural_world_period.py`
-- **Review:** pre-registered (frozen f6897f8); real run pending
+- **Review:** pre-registered (frozen f6897f8); real run done once (d06c996): C1-C3 confirmed, S1 reversed
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
 - **Inputs:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
 - **Outputs:**
+  - `results/confirmatory/natural_world_period/period_sensitivity.csv`
+  - `results/confirmatory/natural_world_period/period_tests.csv`
   - `results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv`
   - `results/confirmatory/natural_world_period_scrambled/period_tests.csv`
 - **Question:** CONFIRMATORY (pre-registered, docs/natural_world_preregistration.md, frozen f6897f8): Madani vs Makki surahs within ayah-length deciles: C1 share of nature ayahs (OR < 1), C2 ruling frame among nature ayahs (OR > 1), C3 appeal to observation among nature ayahs (OR < 1); secondary S1-S4. The _scrambled outputs are a development run on random labels, not a result.
@@ -1144,6 +1146,30 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** ['fdr_adjusted_p', 'significant_fdr_05']
 - **Possible effect-summary columns:** ['observed_residual_correlation']
 - **Interval columns:** None detected by name
+
+### `results/confirmatory/natural_world_period/period_sensitivity.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 21 rows x 10 columns
+- **Primary key candidate:** ['test', 'variant'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `c6c85986f484aa554f27cb6e0a456659fa83cfa799e061db542bebe775e50969`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/confirmatory/natural_world_period/period_tests.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 8 rows x 19 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `dda28b676e15efb74ab70adc7ec9ff95da083f0def20fb13bdeecacbbedc178c`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_level', 'ci_low']
 
 ### `results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv`
 

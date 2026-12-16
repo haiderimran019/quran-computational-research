@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 79 |
 | `raw` | 12 |
-| `results` | 181 |
+| `results` | 183 |
 | `validated` | 4 |
 
 ## Datasets
@@ -4675,6 +4675,77 @@ this catalog is not a clean-release lockfile.
 | `significant_fdr_05` | `bool` | No curated definition is available for `significant_fdr_05`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `feature`, `block_size`, `observed_residual_correlation`, `null_mean`, `null_sd`, `significant_fdr_05`
+
+### `period_sensitivity.csv`
+
+- **Path:** `results/confirmatory/natural_world_period/period_sensitivity.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 21 × 10
+- **Primary key:** `test`, `variant`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/confirmatory/natural_world_period.py`
+- **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_period.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
+- **SHA-256:** `c6c85986f484aa554f27cb6e0a456659fa83cfa799e061db542bebe775e50969`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6) | manifest |
+| `variant` | `str` | Sensitivity analysis (pre-registration section 5, a-g) | manifest |
+| `statistic` | `str` | What the estimate is | manifest |
+| `estimate` | `float64` | Point estimate | manifest |
+| `p_two_sided` | `float64` | Two-sided p: surah-label permutation (10,000); Spearman p for S1 | manifest |
+| `n_units` | `int64` | Units in the test | manifest |
+| `n_madani_units` | `int64` | Of those, units labelled Madani | manifest |
+| `share_madani` | `float64` | Outcome share among Madani units (pooled) | manifest |
+| `share_makki` | `float64` | Outcome share among Makki units (pooled) | manifest |
+| `detail` | `str` | Notes | manifest |
+
+### `period_tests.csv`
+
+- **Path:** `results/confirmatory/natural_world_period/period_tests.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 8 × 19
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/confirmatory/natural_world_period.py`
+- **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_period.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
+- **SHA-256:** `dda28b676e15efb74ab70adc7ec9ff95da083f0def20fb13bdeecacbbedc178c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6) | manifest |
+| `family` | `str` | primary / secondary / secondary (equivalence) / secondary sensitivity | manifest |
+| `units` | `str` | Units of the test | manifest |
+| `outcome` | `str` | Outcome variable (pre-registration section 3) | manifest |
+| `n_units` | `int64` | Units in the test | manifest |
+| `n_madani_units` | `float64` | Of those, units labelled Madani | manifest |
+| `share_madani` | `float64` | Outcome share among Madani units (pooled) | manifest |
+| `share_makki` | `float64` | Outcome share among Makki units (pooled) | manifest |
+| `statistic` | `str` | What the estimate is | manifest |
+| `estimate` | `float64` | Point estimate | manifest |
+| `ci_low` | `float64` | Lower CI bound (stratified surah bootstrap) | manifest |
+| `ci_high` | `float64` | Upper CI bound | manifest |
+| `ci_level` | `float64` | CI level (0.95 primary, 0.90 for the S4 equivalence) | manifest |
+| `p_two_sided` | `float64` | Two-sided p: surah-label permutation (10,000); Spearman p for S1 | manifest |
+| `p_holm` | `float64` | Holm-adjusted p within the family (C1-C3; S1-S3) | manifest |
+| `predicted` | `str` | Direction stated in the pre-registration | manifest |
+| `verdict` | `str` | Decision rule of the pre-registration | manifest |
+| `negligible` | `object` | True if the OR lies between 0.9 and 1.1 (described as negligible) | manifest |
+| `detail` | `str` | Notes | manifest |
 
 ### `period_sensitivity.csv`
 

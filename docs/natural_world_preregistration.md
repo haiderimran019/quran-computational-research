@@ -183,3 +183,74 @@ statistic or a decision rule.
 (`src/confirmatory/natural_world_period.py`, `tests/test_natural_world_period.py`), after
 development on scrambled labels only. The real labels had not been read. The next step is the
 single `--real` run (step 4).
+
+**2026-12-16, procedure step 4.** The code of 621c017 was run once with `--real`; all inputs
+matched the frozen hashes. The outputs (`results/confirmatory/natural_world_period/`) were
+committed unchanged in **d06c996**, before this write-up.
+
+## Results (real run, d06c996)
+
+Everything in this section was written after the run. The verdicts follow the frozen decision
+rules; the interpretations are new and are marked as such.
+
+### Primary family (Holm over C1–C3)
+
+| Test | Units (Madani) | Share Madani / Makki (pooled) | CMH OR, within length deciles (95 % CI) | p | Holm p | Verdict |
+|---|---|---|---|---|---|---|
+| **C1** nature ayah | 6,236 (1,623) | 0.33 / 0.26 | **0.78** (0.63–0.97) | 0.026 | 0.030 | **confirmed** |
+| **C2** ruling frame, nature ayahs | 1,735 (529) | 0.20 / 0.07 | **1.98** (1.38–2.97) | 0.015 | 0.030 | **confirmed** |
+| **C3** appeal to observation, nature ayahs | 1,735 (529) | 0.09 / 0.12 | **0.52** (0.34–0.76) | 0.003 | 0.008 | **confirmed** |
+
+None of the three ORs is in the "negligible" band (0.9–1.1).
+
+### Sensitivity (not decisive)
+
+| Variant | C1 OR (p) | C2 OR (p) | C3 OR (p) |
+|---|---|---|---|
+| (a) exceptions applied | 0.78 (0.013) | 2.02 (0.004) | 0.51 (0.002) |
+| (b) exact length | 0.75 (0.012) | 1.82 (0.022) | 0.52 (0.003) |
+| (c) non-narrative only | 0.75 (0.011) | 2.40 (0.002) | 0.44 (0.001) |
+| (d) leave one surah out, min–max | 0.75–0.84 | 1.89–2.26 | 0.47–0.55 |
+| (e) without sky/earth-only | 0.82 (0.08) | 2.05 (0.011) | 0.46 (0.004) |
+| (f) surah level, stratified AUC (0.5 = no difference) | 0.52 (0.74) | 0.60 (0.16) | **0.29 (0.007)** |
+| (g) full lexicon | not run | not run | not run |
+
+### Secondary family (Holm over S1–S3; S4 by its equivalence rule)
+
+| Test | Estimate | p | Holm p | Verdict |
+|---|---|---|---|---|
+| **S1** nature share along the order, Makki surahs | Spearman ρ = **+0.28** (86 surahs) | 0.010 | 0.030 | **reversed** |
+| S1 with Nöldeke order (sensitivity) | ρ = +0.10 | 0.37 | | |
+| S2 nature oaths by a divine speaker | 0 of 12 Madani oath objects vs 0.27 of 109 Makki | 0.044 | 0.088 | not confirmed |
+| S3 D8 aspect effect, Makki minus Madani (log OR) | −0.04 (OR 1.17 Makki, 1.21 Madani) | 0.80 | 0.80 | not confirmed |
+| **S4** pair order follows the whole-text majority | 0.840 Madani vs 0.836 Makki, difference 0.004 (90 % CI −0.05 to 0.05) | | | **same (equivalent)** |
+
+### What the results say (interpretation, written after the run)
+
+* **C3, the clearest result.** In Madani surahs, nature ayahs appeal to observation ("have you not
+  seen …?", "look at …") about half as often, at equal ayah length. It holds in every
+  sensitivity check, including the surah-level one. The argument *from* nature is mainly a Makki
+  form.
+* **C2.** In Madani surahs, nature ayahs are framed as rulings about twice as often ("O you who
+  believe …", commands to "you all"). It holds at ayah level in every check, but not at surah
+  level (f), where 28 Madani surahs give little power. This confirms P1, written before any
+  period data was seen.
+* **C1, confirmed but the weakest.** The raw shares point the *other* way: 33 % of Madani ayahs
+  mention nature against 26 % of Makki ayahs, because Madani ayahs are much longer and hold more
+  of everything. Compared at the same length, Makki ayahs mention nature more (OR 0.78). It does
+  not hold at surah level (f), and it weakens without the sky/earth-only ayahs (e). Read it as "at
+  equal length", not as "Makki surahs are about nature".
+* **S1, reversed.** Within Makki surahs, the length-adjusted nature share **rises** along the
+  Tanzil order, against the prediction that early surahs are richest in nature. With Nöldeke's
+  order the trend is weak and not significant, so this depends on which traditional order is
+  used. It is a reversed secondary result, not a finding about chronology.
+* **S4.** The fixed order of nature pairs (Finding 1) is the same in both periods: it is a stable
+  property of the text, not of one period.
+* **S2, S3.** No confirmed difference. The Madani surahs have no nature oaths at all among their 12
+  oath objects, but with so few oaths the test is weak. The D8 aspect lean is the same in both
+  periods.
+
+**Limits.** Makki/Madani is a traditional surah-level label; the CMH compares ayahs, while the
+permutation respects the surah as the unit. Questions and rulings are found by form. These are
+statements about the text, not about its origin (rule 2). Any further analysis of the period
+data is exploratory (procedure step 5).

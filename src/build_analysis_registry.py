@@ -138,7 +138,7 @@ FAMILY_DESIGNS = {
         "selection_and_normalization": (
             'Strict lexicon only. Inputs checked against hashes frozen in the pre-registration before the real labels are read. Default run uses scrambled labels and opens no revelation file.'
         ),
-        "review_status": 'pre-registered (frozen f6897f8); real run pending',
+        "review_status": 'pre-registered (frozen f6897f8); real run done once (d06c996): C1-C3 confirmed, S1 reversed',
     },
     "src/exploratory/nature_questions.py": {
         "analysis_question": (
