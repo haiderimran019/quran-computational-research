@@ -16,7 +16,7 @@ never offered as evidence of origin.
 | 1. Foundation: verified counts, counting conventions, audits, licences | Done |
 | 2. Revelation table: Makki/Madani, revelation order, ayah-level exceptions | Done (validated) |
 | 3. Exploratory ML scouting: lexicon gaps, category discovery, style benchmark, data-gap report | Done (exploratory) |
-| 4. Natural-world dataset: lexicon, mention table, annotation guide | In progress: mention-table builder done (strict only, [docs/natural_world_mentions.md](docs/natural_world_mentions.md)); waiting on the human review queue ([docs/review/README.md](docs/review/README.md)) |
+| 4. Natural-world dataset: lexicon, mention table, annotation guide | In progress: mention-table builder done (strict only, [docs/natural_world_mentions.md](docs/natural_world_mentions.md)); B1 grammar columns done ([docs/natural_world_mention_grammar.md](docs/natural_world_mention_grammar.md)); waiting on the human review queue ([docs/review/README.md](docs/review/README.md)) |
 | 5. Pre-registration and confirmatory tests | Not started |
 
 ## Research questions

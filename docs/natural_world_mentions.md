@@ -3,8 +3,9 @@
 **Status:** provisional. Strict lexicon only; the gloss review is pending. Built 2026-12-16.
 **Builder:** `src/build_natural_world_mentions.py`. **Tests:** `tests/test_natural_world_mentions.py`.
 **Output:** `data/processed/natural_world_mentions.csv` + manifest.
-**Serves:** every sub-question in `docs/research_questions.md`. B1, B4, B6, B9, B10 and Step 10
-attach columns to this table.
+**Serves:** every sub-question in `docs/research_questions.md`. B1 (built:
+`docs/natural_world_mention_grammar.md`; rebuild it after this table), B4, B6, B9, B10 and
+Step 10 attach columns to this table.
 
 One row per **nature mention**: one QAC word matched to one lexicon v1 concept. No revelation
 period or order, no `data/restricted/`, no glosses or tafsir are read. Reruns are byte-identical.

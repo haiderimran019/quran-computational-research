@@ -11,7 +11,7 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 78 |
+| `processed` | 79 |
 | `raw` | 12 |
 | `results` | 172 |
 | `validated` | 4 |
@@ -1443,7 +1443,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_master_word_dataset.py`
 - **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
 - **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_letter_bigram_features.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
-- **Test coverage:** `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_review_sheets.py`
+- **Test coverage:** `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_review_sheets.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -1836,6 +1836,62 @@ this catalog is not a clean-release lockfile.
 
 **Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
 
+### `natural_world_mention_grammar.csv`
+
+- **Path:** `data/processed/natural_world_mention_grammar.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 3,099 × 35
+- **Primary key:** `mention_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/build_natural_world_mention_grammar.py`
+- **Builder code SHA-256:** `src/build_natural_world_mention_grammar.py`: `7e36a7350ca03741af182b607d354b3576b020d6b271a944257f6bed59fba18e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Grammar columns read from QAC v0.4 morphology for each nature mention. Nearest-verb columns are proximity, not syntax. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
+- **SHA-256:** `26b8bd969f73421a8913dcefe5fae496017dfaec01c8bbc55580d764d2cab53c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `mention_id` | `str` | Mention id in data/processed/natural_world_mentions.csv | manifest |
+| `surah` | `int64` | Surah number | manifest |
+| `ayah` | `int64` | Ayah number | manifest |
+| `word_position_in_ayah` | `int64` | Word position in the ayah (master word table numbering) | manifest |
+| `concept_id` | `str` | Lexicon concept of the mention | manifest |
+| `stem_pos` | `str` | QAC POS of the stem segment that carries the mention lemma (N, V, ADJ, PN ...) | manifest |
+| `gender` | `str` | M or F from the stem's QAC tags; blank if QAC tags none | manifest |
+| `number` | `str` | singular / dual / plural from the stem's QAC tags (bare M or F = singular); blank if none | manifest |
+| `person` | `float64` | 1 / 2 / 3 from the stem's tags (verbs and pronouns only); blank otherwise | manifest |
+| `case` | `str` | NOM / ACC / GEN from the stem's QAC tags; blank if none (verbs, indeclinables) | manifest |
+| `definiteness` | `str` | Derived: 'article' if the word has the Al+ prefix; 'pronoun_suffix' if it ends in an attached pronoun; 'indefinite' if QAC tags INDEF; 'proper_noun' for PN; otherwise 'other' (mostly construct state, i.e. definite by annexation, or diptotes). Nouns and adjectives only; blank for other POS | manifest |
+| `pron_suffix_pgn` | `str` | Person-gender-number of an attached pronoun suffix (e.g. 3MP in 'their hearts'); blank if none | manifest |
+| `conj_prefix` | `str` | Conjunction-like prefix tag on the word (w:CONJ+, f:CONJ+, f:REM+ ...); blank if none | manifest |
+| `prep_prefix` | `str` | Prepositional prefix tag on the word (bi+, l:P+, ka+ ...); blank if none | manifest |
+| `has_interrogative_prefix` | `bool` | True if the word carries the interrogative prefix A:INTG+ | manifest |
+| `verb_aspect` | `str` | PERF / IMPF / IMPV if the mention itself is a verb; blank otherwise | manifest |
+| `verb_voice` | `str` | active / passive if the mention itself is a verb; blank otherwise | manifest |
+| `verb_mood` | `str` | QAC mood (IND implied, SUBJ, JUS) for imperfect verb mentions; blank otherwise | manifest |
+| `verb_form` | `str` | Verb form (I-XII; QAC leaves form I untagged) if the mention itself is a verb | manifest |
+| `prev_verb_lemma` | `str` | Nearest verb before the mention in the same ayah within 5 words: lemma | manifest |
+| `prev_verb_distance` | `float64` | Nearest verb before the mention in the same ayah within 5 words: distance | manifest |
+| `prev_verb_aspect` | `str` | Nearest verb before the mention in the same ayah within 5 words: aspect | manifest |
+| `prev_verb_pgn` | `str` | Nearest verb before the mention in the same ayah within 5 words: pgn | manifest |
+| `prev_verb_voice` | `str` | Nearest verb before the mention in the same ayah within 5 words: voice | manifest |
+| `next_verb_lemma` | `str` | Nearest verb after the mention in the same ayah within 5 words: lemma | manifest |
+| `next_verb_distance` | `float64` | Nearest verb after the mention in the same ayah within 5 words: distance | manifest |
+| `next_verb_aspect` | `str` | Nearest verb after the mention in the same ayah within 5 words: aspect | manifest |
+| `next_verb_pgn` | `str` | Nearest verb after the mention in the same ayah within 5 words: pgn | manifest |
+| `next_verb_voice` | `str` | Nearest verb after the mention in the same ayah within 5 words: voice | manifest |
+| `ayah_word_count` | `int64` | Words in the ayah (master word table; sums to the canonical 77,881). Length control | manifest |
+| `ayah_verbs_1P_active` | `int64` | Active verbs in the ayah whose stem is 1P ('We'); any referent | manifest |
+| `ayah_verbs_1S_active` | `int64` | Active verbs in the ayah whose stem is 1S ('I'); any referent | manifest |
+| `ayah_verbs_3MS_active` | `int64` | Active verbs in the ayah whose stem is 3MS ('He'); any referent | manifest |
+| `ayah_has_2nd_person` | `bool` | True if any verb stem or pronoun in the ayah is 2nd person (address) | manifest |
+| `ayah_has_interrogative` | `bool` | True if any word in the ayah has A:INTG+ or POS INTG | manifest |
+
 ### `natural_world_mentions.csv`
 
 - **Path:** `data/processed/natural_world_mentions.csv`
@@ -1848,7 +1904,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_natural_world_mentions.py`
 - **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_mentions.py`
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.

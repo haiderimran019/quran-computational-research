@@ -1,0 +1,175 @@
+{
+  "dataset_name": "natural_world_mention_grammar.csv",
+  "dataset_layer": "data/processed",
+  "builder": "src/build_natural_world_mention_grammar.py",
+  "built_at_utc": "2026-12-16T05:01:37+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    },
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/master_word_dataset.csv",
+      "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+    }
+  ],
+  "output_sha256": "26b8bd969f73421a8913dcefe5fae496017dfaec01c8bbc55580d764d2cab53c",
+  "row_count": 3099,
+  "key_columns": [
+    "mention_id"
+  ],
+  "provenance_policy": "Grammar columns read from QAC v0.4 morphology for each nature mention. Nearest-verb columns are proximity, not syntax. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "mention_id": {
+      "dtype": "str",
+      "description": "Mention id in data/processed/natural_world_mentions.csv"
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number"
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number"
+    },
+    "word_position_in_ayah": {
+      "dtype": "int64",
+      "description": "Word position in the ayah (master word table numbering)"
+    },
+    "concept_id": {
+      "dtype": "str",
+      "description": "Lexicon concept of the mention"
+    },
+    "stem_pos": {
+      "dtype": "str",
+      "description": "QAC POS of the stem segment that carries the mention lemma (N, V, ADJ, PN ...)"
+    },
+    "gender": {
+      "dtype": "str",
+      "description": "M or F from the stem's QAC tags; blank if QAC tags none"
+    },
+    "number": {
+      "dtype": "str",
+      "description": "singular / dual / plural from the stem's QAC tags (bare M or F = singular); blank if none"
+    },
+    "person": {
+      "dtype": "str",
+      "description": "1 / 2 / 3 from the stem's tags (verbs and pronouns only); blank otherwise"
+    },
+    "case": {
+      "dtype": "str",
+      "description": "NOM / ACC / GEN from the stem's QAC tags; blank if none (verbs, indeclinables)"
+    },
+    "definiteness": {
+      "dtype": "str",
+      "description": "Derived: 'article' if the word has the Al+ prefix; 'pronoun_suffix' if it ends in an attached pronoun; 'indefinite' if QAC tags INDEF; 'proper_noun' for PN; otherwise 'other' (mostly construct state, i.e. definite by annexation, or diptotes). Nouns and adjectives only; blank for other POS"
+    },
+    "pron_suffix_pgn": {
+      "dtype": "str",
+      "description": "Person-gender-number of an attached pronoun suffix (e.g. 3MP in 'their hearts'); blank if none"
+    },
+    "conj_prefix": {
+      "dtype": "str",
+      "description": "Conjunction-like prefix tag on the word (w:CONJ+, f:CONJ+, f:REM+ ...); blank if none"
+    },
+    "prep_prefix": {
+      "dtype": "str",
+      "description": "Prepositional prefix tag on the word (bi+, l:P+, ka+ ...); blank if none"
+    },
+    "has_interrogative_prefix": {
+      "dtype": "bool",
+      "description": "True if the word carries the interrogative prefix A:INTG+"
+    },
+    "verb_aspect": {
+      "dtype": "str",
+      "description": "PERF / IMPF / IMPV if the mention itself is a verb; blank otherwise"
+    },
+    "verb_voice": {
+      "dtype": "str",
+      "description": "active / passive if the mention itself is a verb; blank otherwise"
+    },
+    "verb_mood": {
+      "dtype": "str",
+      "description": "QAC mood (IND implied, SUBJ, JUS) for imperfect verb mentions; blank otherwise"
+    },
+    "verb_form": {
+      "dtype": "str",
+      "description": "Verb form (I-XII; QAC leaves form I untagged) if the mention itself is a verb"
+    },
+    "prev_verb_lemma": {
+      "dtype": "str",
+      "description": "Nearest verb before the mention in the same ayah within 5 words: lemma"
+    },
+    "prev_verb_distance": {
+      "dtype": "Int64",
+      "description": "Nearest verb before the mention in the same ayah within 5 words: distance"
+    },
+    "prev_verb_aspect": {
+      "dtype": "str",
+      "description": "Nearest verb before the mention in the same ayah within 5 words: aspect"
+    },
+    "prev_verb_pgn": {
+      "dtype": "str",
+      "description": "Nearest verb before the mention in the same ayah within 5 words: pgn"
+    },
+    "prev_verb_voice": {
+      "dtype": "str",
+      "description": "Nearest verb before the mention in the same ayah within 5 words: voice"
+    },
+    "next_verb_lemma": {
+      "dtype": "str",
+      "description": "Nearest verb after the mention in the same ayah within 5 words: lemma"
+    },
+    "next_verb_distance": {
+      "dtype": "Int64",
+      "description": "Nearest verb after the mention in the same ayah within 5 words: distance"
+    },
+    "next_verb_aspect": {
+      "dtype": "str",
+      "description": "Nearest verb after the mention in the same ayah within 5 words: aspect"
+    },
+    "next_verb_pgn": {
+      "dtype": "str",
+      "description": "Nearest verb after the mention in the same ayah within 5 words: pgn"
+    },
+    "next_verb_voice": {
+      "dtype": "str",
+      "description": "Nearest verb after the mention in the same ayah within 5 words: voice"
+    },
+    "ayah_word_count": {
+      "dtype": "int64",
+      "description": "Words in the ayah (master word table; sums to the canonical 77,881). Length control"
+    },
+    "ayah_verbs_1P_active": {
+      "dtype": "int64",
+      "description": "Active verbs in the ayah whose stem is 1P ('We'); any referent"
+    },
+    "ayah_verbs_1S_active": {
+      "dtype": "int64",
+      "description": "Active verbs in the ayah whose stem is 1S ('I'); any referent"
+    },
+    "ayah_verbs_3MS_active": {
+      "dtype": "int64",
+      "description": "Active verbs in the ayah whose stem is 3MS ('He'); any referent"
+    },
+    "ayah_has_2nd_person": {
+      "dtype": "bool",
+      "description": "True if any verb stem or pronoun in the ayah is 2nd person (address)"
+    },
+    "ayah_has_interrogative": {
+      "dtype": "bool",
+      "description": "True if any word in the ayah has A:INTG+ or POS INTG"
+    }
+  },
+  "status": "provisional: follows natural_world_mentions.csv; rebuild after it",
+  "nearest_verb_window": 5
+}
