@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 267,
+  "dataset_count": 270,
   "datasets": [
     {
       "file_type": "csv",
@@ -7336,6 +7336,7 @@
         "tests/test_nature_discovery.py",
         "tests/test_oath_detector.py",
         "tests/test_surah_morphology_features.py",
+        "tests/test_verb_aspect.py",
         "tests/test_verb_class_candidates.py"
       ],
       "test_script_hashes": [
@@ -7382,6 +7383,10 @@
         {
           "file_path": "tests/test_surah_morphology_features.py",
           "sha256": "df707bfe5c6ad2fdf5ad6de4ae0c99e5de84392d2dcf8d936bb277f31f179e90"
+        },
+        {
+          "file_path": "tests/test_verb_aspect.py",
+          "sha256": "8bee9d7400d5552655eb639b65e1d1d772e265d80e4a057f96c7714f1104b3f4"
         },
         {
           "file_path": "tests/test_verb_class_candidates.py",
@@ -7735,7 +7740,8 @@
       "audit_script_hashes": [],
       "test_coverage": [
         "tests/test_natural_world_mention_grammar.py",
-        "tests/test_natural_world_mentions.py"
+        "tests/test_natural_world_mentions.py",
+        "tests/test_verb_aspect.py"
       ],
       "test_script_hashes": [
         {
@@ -7745,6 +7751,10 @@
         {
           "file_path": "tests/test_natural_world_mentions.py",
           "sha256": "4bc068f1471fe1e4fa69cd84f5e0de4597c4e717eba81ae3dec8d97ecf8be615"
+        },
+        {
+          "file_path": "tests/test_verb_aspect.py",
+          "sha256": "8bee9d7400d5552655eb639b65e1d1d772e265d80e4a057f96c7714f1104b3f4"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -25486,6 +25496,329 @@
         "manifest_provenance": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text."
       },
       "limitations": "BASELINE passage segmentation from rhyme-family, ruku and (if present) formula/oath boundaries, priority-ordered acceptance. No nature words, no revelation period/order, no third-party text.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "aspect_class_profile.csv",
+      "file_path": "results/exploratory/verb_aspect/aspect_class_profile.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "verb_class"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 11,
+      "column_count": 15,
+      "empty_header_columns": [],
+      "sha256": "ca98ae3f09e9aefeb2f9c48186ce46d875629910106fff8f682153b1ac70dee4",
+      "column_definitions": {
+        "verb_class": {
+          "dtype": "str",
+          "definition": "A4 proposed verb class (LLM proposal, unreviewed); 'unclassed' = lemma not in the A4 list",
+          "definition_source": "manifest"
+        },
+        "lemmas": {
+          "dtype": "int64",
+          "definition": "Distinct verb lemmas in the class",
+          "definition_source": "manifest"
+        },
+        "tokens": {
+          "dtype": "int64",
+          "definition": "PERF/IMPF verb tokens in those strata",
+          "definition_source": "manifest"
+        },
+        "near_perf": {
+          "dtype": "int64",
+          "definition": "Perfect tokens near a nature mention",
+          "definition_source": "manifest"
+        },
+        "near_impf": {
+          "dtype": "int64",
+          "definition": "Imperfect tokens near",
+          "definition_source": "manifest"
+        },
+        "near_impv": {
+          "dtype": "int64",
+          "definition": "Imperative tokens near",
+          "definition_source": "manifest"
+        },
+        "near_impf_share": {
+          "dtype": "float64",
+          "definition": "Imperfect share of PERF+IMPF tokens near",
+          "definition_source": "manifest"
+        },
+        "far_perf": {
+          "dtype": "int64",
+          "definition": "Perfect tokens far from nature mentions",
+          "definition_source": "manifest"
+        },
+        "far_impf": {
+          "dtype": "int64",
+          "definition": "Imperfect tokens far",
+          "definition_source": "manifest"
+        },
+        "far_impv": {
+          "dtype": "int64",
+          "definition": "Imperative tokens far",
+          "definition_source": "manifest"
+        },
+        "far_impf_share": {
+          "dtype": "float64",
+          "definition": "Imperfect share of PERF+IMPF tokens far",
+          "definition_source": "manifest"
+        },
+        "within_lemma_strata": {
+          "dtype": "int64",
+          "definition": "Lemmas of the class usable for the within-lemma OR",
+          "definition_source": "manifest"
+        },
+        "cmh_odds_ratio": {
+          "dtype": "float64",
+          "definition": "Mantel-Haenszel common odds ratio of imperfect, near vs far, within stratum",
+          "definition_source": "manifest"
+        },
+        "perm_p_two_sided": {
+          "dtype": "float64",
+          "definition": "Two-sided permutation p: near/far labels shuffled within stratum",
+          "definition_source": "manifest"
+        },
+        "status": {
+          "dtype": "str",
+          "definition": "Status of the row",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/verb_aspect.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/verb_aspect.py",
+          "sha256": "548aedf6726119af6a8b9510f19e14d136375ce5458303281267cdb2d7a91c16"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_verb_aspect.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_verb_aspect.py",
+          "sha256": "8bee9d7400d5552655eb639b65e1d1d772e265d80e4a057f96c7714f1104b3f4"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/verb_aspect/aspect_class_profile.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "aspect_lemma_shifts.csv",
+      "file_path": "results/exploratory/verb_aspect/aspect_lemma_shifts.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "lemma"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 56,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "45ef42640781200cc06aed66dbf540afb941e0b1484f2f1074cd87fb8e1efae9",
+      "column_definitions": {
+        "lemma": {
+          "dtype": "str",
+          "definition": "QAC verb lemma (Buckwalter)",
+          "definition_source": "manifest"
+        },
+        "tokens_near": {
+          "dtype": "int64",
+          "definition": "Tokens near a nature mention",
+          "definition_source": "manifest"
+        },
+        "tokens_far": {
+          "dtype": "int64",
+          "definition": "Tokens far from nature mentions",
+          "definition_source": "manifest"
+        },
+        "impf_share_near": {
+          "dtype": "float64",
+          "definition": "Share imperfect among near tokens (pooled, not stratified)",
+          "definition_source": "manifest"
+        },
+        "impf_share_far": {
+          "dtype": "float64",
+          "definition": "Share imperfect among far tokens (pooled, not stratified)",
+          "definition_source": "manifest"
+        },
+        "difference": {
+          "dtype": "float64",
+          "definition": "impf_share_near minus impf_share_far",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/verb_aspect.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/verb_aspect.py",
+          "sha256": "548aedf6726119af6a8b9510f19e14d136375ce5458303281267cdb2d7a91c16"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_verb_aspect.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_verb_aspect.py",
+          "sha256": "8bee9d7400d5552655eb639b65e1d1d772e265d80e4a057f96c7714f1104b3f4"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/verb_aspect/aspect_lemma_shifts.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "aspect_tests.csv",
+      "file_path": "results/exploratory/verb_aspect/aspect_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 9,
+      "column_count": 13,
+      "empty_header_columns": [],
+      "sha256": "9b56262f5fdc84ec076f01461276a0315296483b3b9eb3a2a7be8d72355d67c7",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "Test name (H12 primary, planned confound check, planned sensitivities a-g)",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "primary / planned_confound_check / planned_sensitivity",
+          "definition_source": "manifest"
+        },
+        "strata": {
+          "dtype": "int64",
+          "definition": "Strata (lemma, or lemma x narrative) with both aspects and both near/far states",
+          "definition_source": "manifest"
+        },
+        "tokens": {
+          "dtype": "int64",
+          "definition": "PERF/IMPF verb tokens in those strata",
+          "definition_source": "manifest"
+        },
+        "tokens_near": {
+          "dtype": "int64",
+          "definition": "Tokens near a nature mention",
+          "definition_source": "manifest"
+        },
+        "impf_share_near": {
+          "dtype": "float64",
+          "definition": "Share imperfect among near tokens (pooled, not stratified)",
+          "definition_source": "manifest"
+        },
+        "impf_share_far": {
+          "dtype": "float64",
+          "definition": "Share imperfect among far tokens (pooled, not stratified)",
+          "definition_source": "manifest"
+        },
+        "cmh_odds_ratio": {
+          "dtype": "float64",
+          "definition": "Mantel-Haenszel common odds ratio of imperfect, near vs far, within stratum",
+          "definition_source": "manifest"
+        },
+        "perm_p_two_sided": {
+          "dtype": "float64",
+          "definition": "Two-sided permutation p: near/far labels shuffled within stratum",
+          "definition_source": "manifest"
+        },
+        "n_perm": {
+          "dtype": "int64",
+          "definition": "Permutations",
+          "definition_source": "manifest"
+        },
+        "boot_ci_low": {
+          "dtype": "float64",
+          "definition": "2.5% quantile of the OR over surah bootstrap resamples (primary and confound only)",
+          "definition_source": "manifest"
+        },
+        "boot_ci_high": {
+          "dtype": "float64",
+          "definition": "97.5% quantile of the OR over surah bootstrap resamples (primary and confound only)",
+          "definition_source": "manifest"
+        },
+        "verdict": {
+          "dtype": "str",
+          "definition": "Decision rule of the spec, primary test only",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv",
+        "results/exploratory/verb_classes/verb_class_candidates.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/verb_aspect.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/verb_aspect.py",
+          "sha256": "548aedf6726119af6a8b9510f19e14d136375ce5458303281267cdb2d7a91c16"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_verb_aspect.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_verb_aspect.py",
+          "sha256": "8bee9d7400d5552655eb639b65e1d1d772e265d80e4a057f96c7714f1104b3f4"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/verb_aspect/aspect_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },

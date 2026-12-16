@@ -37,6 +37,9 @@ pre-registration, and period and order stay out of every analysis until then.
 | 8 | **Paired phenomena** and recurring sequences |
 | 9 | **Hadith uptake:** which nature verses the hadith literature quotes |
 
+**What has been found so far** (all exploratory) is summarised in plain language in
+**[docs/FINDINGS.md](docs/FINDINGS.md)**.
+
 Status, required data and open gaps for each question are in
 **[docs/research_questions.md](docs/research_questions.md)**. The builds that unlock them are
 ranked in **[docs/data_gap_report.md](docs/data_gap_report.md)**.

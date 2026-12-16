@@ -1,0 +1,91 @@
+{
+  "dataset_name": "aspect_tests.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/verb_aspect.py",
+  "built_at_utc": "2026-12-16T05:30:20+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    }
+  ],
+  "output_sha256": "9b56262f5fdc84ec076f01461276a0315296483b3b9eb3a2a7be8d72355d67c7",
+  "row_count": 9,
+  "key_columns": [
+    "test"
+  ],
+  "provenance_policy": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "test": {
+      "dtype": "str",
+      "description": "Test name (H12 primary, planned confound check, planned sensitivities a-g)"
+    },
+    "role": {
+      "dtype": "str",
+      "description": "primary / planned_confound_check / planned_sensitivity"
+    },
+    "strata": {
+      "dtype": "int64",
+      "description": "Strata (lemma, or lemma x narrative) with both aspects and both near/far states"
+    },
+    "tokens": {
+      "dtype": "int64",
+      "description": "PERF/IMPF verb tokens in those strata"
+    },
+    "tokens_near": {
+      "dtype": "int64",
+      "description": "Tokens near a nature mention"
+    },
+    "impf_share_near": {
+      "dtype": "float64",
+      "description": "Share imperfect among near tokens (pooled, not stratified)"
+    },
+    "impf_share_far": {
+      "dtype": "float64",
+      "description": "Share imperfect among far tokens (pooled, not stratified)"
+    },
+    "cmh_odds_ratio": {
+      "dtype": "float64",
+      "description": "Mantel-Haenszel common odds ratio of imperfect, near vs far, within stratum"
+    },
+    "perm_p_two_sided": {
+      "dtype": "float64",
+      "description": "Two-sided permutation p: near/far labels shuffled within stratum"
+    },
+    "n_perm": {
+      "dtype": "int64",
+      "description": "Permutations"
+    },
+    "boot_ci_low": {
+      "dtype": "float64",
+      "description": "2.5% quantile of the OR over surah bootstrap resamples (primary and confound only)"
+    },
+    "boot_ci_high": {
+      "dtype": "float64",
+      "description": "97.5% quantile of the OR over surah bootstrap resamples (primary and confound only)"
+    },
+    "verdict": {
+      "dtype": "str",
+      "description": "Decision rule of the spec, primary test only"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "spec_commit": "a741477",
+  "parameters": {
+    "seed": 20261216,
+    "n_perm": 10000,
+    "n_perm_descriptive": 2000,
+    "n_boot": 2000,
+    "window": 5,
+    "shift_min": 10
+  }
+}

@@ -1,9 +1,9 @@
-# Nature discovery pack (D1–D7)
+# Nature discovery pack (D1–D8)
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
 **Outputs:** `results/exploratory/nature_discovery/` (28 CSVs, each with a manifest).
-**Serves:** Q8 (D1, D5, D6, D7), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
+**Serves:** Q8 (D1, D5, D6, D7), Q3 (D2), Q6 (D3), Q1 (D4), Q2 (D8) in `docs/research_questions.md`.
 
 All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
 matched on QAC root + lemma + POS. That gives 1,733 nature ayahs, 642 of them with two or more
@@ -28,6 +28,7 @@ This matters for how much weight each p-value can carry.
 | D5 ordering tendencies | The D1 concept-level pair table; the number of candidate pairs only | **Planned.** The spec was committed (3374891) before the word-level features or the order direction were computed. |
 | D6 semantic ordering | D5 outputs, including the frequent pairs; lemma `lexname` counts only | **Planned.** Spec (7b7c5e0) and blind valence coding (7a1e096) were committed before the run. The blind class re-check was added afterwards. |
 | D7 pair-level relations | D5/D6 outputs, including the order of the frequent pairs | **Planned.** Spec, prompts and coding input (8f6c52a) committed before coding; coder outputs (dbde1b8) committed before the run. The v2 head-gloss recheck (62fa2cc, af0ba2f) was added after the run. |
+| D8 verb aspect near nature | Whole-text aspect counts per A4 verb class (`docs/verb_class_candidates.md`, committed 2026-11-28); B1's overall nearest-verb aspect counts. **Not seen:** any within-lemma comparison of aspect near vs far from nature words | **Planned** for H12. The class-level Q2 table is **descriptive only**, because its whole-text version was already public. |
 
 ## D1. Pair order (Q8)
 
@@ -170,6 +171,7 @@ Strongest leads, for the pre-registration and not to be read as results:
 | 7 | Noun pairs ("X wa-Y") are fixed in order (92 % of repeated pairs always in one order), but not by length, frequency, gender or number | D5, planned: all four q > 0.38; ML AUC 0.40 (p = 0.87) | Moderate–high for the negative (n = 107–519 types); syllable measure imperfect |
 | 8 | Nor does meaning, along lemma-level lines: animate-first, concrete-first and positive-first do not explain the order; pairs are frozen one by one | D6, planned: q = 0.08–0.76; blind class re-check 0.47–0.49; ML AUC 0.38 | Moderate for the negative (n = 81–133 types); one LLM coder per attribute; pair-level relations untested |
 | 9 | But a pair-level relation does: the **earlier** member comes first (parents→children, morning→evening, this world→hereafter, 3→4); cause first also passes; greater first does not | D7, planned: earlier 27/33 (q = 0.001), cause 19/26 (q = 0.04), greater 30/48 (q = 0.11); κ = 0.69–0.82; clean recheck: earlier 20/26 (p = 0.009), cause 13/18 (p = 0.10) | Lead–moderate: few decided pairs (26–33); LLM coders know the Quranic order (guesser 96 % right), so memorisation cannot be excluded; earlier and cause overlap (kinship) |
+| 10 | The same verb leans toward the imperfect near nature words (within lemma); descriptively, bring-forth / send-down verbs shift to the imperfect and create verbs to the perfect | D8, planned: OR 1.18, p = 0.0016, surah-bootstrap CI 1.04–1.32; survives narrative control and indicative-only; fades at ±2 words (p = 0.33). Class contrasts descriptive (OR 3.9, 3.1 vs 0.69), uncorrected | Moderate for H12 (modest effect); lead for the class contrast; aspect ≠ tense (conditional perfects) |
 
 ## Needs human review
 
@@ -589,3 +591,100 @@ D7h repeats the coding with **people**, preferably people who do not know the Qu
   rows, Finding 9 moves from lead to moderate. If not, Finding 9 is downgraded to "LLM coders
   only".
 * **Scoring code** is not written yet. It will be added after coding, implementing exactly this.
+
+
+## D8. Verb aspect near nature, within the same verb (specified before running)
+
+**Written and committed before any code for it was run (2026-12-16).** Serves Q2.
+
+**What is already known, and why it is not tested here.** `docs/verb_class_candidates.md` (A4)
+already prints whole-text aspect counts per verb class: create and send_down mostly perfect,
+move_flow mostly imperfect, bring_forth mixed. Q2's plain form ("creation in the perfect,
+sustaining in the imperfect") depends on which classes count as "creating" and "sustaining", and
+that grouping could now be chosen to fit. So D8 reports the class table **descriptively only**
+and tests a question nobody has looked at.
+
+**Question (H12).** Does the *same verb* lean toward the imperfect (ongoing, habitual: *yunzilu*,
+*yukhriju*) when it stands near a nature word, compared with its own uses elsewhere? Comparing a
+verb with itself means verb choice cannot produce the result.
+
+* **Units:** every verb token in the text: the first QAC stem with POS `V` in a word, aspect
+  `PERF` or `IMPF`. Imperatives are left out (they are a form of address, reported only
+  descriptively). Any person, any voice.
+* **Near nature:** another word of the same ayah within ±5 word positions is a strict nature
+  mention in `data/processed/natural_world_mentions.csv` (built 2026-12-16). The verb's own word
+  does not count. The window is the A4 / B1 window, fixed before this test.
+* **Strata:** lemmas with tokens in both aspects and in both near/far states.
+* **Statistic:** CMH common odds ratio of imperfect (vs perfect), near vs far, stratified by
+  lemma.
+* **p value:** near/far labels shuffled within each lemma, 10,000 times, **two-sided**
+  (|log OR| at least as large as observed). Seed 20261216.
+* **Expected direction, stated in advance:** OR > 1 (more imperfect near nature), from the "signs"
+  register that describes recurring processes. The test is two-sided anyway.
+* **Decision rule:** **supported** if p < 0.05 and OR > 1; **reversed** if p < 0.05 and OR < 1;
+  otherwise not supported.
+* **Robustness (reported, not decisive):** a 95 % CI for the OR from 2,000 bootstrap resamples of
+  surahs, because near-nature tokens cluster within surahs.
+* **Planned confound check:** narrative. The Task 2 cue, unchanged (as in D2b): a proper noun
+  other than *Allāh*, or *idh*. The same OR with strata = lemma × narrative state.
+* **Planned sensitivity analyses** (reported, no correction, not decisive):
+  (a) window ±2; (b) window ±10; (c) ayah level (any other nature mention in the ayah);
+  (d) **indicative imperfects only**, because *lam* + jussive (*lam yakun*) means the past and
+  subjunctives follow *an*; (e) verbs that are not themselves nature mentions;
+  (f) active voice only; (g) 3rd person only.
+* **Descriptive only:** the OR for each A4 class (no correction); the class × aspect table for
+  near-nature tokens; the lemmas with the largest within-lemma shifts (≥ 10 tokens on each side).
+* **What it would mean:** if supported, the imperfect is a register property of nature passages,
+  not only a property of the verbs used there. If not, Q2's aspect pattern is lexical: it comes
+  from which verbs appear, not from how they are used. Either way it is exploratory, a lead for
+  the pre-registration.
+* No revelation period or order, no `data/restricted/`, no glosses or tafsir.
+
+**Result (run after the spec above was committed in a741477): supported, modest.**
+Builder `src/exploratory/verb_aspect.py`, tests `tests/test_verb_aspect.py`, outputs in
+`results/exploratory/verb_aspect/` (`aspect_tests.csv`, `aspect_class_profile.csv`,
+`aspect_lemma_shifts.csv`).
+
+| Test | Tokens | Imperfect share near / far | CMH OR | p (two-sided) |
+|---|---|---|---|---|
+| **H12, within lemma, ±5** | 14,265 | 0.50 / 0.46 | **1.18** (surah bootstrap 95 % CI 1.04–1.32) | **0.0016** |
+| Confound check: lemma × narrative | 13,214 | 0.50 / 0.47 | 1.15 (CI 1.02–1.27) | 0.009 |
+| (a) window ±2 | 13,004 | 0.48 / 0.46 | 1.07 | 0.33 |
+| (b) window ±10 | 14,584 | 0.49 / 0.47 | 1.11 | 0.018 |
+| (c) ayah level | 14,685 | 0.49 / 0.46 | 1.13 | 0.005 |
+| (d) indicative imperfects only | 11,689 | 0.41 / 0.37 | 1.19 | 0.004 |
+| (e) verb is not itself a mention | 14,005 | 0.51 / 0.47 | 1.18 | 0.001 |
+| (f) active voice only | 13,256 | 0.50 / 0.46 | 1.19 | 0.001 |
+| (g) 3rd person only | 9,369 | 0.51 / 0.42 | 1.27 | 0.0005 |
+
+**Finding 10: the same verb leans toward the imperfect near nature words.** The effect is
+modest (OR 1.18) but survives the narrative control, the jussive check (d) and the surah
+bootstrap. It does **not** come from the words right next to the noun: with a ±2 window it fades
+(1.07, p = 0.33). The shift belongs to the surrounding passage, not to the verb–noun phrase,
+which fits the ayah-level result (c).
+
+**Descriptive only: classes pull in opposite directions** (`aspect_class_profile.csv`; A4 classes
+are unreviewed LLM proposals, no correction for 11 classes):
+
+| A4 class | Imperfect share near / far | Within-lemma OR | p |
+|---|---|---|---|
+| bring_forth (*akhraja*, *anbata*, *kharaja*, *baththa*) | 0.64 / 0.50 | 3.85 | < 0.001 |
+| send_down (*anzala*, *nazzala*, *arsala*, *awḥā*) | 0.28 / 0.15 | 3.06 | 0.003 |
+| create (*jaʿala*, *khalaqa*, *ansha'a* …) | 0.20 / 0.31 | 0.69 | 0.06 |
+| sustain_provide, destroy_punish, revive_give_life, natural_process | — | 0.62–1.14 | ≥ 0.4 |
+
+This is Q2's classic contrast, but **inside** the same verbs. Near nature, the verbs of bringing
+forth and sending down move toward the imperfect (*yukhriju*, *yunazzilu*: a recurring process).
+The verbs of making and creating move toward the perfect (*jaʿala lakumu l-arḍa*: a done act).
+The whole-text class aspect was public before D8, but these within-lemma, near-vs-far contrasts
+were not. Still, the class grouping is an unreviewed proposal and 11 classes were scanned, so
+this is a lead for the pre-registration, not a result.
+
+**Limits.**
+* **Aspect is not tense.** A perfect after *in* / *la-in* ("if") points to the future. That is
+  why *saʾala* leans perfect near nature: *wa-la-in saʾaltahum man khalaqa l-samāwāti*, "if you
+  ask them who created the heavens" (`aspect_lemma_shifts.csv`: 0.43 imperfect near vs 0.83
+  far). Conditional and other non-past perfects are not separated here.
+* "Near" means proximity, not syntax: the verb need not act on the nature word (see B1).
+* Labels are shuffled within lemma, as in D2b, so the p value ignores clustering by ayah. The
+  surah bootstrap is the check on that, and it agrees for the primary test.

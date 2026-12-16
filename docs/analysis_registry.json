@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 172,
-  "analysis_family_count": 49,
+  "dataset_count": 175,
+  "analysis_family_count": 50,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -1368,6 +1368,55 @@
         "multiplicity_scope": "None; descriptive, no tests.",
         "selection_and_normalization": "Atlas read with surah, ayah, rhy_rhyme_class, ruku_global_start only. No nature words, no revelation period or order.",
         "review_status": "exploratory baseline (not pre-registered); k/m conventions need human review"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/verb_aspect",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/verb_aspect.py",
+          "sha256": "548aedf6726119af6a8b9510f19e14d136375ce5458303281267cdb2d7a91c16"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/verb_aspect/aspect_class_profile.csv",
+        "results/exploratory/verb_aspect/aspect_lemma_shifts.csv",
+        "results/exploratory/verb_aspect/aspect_tests.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (not pre-registered); primary test planned before running",
+      "design": {
+        "analysis_question": "EXPLORATORY (D8; Q2): within the same verb lemma, is the imperfect (vs perfect) more frequent within 5 words of a strict nature mention than elsewhere? Spec committed (a741477) before any code ran. Per-class contrasts (A4 classes) descriptive only.",
+        "tested_variants": {
+          "H12": "CMH odds ratio stratified by lemma, two-sided within-lemma label permutation (10,000), surah bootstrap CI",
+          "confound": "strata lemma x narrative (Task 2 cue)",
+          "sensitivity": "window 2 and 10, ayah level, indicative imperfects only, verbs not themselves mentions, active only, 3rd person only",
+          "descriptive": "per A4 class within-lemma OR (2,000 permutations, uncorrected); lemma shifts with >= 10 tokens each side"
+        },
+        "null_model": "Near/far labels shuffled within lemma.",
+        "dependence_assumption": "Tokens cluster in ayahs and surahs; the within-lemma permutation ignores this, so a surah-resampling bootstrap CI is reported for the primary and confound tests.",
+        "effect_estimates": [
+          "CMH odds ratio",
+          "imperfect shares near and far"
+        ],
+        "confidence_intervals": "Surah bootstrap 95 % CI (2,000 resamples) for the primary and confound tests.",
+        "multiplicity_scope": "One primary test; sensitivities and class rows reported without correction and not decisive.",
+        "selection_and_normalization": "Strict mention table (data/processed/natural_world_mentions.csv). Verb classes are unreviewed A4 LLM proposals. Aspect is not tense (conditional perfects not separated). No revelation period or order read.",
+        "review_status": "exploratory (not pre-registered); primary test planned before running"
       }
     },
     {
@@ -6520,6 +6569,114 @@
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
       "interval_columns": []
+    },
+    {
+      "dataset_name": "aspect_class_profile.csv",
+      "file_path": "results/exploratory/verb_aspect/aspect_class_profile.csv",
+      "sha256": "ca98ae3f09e9aefeb2f9c48186ce46d875629910106fff8f682153b1ac70dee4",
+      "row_count": 11,
+      "column_count": 15,
+      "primary_key": [
+        "verb_class"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/verb_aspect.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/verb_aspect",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "aspect_lemma_shifts.csv",
+      "file_path": "results/exploratory/verb_aspect/aspect_lemma_shifts.csv",
+      "sha256": "45ef42640781200cc06aed66dbf540afb941e0b1484f2f1074cd87fb8e1efae9",
+      "row_count": 56,
+      "column_count": 6,
+      "primary_key": [
+        "lemma"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/verb_aspect.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/verb_aspect",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "aspect_tests.csv",
+      "file_path": "results/exploratory/verb_aspect/aspect_tests.csv",
+      "sha256": "9b56262f5fdc84ec076f01461276a0315296483b3b9eb3a2a7be8d72355d67c7",
+      "row_count": 9,
+      "column_count": 13,
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/verb_aspect.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/morphology_word_dataset.csv",
+          "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+          "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/verb_aspect",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "boot_ci_high",
+        "boot_ci_low"
+      ]
     },
     {
       "dataset_name": "verb_class_candidates.csv",

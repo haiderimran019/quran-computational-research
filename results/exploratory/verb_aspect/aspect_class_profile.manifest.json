@@ -1,0 +1,103 @@
+{
+  "dataset_name": "aspect_class_profile.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/verb_aspect.py",
+  "built_at_utc": "2026-12-16T05:30:20+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    },
+    {
+      "path": "results/exploratory/verb_classes/verb_class_candidates.csv",
+      "sha256": "e44438da3f01efb91748d226bf5911dc8b8723e3bbd10a737ba8763ddca06022"
+    }
+  ],
+  "output_sha256": "ca98ae3f09e9aefeb2f9c48186ce46d875629910106fff8f682153b1ac70dee4",
+  "row_count": 11,
+  "key_columns": [
+    "verb_class"
+  ],
+  "provenance_policy": "Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "verb_class": {
+      "dtype": "str",
+      "description": "A4 proposed verb class (LLM proposal, unreviewed); 'unclassed' = lemma not in the A4 list"
+    },
+    "lemmas": {
+      "dtype": "int64",
+      "description": "Distinct verb lemmas in the class"
+    },
+    "tokens": {
+      "dtype": "int64",
+      "description": "PERF/IMPF verb tokens in those strata"
+    },
+    "near_perf": {
+      "dtype": "int64",
+      "description": "Perfect tokens near a nature mention"
+    },
+    "near_impf": {
+      "dtype": "int64",
+      "description": "Imperfect tokens near"
+    },
+    "near_impv": {
+      "dtype": "int64",
+      "description": "Imperative tokens near"
+    },
+    "near_impf_share": {
+      "dtype": "float64",
+      "description": "Imperfect share of PERF+IMPF tokens near"
+    },
+    "far_perf": {
+      "dtype": "int64",
+      "description": "Perfect tokens far from nature mentions"
+    },
+    "far_impf": {
+      "dtype": "int64",
+      "description": "Imperfect tokens far"
+    },
+    "far_impv": {
+      "dtype": "int64",
+      "description": "Imperative tokens far"
+    },
+    "far_impf_share": {
+      "dtype": "float64",
+      "description": "Imperfect share of PERF+IMPF tokens far"
+    },
+    "within_lemma_strata": {
+      "dtype": "int64",
+      "description": "Lemmas of the class usable for the within-lemma OR"
+    },
+    "cmh_odds_ratio": {
+      "dtype": "float64",
+      "description": "Mantel-Haenszel common odds ratio of imperfect, near vs far, within stratum"
+    },
+    "perm_p_two_sided": {
+      "dtype": "float64",
+      "description": "Two-sided permutation p: near/far labels shuffled within stratum"
+    },
+    "status": {
+      "dtype": "str",
+      "description": "Status of the row"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "spec_commit": "a741477",
+  "parameters": {
+    "seed": 20261216,
+    "n_perm": 10000,
+    "n_perm_descriptive": 2000,
+    "n_boot": 2000,
+    "window": 5,
+    "shift_min": 10
+  }
+}
