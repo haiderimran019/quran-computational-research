@@ -112,6 +112,7 @@ Rhetorical questions and polemic that use nature.
   QAC. Task 2: `A:INTG` is among the top tokens of cluster 3, and cluster 1 (secondary) is the
   polemic cluster (3rd-person plural, *kafara*, negation).
 * **Now also exists (scout-builds, exploratory):** A1 detects polemic closings (*akthar … lā*, *bal … lā*, *afalā*, *qawm* + predicate) as context; A3 passages give argument-sized units.
+* **Now also exists (D9, exploratory, planned):** within surah and length, nature ayahs are not questions more often (OR 1.16, q = 0.10), but among questions the negated "have you not …?" form leans to nature (OR 1.76, q = 0.006; fragile to length), and verbs of seeing lean to nature (OR 1.55, q = 0.002) (`docs/nature_discovery.md`, D9; `docs/FINDINGS.md`, Finding 11).
 * **Missing:** the rhetorical-function annotation (Step 10), whose category list should add
   "polemic/refutation" (Task 2 suggestion); a rhetorical-vs-genuine question flag.
 * **Manual labels:** yes (rhetorical function; question type).

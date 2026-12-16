@@ -173,6 +173,7 @@ Strongest leads, for the pre-registration and not to be read as results:
 | 8 | Nor does meaning, along lemma-level lines: animate-first, concrete-first and positive-first do not explain the order; pairs are frozen one by one | D6, planned: q = 0.08–0.76; blind class re-check 0.47–0.49; ML AUC 0.38 | Moderate for the negative (n = 81–133 types); one LLM coder per attribute; pair-level relations untested |
 | 9 | But a pair-level relation does: the **earlier** member comes first (parents→children, morning→evening, this world→hereafter, 3→4); cause first also passes; greater first does not | D7, planned: earlier 27/33 (q = 0.001), cause 19/26 (q = 0.04), greater 30/48 (q = 0.11); κ = 0.69–0.82; clean recheck: earlier 20/26 (p = 0.009), cause 13/18 (p = 0.10) | Lead–moderate: few decided pairs (26–33); LLM coders know the Quranic order (guesser 96 % right), so memorisation cannot be excluded; earlier and cause overlap (kinship) |
 | 10 | The same verb leans toward the imperfect near nature words (within lemma); descriptively, bring-forth / send-down verbs shift to the imperfect and create verbs to the perfect | D8, planned: OR 1.18, p = 0.0016, surah-bootstrap CI 1.04–1.32; survives narrative control and indicative-only; fades at ±2 words (p = 0.33). Class contrasts descriptive (OR 3.9, 3.1 vs 0.69), uncorrected | Moderate for H12 (modest effect); lead for the class contrast; aspect ≠ tense (conditional perfects) |
+| 11 | Nature ayahs are not questions more often (within surah and length), but their questions are the negated "have you not …?" kind, and they carry verbs of seeing | D9, planned: H13 OR 1.16, q = 0.10 (not supported); H14 OR 1.76, q = 0.006; H15 OR 1.55, q = 0.002, survives narrative control (1.58) | Moderate for H15; lead for H14 (OR 1.30, p = 0.34 once length is added); moderate for the H13 negative |
 
 ## Needs human review
 
@@ -764,3 +765,57 @@ pre-registration.
 * No revelation period or order, no `data/restricted/`, no glosses or tafsir.
 * Questions are found by form. Rhetorical vs genuine questions are not separated (that needs the
   Step 10 annotation).
+
+**Result (run after the spec above was committed in 27d0879): H13 not supported; H14 and H15
+supported.** Builder `src/exploratory/nature_questions.py`, tests `tests/test_nature_questions.py`,
+outputs in `results/exploratory/nature_questions/` (`question_tests.csv`,
+`question_domain_profile.csv`, `question_forms.csv`, `question_position.csv`).
+
+One correction before the reported run: the first draft read only the first stem of each word, so
+it missed six multi-stem words whose second stem is the `INTG` particle (*fīma*, *amman*,
+*ʿamma*: 4:97, 10:31, 67:20, 67:21, 78:1, 79:43). The spec says B1's definition unchanged, so the
+code was fixed to match it (830 question ayahs, as B1). The verdicts were the same before and
+after.
+
+| Test | Ayahs in strata | Share nature / other | CMH OR (surah bootstrap 95 % CI) | p | BH q | Verdict |
+|---|---|---|---|---|---|---|
+| **H13 question** (surah × length) | 4,323 | 0.21 / 0.16 | 1.16 (0.98–1.39) | 0.10 | 0.10 | not supported |
+| **H14 negated question, among questions** (surah) | 680 | 0.34 / 0.22 | **1.76** (1.23–2.69) | 0.004 | 0.006 | **supported** |
+| **H15 verb of seeing** (surah × length) | 3,189 | 0.14 / 0.08 | **1.55** (1.23–1.94) | 0.0008 | 0.002 | **supported** |
+| Confound check: H13 × narrative | 3,813 | 0.22 / 0.17 | 1.17 (0.95–1.42) | 0.11 | | |
+| Confound check: H15 × narrative | 2,606 | 0.16 / 0.09 | 1.58 (1.23–2.00) | 0.0015 | | |
+| (a) H13, surah × exact length | 2,657 | 0.26 / 0.19 | 1.21 | 0.08 | | |
+| (b) H13 without sky/earth-only ayahs | 3,917 | 0.20 / 0.16 | 1.08 | 0.44 | | |
+| (c) H13 without human-biology-only ayahs | 4,153 | 0.22 / 0.16 | 1.19 | 0.07 | | |
+| (d) H13, prefix *a-* only | 3,511 | 0.17 / 0.11 | 1.37 | 0.007 | | |
+| (e) H13, non-narrative ayahs only | 3,474 | 0.21 / 0.16 | 1.19 | 0.09 | | |
+| (f) H14, surah × length | 276 | 0.38 / 0.31 | 1.30 | 0.34 | | |
+
+**Finding 11: nature is not questioned more often, but it is questioned differently, and it is
+looked at.**
+* **H13 (not supported).** The raw excess of questions in nature ayahs (17 % vs 12 %) is mostly
+  surah and length: within the same surah and length band the OR is 1.16 and the CI includes 1.
+  No sensitivity reaches p < 0.05 except (d).
+* **The form differs.** Yes/no questions with the prefix *a-* do lean toward nature (d: 1.37,
+  p = 0.007), and among questions the negated "have you not …?" form does (H14: 1.76). In the
+  forms table, *a-lam* opens 22 % of nature question ayahs against 11 % of the others, while
+  *mā* ("what?") is the reverse (6 % vs 12 %). Nature comes with the argumentative, rhetorical
+  question, not the information question. In 66 % of nature question ayahs the question comes
+  first, a median 5 words before the nature word (*a-lam tara anna llāha anzala …*).
+* **H15 (supported, robust).** Ayahs with nature carry a verb of seeing or looking more often in
+  the same surah at the same length (14 % vs 8 %, OR 1.55), and the narrative control does not
+  change it (1.58).
+
+**Limits.**
+* **H14 is fragile to length.** With surah × length strata only 276 question ayahs remain and the
+  OR falls to 1.30 (p = 0.34). The spec used surah-only strata for H14 because of this sparsity,
+  but longer ayahs may carry both *a-lam* and nature. Read H14 as a lead until it is
+  re-tested on a larger unit (passages) or in the pre-registration.
+* **(d) was planned but is not decisive**, and it overlaps with H14 (*a-lam* carries the prefix).
+* Seeing is partly literal: one sees the sky because it is there. H15 shows that the text joins
+  nature and sight; it does not show that the seeing is an argument.
+* **Descriptive only** (`question_domain_profile.csv`, 11 domains, no correction): the question
+  lean comes from "life, death, creation" (biology_general: OR 1.65, p = 0.003; *man khalaqa …?*)
+  and earth science (1.35, p = 0.02). Time, physics and the human body do not lean (OR ≤ 1).
+  Without sky/earth-only ayahs H13 shrinks to 1.08 (b).
+* Questions are found by form; rhetorical vs genuine questions are not separated.

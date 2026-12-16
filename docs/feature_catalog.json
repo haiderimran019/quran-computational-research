@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 270,
+  "dataset_count": 274,
   "datasets": [
     {
       "file_type": "csv",
@@ -7334,6 +7334,7 @@
         "tests/test_natural_world_mention_grammar.py",
         "tests/test_natural_world_mentions.py",
         "tests/test_nature_discovery.py",
+        "tests/test_nature_questions.py",
         "tests/test_oath_detector.py",
         "tests/test_surah_morphology_features.py",
         "tests/test_verb_aspect.py",
@@ -7375,6 +7376,10 @@
         {
           "file_path": "tests/test_nature_discovery.py",
           "sha256": "a05a53aa9a89f64aac7800756a353bc8ac796bd0ac7936b50258584438303185"
+        },
+        {
+          "file_path": "tests/test_nature_questions.py",
+          "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
         },
         {
           "file_path": "tests/test_oath_detector.py",
@@ -7741,6 +7746,7 @@
       "test_coverage": [
         "tests/test_natural_world_mention_grammar.py",
         "tests/test_natural_world_mentions.py",
+        "tests/test_nature_questions.py",
         "tests/test_verb_aspect.py"
       ],
       "test_script_hashes": [
@@ -7751,6 +7757,10 @@
         {
           "file_path": "tests/test_natural_world_mentions.py",
           "sha256": "4bc068f1471fe1e4fa69cd84f5e0de4597c4e717eba81ae3dec8d97ecf8be615"
+        },
+        {
+          "file_path": "tests/test_nature_questions.py",
+          "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
         },
         {
           "file_path": "tests/test_verb_aspect.py",
@@ -24607,6 +24617,375 @@
         "nat_concepts_distinct",
         "concepts"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "question_domain_profile.csv",
+      "file_path": "results/exploratory/nature_questions/question_domain_profile.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "domain"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 11,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "2faec39e00d7ae304cccf81321f367fed849384dd883cf38e975f83fc68e5544",
+      "column_definitions": {
+        "domain": {
+          "dtype": "str",
+          "definition": "Lexicon domain of the nature mentions",
+          "definition_source": "manifest"
+        },
+        "ayahs_domain": {
+          "dtype": "int64",
+          "definition": "Ayahs with a mention of this domain",
+          "definition_source": "manifest"
+        },
+        "question_share_domain": {
+          "dtype": "float64",
+          "definition": "Share of those ayahs that contain a question",
+          "definition_source": "manifest"
+        },
+        "ayahs_in_strata": {
+          "dtype": "int64",
+          "definition": "Ayahs (domain ayahs + non-nature ayahs) in usable strata",
+          "definition_source": "manifest"
+        },
+        "cmh_odds_ratio": {
+          "dtype": "float64",
+          "definition": "Mantel-Haenszel common odds ratio of the outcome, nature vs other, within stratum",
+          "definition_source": "manifest"
+        },
+        "perm_p_two_sided": {
+          "dtype": "float64",
+          "definition": "Two-sided permutation p: nature labels shuffled within stratum",
+          "definition_source": "manifest"
+        },
+        "n_perm": {
+          "dtype": "int64",
+          "definition": "Permutations",
+          "definition_source": "manifest"
+        },
+        "status": {
+          "dtype": "str",
+          "definition": "Status of the row",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_questions.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_questions.py",
+          "sha256": "44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_questions.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_questions.py",
+          "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_questions/question_domain_profile.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "question_forms.csv",
+      "file_path": "results/exploratory/nature_questions/question_forms.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "question_form_lemma"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 123,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "31d1193b60b1b01c10084ec93221bf77e55a31a567f7538a6945d219aaa81704",
+      "column_definitions": {
+        "question_form_lemma": {
+          "dtype": "str",
+          "definition": "QAC lemma of the stem carrying A:INTG+, or of the INTG particle (Buckwalter)",
+          "definition_source": "manifest"
+        },
+        "ayahs_nature": {
+          "dtype": "int64",
+          "definition": "Ayahs with a strict nature mention (in tests: within the usable strata; in forms: question ayahs using this form)",
+          "definition_source": "manifest"
+        },
+        "ayahs_other": {
+          "dtype": "int64",
+          "definition": "Question ayahs with no nature mention that use this form",
+          "definition_source": "manifest"
+        },
+        "share_of_nature_question_ayahs": {
+          "dtype": "float64",
+          "definition": "Share of nature question ayahs with this form",
+          "definition_source": "manifest"
+        },
+        "share_of_other_question_ayahs": {
+          "dtype": "float64",
+          "definition": "Share of other question ayahs with this form",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_questions.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_questions.py",
+          "sha256": "44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_questions.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_questions.py",
+          "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_questions/question_forms.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "question_position.csv",
+      "file_path": "results/exploratory/nature_questions/question_position.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "nature_question_ayahs"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 1,
+      "column_count": 4,
+      "empty_header_columns": [],
+      "sha256": "812a63742f04924b45814547a599bde83b287b55d9103b66ebe969cd66f6f5a4",
+      "column_definitions": {
+        "nature_question_ayahs": {
+          "dtype": "int64",
+          "definition": "Ayahs with both a nature mention and a question",
+          "definition_source": "manifest"
+        },
+        "question_before_first_mention": {
+          "dtype": "int64",
+          "definition": "Of those, ayahs whose first question marker precedes the first nature mention",
+          "definition_source": "manifest"
+        },
+        "share_question_first": {
+          "dtype": "float64",
+          "definition": "question_before_first_mention / nature_question_ayahs",
+          "definition_source": "manifest"
+        },
+        "median_words_question_to_mention": {
+          "dtype": "int64",
+          "definition": "Median word distance from the first question marker to the first mention, when the question comes first",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_questions.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_questions.py",
+          "sha256": "44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_questions.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_questions.py",
+          "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_questions/question_position.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "question_tests.csv",
+      "file_path": "results/exploratory/nature_questions/question_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 11,
+      "column_count": 16,
+      "empty_header_columns": [],
+      "sha256": "afc10b252324da59623b37eb32db1fffc3c36628f9c8cc2d2e87d0a0866b55c8",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "Test name (H13 primary; H14, H15 secondary; confound checks; sensitivities a-f)",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "primary / secondary / planned_confound_check / planned_sensitivity",
+          "definition_source": "manifest"
+        },
+        "outcome": {
+          "dtype": "str",
+          "definition": "q_any = question (A:INTG+ or INTG stem); q_neg = negated question; q_prefix = A:INTG+ only; sight = verb ra'aA / n~aZara / >aboSara",
+          "definition_source": "manifest"
+        },
+        "strata_columns": {
+          "dtype": "str",
+          "definition": "Columns that define the strata",
+          "definition_source": "manifest"
+        },
+        "strata": {
+          "dtype": "int64",
+          "definition": "Strata with both outcomes and both nature states",
+          "definition_source": "manifest"
+        },
+        "ayahs": {
+          "dtype": "int64",
+          "definition": "Ayahs in those strata",
+          "definition_source": "manifest"
+        },
+        "ayahs_nature": {
+          "dtype": "int64",
+          "definition": "Ayahs with a strict nature mention (in tests: within the usable strata; in forms: question ayahs using this form)",
+          "definition_source": "manifest"
+        },
+        "share_nature": {
+          "dtype": "float64",
+          "definition": "Outcome share among nature ayahs (pooled, not stratified)",
+          "definition_source": "manifest"
+        },
+        "share_other": {
+          "dtype": "float64",
+          "definition": "Outcome share among other ayahs (pooled, not stratified)",
+          "definition_source": "manifest"
+        },
+        "cmh_odds_ratio": {
+          "dtype": "float64",
+          "definition": "Mantel-Haenszel common odds ratio of the outcome, nature vs other, within stratum",
+          "definition_source": "manifest"
+        },
+        "perm_p_two_sided": {
+          "dtype": "float64",
+          "definition": "Two-sided permutation p: nature labels shuffled within stratum",
+          "definition_source": "manifest"
+        },
+        "n_perm": {
+          "dtype": "int64",
+          "definition": "Permutations",
+          "definition_source": "manifest"
+        },
+        "boot_ci_low": {
+          "dtype": "float64",
+          "definition": "2.5% quantile of the OR over surah bootstrap resamples (planned tests and confound checks)",
+          "definition_source": "manifest"
+        },
+        "boot_ci_high": {
+          "dtype": "float64",
+          "definition": "97.5% quantile of the OR over surah bootstrap resamples (planned tests and confound checks)",
+          "definition_source": "manifest"
+        },
+        "bh_q": {
+          "dtype": "float64",
+          "definition": "Benjamini-Hochberg q over the three planned tests (H13-H15 only)",
+          "definition_source": "manifest"
+        },
+        "verdict": {
+          "dtype": "str",
+          "definition": "Decision rule of the spec (H13-H15 only)",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_word_dataset.csv",
+        "data/processed/morphology_word_dataset.csv",
+        "data/processed/natural_world_mentions.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/nature_questions.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/nature_questions.py",
+          "sha256": "44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_nature_questions.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_nature_questions.py",
+          "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/nature_questions/question_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding."
+      },
+      "limitations": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
     },
     {
       "file_type": "csv",

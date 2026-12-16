@@ -1,0 +1,67 @@
+{
+  "dataset_name": "question_forms.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_questions.py",
+  "built_at_utc": "2026-12-16T12:28:42+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/master_word_dataset.csv",
+      "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    }
+  ],
+  "output_sha256": "31d1193b60b1b01c10084ec93221bf77e55a31a567f7538a6945d219aaa81704",
+  "row_count": 123,
+  "key_columns": [
+    "question_form_lemma"
+  ],
+  "provenance_policy": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "question_form_lemma": {
+      "dtype": "str",
+      "description": "QAC lemma of the stem carrying A:INTG+, or of the INTG particle (Buckwalter)"
+    },
+    "ayahs_nature": {
+      "dtype": "int64",
+      "description": "Ayahs with a strict nature mention (in tests: within the usable strata; in forms: question ayahs using this form)"
+    },
+    "ayahs_other": {
+      "dtype": "int64",
+      "description": "Question ayahs with no nature mention that use this form"
+    },
+    "share_of_nature_question_ayahs": {
+      "dtype": "float64",
+      "description": "Share of nature question ayahs with this form"
+    },
+    "share_of_other_question_ayahs": {
+      "dtype": "float64",
+      "description": "Share of other question ayahs with this form"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "spec_commit": "27d0879",
+  "parameters": {
+    "seed": 20261217,
+    "n_perm": 10000,
+    "n_perm_descriptive": 2000,
+    "n_boot": 2000,
+    "length_bands": 10,
+    "sight_lemmas": [
+      "ra'aA",
+      "n~aZara",
+      ">aboSara"
+    ]
+  }
+}

@@ -29,6 +29,12 @@ l-arḍa*, "He *made* the earth for you"). This is Q2's classic contrast ("creat
 ongoing"), but found inside the same verbs. Held back by unreviewed verb classes, 11 classes
 scanned, and aspect ≠ tense (a perfect after "if" points to the future).
 
+## New (2026-12-16): nature in questions (D9, planned test)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 11 | **Nature verses are not questions more often than other verses of the same surah and length, but when they ask, they ask "have you not …?", and they ask the reader to look.** The raw excess (17 % vs 12 % of ayahs) is mostly surah and length (OR 1.16, q = 0.10). Among questions, the negated *a-lam / a-fa-lā* form is more frequent with nature (34 % vs 22 %, OR 1.76, q = 0.006), and nature ayahs carry a verb of seeing or looking more often (14 % vs 8 %, OR 1.55, q = 0.002). | Spec committed before any code ran; compared within surah and length band; BH over three tests; surah-bootstrap CIs exclude 1 for H14 and H15; H15 survives the narrative control | Moderate for the seeing result and for the negative on questions; lead for "have you not" (it weakens to OR 1.30, p = 0.34 when length is also controlled) |
+
 ## Promising leads
 
 | # | Lead | What holds it back |

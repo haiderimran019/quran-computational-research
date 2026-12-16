@@ -1,0 +1,12 @@
+test,role,outcome,strata_columns,strata,ayahs,ayahs_nature,share_nature,share_other,cmh_odds_ratio,perm_p_two_sided,n_perm,boot_ci_low,boot_ci_high,bh_q,verdict
+H13_question,primary,q_any,surah x length_band,272,4323,1312,0.210366,0.157423,1.16333,0.10269,10000,0.976632,1.3925,0.10269,not supported
+H14_negated_question_among_questions,secondary,q_neg,surah,49,680,264,0.337121,0.223558,1.76013,0.00379962,10000,1.22956,2.68622,0.00569943,supported
+H15_verb_of_seeing,secondary,sight,surah x length_band,187,3189,1006,0.144135,0.0810811,1.54685,0.00079992,10000,1.23076,1.94045,0.00239976,supported
+confound_H13_x_narrative,planned_confound_check,q_any,surah x length_band x narrative,301,3813,1188,0.218855,0.165333,1.16771,0.105789,10000,0.953155,1.4221,,
+confound_H15_x_narrative,planned_confound_check,sight,surah x length_band x narrative,192,2606,842,0.16152,0.0929705,1.57739,0.00149985,10000,1.23096,2.00053,,
+a_H13_exact_length,planned_sensitivity,q_any,surah x ayah_word_count,335,2657,744,0.260753,0.188186,1.20939,0.0770923,10000,,,,
+b_H13_without_sky_earth_only,planned_sensitivity,q_any,surah x length_band,251,3917,1050,0.20381,0.160446,1.07941,0.440556,10000,,,,
+c_H13_without_human_biology_only,planned_sensitivity,q_any,surah x length_band,263,4153,1189,0.218671,0.158907,1.1883,0.0690931,10000,,,,
+d_H13_prefix_only,planned_sensitivity,q_prefix,surah x length_band,213,3511,1090,0.166055,0.106981,1.37247,0.00709929,10000,,,,
+e_H13_non_narrative_only,planned_sensitivity,q_any,surah x length_band,258,3474,1063,0.211665,0.157196,1.19245,0.0883912,10000,,,,
+f_H14_surah_x_length,planned_sensitivity,q_neg,surah x length_band,50,276,124,0.379032,0.309211,1.2978,0.340966,10000,,,,

@@ -125,6 +125,21 @@ FAMILY_DESIGNS = {
         ),
         "review_status": 'exploratory (not pre-registered); several tests post hoc; 3MS referent check pending',
     },
+    "src/exploratory/nature_questions.py": {
+        "analysis_question": (
+            'EXPLORATORY (D9; Q5): within the same surah and ayah-length decile, are ayahs with a strict nature mention more often questions (H13), more often negated "have you not" questions among questions (H14), and more often with a verb of seeing (H15)? Spec committed (27d0879) before any code ran.'
+        ),
+        "tested_variants": {'H13': 'question (A:INTG+ or INTG stem), strata surah x length decile', 'H14': 'negated question among question ayahs, strata surah', 'H15': "verb ra'aA / n~aZara / >aboSara, strata surah x length decile", 'confound': 'strata x narrative (Task 2 cue) for H13, H15', 'sensitivity': 'H13 exact length, without sky/earth-only, without human-biology-only, prefix only, non-narrative only; H14 surah x length', 'descriptive': 'per lexicon domain OR (2,000 permutations, uncorrected); question forms; question-before-mention share'},
+        "null_model": 'Nature labels shuffled within stratum.',
+        "dependence_assumption": 'Ayahs cluster in surahs; strata are within surah, and a surah-resampling bootstrap CI is reported for the planned tests and confound checks.',
+        "effect_estimates": ['CMH odds ratio', 'outcome shares in nature and other ayahs'],
+        "confidence_intervals": "Surah bootstrap 95 % CI (2,000 resamples) for the planned tests and confound checks.",
+        "multiplicity_scope": "Benjamini-Hochberg over the three planned tests; sensitivities and domain rows reported without correction and not decisive.",
+        "selection_and_normalization": (
+            'Strict mention table (data/processed/natural_world_mentions.csv). Questions found by form; rhetorical vs genuine not separated. No revelation period or order read.'
+        ),
+        "review_status": 'exploratory (not pre-registered); planned tests specified before running',
+    },
     "src/exploratory/verb_aspect.py": {
         "analysis_question": (
             'EXPLORATORY (D8; Q2): within the same verb lemma, is the imperfect (vs perfect) more frequent within 5 words of a strict nature mention than elsewhere? Spec committed (a741477) before any code ran. Per-class contrasts (A4 classes) descriptive only.'
@@ -578,6 +593,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/verb_aspect/[a-z0-9_]+\.csv"),
         "src/exploratory/verb_aspect.py",
+    ),
+    (
+        re.compile(r"results/exploratory/nature_questions/[a-z0-9_]+\.csv"),
+        "src/exploratory/nature_questions.py",
     ),
 ]
 

@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 175
-- Producer families: 50
+- Result datasets: 179
+- Producer families: 51
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -597,6 +597,26 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** D5/D6/D7 token shares: type bootstrap 95 % CIs; otherwise permutation and exact p values.
 - **Multiplicity scope:** BH within each table (pairs; lemmas; nouns per cue variant; enrichment cells). No correction across tables.
 - **Selection / normalization:** Strict lexicon (gloss-dependent entries excluded). Verb classes from the A4 candidate list. 3MS referent not resolved. Post hoc tests are labelled in the outputs and in docs/nature_discovery.md. No revelation period or order read.
+
+### `src/exploratory/nature_questions`
+
+- **Producer(s):** `src/exploratory/nature_questions.py`
+- **Review:** exploratory (not pre-registered); planned tests specified before running
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Outputs:**
+  - `results/exploratory/nature_questions/question_domain_profile.csv`
+  - `results/exploratory/nature_questions/question_forms.csv`
+  - `results/exploratory/nature_questions/question_position.csv`
+  - `results/exploratory/nature_questions/question_tests.csv`
+- **Question:** EXPLORATORY (D9; Q5): within the same surah and ayah-length decile, are ayahs with a strict nature mention more often questions (H13), more often negated "have you not" questions among questions (H14), and more often with a verb of seeing (H15)? Spec committed (27d0879) before any code ran.
+- **Tested variants:** {'H13': 'question (A:INTG+ or INTG stem), strata surah x length decile', 'H14': 'negated question among question ayahs, strata surah', 'H15': "verb ra'aA / n~aZara / >aboSara, strata surah x length decile", 'confound': 'strata x narrative (Task 2 cue) for H13, H15', 'sensitivity': 'H13 exact length, without sky/earth-only, without human-biology-only, prefix only, non-narrative only; H14 surah x length', 'descriptive': 'per lexicon domain OR (2,000 permutations, uncorrected); question forms; question-before-mention share'}
+- **Null model:** Nature labels shuffled within stratum.
+- **Dependence assumptions:** Ayahs cluster in surahs; strata are within surah, and a surah-resampling bootstrap CI is reported for the planned tests and confound checks.
+- **Effect estimates:** ['CMH odds ratio', 'outcome shares in nature and other ayahs']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000 resamples) for the planned tests and confound checks.
+- **Multiplicity scope:** Benjamini-Hochberg over the three planned tests; sensitivities and domain rows reported without correction and not decisive.
+- **Selection / normalization:** Strict mention table (data/processed/natural_world_mentions.csv). Questions found by form; rhetorical vs genuine not separated. No revelation period or order read.
 
 ### `src/exploratory/oath_detector`
 
@@ -2006,6 +2026,54 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_domain_profile.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 11 rows x 8 columns
+- **Primary key candidate:** ['domain'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `2faec39e00d7ae304cccf81321f367fed849384dd883cf38e975f83fc68e5544`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_forms.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 123 rows x 5 columns
+- **Primary key candidate:** ['question_form_lemma'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `31d1193b60b1b01c10084ec93221bf77e55a31a567f7538a6945d219aaa81704`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_position.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 1 rows x 4 columns
+- **Primary key candidate:** ['nature_question_ayahs'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `812a63742f04924b45814547a599bde83b287b55d9103b66ebe969cd66f6f5a4`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_tests.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 11 rows x 16 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `afc10b252324da59623b37eb32db1fffc3c36628f9c8cc2d2e87d0a0866b55c8`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['boot_ci_high', 'boot_ci_low']
 
 ### `results/exploratory/oaths/oath_counts.csv`
 

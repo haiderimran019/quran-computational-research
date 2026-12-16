@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 79 |
 | `raw` | 12 |
-| `results` | 175 |
+| `results` | 179 |
 | `validated` | 4 |
 
 ## Datasets
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_aspect.py`, `tests/test_verb_class_candidates.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_nature_questions.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_aspect.py`, `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -1904,7 +1904,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_natural_world_mentions.py`
 - **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_verb_aspect.py`
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_questions.py`, `tests/test_verb_aspect.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
@@ -6961,6 +6961,123 @@ this catalog is not a clean-release lockfile.
 | `concepts` | `str` | No curated definition is available for `concepts`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `nat_domains_distinct`, `nat_concepts_distinct`, `concepts`
+
+### `question_domain_profile.csv`
+
+- **Path:** `results/exploratory/nature_questions/question_domain_profile.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 11 × 8
+- **Primary key:** `domain`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_questions.py`
+- **Builder code SHA-256:** `src/exploratory/nature_questions.py`: `44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_questions.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `2faec39e00d7ae304cccf81321f367fed849384dd883cf38e975f83fc68e5544`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `domain` | `str` | Lexicon domain of the nature mentions | manifest |
+| `ayahs_domain` | `int64` | Ayahs with a mention of this domain | manifest |
+| `question_share_domain` | `float64` | Share of those ayahs that contain a question | manifest |
+| `ayahs_in_strata` | `int64` | Ayahs (domain ayahs + non-nature ayahs) in usable strata | manifest |
+| `cmh_odds_ratio` | `float64` | Mantel-Haenszel common odds ratio of the outcome, nature vs other, within stratum | manifest |
+| `perm_p_two_sided` | `float64` | Two-sided permutation p: nature labels shuffled within stratum | manifest |
+| `n_perm` | `int64` | Permutations | manifest |
+| `status` | `str` | Status of the row | manifest |
+
+### `question_forms.csv`
+
+- **Path:** `results/exploratory/nature_questions/question_forms.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 123 × 5
+- **Primary key:** `question_form_lemma`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_questions.py`
+- **Builder code SHA-256:** `src/exploratory/nature_questions.py`: `44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_questions.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `31d1193b60b1b01c10084ec93221bf77e55a31a567f7538a6945d219aaa81704`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `question_form_lemma` | `str` | QAC lemma of the stem carrying A:INTG+, or of the INTG particle (Buckwalter) | manifest |
+| `ayahs_nature` | `int64` | Ayahs with a strict nature mention (in tests: within the usable strata; in forms: question ayahs using this form) | manifest |
+| `ayahs_other` | `int64` | Question ayahs with no nature mention that use this form | manifest |
+| `share_of_nature_question_ayahs` | `float64` | Share of nature question ayahs with this form | manifest |
+| `share_of_other_question_ayahs` | `float64` | Share of other question ayahs with this form | manifest |
+
+### `question_position.csv`
+
+- **Path:** `results/exploratory/nature_questions/question_position.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 1 × 4
+- **Primary key:** `nature_question_ayahs`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_questions.py`
+- **Builder code SHA-256:** `src/exploratory/nature_questions.py`: `44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_questions.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `812a63742f04924b45814547a599bde83b287b55d9103b66ebe969cd66f6f5a4`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `nature_question_ayahs` | `int64` | Ayahs with both a nature mention and a question | manifest |
+| `question_before_first_mention` | `int64` | Of those, ayahs whose first question marker precedes the first nature mention | manifest |
+| `share_question_first` | `float64` | question_before_first_mention / nature_question_ayahs | manifest |
+| `median_words_question_to_mention` | `int64` | Median word distance from the first question marker to the first mention, when the question comes first | manifest |
+
+### `question_tests.csv`
+
+- **Path:** `results/exploratory/nature_questions/question_tests.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 11 × 16
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_questions.py`
+- **Builder code SHA-256:** `src/exploratory/nature_questions.py`: `44b50a4a37f909b4e80d312fb3297ada7017c3c0a440b8b74bde98bd623306e8`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_questions.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `afc10b252324da59623b37eb32db1fffc3c36628f9c8cc2d2e87d0a0866b55c8`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Test name (H13 primary; H14, H15 secondary; confound checks; sensitivities a-f) | manifest |
+| `role` | `str` | primary / secondary / planned_confound_check / planned_sensitivity | manifest |
+| `outcome` | `str` | q_any = question (A:INTG+ or INTG stem); q_neg = negated question; q_prefix = A:INTG+ only; sight = verb ra'aA / n~aZara / >aboSara | manifest |
+| `strata_columns` | `str` | Columns that define the strata | manifest |
+| `strata` | `int64` | Strata with both outcomes and both nature states | manifest |
+| `ayahs` | `int64` | Ayahs in those strata | manifest |
+| `ayahs_nature` | `int64` | Ayahs with a strict nature mention (in tests: within the usable strata; in forms: question ayahs using this form) | manifest |
+| `share_nature` | `float64` | Outcome share among nature ayahs (pooled, not stratified) | manifest |
+| `share_other` | `float64` | Outcome share among other ayahs (pooled, not stratified) | manifest |
+| `cmh_odds_ratio` | `float64` | Mantel-Haenszel common odds ratio of the outcome, nature vs other, within stratum | manifest |
+| `perm_p_two_sided` | `float64` | Two-sided permutation p: nature labels shuffled within stratum | manifest |
+| `n_perm` | `int64` | Permutations | manifest |
+| `boot_ci_low` | `float64` | 2.5% quantile of the OR over surah bootstrap resamples (planned tests and confound checks) | manifest |
+| `boot_ci_high` | `float64` | 97.5% quantile of the OR over surah bootstrap resamples (planned tests and confound checks) | manifest |
+| `bh_q` | `float64` | Benjamini-Hochberg q over the three planned tests (H13-H15 only) | manifest |
+| `verdict` | `str` | Decision rule of the spec (H13-H15 only) | manifest |
 
 ### `oath_counts.csv`
 

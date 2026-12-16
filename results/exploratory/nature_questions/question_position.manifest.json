@@ -1,0 +1,63 @@
+{
+  "dataset_name": "question_position.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_questions.py",
+  "built_at_utc": "2026-12-16T12:28:42+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/master_word_dataset.csv",
+      "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    }
+  ],
+  "output_sha256": "812a63742f04924b45814547a599bde83b287b55d9103b66ebe969cd66f6f5a4",
+  "row_count": 1,
+  "key_columns": [
+    "nature_question_ayahs"
+  ],
+  "provenance_policy": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "nature_question_ayahs": {
+      "dtype": "int64",
+      "description": "Ayahs with both a nature mention and a question"
+    },
+    "question_before_first_mention": {
+      "dtype": "int64",
+      "description": "Of those, ayahs whose first question marker precedes the first nature mention"
+    },
+    "share_question_first": {
+      "dtype": "float64",
+      "description": "question_before_first_mention / nature_question_ayahs"
+    },
+    "median_words_question_to_mention": {
+      "dtype": "float64",
+      "description": "Median word distance from the first question marker to the first mention, when the question comes first"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "spec_commit": "27d0879",
+  "parameters": {
+    "seed": 20261217,
+    "n_perm": 10000,
+    "n_perm_descriptive": 2000,
+    "n_boot": 2000,
+    "length_bands": 10,
+    "sight_lemmas": [
+      "ra'aA",
+      "n~aZara",
+      ">aboSara"
+    ]
+  }
+}
