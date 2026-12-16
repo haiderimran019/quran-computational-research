@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 79 |
 | `raw` | 12 |
-| `results` | 172 |
+| `results` | 175 |
 | `validated` | 4 |
 
 ## Datasets
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_aspect.py`, `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -1904,7 +1904,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_natural_world_mentions.py`
 - **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_verb_aspect.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
@@ -7240,6 +7240,103 @@ this catalog is not a clean-release lockfile.
 | `variant` | `str` | Variant, or rhyme definition and run threshold, the metric describes. | manifest |
 | `metric` | `str` | Metric name. | manifest |
 | `value` | `float64` | Computed value. | manifest |
+
+### `aspect_class_profile.csv`
+
+- **Path:** `results/exploratory/verb_aspect/aspect_class_profile.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 11 × 15
+- **Primary key:** `verb_class`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/verb_aspect.py`
+- **Builder code SHA-256:** `src/exploratory/verb_aspect.py`: `548aedf6726119af6a8b9510f19e14d136375ce5458303281267cdb2d7a91c16`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_verb_aspect.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `ca98ae3f09e9aefeb2f9c48186ce46d875629910106fff8f682153b1ac70dee4`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `verb_class` | `str` | A4 proposed verb class (LLM proposal, unreviewed); 'unclassed' = lemma not in the A4 list | manifest |
+| `lemmas` | `int64` | Distinct verb lemmas in the class | manifest |
+| `tokens` | `int64` | PERF/IMPF verb tokens in those strata | manifest |
+| `near_perf` | `int64` | Perfect tokens near a nature mention | manifest |
+| `near_impf` | `int64` | Imperfect tokens near | manifest |
+| `near_impv` | `int64` | Imperative tokens near | manifest |
+| `near_impf_share` | `float64` | Imperfect share of PERF+IMPF tokens near | manifest |
+| `far_perf` | `int64` | Perfect tokens far from nature mentions | manifest |
+| `far_impf` | `int64` | Imperfect tokens far | manifest |
+| `far_impv` | `int64` | Imperative tokens far | manifest |
+| `far_impf_share` | `float64` | Imperfect share of PERF+IMPF tokens far | manifest |
+| `within_lemma_strata` | `int64` | Lemmas of the class usable for the within-lemma OR | manifest |
+| `cmh_odds_ratio` | `float64` | Mantel-Haenszel common odds ratio of imperfect, near vs far, within stratum | manifest |
+| `perm_p_two_sided` | `float64` | Two-sided permutation p: near/far labels shuffled within stratum | manifest |
+| `status` | `str` | Status of the row | manifest |
+
+### `aspect_lemma_shifts.csv`
+
+- **Path:** `results/exploratory/verb_aspect/aspect_lemma_shifts.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 56 × 6
+- **Primary key:** `lemma`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/verb_aspect.py`
+- **Builder code SHA-256:** `src/exploratory/verb_aspect.py`: `548aedf6726119af6a8b9510f19e14d136375ce5458303281267cdb2d7a91c16`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_verb_aspect.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `45ef42640781200cc06aed66dbf540afb941e0b1484f2f1074cd87fb8e1efae9`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `lemma` | `str` | QAC verb lemma (Buckwalter) | manifest |
+| `tokens_near` | `int64` | Tokens near a nature mention | manifest |
+| `tokens_far` | `int64` | Tokens far from nature mentions | manifest |
+| `impf_share_near` | `float64` | Share imperfect among near tokens (pooled, not stratified) | manifest |
+| `impf_share_far` | `float64` | Share imperfect among far tokens (pooled, not stratified) | manifest |
+| `difference` | `float64` | impf_share_near minus impf_share_far | manifest |
+
+### `aspect_tests.csv`
+
+- **Path:** `results/exploratory/verb_aspect/aspect_tests.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 9 × 13
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/verb_aspect.py`
+- **Builder code SHA-256:** `src/exploratory/verb_aspect.py`: `548aedf6726119af6a8b9510f19e14d136375ce5458303281267cdb2d7a91c16`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_verb_aspect.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory within-lemma comparison of verb aspect near and far from strict nature mentions, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `9b56262f5fdc84ec076f01461276a0315296483b3b9eb3a2a7be8d72355d67c7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Test name (H12 primary, planned confound check, planned sensitivities a-g) | manifest |
+| `role` | `str` | primary / planned_confound_check / planned_sensitivity | manifest |
+| `strata` | `int64` | Strata (lemma, or lemma x narrative) with both aspects and both near/far states | manifest |
+| `tokens` | `int64` | PERF/IMPF verb tokens in those strata | manifest |
+| `tokens_near` | `int64` | Tokens near a nature mention | manifest |
+| `impf_share_near` | `float64` | Share imperfect among near tokens (pooled, not stratified) | manifest |
+| `impf_share_far` | `float64` | Share imperfect among far tokens (pooled, not stratified) | manifest |
+| `cmh_odds_ratio` | `float64` | Mantel-Haenszel common odds ratio of imperfect, near vs far, within stratum | manifest |
+| `perm_p_two_sided` | `float64` | Two-sided permutation p: near/far labels shuffled within stratum | manifest |
+| `n_perm` | `int64` | Permutations | manifest |
+| `boot_ci_low` | `float64` | 2.5% quantile of the OR over surah bootstrap resamples (primary and confound only) | manifest |
+| `boot_ci_high` | `float64` | 97.5% quantile of the OR over surah bootstrap resamples (primary and confound only) | manifest |
+| `verdict` | `str` | Decision rule of the spec, primary test only | manifest |
 
 ### `verb_class_candidates.csv`
 

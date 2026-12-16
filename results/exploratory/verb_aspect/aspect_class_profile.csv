@@ -1,0 +1,12 @@
+verb_class,lemmas,tokens,near_perf,near_impf,near_impv,near_impf_share,far_perf,far_impf,far_impv,far_impf_share,within_lemma_strata,cmh_odds_ratio,perm_p_two_sided,status
+bring_forth,4,173,31,56,3,0.643678,35,35,13,0.5,3,3.85197,0.00049975,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+create,12,680,256,65,3,0.202492,229,103,24,0.310241,12,0.690158,0.0614693,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+destroy_punish,8,221,28,28,1,0.5,82,82,0,0.5,7,1.14017,0.823588,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+natural_process,6,121,8,84,10,0.913043,2,14,3,0.875,4,0.620582,0.62069,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+other,119,10883,878,903,193,0.507019,4379,3570,960,0.449113,107,1.14679,0.0354823,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+praise_prostrate,6,274,14,37,14,0.72549,32,117,60,0.785235,5,2.35504,0.12044,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+revive_give_life,5,187,29,56,1,0.658824,34,59,8,0.634409,5,0.742168,0.428286,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+send_down,4,447,73,28,1,0.277228,284,51,10,0.152239,4,3.05966,0.0029985,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+subjugate,1,22,19,0,0,0,3,0,0,0,0,,,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+sustain_provide,11,465,61,30,12,0.32967,236,90,36,0.276074,10,1.06643,0.795602,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)
+unclassed (not in A4 list),1299,5883,426,525,76,0.55205,2011,2397,448,0.543784,239,1.27341,0.0384808,descriptive only (A4 classes are LLM proposals; whole-text class aspect was public before D8)

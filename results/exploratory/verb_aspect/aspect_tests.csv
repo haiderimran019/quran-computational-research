@@ -1,0 +1,10 @@
+test,role,strata,tokens,tokens_near,impf_share_near,impf_share_far,cmh_odds_ratio,perm_p_two_sided,n_perm,boot_ci_low,boot_ci_high,verdict
+H12_within_lemma_window5,primary,396,14265,3007,0.500499,0.463404,1.17701,0.00159984,10000,1.04353,1.32155,supported
+confound_lemma_x_narrative,planned_confound_check,456,13214,2792,0.502149,0.466225,1.14761,0.00949905,10000,1.02004,1.26909,
+a_window2,planned_sensitivity,318,13004,1602,0.475655,0.460446,1.06816,0.331567,10000,,,
+b_window10,planned_sensitivity,424,14584,4118,0.492958,0.465985,1.11418,0.0182982,10000,,,
+c_ayah_level,planned_sensitivity,438,14685,5020,0.494821,0.463942,1.1271,0.00549945,10000,,,
+d_indicative_imperfect_only,planned_sensitivity,338,11689,2447,0.411524,0.371889,1.18679,0.00429957,10000,,,
+e_verb_not_a_mention,planned_sensitivity,391,14005,2834,0.512703,0.465133,1.17672,0.00109989,10000,,,
+f_active_only,planned_sensitivity,375,13256,2822,0.500709,0.464251,1.19194,0.0009999,10000,,,
+g_third_person_only,planned_sensitivity,307,9369,1988,0.506036,0.419997,1.2682,0.00049995,10000,,,

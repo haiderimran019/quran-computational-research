@@ -125,6 +125,21 @@ FAMILY_DESIGNS = {
         ),
         "review_status": 'exploratory (not pre-registered); several tests post hoc; 3MS referent check pending',
     },
+    "src/exploratory/verb_aspect.py": {
+        "analysis_question": (
+            'EXPLORATORY (D8; Q2): within the same verb lemma, is the imperfect (vs perfect) more frequent within 5 words of a strict nature mention than elsewhere? Spec committed (a741477) before any code ran. Per-class contrasts (A4 classes) descriptive only.'
+        ),
+        "tested_variants": {'H12': 'CMH odds ratio stratified by lemma, two-sided within-lemma label permutation (10,000), surah bootstrap CI', 'confound': 'strata lemma x narrative (Task 2 cue)', 'sensitivity': 'window 2 and 10, ayah level, indicative imperfects only, verbs not themselves mentions, active only, 3rd person only', 'descriptive': 'per A4 class within-lemma OR (2,000 permutations, uncorrected); lemma shifts with >= 10 tokens each side'},
+        "null_model": 'Near/far labels shuffled within lemma.',
+        "dependence_assumption": 'Tokens cluster in ayahs and surahs; the within-lemma permutation ignores this, so a surah-resampling bootstrap CI is reported for the primary and confound tests.',
+        "effect_estimates": ['CMH odds ratio', 'imperfect shares near and far'],
+        "confidence_intervals": "Surah bootstrap 95 % CI (2,000 resamples) for the primary and confound tests.",
+        "multiplicity_scope": "One primary test; sensitivities and class rows reported without correction and not decisive.",
+        "selection_and_normalization": (
+            'Strict mention table (data/processed/natural_world_mentions.csv). Verb classes are unreviewed A4 LLM proposals. Aspect is not tense (conditional perfects not separated). No revelation period or order read.'
+        ),
+        "review_status": 'exploratory (not pre-registered); primary test planned before running',
+    },
     "src/exploratory/data_gap_facts.py": {
         "analysis_question": (
             "EXPLORATORY inventory for docs/data_gap_report.md: counts of what existing data can and "
@@ -559,6 +574,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/nature_discovery/[a-z0-9_]+\.csv"),
         "src/exploratory/nature_discovery.py",
+    ),
+    (
+        re.compile(r"results/exploratory/verb_aspect/[a-z0-9_]+\.csv"),
+        "src/exploratory/verb_aspect.py",
     ),
 ]
 

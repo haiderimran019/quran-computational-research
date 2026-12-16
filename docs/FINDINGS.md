@@ -16,6 +16,19 @@ pre-registration (Step 12) is written.
 | 1 | **Nature words come in a near-fixed order.** Sky before earth in 201 of 222 ayahs, night before day 40/42, sun before moon 17/18, hearing before sight 13/14. The pairs also fit one consistent overall ranking: creation, sky and night early; moon, fruit and sight late. | 15 pairs significant, each confirmed surah by surah, so a repeated stock phrase cannot drive it; overall order beats a shuffle null (p < 0.001) | High (descriptive) |
 | 4 | **"We" is the voice of history, "He" the voice of the cosmos.** Drowning, destroying and saving peoples, sending messengers and revealing are told mostly as "We". Giving life and death, subjugating nature and originating creation are told mostly as "He". | 12 verbs hold up after removing a grammar confound (*huwa lladhī khalaqa*); a test planned in advance (D2b) supported it: "We" about twice as likely in narrative ayahs for the same verb (p = 0.0001) | Moderate–high. Caveat: "He" is not always God; the 86-row voice-referent sheet settles it |
 
+## New (2026-12-16): verb aspect near nature (D8, planned test)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 10 | **Near nature words, the same verb leans toward the imperfect** (ongoing: *yunzilu*, *yukhriju*) rather than the perfect. The effect is modest: about 50 % vs 46 % imperfect. | Spec committed before any code ran; compares each verb with itself, so verb choice cannot drive it; OR 1.18, p = 0.0016, surah-bootstrap CI 1.04–1.32; survives the narrative control and the *lam* + jussive check | Moderate (small effect; fades within ±2 words, so it is a passage-level register, not a phrase-level one) |
+
+**Lead from the same run (descriptive, uncorrected):** the verb classes pull in opposite
+directions. Near nature, **bring-forth and send-down verbs shift to the imperfect** (OR 3.9 and
+3.1), while **creation verbs shift to the perfect** (OR 0.69, p = 0.06; e.g. *jaʿala lakumu
+l-arḍa*, "He *made* the earth for you"). This is Q2's classic contrast ("creation done, sustaining
+ongoing"), but found inside the same verbs. Held back by unreviewed verb classes, 11 classes
+scanned, and aspect ≠ tense (a perfect after "if" points to the future).
+
 ## Promising leads
 
 | # | Lead | What holds it back |

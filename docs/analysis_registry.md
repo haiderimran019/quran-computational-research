@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 172
-- Producer families: 49
+- Result datasets: 175
+- Producer families: 50
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -638,6 +638,25 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** None, except Wilson intervals where stated.
 - **Multiplicity scope:** None; descriptive, no tests.
 - **Selection / normalization:** Atlas read with surah, ayah, rhy_rhyme_class, ruku_global_start only. No nature words, no revelation period or order.
+
+### `src/exploratory/verb_aspect`
+
+- **Producer(s):** `src/exploratory/verb_aspect.py`
+- **Review:** exploratory (not pre-registered); primary test planned before running
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Outputs:**
+  - `results/exploratory/verb_aspect/aspect_class_profile.csv`
+  - `results/exploratory/verb_aspect/aspect_lemma_shifts.csv`
+  - `results/exploratory/verb_aspect/aspect_tests.csv`
+- **Question:** EXPLORATORY (D8; Q2): within the same verb lemma, is the imperfect (vs perfect) more frequent within 5 words of a strict nature mention than elsewhere? Spec committed (a741477) before any code ran. Per-class contrasts (A4 classes) descriptive only.
+- **Tested variants:** {'H12': 'CMH odds ratio stratified by lemma, two-sided within-lemma label permutation (10,000), surah bootstrap CI', 'confound': 'strata lemma x narrative (Task 2 cue)', 'sensitivity': 'window 2 and 10, ayah level, indicative imperfects only, verbs not themselves mentions, active only, 3rd person only', 'descriptive': 'per A4 class within-lemma OR (2,000 permutations, uncorrected); lemma shifts with >= 10 tokens each side'}
+- **Null model:** Near/far labels shuffled within lemma.
+- **Dependence assumptions:** Tokens cluster in ayahs and surahs; the within-lemma permutation ignores this, so a surah-resampling bootstrap CI is reported for the primary and confound tests.
+- **Effect estimates:** ['CMH odds ratio', 'imperfect shares near and far']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000 resamples) for the primary and confound tests.
+- **Multiplicity scope:** One primary test; sensitivities and class rows reported without correction and not decisive.
+- **Selection / normalization:** Strict mention table (data/processed/natural_world_mentions.csv). Verb classes are unreviewed A4 LLM proposals. Aspect is not tense (conditional perfects not separated). No revelation period or order read.
 
 ### `src/exploratory/verb_class_candidates`
 
@@ -2095,6 +2114,42 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
+
+### `results/exploratory/verb_aspect/aspect_class_profile.csv`
+
+- **Family:** `src/exploratory/verb_aspect`
+- **Shape:** 11 rows x 15 columns
+- **Primary key candidate:** ['verb_class'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `ca98ae3f09e9aefeb2f9c48186ce46d875629910106fff8f682153b1ac70dee4`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/verb_aspect/aspect_lemma_shifts.csv`
+
+- **Family:** `src/exploratory/verb_aspect`
+- **Shape:** 56 rows x 6 columns
+- **Primary key candidate:** ['lemma'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `45ef42640781200cc06aed66dbf540afb941e0b1484f2f1074cd87fb8e1efae9`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/verb_aspect/aspect_tests.csv`
+
+- **Family:** `src/exploratory/verb_aspect`
+- **Shape:** 9 rows x 13 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `9b56262f5fdc84ec076f01461276a0315296483b3b9eb3a2a7be8d72355d67c7`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['boot_ci_high', 'boot_ci_low']
 
 ### `results/exploratory/verb_classes/verb_class_candidates.csv`
 

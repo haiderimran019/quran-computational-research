@@ -65,6 +65,7 @@ Is creation of nature told in the perfect and its sustaining in the imperfect?
 * **Exists:** aspect (PERF/IMPF/IMPV) for every verb in QAC; Task 2 cluster 3 (secondary
   solution) is built around perfect verbs of divine action (*jaʿala*, *anzala*, *arsala*).
 * **Now also exists (scout-builds, exploratory):** `results/exploratory/verb_classes/verb_class_candidates.csv` (A4, `docs/verb_class_candidates.md`): 176 verb lemmas near strict nature words (±5-word window) with aspect counts and LLM-proposed classes (create, send_down, bring_forth, sustain_provide, subjugate, destroy_punish, praise_prostrate, revive_give_life, move_flow, other). Candidates only; awaiting your approval.
+* **Now also exists (D8, exploratory, planned):** within the same verb, the imperfect is more likely near nature words (OR 1.18, p = 0.0016); descriptively, bring-forth / send-down verbs shift to the imperfect and create verbs to the perfect near nature (`docs/nature_discovery.md`, D8; `docs/FINDINGS.md`, Finding 10). B1 grammar columns: `docs/natural_world_mention_grammar.md`.
 * **Missing:** the link from a nature word to its governing verb (needs syntax or a validated
   window heuristic); a small verb-class list (creating/sustaining/destroying), reviewed by hand.
 * **Manual labels:** yes, the verb-class list (short) and a validation sample of verb–noun links.
