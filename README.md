@@ -52,8 +52,8 @@ of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
 | 3. Machine-learning scouting (clusters, embeddings, style model) | ✅ Done (exploratory) |
 | 4. Nature dataset: concept list, mention table, grammar columns | 🟡 Built; final version waits on the human review sheets |
 | 5. Exploratory tests (D1–D9) | 🟡 Ongoing: 9 tests run, 11 findings |
-| 6. Pre-registration: write the predictions down before looking | 🟡 Draft written, awaiting the owner's decisions: [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md) |
-| 7. Confirmatory tests, including change across revelation | ⬜ After step 6 |
+| 6. Pre-registration: write the predictions down before looking | ✅ Frozen 2026-12-16: [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md) |
+| 7. Confirmatory tests, including change across revelation | ⬜ Next: build the code on scrambled labels, then one real run |
 
 ## The questions
 
@@ -168,7 +168,7 @@ Currently archived: the "numerical architecture" family (primes, digit sums, rem
 * [docs/FINDINGS.md](docs/FINDINGS.md): everything found so far, in plain words
 * [docs/research_questions.md](docs/research_questions.md): the questions and their status
 * [docs/data_gap_report.md](docs/data_gap_report.md): what to build next
-* [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md): the draft pre-registration (predictions for the change across revelation)
+* [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md): the frozen pre-registration (predictions for the change across revelation)
 * [docs/review/README.md](docs/review/README.md): the human review sheets
 * [docs/nature_discovery.md](docs/nature_discovery.md): full methods and numbers for D1–D9
 

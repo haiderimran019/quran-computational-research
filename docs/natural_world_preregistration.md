@@ -1,7 +1,7 @@
 # Pre-registration: does the Qur'an's use of nature change across revelation?
 
-**Status: DRAFT, not frozen.** Written 2026-12-16 by the assistant for the owner's review.
-Nothing in this file may be tested until it is frozen.
+**Status: FROZEN** on 2026-12-16, after the owner accepted the recommended answers to the open
+decisions (section 9). Drafted 2026-12-16 by the assistant; no test had been run.
 
 **How it gets frozen.** The owner reviews it, answers the open decisions at the end, and changes
 the status line above to `FROZEN`. The **freeze commit** is the first commit in which this file
@@ -32,7 +32,7 @@ how the second half will be tested.
 
 ## 2. Data (to be frozen)
 
-| Input | Role | SHA-256 at drafting (re-checked at freeze) |
+| Input | Role | SHA-256 (checked at freeze) |
 |---|---|---|
 | `data/processed/natural_world_mentions.csv` | Nature mentions, strict lexicon (147 concepts, 3,099 mentions, 1,735 ayahs) | `ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7` |
 | `data/processed/morphology_word_dataset.csv` | QAC v0.4 morphology (questions, verbs, person, aspect) | `e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96` |
@@ -40,7 +40,7 @@ how the second half will be tested.
 | `data/validated/surah_revelation.csv` | `period` (Makki/Madani) and `revelation_order` per surah | `db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf` |
 | `data/validated/surah_revelation_exceptions.csv` | Ayah-level exception claims (sensitivity (a) only) | `8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a` |
 | `data/processed/revelation/noldeke_order_interim.csv` | Nöldeke order (sensitivity only; unverified) | `0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846` |
-| `results/exploratory/oaths/oath_objects.csv` | Oath objects (secondary S2 only) | at freeze |
+| `results/exploratory/oaths/oath_objects.csv` | Oath objects (secondary S2 only) | `c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0` |
 
 If any input changes before the freeze, the
 new hash is recorded here and the reason is stated.
@@ -80,7 +80,7 @@ primary analysis.
 
 **p value.** The period labels are shuffled **across surahs**, keeping 28 Madani and 86 Makki,
 because ayahs of one surah share their label. The CMH OR is recomputed each time; 10,000
-permutations, seed to be fixed at the freeze, **two-sided** (|log OR| at least as large as
+permutations, seed 20261218, **two-sided** (|log OR| at least as large as
 observed).
 
 **Confidence interval.** 2,000 bootstrap resamples of surahs, drawn separately within Makki and
@@ -105,7 +105,7 @@ For each of C1–C3:
 * (e) ayahs whose only mentions are sky / earth removed (*arḍ* is often "land" in stories);
 * (f) surah-level version: one value per surah (share of ayahs with the outcome), compared with a
   Mann–Whitney test, length entered by stratifying surahs into length tertiles;
-* (g) full lexicon, only if the gloss review is complete before the freeze.
+* (g) full lexicon: **not run** (decision 2, section 9).
 
 ## 6. Secondary hypotheses (reported, Holm within this family, not the main claim)
 
@@ -136,17 +136,17 @@ For each of C1–C3:
   deviation before step 2 of the procedure, not after.
 * Individual concepts (rain, wind, stars) by period: too many tests; descriptive only.
 
-## 9. Open decisions for the owner (answer these before freezing)
+## 9. Decisions taken before the freeze
 
-1. **Directions.** Do you agree with the predicted directions of C1–C3? Change any you think is
-   wrong *now*; after the freeze it cannot be changed.
-2. **Gloss review.** Freeze now with the strict lexicon (recommended; it is unaffected by the
-   review), or wait for the review so that sensitivity (g) can run?
-3. **Ruling frame.** Is "2nd-person plural imperative, or *yā ayyuhā lladhīna āmanū*" a fair
-   definition of a ruling? Possible additions: prohibitions (*lā* + jussive, 2MP), and
-   *kutiba ʿalaykum* ("it is prescribed for you").
-4. **α and correction.** α = 0.05 with Holm over three tests (recommended), or a stricter 0.01?
-5. **Secondary family.** Keep S1–S4, or drop any?
+The owner accepted the recommended answer to each open question (2026-12-16):
+
+1. **Directions:** C1–C3 as written in section 4 (C1 OR < 1, C2 OR > 1, C3 OR < 1).
+2. **Lexicon:** frozen now with the strict lexicon. The gloss review does not block the
+   confirmatory run, so sensitivity (g) does not run.
+3. **Ruling frame:** as defined in section 3 (2MP imperative, or *yā ayyuhā lladhīna āmanū*).
+   Prohibitions and *kutiba ʿalaykum* are not added.
+4. **α and correction:** α = 0.05, Holm over C1–C3; Holm within S1–S4.
+5. **Secondary family:** S1–S4 all kept.
 
 ## Deviations
 
