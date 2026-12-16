@@ -53,7 +53,7 @@ of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
 | 4. Nature dataset: concept list, mention table, grammar columns | 🟡 Built; final version waits on the human review sheets |
 | 5. Exploratory tests (D1–D9) | 🟡 Ongoing: 9 tests run, 11 findings |
 | 6. Pre-registration: write the predictions down before looking | ✅ Frozen 2026-12-16: [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md) |
-| 7. Confirmatory tests, including change across revelation | ⬜ Next: build the code on scrambled labels, then one real run |
+| 7. Confirmatory tests, including change across revelation | 🟡 Code built and committed (621c017), tested on scrambled labels; the one real run is next |
 
 ## The questions
 

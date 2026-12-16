@@ -178,3 +178,8 @@ statistic or a decision rule.
 * **Development labels.** 28 of 114 surahs drawn with seed 777, a random order and no exception
   claims. The development outputs are kept in `results/confirmatory/natural_world_period_scrambled/`
   and are not results.
+
+**2026-12-16, procedure step 3.** The analysis code and its tests were committed in **621c017**
+(`src/confirmatory/natural_world_period.py`, `tests/test_natural_world_period.py`), after
+development on scrambled labels only. The real labels had not been read. The next step is the
+single `--real` run (step 4).
