@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 265,
+  "dataset_count": 266,
   "datasets": [
     {
       "file_type": "csv",
@@ -7326,6 +7326,7 @@
         "tests/test_feature_catalog.py",
         "tests/test_feature_integration.py",
         "tests/test_ml_scout.py",
+        "tests/test_natural_world_mentions.py",
         "tests/test_nature_discovery.py",
         "tests/test_oath_detector.py",
         "tests/test_surah_morphology_features.py",
@@ -7357,6 +7358,10 @@
           "sha256": "e038af69b0eadd5b15f7bb82b99cc6aef0e5a1ffa14b745f82afe7c4ecb8af8c"
         },
         {
+          "file_path": "tests/test_natural_world_mentions.py",
+          "sha256": "4bc068f1471fe1e4fa69cd84f5e0de4597c4e717eba81ae3dec8d97ecf8be615"
+        },
+        {
           "file_path": "tests/test_nature_discovery.py",
           "sha256": "a05a53aa9a89f64aac7800756a353bc8ac796bd0ac7936b50258584438303185"
         },
@@ -7386,6 +7391,130 @@
         "word_length_difference_previous",
         "word_length_difference_next"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "natural_world_mentions.csv",
+      "file_path": "data/processed/natural_world_mentions.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah",
+        "ayah",
+        "word_position_in_ayah",
+        "concept_id"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 3099,
+      "column_count": 14,
+      "empty_header_columns": [],
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7",
+      "column_definitions": {
+        "mention_id": {
+          "dtype": "str",
+          "definition": "Stable row id NWM00001..., in text order (surah, ayah, word position, concept_id)",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah number (1-114)",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah number within the surah",
+          "definition_source": "manifest"
+        },
+        "word_position_in_ayah": {
+          "dtype": "int64",
+          "definition": "Word position in the ayah, counting the surah-initial basmala as words 1-4 (master word table)",
+          "definition_source": "manifest"
+        },
+        "original_word": {
+          "dtype": "str",
+          "definition": "The word as written in the Tanzil Uthmani text",
+          "definition_source": "manifest"
+        },
+        "root": {
+          "dtype": "str",
+          "definition": "QAC root (Buckwalter)",
+          "definition_source": "manifest"
+        },
+        "lemma": {
+          "dtype": "str",
+          "definition": "QAC lemma (Buckwalter)",
+          "definition_source": "manifest"
+        },
+        "part_of_speech": {
+          "dtype": "str",
+          "definition": "QAC part-of-speech tags of the word's segments, '|'-joined",
+          "definition_source": "manifest"
+        },
+        "concept_id": {
+          "dtype": "str",
+          "definition": "Lexicon v1 concept matched by this word",
+          "definition_source": "manifest"
+        },
+        "domain": {
+          "dtype": "str",
+          "definition": "Lexicon v1 domain of the concept",
+          "definition_source": "manifest"
+        },
+        "subdomain": {
+          "dtype": "str",
+          "definition": "Lexicon v1 subdomain of the concept",
+          "definition_source": "manifest"
+        },
+        "sense": {
+          "dtype": "float64",
+          "definition": "Sense flag from the review label map (physical / figurative / covering); blank for strict matches and for reviewed senses without a flag",
+          "definition_source": "manifest"
+        },
+        "match_basis": {
+          "dtype": "str",
+          "definition": "strict_lexicon (root+lemma+POS) or human_gloss_review (owner's label in the gloss review sheet)",
+          "definition_source": "manifest"
+        },
+        "review_id": {
+          "dtype": "float64",
+          "definition": "Gloss review row id (GDnnn) for human_gloss_review rows; blank otherwise",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/morphology_word_dataset.csv",
+        "data/reference/gloss_review_label_map.csv",
+        "data/reference/nature_science_lexicon_v1.csv"
+      ],
+      "builder_scripts": [
+        "src/build_natural_world_mentions.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/build_natural_world_mentions.py",
+          "sha256": "40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_natural_world_mentions.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_natural_world_mentions.py",
+          "sha256": "4bc068f1471fe1e4fa69cd84f5e0de4597c4e717eba81ae3dec8d97ecf8be615"
+        }
+      ],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": "data/processed/natural_world_mentions.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin."
+      },
+      "limitations": "Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.",
+      "research_class": "processed",
+      "undocumented_columns": []
     },
     {
       "file_type": "csv",
@@ -13653,7 +13782,7 @@
       "row_count": null,
       "column_count": null,
       "empty_header_columns": [],
-      "sha256": "687ce404eff7ed25a003c5a5f7d75bd1f06bc043afe1bd084f38c89c0be70c85",
+      "sha256": "2b9841759fb3be7b9fe60ab201f60296a676ce4e0c6a36feed690d23ac42f996",
       "column_definitions": {},
       "source_datasets": [],
       "builder_scripts": [],

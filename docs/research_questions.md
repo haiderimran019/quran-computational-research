@@ -30,8 +30,9 @@ Frequencies are reported descriptively.
 | Hadith quotation layer | `data/processed/world/ayah_hadith_quotation_counts.csv`, `hadith_quran_quotations.csv` | Pointers only; per-report grades not available |
 | Earlier nature exploration | `results/exploratory/nature_engine/` (`n1`–`n5`) | Built on `nature_word_matches.csv`, which uses the gloss rules; to be rebuilt once the gloss review replaces them |
 
-Terms used below: a **nature mention** is one word matched by the lexicon (Step 9 will list them
-in `data/validated/natural_world_mentions.csv`); a **nature ayah** contains at least one.
+Terms used below: a **nature mention** is one word matched by the lexicon (Step 9 lists them; a
+provisional strict-only table is in `data/processed/natural_world_mentions.csv`, see
+`docs/natural_world_mentions.md`, and moves to `data/validated/` after Step 8); a **nature ayah** contains at least one.
 
 ## Sub-questions
 

@@ -11,7 +11,7 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 77 |
+| `processed` | 78 |
 | `raw` | 12 |
 | `results` | 172 |
 | `validated` | 4 |
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -1835,6 +1835,41 @@ this catalog is not a clean-release lockfile.
 | `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
 **Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
+
+### `natural_world_mentions.csv`
+
+- **Path:** `data/processed/natural_world_mentions.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 3,099 × 14
+- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `concept_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/build_natural_world_mentions.py`
+- **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_mentions.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
+- **SHA-256:** `ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `mention_id` | `str` | Stable row id NWM00001..., in text order (surah, ayah, word position, concept_id) | manifest |
+| `surah` | `int64` | Surah number (1-114) | manifest |
+| `ayah` | `int64` | Ayah number within the surah | manifest |
+| `word_position_in_ayah` | `int64` | Word position in the ayah, counting the surah-initial basmala as words 1-4 (master word table) | manifest |
+| `original_word` | `str` | The word as written in the Tanzil Uthmani text | manifest |
+| `root` | `str` | QAC root (Buckwalter) | manifest |
+| `lemma` | `str` | QAC lemma (Buckwalter) | manifest |
+| `part_of_speech` | `str` | QAC part-of-speech tags of the word's segments, '\|'-joined | manifest |
+| `concept_id` | `str` | Lexicon v1 concept matched by this word | manifest |
+| `domain` | `str` | Lexicon v1 domain of the concept | manifest |
+| `subdomain` | `str` | Lexicon v1 subdomain of the concept | manifest |
+| `sense` | `float64` | Sense flag from the review label map (physical / figurative / covering); blank for strict matches and for reviewed senses without a flag | manifest |
+| `match_basis` | `str` | strict_lexicon (root+lemma+POS) or human_gloss_review (owner's label in the gloss review sheet) | manifest |
+| `review_id` | `float64` | Gloss review row id (GDnnn) for human_gloss_review rows; blank otherwise | manifest |
 
 ### `part_of_speech_frequencies.csv`
 
@@ -3612,7 +3647,7 @@ this catalog is not a clean-release lockfile.
 - **Source datasets:** Not discovered
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
-- **SHA-256:** `687ce404eff7ed25a003c5a5f7d75bd1f06bc043afe1bd084f38c89c0be70c85`
+- **SHA-256:** `2b9841759fb3be7b9fe60ab201f60296a676ce4e0c6a36feed690d23ac42f996`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |

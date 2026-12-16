@@ -1,5 +1,29 @@
 # Manual review sheets
 
+## Review queue (in this order)
+
+Everything after Phase 3 waits on these sheets. None of them is filled in yet (status of
+2026-12-16). Period and order are never shown and must not be consulted.
+
+| # | Sheet | Rows | Who | Unblocks |
+|---|---|---|---|---|
+| 1 | `human_check_sample.csv` | 98 | owner | Whether the AI gloss labels can be trusted; label it first if time is short |
+| 2 | `gloss_disambiguation_review.csv` | 281 | owner | The 15 gloss entries in the Step 9 mention table (`src/build_natural_world_mentions.py`), then Step 8 |
+| 3 | `voice_referent_sample.csv` | 86 | owner | B6 divine-referent rule (Q3) |
+| 4 | `d7_pair_relations_human_coder1.csv` / `_coder2.csv` | 190 each | two people, ideally not familiar with the Quran | D7h: whether Finding 9 (earlier first) survives human coding |
+
+Rows 1 and 2 share `review_id`s. Label the sample, then the rest of the main sheet; copy your
+sample labels across rather than labelling those rows twice. The mention table uses the gloss
+labels only once **every** row of the main sheet has a label, so a half-finished sheet changes
+nothing. After the last label, rebuild it with
+`./.venv/bin/python -m src.build_natural_world_mentions`; the manifest then reads
+`gloss_review_status: complete`.
+
+How each label becomes a concept is in `data/reference/gloss_review_label_map.csv`. Two
+mappings there are proposals for you to confirm or change: figurative darkness (*ẓulumāt*, B) and
+covering / canopy (*ẓill*, B) are kept as nature mentions with a `sense` flag. Clear their
+`concept_id` to exclude them.
+
 ## Gloss-disambiguation review (`gloss_disambiguation_review.csv`)
 
 **Why:** 15 entries of the nature lexicon (`data/reference/nature_science_lexicon_v1.csv`) decide a
@@ -129,8 +153,10 @@ souls").
 
 ### How to code
 
-1. Copy the sheet to `d7_pair_relations_human_coder1.csv` (the second person uses `..._coder2.csv`).
-   Work alone: do not compare answers until both of you are done.
+1. Work in your own copy: `d7_pair_relations_human_coder1.csv` for the first person,
+   `..._coder2.csv` for the second. Both are already made as exact copies of the frozen sheet;
+   do not edit `d7_pair_relations_human.csv` itself. Work alone: do not compare answers until
+   both of you are done.
 2. Judge the two things in the world or in ordinary religious and moral understanding, **not**
    which order sounds familiar. **Be conservative:** write `neither` unless the relation is
    clear without any context. Most rows will be `neither`, and that is expected.
