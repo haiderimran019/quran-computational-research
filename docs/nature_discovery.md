@@ -1,4 +1,4 @@
-# Nature discovery pack (D1–D7)
+# Nature discovery pack (D1–D8)
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
@@ -28,6 +28,7 @@ This matters for how much weight each p-value can carry.
 | D5 ordering tendencies | The D1 concept-level pair table; the number of candidate pairs only | **Planned.** The spec was committed (3374891) before the word-level features or the order direction were computed. |
 | D6 semantic ordering | D5 outputs, including the frequent pairs; lemma `lexname` counts only | **Planned.** Spec (7b7c5e0) and blind valence coding (7a1e096) were committed before the run. The blind class re-check was added afterwards. |
 | D7 pair-level relations | D5/D6 outputs, including the order of the frequent pairs | **Planned.** Spec, prompts and coding input (8f6c52a) committed before coding; coder outputs (dbde1b8) committed before the run. The v2 head-gloss recheck (62fa2cc, af0ba2f) was added after the run. |
+| D8 verb aspect near nature | Whole-text aspect counts per A4 verb class (`docs/verb_class_candidates.md`, committed 2026-11-28); B1's overall nearest-verb aspect counts. **Not seen:** any within-lemma comparison of aspect near vs far from nature words | **Planned** for H12. The class-level Q2 table is **descriptive only**, because its whole-text version was already public. |
 
 ## D1. Pair order (Q8)
 
@@ -589,3 +590,51 @@ D7h repeats the coding with **people**, preferably people who do not know the Qu
   rows, Finding 9 moves from lead to moderate. If not, Finding 9 is downgraded to "LLM coders
   only".
 * **Scoring code** is not written yet. It will be added after coding, implementing exactly this.
+
+
+## D8. Verb aspect near nature, within the same verb (specified before running)
+
+**Written and committed before any code for it was run (2026-12-16).** Serves Q2.
+
+**What is already known, and why it is not tested here.** `docs/verb_class_candidates.md` (A4)
+already prints whole-text aspect counts per verb class: create and send_down mostly perfect,
+move_flow mostly imperfect, bring_forth mixed. Q2's plain form ("creation in the perfect,
+sustaining in the imperfect") depends on which classes count as "creating" and "sustaining", and
+that grouping could now be chosen to fit. So D8 reports the class table **descriptively only**
+and tests a question nobody has looked at.
+
+**Question (H12).** Does the *same verb* lean toward the imperfect (ongoing, habitual: *yunzilu*,
+*yukhriju*) when it stands near a nature word, compared with its own uses elsewhere? Comparing a
+verb with itself means verb choice cannot produce the result.
+
+* **Units:** every verb token in the text: the first QAC stem with POS `V` in a word, aspect
+  `PERF` or `IMPF`. Imperatives are left out (they are a form of address, reported only
+  descriptively). Any person, any voice.
+* **Near nature:** another word of the same ayah within ±5 word positions is a strict nature
+  mention in `data/processed/natural_world_mentions.csv` (built 2026-12-16). The verb's own word
+  does not count. The window is the A4 / B1 window, fixed before this test.
+* **Strata:** lemmas with tokens in both aspects and in both near/far states.
+* **Statistic:** CMH common odds ratio of imperfect (vs perfect), near vs far, stratified by
+  lemma.
+* **p value:** near/far labels shuffled within each lemma, 10,000 times, **two-sided**
+  (|log OR| at least as large as observed). Seed 20261216.
+* **Expected direction, stated in advance:** OR > 1 (more imperfect near nature), from the "signs"
+  register that describes recurring processes. The test is two-sided anyway.
+* **Decision rule:** **supported** if p < 0.05 and OR > 1; **reversed** if p < 0.05 and OR < 1;
+  otherwise not supported.
+* **Robustness (reported, not decisive):** a 95 % CI for the OR from 2,000 bootstrap resamples of
+  surahs, because near-nature tokens cluster within surahs.
+* **Planned confound check:** narrative. The Task 2 cue, unchanged (as in D2b): a proper noun
+  other than *Allāh*, or *idh*. The same OR with strata = lemma × narrative state.
+* **Planned sensitivity analyses** (reported, no correction, not decisive):
+  (a) window ±2; (b) window ±10; (c) ayah level (any other nature mention in the ayah);
+  (d) **indicative imperfects only**, because *lam* + jussive (*lam yakun*) means the past and
+  subjunctives follow *an*; (e) verbs that are not themselves nature mentions;
+  (f) active voice only; (g) 3rd person only.
+* **Descriptive only:** the OR for each A4 class (no correction); the class × aspect table for
+  near-nature tokens; the lemmas with the largest within-lemma shifts (≥ 10 tokens on each side).
+* **What it would mean:** if supported, the imperfect is a register property of nature passages,
+  not only a property of the verbs used there. If not, Q2's aspect pattern is lexical: it comes
+  from which verbs appear, not from how they are used. Either way it is exploratory, a lead for
+  the pre-registration.
+* No revelation period or order, no `data/restricted/`, no glosses or tafsir.
