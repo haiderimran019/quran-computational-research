@@ -1,0 +1,104 @@
+{
+  "dataset_name": "natural_world_mentions.csv",
+  "dataset_layer": "data/processed",
+  "builder": "src/build_natural_world_mentions.py",
+  "built_at_utc": "2026-12-16T04:49:07+00:00",
+  "inputs": [
+    {
+      "path": "data/reference/nature_science_lexicon_v1.csv",
+      "sha256": "1d0ca9b746d0624207db256e499405e1969f7af037f196316be7c06792beea09"
+    },
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "docs/review/gloss_disambiguation_review.csv",
+      "sha256": "388afde26b7ecb8d739c8cbb58c7d1255280dc836c4fe1c04f062838e088aa88"
+    },
+    {
+      "path": "data/reference/gloss_review_label_map.csv",
+      "sha256": "4fe280a7fdab4824e36da4b9ad36f0f72592810469fb090bc4f7308f5898a6b3"
+    }
+  ],
+  "output_sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7",
+  "row_count": 3099,
+  "key_columns": [
+    "surah",
+    "ayah",
+    "word_position_in_ayah",
+    "concept_id"
+  ],
+  "provenance_policy": "Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "mention_id": {
+      "dtype": "str",
+      "description": "Stable row id NWM00001..., in text order (surah, ayah, word position, concept_id)"
+    },
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah number (1-114)"
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah number within the surah"
+    },
+    "word_position_in_ayah": {
+      "dtype": "int64",
+      "description": "Word position in the ayah, counting the surah-initial basmala as words 1-4 (master word table)"
+    },
+    "original_word": {
+      "dtype": "str",
+      "description": "The word as written in the Tanzil Uthmani text"
+    },
+    "root": {
+      "dtype": "str",
+      "description": "QAC root (Buckwalter)"
+    },
+    "lemma": {
+      "dtype": "str",
+      "description": "QAC lemma (Buckwalter)"
+    },
+    "part_of_speech": {
+      "dtype": "str",
+      "description": "QAC part-of-speech tags of the word's segments, '|'-joined"
+    },
+    "concept_id": {
+      "dtype": "str",
+      "description": "Lexicon v1 concept matched by this word"
+    },
+    "domain": {
+      "dtype": "str",
+      "description": "Lexicon v1 domain of the concept"
+    },
+    "subdomain": {
+      "dtype": "str",
+      "description": "Lexicon v1 subdomain of the concept"
+    },
+    "sense": {
+      "dtype": "str",
+      "description": "Sense flag from the review label map (physical / figurative / covering); blank for strict matches and for reviewed senses without a flag"
+    },
+    "match_basis": {
+      "dtype": "str",
+      "description": "strict_lexicon (root+lemma+POS) or human_gloss_review (owner's label in the gloss review sheet)"
+    },
+    "review_id": {
+      "dtype": "str",
+      "description": "Gloss review row id (GDnnn) for human_gloss_review rows; blank otherwise"
+    }
+  },
+  "gloss_review_status": "pending",
+  "gloss_review_rows": 281,
+  "gloss_review_labelled": 0,
+  "gloss_review_ambiguous": 0,
+  "status": "provisional: strict lexicon only, gloss review pending",
+  "nature_ayahs": 1735,
+  "nature_words": 3099,
+  "concepts_present": 147
+}

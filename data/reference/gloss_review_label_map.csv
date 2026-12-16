@@ -1,0 +1,37 @@
+lemma_group,label,concept_id,sense,decision_note
+EZm EaZom|EaZiym,A,bones,,clear: bone
+EZm EaZom|EaZiym,B,,,not nature: great / mighty
+EZm EaZom|EaZiym,C,,,not nature: other
+Eyn Eayon,A,spring_ayn,,clear: spring / fountain
+Eyn Eayon,B,eye,,clear: eye (organ of sight)
+Eyn Eayon,C,,,not nature: idiom ('before Our eyes' etc.)
+Hbb Hab~|Hab~ap,A,grain_seed,,clear: grain / seed
+Hbb Hab~|Hab~ap,B,,,not nature: other
+Hjz HaAjiz,A,barrier_hajiz,,clear: physical barrier between waters
+Hjz HaAjiz,B,,,not nature: shield / prevention
+Hsb HusobaAn,A,reckoning,,clear: precise calculation / reckoning
+Hsb HusobaAn,B,,,not nature: calamity / punishment
+Hsb HusobaAn,C,,,not nature: other
+Tyr Tayor|yaTiyru,A,bird,,clear: bird / flying
+Tyr Tayor|yaTiyru,B,,,not nature: other
+Zll Zil~|Zul~ap|Zaliyl|Zal~alo,A,shade,physical,clear: physical shade / shadow
+Zll Zil~|Zul~ap|Zaliyl|Zal~alo,B,shade,covering,PROPOSED (owner to confirm): v1 gloss rule accepted canopy / cover; kept with sense flag. Blank concept_id to exclude.
+Zll Zil~|Zul~ap|Zaliyl|Zal~alo,C,,,not nature: other
+Zlm Zuluma`t|muZolim|>aZolama,A,darkness,physical,clear: physical darkness
+Zlm Zuluma`t|muZolim|>aZolama,B,darkness,figurative,PROPOSED (owner to confirm): v1 rule accepted all 26; kept with sense flag for Step 10. Blank concept_id to exclude.
+Zlm Zuluma`t|muZolim|>aZolama,C,,,not nature: other
+lsn lisaAn,A,tongue,,clear: tongue (organ)
+lsn lisaAn,B,,,not nature: language / speech
+lsn lisaAn,C,,,not nature: other
+sbH yasobaHu|saboH,A,floating_orbit,,clear: swimming / floating
+sbH yasobaHu|saboH,B,,,not nature: occupation / activity
+wdy waAd|waAdiy|>awodiyap,A,valley,,clear: valley (landform)
+wdy waAd|waAdiy|>awodiyap,B,,,not nature: other
+wrq waraq|waraqap,A,leaf,,clear: leaf
+wrq waraq|waraqap,B,,,not nature: other
+wsE muwsiE,A,expander,,clear: expander / making vast
+wsE muwsiE,B,,,not nature: one with means / wealthy
+wsE muwsiE,C,,,not nature: other
+zwj zawoj,A,pairs,,clear: pair / kind (creatures plants things)
+zwj zawoj,B,,,not nature: spouse / mate (human)
+zwj zawoj,C,,,not nature: other

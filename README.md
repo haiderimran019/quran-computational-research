@@ -16,7 +16,7 @@ never offered as evidence of origin.
 | 1. Foundation: verified counts, counting conventions, audits, licences | Done |
 | 2. Revelation table: Makki/Madani, revelation order, ayah-level exceptions | Done (validated) |
 | 3. Exploratory ML scouting: lexicon gaps, category discovery, style benchmark, data-gap report | Done (exploratory) |
-| 4. Natural-world dataset: lexicon, mention table, annotation guide | In progress |
+| 4. Natural-world dataset: lexicon, mention table, annotation guide | In progress: mention-table builder done (strict only, [docs/natural_world_mentions.md](docs/natural_world_mentions.md)); B1 grammar columns done ([docs/natural_world_mention_grammar.md](docs/natural_world_mention_grammar.md)); waiting on the human review queue ([docs/review/README.md](docs/review/README.md)) |
 | 5. Pre-registration and confirmatory tests | Not started |
 
 ## Research questions
@@ -124,8 +124,19 @@ All exploratory and not pre-registered. Details in `results/exploratory/ml_scout
   noun pairs that occur more than once, 92 % always come in the same order. Yet none of the
   ordering tendencies found in other languages (shorter, more frequent, masculine or singular
   word first) holds: shares 0.45–0.54 over 107–519 pair types, all q > 0.38. An ML model on the
-  same features does no better than chance. The order seems to be set by meaning (heaven before
-  earth, the unseen before the witnessed), but that has not been tested yet.
+  same features does no better than chance.
+- **Nor is the order set by broad meaning classes** (D6, test fixed in advance, blind lemma
+  coding). Animate-first, concrete-first and positive-first all fail (shares 0.40–0.59, all
+  q ≥ 0.08). A second blind coder showed that the repo's automatic WordNet classes are wrong for
+  about a quarter of these lemmas (κ = 0.62). With corrected classes, the animacy and
+  concreteness shares are 0.47–0.49. Seven general constraints tested, none holds: each pair
+  keeps its own fixed order (sky→earth but fear→hope).
+- **But time order does show up pair by pair** (D7, test fixed in advance, blind pair coding by
+  two LLM coders, κ = 0.82). When two nouns stand in a clear sequence, the earlier comes first in
+  27 of 33 pairs (q = 0.001): parents→children, morning→evening, this world→hereafter. Cause first
+  also passes (19/26, q = 0.04); greater first does not (q = 0.11). A clean recheck holds for
+  earlier first (20/26, p = 0.009). Caveats: few decided pairs, and LLM coders know the Quranic
+  order (a guesser was 96 % right), so human coders are needed before this counts as a finding.
 
 ## Human review
 

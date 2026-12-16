@@ -1,5 +1,29 @@
 # Manual review sheets
 
+## Review queue (in this order)
+
+Everything after Phase 3 waits on these sheets. None of them is filled in yet (status of
+2026-12-16). Period and order are never shown and must not be consulted.
+
+| # | Sheet | Rows | Who | Unblocks |
+|---|---|---|---|---|
+| 1 | `human_check_sample.csv` | 98 | owner | Whether the AI gloss labels can be trusted; label it first if time is short |
+| 2 | `gloss_disambiguation_review.csv` | 281 | owner | The 15 gloss entries in the Step 9 mention table (`src/build_natural_world_mentions.py`), then Step 8 |
+| 3 | `voice_referent_sample.csv` | 86 | owner | B6 divine-referent rule (Q3) |
+| 4 | `d7_pair_relations_human_coder1.csv` / `_coder2.csv` | 190 each | two people, ideally not familiar with the Quran | D7h: whether Finding 9 (earlier first) survives human coding |
+
+Rows 1 and 2 share `review_id`s. Label the sample, then the rest of the main sheet; copy your
+sample labels across rather than labelling those rows twice. The mention table uses the gloss
+labels only once **every** row of the main sheet has a label, so a half-finished sheet changes
+nothing. After the last label, rebuild it with
+`./.venv/bin/python -m src.build_natural_world_mentions`; the manifest then reads
+`gloss_review_status: complete`.
+
+How each label becomes a concept is in `data/reference/gloss_review_label_map.csv`. Two
+mappings there are proposals for you to confirm or change: figurative darkness (*ẓulumāt*, B) and
+covering / canopy (*ẓill*, B) are kept as nature mentions with a `sense` flag. Clear their
+`concept_id` to exclude them.
+
 ## Gloss-disambiguation review (`gloss_disambiguation_review.csv`)
 
 **Why:** 15 entries of the nature lexicon (`data/reference/nature_science_lexicon_v1.csv`) decide a
@@ -103,3 +127,45 @@ divine-referent rule. 86 rows: up to 8 active 3MS ("He") tokens for each of 12 a
 The sheet is frozen: the builder (`src/exploratory/nature_discovery.py`) keeps your cells on
 rerun and stops if the sampled rows ever change. Revelation period and order are not shown and
 must not be consulted.
+
+## D7h pair relations (`d7_pair_relations_human.csv`)
+
+**Why:** the project tests whether, in pairs of nouns joined by "and" (like "night and day"),
+the word that comes first in time tends to be said first. AI coders were used first, but they
+know the source text by heart, so their judgements may be biased. Your judgements, made from
+common sense alone, are the clean test. It works best if you do **not** know the Quran well.
+Either way, record your familiarity in `d7_human_coders.md` (one line: your initials, then none /
+some / high).
+
+**What is in the sheet:** 190 rows. Each row gives two English words, `word_A` and `word_B`.
+They are meanings of Arabic nouns, so they are sometimes a little stiff ("spouse pair", "taker of
+souls").
+
+| Column | Meaning |
+|---|---|
+| `review_id` | Row id (RP001…RP190) |
+| `word_A`, `word_B` | The two words |
+| **`earlier`** | **A, B or neither:** does one typically come first in time, in a natural sequence or in a process (birth before death, sowing before harvest, morning before evening)? |
+| **`cause`** | **A, B or neither:** does one typically cause, produce or give rise to the other, or serve as its source (rain → plants, sin → punishment, father → son)? |
+| **`greater`** | **A, B or neither:** is one clearly greater in rank, power, size, scope or importance (lord > servant, heavens > earth in scope, the whole > its part)? |
+| **`recognise`** | **yes / no:** does this pair sound to you like a fixed phrase from a text you know? |
+| **`notes`** | Optional |
+
+### How to code
+
+1. Work in your own copy: `d7_pair_relations_human_coder1.csv` for the first person,
+   `..._coder2.csv` for the second. Both are already made as exact copies of the frozen sheet;
+   do not edit `d7_pair_relations_human.csv` itself. Work alone: do not compare answers until
+   both of you are done.
+2. Judge the two things in the world or in ordinary religious and moral understanding, **not**
+   which order sounds familiar. **Be conservative:** write `neither` unless the relation is
+   clear without any context. Most rows will be `neither`, and that is expected.
+3. Fill every row: three relation columns and `recognise`. Keep the file as CSV (UTF-8). Do not
+   reorder, delete or add rows, and leave the first three columns unchanged.
+4. Do **not** open `d7_pair_relations_human_key.csv` or anything under `results/`. Those files
+   would show which order the text uses.
+
+### What happens next
+
+The answers are scored by the test fixed in `docs/nature_discovery.md`, section D7h, before any
+coding: is the earlier word said first, more often than chance?

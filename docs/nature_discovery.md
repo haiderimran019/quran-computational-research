@@ -1,9 +1,9 @@
-# Nature discovery pack (D1–D5)
+# Nature discovery pack (D1–D7)
 
 **Status:** exploratory, not pre-registered. Written 2026-12-06.
 **Builder:** `src/exploratory/nature_discovery.py`. **Tests:** `tests/test_nature_discovery.py`.
-**Outputs:** `results/exploratory/nature_discovery/` (22 CSVs, each with a manifest).
-**Serves:** Q8 (D1, D5), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
+**Outputs:** `results/exploratory/nature_discovery/` (28 CSVs, each with a manifest).
+**Serves:** Q8 (D1, D5, D6, D7), Q3 (D2), Q6 (D3), Q1 (D4) in `docs/research_questions.md`.
 
 All four analyses use the **strict lexicon**: lexicon v1 minus the 15 gloss-dependent entries,
 matched on QAC root + lemma + POS. That gives 1,733 nature ayahs, 642 of them with two or more
@@ -26,6 +26,8 @@ This matters for how much weight each p-value can carry.
 | D3 extended cue lists | Written knowing the classical claim about *rīḥ* / *riyāḥ*, before the wind table was printed | **Not independent.** Its punishment words (*ṣarṣar*, *ʿaqīm*, *ʿāṣif*) are words of the punishment-wind ayahs themselves. |
 | D4 closing model | Closing-verb counts per formula type | Planned (frame-only vs frame + content, with a null that keeps the frame). |
 | D5 ordering tendencies | The D1 concept-level pair table; the number of candidate pairs only | **Planned.** The spec was committed (3374891) before the word-level features or the order direction were computed. |
+| D6 semantic ordering | D5 outputs, including the frequent pairs; lemma `lexname` counts only | **Planned.** Spec (7b7c5e0) and blind valence coding (7a1e096) were committed before the run. The blind class re-check was added afterwards. |
+| D7 pair-level relations | D5/D6 outputs, including the order of the frequent pairs | **Planned.** Spec, prompts and coding input (8f6c52a) committed before coding; coder outputs (dbde1b8) committed before the run. The v2 head-gloss recheck (62fa2cc, af0ba2f) was added after the run. |
 
 ## D1. Pair order (Q8)
 
@@ -166,6 +168,8 @@ Strongest leads, for the pre-registration and not to be read as results:
 | 5 | Plural wind never punishes | 0/10 vs 5–10/19; planned test n.s. | Lead (small n; reading-dependent) |
 | 6 | Content does not predict the closing verb beyond the frame | CV + null p = 0.15 | Moderate (n = 184) |
 | 7 | Noun pairs ("X wa-Y") are fixed in order (92 % of repeated pairs always in one order), but not by length, frequency, gender or number | D5, planned: all four q > 0.38; ML AUC 0.40 (p = 0.87) | Moderate–high for the negative (n = 107–519 types); syllable measure imperfect |
+| 8 | Nor does meaning, along lemma-level lines: animate-first, concrete-first and positive-first do not explain the order; pairs are frozen one by one | D6, planned: q = 0.08–0.76; blind class re-check 0.47–0.49; ML AUC 0.38 | Moderate for the negative (n = 81–133 types); one LLM coder per attribute; pair-level relations untested |
+| 9 | But a pair-level relation does: the **earlier** member comes first (parents→children, morning→evening, this world→hereafter, 3→4); cause first also passes; greater first does not | D7, planned: earlier 27/33 (q = 0.001), cause 19/26 (q = 0.04), greater 30/48 (q = 0.11); κ = 0.69–0.82; clean recheck: earlier 20/26 (p = 0.009), cause 13/18 (p = 0.10) | Lead–moderate: few decided pairs (26–33); LLM coders know the Quranic order (guesser 96 % right), so memorisation cannot be excluded; earlier and cause overlap (kinship) |
 
 ## Needs human review
 
@@ -342,3 +346,246 @@ therefore consistent with an order set by meaning, as Finding 1 suggests: heaven
 the unseen before the witnessed. That reading has **not** been tested here, because a semantic
 ranking would need its own coding fixed in advance. This is a negative result about form, and it
 says nothing about origin.
+
+## D6. Does meaning set the order? Semantic constraints on "X wa-Y" pairs (specified before running)
+
+Written 2026-12-07, before any D6 code was run. D5 found that Quranic noun pairs keep a fixed
+order, but not by length, frequency, gender or number. The studies that report those formal
+tendencies also report semantic ones (Cooper & Ross 1975 "Me First"; Bock & Warren 1985
+"conceptual accessibility"; Benor & Levy 2006). Three of them can be coded from data already
+in the repo, or with a blind lemma-level coding:
+
+* **animate before inanimate** (people and animals before things);
+* **concrete before abstract** (Bock & Warren: more imageable first);
+* **positive before negative** (Cooper & Ross; Benor & Levy).
+
+**What was already seen:** the D5 outputs, including the most frequent pair types and their order
+(sky→earth, night→day, sun→moon, dunyā→ākhira, hearing→sight, book→wisdom, unseen→witnessed). The
+semantic labels below have not been joined to the pairs. As a feasibility check only, the WordNet
+lexicographer class (`lexname`) of the 615 pair lemmas was counted; nothing was split by order.
+
+* **Units:** the D5 types and tokens, unchanged (`binomial_tokens.csv`, `binomial_types.csv`).
+* **Semantic class of a lemma:** the most common non-empty `lexname` over all of the lemma's tokens
+  in `data/processed/world/word_semantic_domains.csv` (an automatic Arabic WordNet / gloss
+  mapping built earlier, independent of word order). Ties go to the alphabetically first class.
+  * animate: `noun.person`, `noun.animal`
+  * concrete inanimate: `noun.artifact`, `noun.body`, `noun.food`, `noun.object`,
+    `noun.location`, `noun.plant`, `noun.substance`, `noun.phenomenon`
+  * abstract: `noun.act`, `noun.attribute`, `noun.communication`, `noun.state`,
+    `noun.cognition`, `noun.event`, `noun.feeling`, `noun.quantity`, `noun.possession`,
+    `noun.process`, `noun.relation`, `noun.time`, `noun.motive`, `noun.shape`
+  * unclassified (dropped from H5–H6): anything else (`noun.group`, `noun.Tops`, adjectives, empty).
+* **Valence of a lemma:** coded +1 / 0 / −1 by an independent agent that sees only a shuffled list of
+  single lemmas with their most common English gloss and root. It never sees pairs, order, or any
+  result file. The coding file and its prompt are saved in
+  `data/reference/binomial_lemma_semantics_v1.csv` and committed before the run. The same pass
+  also codes vertical position (high / low / none), used only as a secondary test.
+* **Primary tests (two-sided, one count per type in its majority order, ties dropped):**
+  * **H5 animate first:** types with one animate and one inanimate (concrete or abstract) member.
+  * **H6 concrete first:** types with one concrete inanimate and one abstract member.
+  * **H7 positive first:** types whose members have different valence; "agree" means the
+    higher-valence member comes first.
+  * Exact binomial test against 0.5; BH over the three tests. Decision rule as in D5.
+* **Sensitivity checks:**
+  * H5–H7 after dropping every type with 5 or more tokens (this removes the frequent pairs that
+    were already seen in D5);
+  * token-level shares with a 2,000-draw type bootstrap, as in D5.
+* **Secondary:**
+  * **H8 high before low** (vertical position, blind-coded), descriptive;
+  * **ML:** the D5 grouped CV logistic model with three semantic differences added (animacy
+    level 3/2/1 for animate/concrete/abstract with unclassified as missing → 0 difference,
+    valence, vertical), 5-fold GroupKFold by type, AUC and a 1,000-shuffle by-type null, compared
+    with D5's form-only AUC of 0.40.
+* **Expectations, from the literature only:** animate first and positive first; concrete first is
+  weaker in the literature.
+* **Known weakness:** the WordNet mapping is automatic (many tokens use a first-sense guess), so
+  class errors add noise and bias the tests toward 0.5, not away from it.
+
+**Result (run after the spec above was committed in 7b7c5e0 and the blind coding in 7a1e096):
+meaning does not explain the order either, at least not along these three lines.**
+(`binomial_lemma_semantics.csv`, `binomial_semantic_tests.csv`, `binomial_semantic_ml.csv`)
+
+| Constraint (primary, one count per type) | Types told apart | Agree | Share | p | q | Decision |
+|---|---|---|---|---|---|---|
+| H5 animate first (WordNet class) | 106 | 42 | 0.40 | 0.041 | 0.084 | no evidence either way |
+| H6 concrete first (WordNet class) | 98 | 47 | 0.48 | 0.76 | 0.76 | no evidence either way |
+| H7 positive first (blind valence) | 133 | 78 | 0.59 | 0.056 | 0.084 | no evidence either way |
+
+* **Sensitivity checks:** dropping types with 5 or more tokens gives the same shares (0.39, 0.48,
+  0.58). Token-level shares: 0.39 (95 % CI 0.29–0.50), 0.49 (0.37–0.62), 0.59 (0.49–0.68).
+* **Secondary:**
+  * **H8 high first:** only 3 types pair a "high" with a "low" member (2 agree). At token level
+    this is 127/131, but that is almost all *as-samāwāt wa-l-arḍ*, which was already known from
+    D1. With the ordinal version (high > none > low), 27/52 types agree (0.52).
+  * **ML:** adding the three semantic differences to the D5 form model does not help. Held-out
+    AUC is 0.38 (null mean 0.50, p = 0.92). Semantic features alone, not in the spec, give 0.43
+    (p = 0.61).
+* **Not in the spec: the WordNet classes are too noisy for H5–H6.** Reading the types behind H5
+  showed many wrong classes. For example, "mother" is filed under `noun.cognition`, "angels"
+  under `noun.artifact`, "evening" under `noun.animal`, and "cattle" under
+  `noun.communication`. So a second independent agent coded animate / concrete / abstract
+  blind, from the same shuffled lemma list (`data/reference/binomial_lemma_animacy_v1.csv`,
+  committed before this check was run).
+  * The WordNet class and the blind class agree on 76 % of the 550 classified lemmas
+    (Cohen's κ = 0.62).
+  * With the blind classes, H5 animate first is 42/85 = 0.49 (p = 1.0) and H6 concrete first is
+    38/81 = 0.47 (p = 0.66). The nominal "inanimate first" lean of the WordNet H5 is therefore an
+    artefact of class errors.
+  * This check was added after the run, so it is labelled `exploratory_recoded`. It points the
+    same way as the primary tests: no evidence either way.
+* **Valence, descriptive:** most of the positive-first lean comes from a positive word before a
+  neutral one, for example paradise→springs 7/7 and bearers of good news→warner. Among clear
+  opposites (+1 vs −1) the order splits 7 positive-first to 10 negative-first, for example
+  fear→hope 4/4 and darkness→light.
+* **Coverage gap:** two lemmas (`>abokam`, `s~ar~aA^'`) occur only in types whose two orders are
+  tied. They were not in the coding list. They count as neutral / unclassified in the token-level
+  checks and do not enter any type-level test.
+
+**Reading:** across D5 and D6, seven candidate explanations from the binomial literature were
+tested on the same 564 types: four formal (length, frequency, gender, number) and three
+semantic (animacy, concreteness, valence). None explains the order. Yet 92 % of repeated pairs
+never reverse. Within this repo, the order of Quranic noun pairs is therefore **frozen per
+pair, not driven by any general constraint we can measure**. Each pair seems to have its own
+fixed order: sky→earth, but fear→hope, night→day, wealth→children. What remains open is
+whether a pair-specific semantic relation explains it, such as cause before effect, the
+earlier-in-time item first, or the greater item first. Testing that would need pair-level
+coding fixed in advance, not lemma-level. Limitations: one coder per attribute (two for class),
+an LLM coder, and automatic glosses. This is a result about the text's style, and it says
+nothing about origin.
+
+## D7. Pair-level relations: earlier, cause, greater first? (specified before any coding or running)
+
+Written 2026-12-07. D5 and D6 tested seven general constraints on the order of noun pairs, and
+none holds, yet 92 % of repeated pairs never reverse. The remaining candidate is a relation
+**between the two members of each pair**. This cannot be read off either word alone. The
+binomial literature names three such relations:
+
+* iconic sequence, with the earlier item first (Cooper & Ross 1975; Benor & Levy 2006);
+* cause or source first;
+* power or rank, with the greater item first (Benor & Levy's "power").
+
+**What was already seen:** the D5 and D6 outputs, including the order of the frequent pairs
+(sky→earth, night→day, fear→hope, wealth→children). No pair-level relation has been coded.
+
+* **Units:** the 564 D5 majority-order types, one count each (`binomial_types.csv`).
+* **Coding:** blind and pair-level. The input is `data/reference/binomial_pair_relations_v1_input.csv`:
+  each pair is shown as A / B in a random order, by English gloss only, with no Arabic context.
+  The prompts are fixed in `data/reference/binomial_pair_relations_v1.README.md` and committed
+  with this spec. Two independent coders (A and B) code `earlier`, `cause` and `greater`. Each
+  answer is A, B or neither.
+* **Relation of a type:** the **consensus** of the two coders. A relation holds for a member only
+  if both coders name that member. Any disagreement or "neither" means the relation is undecided.
+* **Primary tests (two-sided, exact binomial vs 0.5, BH over the three):**
+  * **H9 earlier first**
+  * **H10 cause first**
+  * **H11 greater first**
+
+  Each is the share of decided types whose majority order puts the named member first. Decision
+  rule as in D5.
+* **Reliability:** Cohen's κ between coders A and B for each relation (three classes), reported
+  with the results. If κ < 0.4 for a relation, that relation's result is labelled unreliable
+  whatever its p.
+* **Leakage control:** an LLM coder may know famous Quranic phrases and code relations that fit
+  the order it remembers. Two controls:
+  * a third coder (G) guesses the Quranic order of each pair, or answers unknown. Its accuracy
+    on the pairs it answers is reported, overall and for single-token types;
+  * **sensitivity checks:** H9–H11 on (a) types with exactly 1 token (431 types, rarely
+    quoted), and (b) types where G answered unknown.
+* **Further sensitivity checks:** H9–H11 with coder A alone and coder B alone; a token-level share
+  with a 2,000-draw type bootstrap, as in D5.
+* **Secondary, descriptive:** the share of all 564 types where at least one relation is decided;
+  and an "any relation" score: among types with at least one decided relation and no conflict
+  between relations, the share whose order fits them.
+* **Expectations, from the literature only:** earlier first (strongest), then greater first;
+  cause first is untested in this form.
+* **Known weaknesses:** LLM coders, English glosses without context (polysemy), and the fact that
+  relations such as "greater" are culturally loaded. The single-token sensitivity is the
+  cleanest check against memorisation.
+
+### D7 result (run 2026-12-07)
+
+Coder outputs were committed (dbde1b8) before anything was computed. Outputs:
+`binomial_pair_relations.csv`, `binomial_relation_tests.csv`, `binomial_relation_metrics.csv`.
+
+| Test (consensus of coders A and B) | Share | n decided | p | q | κ | Decision |
+|---|---|---|---|---|---|---|
+| **H9 earlier first** | 27/33 = 0.82 | 33 | 0.0003 | **0.001** | 0.82 | **followed** |
+| **H10 cause first** | 19/26 = 0.73 | 26 | 0.029 | **0.043** | 0.79 | **followed** |
+| H11 greater first | 30/48 = 0.63 | 48 | 0.11 | 0.11 | 0.69 | no evidence either way |
+
+* **Few pairs are decided.** Both coders were conservative, as instructed: only 83 of 564 types
+  have any relation both coders agree on. The tests rest on 26–48 types.
+* **What drives H9:** older before younger generation (forefathers→offspring, spouses→offspring,
+  mother→daughters, children→grandsons), morning→evening, this world→hereafter (14 tokens),
+  jinn→mankind, 3→4 and 7→8, wind→clouds, water→pasture. **Against:** evening→morning,
+  evening→sunrise, death→life, punishment→error, thunder→lightning, prostrating→standing.
+* **H9 and H10 are not independent:** the kinship pairs count as both earlier and cause.
+* **Sensitivity checks:** coder A alone and coder B alone give the same picture (earlier
+  0.81 / 0.82, cause 0.73 / 0.74, greater 0.57 / 0.62). On single-token types: earlier
+  19/24 (p = 0.007), cause 15/20 (p = 0.04), greater 23/35 (p = 0.09). Token level: earlier
+  0.82 (95 % CI 0.68–0.93), cause 0.79 (0.53–0.95). Secondary "any relation" score: 55/79 = 0.70
+  (p = 0.0006). Nature pairs, descriptive: greater first 8/8 (sky→earth, sun→moon,
+  earth→mountains); earlier and cause are near zero there.
+* **The leakage control failed, and this limits the result.** Coder G, asked to guess the Quranic
+  order, was right on 97.5 % of the 483 pairs it answered, and on 98 % of single-token types. G
+  also ignored the instruction to answer unknown unless it recalled the phrase. The "G unknown"
+  subset therefore has 0 decided `earlier` types and cannot be used.
+  * **Not in the spec: a gloss leak.** The v1 glosses carry sample word forms. "and" attaches to
+    the second noun, so in 225 pairs only the second gloss shows "and …", against 66 for the
+    first. G was just as accurate without that cue (97.9 %), so the leak is not the whole story.
+  * **v2 clean recheck (post hoc, `exploratory_recoded`):** head gloss only, no forms, same pairs
+    and A/B, three fresh coders (input 62fa2cc, coding af0ba2f, both committed before the
+    rerun). Earlier first 20/26 = 0.77 (p = 0.009), cause first 13/18 = 0.72 (p = 0.10), greater
+    first 32/52 = 0.62 (p = 0.13); κ = 0.63–0.75. v1 and v2 name the same member in 24 of 33
+    earlier pairs. On single-token types the v2 earlier share is 12/17 = 0.71 (p = 0.14).
+  * **The memory itself is real.** Guesser G2 on head glosses, told to answer only when it could
+    name the verse, was still right on 95.5 % of 447 pairs (96 % of single-token types). No
+    semantic rule in D5–D7 comes near that, so this is recall of the text, not inference. The
+    coders could in principle have been nudged by it. Two things argue against a strong effect:
+    the relations they coded are common sense (parents before children, 3 before 4), and 6 of
+    the 33 earlier codes go against the Quranic order.
+
+**Reading:** D5 and D6 found no general constraint. D7 finds a pair-level one: when two nouns
+stand in a clear time or generation sequence, the earlier one comes first in about four of five
+pairs. This is iconic ordering, the most widely reported binomial constraint across languages
+(Cooper & Ross 1975; Benor & Levy 2006). It applies to only about 6 % of the pairs (33 of 564).
+So it explains a small corner of the frozen order, not the bulk of it. Rank (greater first)
+leans the same way but does not reach significance. The weakness that matters is the coders: LLMs
+know the Quranic order almost perfectly, so a fully clean test needs **human coders who do not
+know the text**, or a coding of time relations from a lexical resource. Until then this is a lead
+with moderate support, not a finding. It says nothing about origin.
+
+## D7h. Human replication of D7 (specified before any human coding)
+
+Written 2026-12-07, after the D7 run. D7's weak point is that LLM coders know the Quranic order.
+D7h repeats the coding with **people**, preferably people who do not know the Quran well.
+
+* **Sheet:** `docs/review/d7_pair_relations_human.csv`, 190 rows, drawn by the builder (seed
+  20261211) and frozen once written:
+  * all 95 types with a decided relation in v1 or v2 (`llm_decided`);
+  * 95 random undecided types as controls, so coders cannot tell which pairs matter.
+
+  Each row shows head glosses only (no Arabic, no word forms), the A/B order is redrawn, and the
+  rows are shuffled. The key (`d7_pair_relations_human_key.csv`) maps each row to the D7 pair
+  and is not shown to coders. Instructions are in `docs/review/README.md`.
+* **Coders:** at least two, working independently, each on their own copy:
+  `d7_pair_relations_human_coder1.csv`, `..._coder2.csv`. Each records their familiarity with
+  the Quran (none / some / high) in `docs/review/d7_human_coders.md`.
+* **Coding:** the D7 prompt unchanged (earlier, cause, greater: A, B or neither; be
+  conservative), plus `recognise` (yes / no): does the pair sound like a phrase from a text you
+  know?
+* **Primary test (one test, no correction):** **H9 earlier first** on the consensus of the human
+  coders, over all 190 rows. A relation holds only where all coders name the same member.
+  Mapped through the key to the Quranic majority order: exact two-sided binomial vs 0.5.
+  **Supported** if p < 0.05 and share > 0.5; **reversed** if p < 0.05 and share < 0.5;
+  otherwise not replicated.
+* **Reliability:** Cohen's κ between coders per relation (Fleiss' κ if more than two). If
+  κ < 0.4 for earlier, the result is labelled unreliable whatever its p.
+* **Secondary, descriptive:** H10 cause first and H11 greater first, the same way. Agreement of
+  the human consensus with the LLM v1 consensus.
+* **Sensitivity checks:** H9 (a) without rows any coder marks `recognise = yes`, (b) on
+  `llm_decided` rows only, (c) on control rows only.
+* **What it changes:** if H9 is supported, and still leans the same way without the recognised
+  rows, Finding 9 moves from lead to moderate. If not, Finding 9 is downgraded to "LLM coders
+  only".
+* **Scoring code** is not written yet. It will be added after coding, implementing exactly this.

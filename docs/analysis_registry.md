@@ -3,7 +3,7 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 166
+- Result datasets: 172
 - Producer families: 49
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
@@ -559,11 +559,17 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Producer(s):** `src/exploratory/nature_discovery.py`
 - **Review:** exploratory (not pre-registered); several tests post hoc; 3MS referent check pending
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
-- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Outputs:**
   - `results/exploratory/nature_discovery/above_below_pairs.csv`
   - `results/exploratory/nature_discovery/above_below_tests.csv`
+  - `results/exploratory/nature_discovery/binomial_lemma_semantics.csv`
   - `results/exploratory/nature_discovery/binomial_ml.csv`
+  - `results/exploratory/nature_discovery/binomial_pair_relations.csv`
+  - `results/exploratory/nature_discovery/binomial_relation_metrics.csv`
+  - `results/exploratory/nature_discovery/binomial_relation_tests.csv`
+  - `results/exploratory/nature_discovery/binomial_semantic_ml.csv`
+  - `results/exploratory/nature_discovery/binomial_semantic_tests.csv`
   - `results/exploratory/nature_discovery/binomial_tests.csv`
   - `results/exploratory/nature_discovery/binomial_tokens.csv`
   - `results/exploratory/nature_discovery/binomial_types.csv`
@@ -583,12 +589,12 @@ This registry inventories result CSVs and records reviewed methods; it does not 
   - `results/exploratory/nature_discovery/voice_tests.csv`
   - `results/exploratory/nature_discovery/voice_transitions.csv`
   - `results/exploratory/nature_discovery/wind_cases.csv`
-- **Question:** EXPLORATORY (D1-D5; Q8, Q3, Q6, Q1): order of co-occurring nature concepts, cross-linguistic ordering tendencies in noun binomials (D5), divine person (1P/3MS) of action verbs, singular/plural tone of nature nouns, and whether nature content predicts the closing-formula verb beyond the frame.
-- **Tested variants:** {'D1': 'pair binomial + surah sign test; linearity and 3-cycle null (within-ayah order shuffle); Bradley-Terry ranking; post hoc earth-first vs lakum', 'D2': 'switch-rate Fisher; within-ayah person-label permutation; lemma binomial scan with relative-clause sensitivity', 'D3': 'Task 2 cue lists (planned), +-1 ayah window, extended lists (not independent)', 'D4': 'surah-grouped 5-fold logistic regression, frame vs frame+content, content shuffled within frame type', 'D5': 'type-level exact binomial per constraint (short/frequent/masculine/singular first), BH over 4; token-level type bootstrap; GroupKFold logistic AUC with type-level label-flip null (spec committed before running)'}
+- **Question:** EXPLORATORY (D1-D7; Q8, Q3, Q6, Q1): order of co-occurring nature concepts, cross-linguistic ordering tendencies in noun binomials (D5), semantic ordering constraints with blind lemma coding (D6), pair-level relations (earlier/cause/greater first) with blind pair coding (D7), divine person (1P/3MS) of action verbs, singular/plural tone of nature nouns, and whether nature content predicts the closing-formula verb beyond the frame.
+- **Tested variants:** {'D1': 'pair binomial + surah sign test; linearity and 3-cycle null (within-ayah order shuffle); Bradley-Terry ranking; post hoc earth-first vs lakum', 'D2': 'switch-rate Fisher; within-ayah person-label permutation; lemma binomial scan with relative-clause sensitivity', 'D3': 'Task 2 cue lists (planned), +-1 ayah window, extended lists (not independent)', 'D4': 'surah-grouped 5-fold logistic regression, frame vs frame+content, content shuffled within frame type', 'D5': 'type-level exact binomial per constraint (short/frequent/masculine/singular first), BH over 4; token-level type bootstrap; GroupKFold logistic AUC with type-level label-flip null (spec committed before running)', 'D6': 'type-level exact binomial for animate/concrete/positive first, BH over 3; WordNet class plus blind LLM lemma coding (valence, vertical, class re-check added after run); types<5 sensitivity; token bootstrap; GroupKFold AUC form+semantic', 'D7': 'type-level exact binomial for earlier/cause/greater first on consensus of two blind LLM pair coders, BH over 3; kappa rule (<0.4 unreliable); Quranic-order guesser as memorisation probe; single-token, guess-unknown, single-coder, token-bootstrap sensitivities; post hoc v2 head-gloss recheck after a gloss leak was found'}
 - **Null model:** Within-ayah shuffles of concept order (D1) and of person labels (D2); content shuffled within formula type (D4); binomial/Fisher otherwise.
 - **Dependence assumptions:** Ayah instances are not independent (stock phrases repeat); D1 adds a surah-level sign test; D4 folds are whole surahs.
 - **Effect estimates:** ['share in usual order', 'majority agreement', 'Bradley-Terry strength', 'Fisher odds ratios', '1P shares', 'CV log-loss and accuracy']
-- **Confidence intervals:** D5 token shares: type bootstrap 95 % CIs; otherwise permutation and exact p values.
+- **Confidence intervals:** D5/D6/D7 token shares: type bootstrap 95 % CIs; otherwise permutation and exact p values.
 - **Multiplicity scope:** BH within each table (pairs; lemmas; nouns per cue variant; enrichment cells). No correction across tables.
 - **Selection / normalization:** Strict lexicon (gloss-dependent entries excluded). Verb classes from the A4 candidate list. 3MS referent not resolved. Post hoc tests are labelled in the outputs and in docs/nature_discovery.md. No revelation period or order read.
 
@@ -1610,6 +1616,18 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
 
+### `results/exploratory/nature_discovery/binomial_lemma_semantics.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 617 rows x 10 columns
+- **Primary key candidate:** ['lemma'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `cebcc93027155e8bede8ad905efcafa9f4d50b2a1f8aa6b663c003ec94bb1680`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
 ### `results/exploratory/nature_discovery/binomial_ml.csv`
 
 - **Family:** `src/exploratory/nature_discovery`
@@ -1621,6 +1639,66 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/binomial_pair_relations.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 564 rows x 21 columns
+- **Primary key candidate:** ['type'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `d50eb482f96d7f7baf372c12804a3012a1bcd55f095ed0008ac5a66abe69bb52`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/binomial_relation_metrics.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 38 rows x 4 columns
+- **Primary key candidate:** ['metric', 'subset'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `973ae894d5e1d6c67fb9ac37a620e7aff734ecda213e5643ba992019a37b15fe`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/binomial_relation_tests.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 35 rows x 16 columns
+- **Primary key candidate:** ['subset', 'test', 'unit'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `33933ff987e64d1e8f6f1a1209942a8487bbc113a91925924d81f9be451c663c`
+- **p-value columns:** ['binom_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['boot_ci_high', 'boot_ci_low']
+
+### `results/exploratory/nature_discovery/binomial_semantic_ml.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 20 rows x 3 columns
+- **Primary key candidate:** ['model', 'metric'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `00c33deadd6666667ff8e86fc7784c5499872579348c0c5d7d0e88cedd52e114`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_discovery/binomial_semantic_tests.csv`
+
+- **Family:** `src/exploratory/nature_discovery`
+- **Shape:** 23 rows x 12 columns
+- **Primary key candidate:** ['subset', 'test', 'unit'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `7fde40ac77bcbf52bf05b1177fc23abd4a107b9321a0b0b8068abb86d314f0e1`
+- **p-value columns:** ['binom_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['boot_ci_high', 'boot_ci_low']
 
 ### `results/exploratory/nature_discovery/binomial_tests.csv`
 

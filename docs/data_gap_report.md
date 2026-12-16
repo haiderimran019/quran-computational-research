@@ -35,6 +35,13 @@ Every question needs one row per nature mention: `data/validated/natural_world_m
 * Lexicon v1 has 162 concepts; 15 depend on unlicensed English glosses and wait for the blind gloss
   review (`docs/review/`).
 * The strict match (gloss-dependent entries excluded) gives 1,733 nature ayahs (Task 2).
+* **Update 2026-12-16:** the Step 9 builder exists (`src/build_natural_world_mentions.py`,
+  `docs/natural_world_mentions.md`). It writes a provisional `data/processed/natural_world_mentions.csv`
+  (strict only: 3,099 mentions, 1,735 ayahs; the extra 2 are *barzakh*, which the older loaders
+  missed). It adds the reviewed gloss senses automatically once every review row is labelled.
+* **Update 2026-12-16:** B1 is built on the provisional table
+  (`src/build_natural_world_mention_grammar.py`, `docs/natural_world_mention_grammar.md`).
+  Rebuild it after the mention table.
 * Task 1 lists 150 candidate roots to consider for Step 8, many of them process verbs. These will
   get their own "natural processes / divine action" category.
 

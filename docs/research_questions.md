@@ -30,8 +30,9 @@ Frequencies are reported descriptively.
 | Hadith quotation layer | `data/processed/world/ayah_hadith_quotation_counts.csv`, `hadith_quran_quotations.csv` | Pointers only; per-report grades not available |
 | Earlier nature exploration | `results/exploratory/nature_engine/` (`n1`–`n5`) | Built on `nature_word_matches.csv`, which uses the gloss rules; to be rebuilt once the gloss review replaces them |
 
-Terms used below: a **nature mention** is one word matched by the lexicon (Step 9 will list them
-in `data/validated/natural_world_mentions.csv`); a **nature ayah** contains at least one.
+Terms used below: a **nature mention** is one word matched by the lexicon (Step 9 lists them; a
+provisional strict-only table is in `data/processed/natural_world_mentions.csv`, see
+`docs/natural_world_mentions.md`, and moves to `data/validated/` after Step 8); a **nature ayah** contains at least one.
 
 ## Sub-questions
 
@@ -151,7 +152,7 @@ Rhetorical questions and polemic that use nature.
   gloss rules.
 * **Now also exists (scout-builds, exploratory):** Oath series (A2) give ordered sequences of sworn-by objects. A3 passage segmentation (baseline; rhyme + rukūʿ + formula + oath boundaries) gives units for sequence counting.
 * **Now also exists (nature discovery, exploratory):** D1 on the strict lexicon: `pair_order.csv` (15 pairs at q < 0.05, all confirmed by a surah-level sign test), a within-ayah shuffle null for overall linearity (p < 0.001) and a Bradley–Terry ranking.
-* **Now also exists (nature discovery, exploratory):** D5, a test fixed in advance: "X wa-Y" noun pairs (1,068 tokens, 572 types) are almost always in one order (92 % of repeated types), but not by length, frequency, gender or number (all q > 0.38). A semantic ordering hypothesis is the next candidate for pre-registration.
+* **Now also exists (nature discovery, exploratory):** D5, a test fixed in advance: "X wa-Y" noun pairs (1,068 tokens, 572 types) are almost always in one order (92 % of repeated types), but not by length, frequency, gender or number (all q > 0.38). D6, also fixed in advance, tested the semantic candidates (animate-, concrete-, positive-first) with blind lemma coding: none holds (q ≥ 0.08). Pair order appears frozen pair by pair. D7 (fixed in advance, blind pair coding) then found one pair-level relation: the earlier member comes first (27/33, q = 0.001; clean recheck 20/26, p = 0.009), cause first passes weakly (q = 0.04), greater first does not. Only ~6 % of pairs are decided, and LLM coders know the Quranic order, so a human-coded replication is the next step.
 * **Missing:** passage segmentation; ordered-sequence extraction; rebuild on the strict lexicon.
 * **Manual labels:** no (but the null model must be designed before testing).
 

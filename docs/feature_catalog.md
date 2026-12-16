@@ -11,9 +11,9 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 77 |
+| `processed` | 79 |
 | `raw` | 12 |
-| `results` | 166 |
+| `results` | 172 |
 | `validated` | 4 |
 
 ## Datasets
@@ -1443,7 +1443,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_master_word_dataset.py`
 - **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
 - **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_letter_bigram_features.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
-- **Test coverage:** `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_review_sheets.py`
+- **Test coverage:** `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_review_sheets.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -1835,6 +1835,97 @@ this catalog is not a clean-release lockfile.
 | `has_morphology_annotation` | `bool` | Whether a source morphology word was joined to this master word occurrence. | curated |
 
 **Definition gaps:** `surah_total_words`, `word_length_difference_previous`, `word_length_difference_next`
+
+### `natural_world_mention_grammar.csv`
+
+- **Path:** `data/processed/natural_world_mention_grammar.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 3,099 × 35
+- **Primary key:** `mention_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/build_natural_world_mention_grammar.py`
+- **Builder code SHA-256:** `src/build_natural_world_mention_grammar.py`: `7e36a7350ca03741af182b607d354b3576b020d6b271a944257f6bed59fba18e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Grammar columns read from QAC v0.4 morphology for each nature mention. Nearest-verb columns are proximity, not syntax. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
+- **SHA-256:** `26b8bd969f73421a8913dcefe5fae496017dfaec01c8bbc55580d764d2cab53c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `mention_id` | `str` | Mention id in data/processed/natural_world_mentions.csv | manifest |
+| `surah` | `int64` | Surah number | manifest |
+| `ayah` | `int64` | Ayah number | manifest |
+| `word_position_in_ayah` | `int64` | Word position in the ayah (master word table numbering) | manifest |
+| `concept_id` | `str` | Lexicon concept of the mention | manifest |
+| `stem_pos` | `str` | QAC POS of the stem segment that carries the mention lemma (N, V, ADJ, PN ...) | manifest |
+| `gender` | `str` | M or F from the stem's QAC tags; blank if QAC tags none | manifest |
+| `number` | `str` | singular / dual / plural from the stem's QAC tags (bare M or F = singular); blank if none | manifest |
+| `person` | `float64` | 1 / 2 / 3 from the stem's tags (verbs and pronouns only); blank otherwise | manifest |
+| `case` | `str` | NOM / ACC / GEN from the stem's QAC tags; blank if none (verbs, indeclinables) | manifest |
+| `definiteness` | `str` | Derived: 'article' if the word has the Al+ prefix; 'pronoun_suffix' if it ends in an attached pronoun; 'indefinite' if QAC tags INDEF; 'proper_noun' for PN; otherwise 'other' (mostly construct state, i.e. definite by annexation, or diptotes). Nouns and adjectives only; blank for other POS | manifest |
+| `pron_suffix_pgn` | `str` | Person-gender-number of an attached pronoun suffix (e.g. 3MP in 'their hearts'); blank if none | manifest |
+| `conj_prefix` | `str` | Conjunction-like prefix tag on the word (w:CONJ+, f:CONJ+, f:REM+ ...); blank if none | manifest |
+| `prep_prefix` | `str` | Prepositional prefix tag on the word (bi+, l:P+, ka+ ...); blank if none | manifest |
+| `has_interrogative_prefix` | `bool` | True if the word carries the interrogative prefix A:INTG+ | manifest |
+| `verb_aspect` | `str` | PERF / IMPF / IMPV if the mention itself is a verb; blank otherwise | manifest |
+| `verb_voice` | `str` | active / passive if the mention itself is a verb; blank otherwise | manifest |
+| `verb_mood` | `str` | QAC mood (IND implied, SUBJ, JUS) for imperfect verb mentions; blank otherwise | manifest |
+| `verb_form` | `str` | Verb form (I-XII; QAC leaves form I untagged) if the mention itself is a verb | manifest |
+| `prev_verb_lemma` | `str` | Nearest verb before the mention in the same ayah within 5 words: lemma | manifest |
+| `prev_verb_distance` | `float64` | Nearest verb before the mention in the same ayah within 5 words: distance | manifest |
+| `prev_verb_aspect` | `str` | Nearest verb before the mention in the same ayah within 5 words: aspect | manifest |
+| `prev_verb_pgn` | `str` | Nearest verb before the mention in the same ayah within 5 words: pgn | manifest |
+| `prev_verb_voice` | `str` | Nearest verb before the mention in the same ayah within 5 words: voice | manifest |
+| `next_verb_lemma` | `str` | Nearest verb after the mention in the same ayah within 5 words: lemma | manifest |
+| `next_verb_distance` | `float64` | Nearest verb after the mention in the same ayah within 5 words: distance | manifest |
+| `next_verb_aspect` | `str` | Nearest verb after the mention in the same ayah within 5 words: aspect | manifest |
+| `next_verb_pgn` | `str` | Nearest verb after the mention in the same ayah within 5 words: pgn | manifest |
+| `next_verb_voice` | `str` | Nearest verb after the mention in the same ayah within 5 words: voice | manifest |
+| `ayah_word_count` | `int64` | Words in the ayah (master word table; sums to the canonical 77,881). Length control | manifest |
+| `ayah_verbs_1P_active` | `int64` | Active verbs in the ayah whose stem is 1P ('We'); any referent | manifest |
+| `ayah_verbs_1S_active` | `int64` | Active verbs in the ayah whose stem is 1S ('I'); any referent | manifest |
+| `ayah_verbs_3MS_active` | `int64` | Active verbs in the ayah whose stem is 3MS ('He'); any referent | manifest |
+| `ayah_has_2nd_person` | `bool` | True if any verb stem or pronoun in the ayah is 2nd person (address) | manifest |
+| `ayah_has_interrogative` | `bool` | True if any word in the ayah has A:INTG+ or POS INTG | manifest |
+
+### `natural_world_mentions.csv`
+
+- **Path:** `data/processed/natural_world_mentions.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 3,099 × 14
+- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `concept_id`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/build_natural_world_mentions.py`
+- **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
+- **SHA-256:** `ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `mention_id` | `str` | Stable row id NWM00001..., in text order (surah, ayah, word position, concept_id) | manifest |
+| `surah` | `int64` | Surah number (1-114) | manifest |
+| `ayah` | `int64` | Ayah number within the surah | manifest |
+| `word_position_in_ayah` | `int64` | Word position in the ayah, counting the surah-initial basmala as words 1-4 (master word table) | manifest |
+| `original_word` | `str` | The word as written in the Tanzil Uthmani text | manifest |
+| `root` | `str` | QAC root (Buckwalter) | manifest |
+| `lemma` | `str` | QAC lemma (Buckwalter) | manifest |
+| `part_of_speech` | `str` | QAC part-of-speech tags of the word's segments, '\|'-joined | manifest |
+| `concept_id` | `str` | Lexicon v1 concept matched by this word | manifest |
+| `domain` | `str` | Lexicon v1 domain of the concept | manifest |
+| `subdomain` | `str` | Lexicon v1 subdomain of the concept | manifest |
+| `sense` | `float64` | Sense flag from the review label map (physical / figurative / covering); blank for strict matches and for reviewed senses without a flag | manifest |
+| `match_basis` | `str` | strict_lexicon (root+lemma+POS) or human_gloss_review (owner's label in the gloss review sheet) | manifest |
+| `review_id` | `float64` | Gloss review row id (GDnnn) for human_gloss_review rows; blank otherwise | manifest |
 
 ### `part_of_speech_frequencies.csv`
 
@@ -3612,7 +3703,7 @@ this catalog is not a clean-release lockfile.
 - **Source datasets:** Not discovered
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
-- **SHA-256:** `687ce404eff7ed25a003c5a5f7d75bd1f06bc043afe1bd084f38c89c0be70c85`
+- **SHA-256:** `2b9841759fb3be7b9fe60ab201f60296a676ce4e0c6a36feed690d23ac42f996`
 
 | Column | Dtype | Definition | Status |
 | --- | --- | --- | --- |
@@ -5859,10 +5950,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `b59fa1db80bf118e4713ef1d30f19a2fa127f93aa4a77dcc7594b0133d0c6741`
@@ -5885,10 +5976,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `7dcb6f98f4676683f10e6e9bcc0d93a7ced7c134e722d848dca8db772bb1d900`
@@ -5906,6 +5997,37 @@ this catalog is not a clean-release lockfile.
 | `instance_binom_p` | `float64` | Two-sided binomial p over instances (not independent) | manifest |
 | `status` | `str` | Planning status | manifest |
 
+### `binomial_lemma_semantics.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_lemma_semantics.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 617 × 10
+- **Primary key:** `lemma`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `cebcc93027155e8bede8ad905efcafa9f4d50b2a1f8aa6b663c003ec94bb1680`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `lemma` | `str` | QAC noun lemma in a D5 binomial | manifest |
+| `lexname` | `str` | Majority WordNet lexicographer class over the lemma's tokens | manifest |
+| `lexname_share` | `float64` | Share of the lemma's classified tokens with that class | manifest |
+| `sem_class` | `str` | animate, concrete, abstract or unclassified (D6 spec) | manifest |
+| `animacy_level` | `int64` | 3 animate, 2 concrete, 1 abstract, 0 unclassified | manifest |
+| `gloss_used` | `str` | Blind coder's short gloss | manifest |
+| `valence` | `int64` | Blind coding: +1 positive, 0 neutral, -1 negative | manifest |
+| `vertical` | `str` | Blind coding: high, low or none | manifest |
+| `sem_class_blind` | `str` | Second blind coding of animate / concrete / abstract (added after the run) | manifest |
+| `animacy_level_blind` | `int64` | 3 animate, 2 concrete, 1 abstract from sem_class_blind | manifest |
+
 ### `binomial_ml.csv`
 
 - **Path:** `results/exploratory/nature_discovery/binomial_ml.csv`
@@ -5916,10 +6038,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `9366cb71e401989fb186b7c4fc8cb7d10a980b55a87243a4048dc4378075220d`
@@ -5928,6 +6050,167 @@ this catalog is not a clean-release lockfile.
 | --- | --- | --- | --- |
 | `metric` | `str` | Metric name | manifest |
 | `value` | `float64` | Value | manifest |
+
+### `binomial_pair_relations.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_pair_relations.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 564 × 21
+- **Primary key:** `type`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `d50eb482f96d7f7baf372c12804a3012a1bcd55f095ed0008ac5a66abe69bb52`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `type` | `str` | Unordered lemma pair | manifest |
+| `first` | `str` | Lemma first in the majority order | manifest |
+| `second` | `str` | Lemma second in the majority order | manifest |
+| `n_tokens` | `int64` | Tokens of the type (both orders) | manifest |
+| `n_majority` | `int64` | Tokens in the majority order | manifest |
+| `nature_pair` | `bool` | Both lemmas are in the strict nature lexicon | manifest |
+| `pair_id` | `int64` | Row id in the blind coding input | manifest |
+| `coderA_earlier` | `str` | Coder A: member that comes earlier (first / second in majority order, or neither) | manifest |
+| `coderB_earlier` | `str` | Coder B: member that comes earlier | manifest |
+| `consensus_earlier` | `str` | Member both coders name, else undecided | manifest |
+| `coderA_cause` | `str` | Coder A: member that causes or is the source of the other | manifest |
+| `coderB_cause` | `str` | Coder B: causing member | manifest |
+| `consensus_cause` | `str` | Member both coders name, else undecided | manifest |
+| `coderA_greater` | `str` | Coder A: member greater in rank, power, size or scope | manifest |
+| `coderB_greater` | `str` | Coder B: greater member | manifest |
+| `consensus_greater` | `str` | Member both coders name, else undecided | manifest |
+| `guess` | `str` | Coder G's guess of the Quranic first member (first / second in majority order, or unknown) | manifest |
+| `v2_consensus_earlier` | `str` | v2 clean recheck (head gloss only, added after the run): consensus member, else undecided | manifest |
+| `v2_consensus_cause` | `str` | v2 clean recheck: consensus causing member | manifest |
+| `v2_consensus_greater` | `str` | v2 clean recheck: consensus greater member | manifest |
+| `v2_guess` | `str` | v2 guesser G2 on head glosses: first / second / unknown | manifest |
+
+### `binomial_relation_metrics.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_relation_metrics.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 38 × 4
+- **Primary key:** `metric`, `subset`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `973ae894d5e1d6c67fb9ac37a620e7aff734ecda213e5643ba992019a37b15fe`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `metric` | `str` | Metric name | manifest |
+| `subset` | `str` | Relation or subset of types | manifest |
+| `value` | `float64` | Value | manifest |
+| `n` | `int64` | Units the value is computed on | manifest |
+
+### `binomial_relation_tests.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_relation_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 35 × 16
+- **Primary key:** `subset`, `test`, `unit`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `33933ff987e64d1e8f6f1a1209942a8487bbc113a91925924d81f9be451c663c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `subset` | `str` | all_types, single_token_types, guess_unknown_types, single_token_and_guess_unknown, nature_pairs, coderA_alone, coderB_alone, or v2_* (clean recheck) | manifest |
+| `test` | `str` | Relation tested (H9-H11) or any_relation_first | manifest |
+| `unit` | `str` | type (majority order) or token | manifest |
+| `coding` | `str` | consensus of coders A and B, one coder alone, or v2_clean_consensus (head-gloss recheck, added after the run) | manifest |
+| `n_types` | `int64` | Units in the subset | manifest |
+| `n_decided` | `int64` | Units where the relation names a member | manifest |
+| `n_agree` | `int64` | Units whose order puts that member first | manifest |
+| `share_agree` | `float64` | n_agree / n_decided | manifest |
+| `binom_p` | `float64` | Two-sided exact binomial p vs 0.5 (type unit only) | manifest |
+| `role` | `str` | primary, sensitivity, secondary_descriptive or exploratory_recoded (v2, added after the run) | manifest |
+| `q_primary` | `float64` | BH q over the three primary tests (H9-H11) | manifest |
+| `boot_ci_low` | `float64` | Token unit: 2.5 % bootstrap (types resampled) | manifest |
+| `boot_ci_high` | `float64` | Token unit: 97.5 % bootstrap | manifest |
+| `kappa_AB` | `float64` | Cohen's kappa between coders A and B for the relation (three classes) | manifest |
+| `reliability` | `str` | unreliable when kappa < 0.4 (spec rule) | manifest |
+| `decision` | `str` | Primary rows: followed / reversed / no evidence either way | manifest |
+
+### `binomial_semantic_ml.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_semantic_ml.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 20 × 3
+- **Primary key:** `model`, `metric`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `00c33deadd6666667ff8e86fc7784c5499872579348c0c5d7d0e88cedd52e114`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `model` | `str` | form_plus_semantic (spec) or semantic_only (added, descriptive) | manifest |
+| `metric` | `str` | Metric name | manifest |
+| `value` | `float64` | Value | manifest |
+
+### `binomial_semantic_tests.csv`
+
+- **Path:** `results/exploratory/nature_discovery/binomial_semantic_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 23 × 12
+- **Primary key:** `subset`, `test`, `unit`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/nature_discovery.py`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_nature_discovery.py`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.
+- **SHA-256:** `7fde40ac77bcbf52bf05b1177fc23abd4a107b9321a0b0b8068abb86d314f0e1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `subset` | `str` | all_nouns, types_under5_tokens or nature_pairs | manifest |
+| `test` | `str` | Semantic constraint tested | manifest |
+| `unit` | `str` | type (one per type, majority order) or token | manifest |
+| `n_decided` | `int64` | Units where the constraint tells the members apart | manifest |
+| `n_agree` | `int64` | Units whose order agrees with the constraint | manifest |
+| `share_agree` | `float64` | n_agree / n_decided | manifest |
+| `binom_p` | `float64` | Two-sided exact binomial p vs 0.5 (type unit only) | manifest |
+| `role` | `str` | primary, sensitivity, secondary_descriptive or exploratory_recoded (blind classes, added after the run) | manifest |
+| `q_primary` | `float64` | BH q over the three primary tests (H5-H7) | manifest |
+| `boot_ci_low` | `float64` | Token unit: 2.5 % bootstrap (types resampled) | manifest |
+| `boot_ci_high` | `float64` | Token unit: 97.5 % bootstrap (types resampled) | manifest |
+| `decision` | `str` | Primary rows: followed / reversed / no evidence either way | manifest |
 
 ### `binomial_tests.csv`
 
@@ -5939,10 +6222,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `31029b3bbbd8504cc3cf532e2df261f6770ae2e687126494cd0b14b7ea0376d7`
@@ -5972,10 +6255,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `14984c41de83e6f08b291c61d357f24794dacb2a3b3fb2a0ead8d3cf8d048a2a`
@@ -6011,10 +6294,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `efd63e82f48ea55437be58d0043cdbc49e365709c07600ee8ea988d50cdca64b`
@@ -6048,10 +6331,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `ef425bb35c42565854abdd09b1b2d921b26df931468a0a1b3008b4888338fff2`
@@ -6079,10 +6362,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `092eaaddd662ad83f117ac3abfd2085eaf70bdd15cd4a343644426cd1cd81428`
@@ -6103,10 +6386,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `467a6541cd6b19d7ca672e603c824c8cf4ed20520c7c2a16ad44b97f11e2cf18`
@@ -6130,10 +6413,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `283cc486cd502da2f6da6038ba949aa0072b85f78e35421f643efcd9334bee61`
@@ -6163,10 +6446,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `751883ab10d61cfb4d505446239170b91a48a65205a52ab7c6992fe0ecab9ad6`
@@ -6194,10 +6477,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `5c2b82b14f6060e13a1a659d08c03e0ff36ead3859b4ed2c0dbafeee980088e3`
@@ -6230,10 +6513,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `9d1f0f353e44cff8a35b18c9cfcd90bb59f4e5940b7b59c742e447264e7df2d6`
@@ -6254,10 +6537,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `8de5c9175cf1112390df6409e476839986562f3e39a3a381ca6494927f15ef7c`
@@ -6283,10 +6566,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `c4ee77da55147eec655a3b9672ed07dede891d0bcd09fa0f798e090422f7cf9d`
@@ -6319,10 +6602,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `7b9742c9618d2b1fc09a571a06ef2721d4ec032e3d6aea658608a12b1ac3e949`
@@ -6348,10 +6631,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `5e62b9d564e9f43b58211bb76fb9c955fb025b76b767cf88875d35405e7a21a9`
@@ -6381,10 +6664,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `7cfa77082b2bd5ef9df17030c2fcba8c1c6912e93cb6108369dfc25310782c8b`
@@ -6412,10 +6695,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `ad081d5685a0c66935fb688b3e4dda325d9926a726b83119be4b56fbb8b5a0a3`
@@ -6446,10 +6729,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5`
@@ -6474,10 +6757,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `48d8bc0f07ab54a841186ad4cacadc63eecc42383332b3b9dd6840242bff6cbf`
@@ -6507,10 +6790,10 @@ this catalog is not a clean-release lockfile.
 - **Blank CSV headers:** None
 - **Validation:** analysis-output; not a validated feature dataset
 - **Builder(s):** `src/exploratory/nature_discovery.py`
-- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `a3fb8d2f879bfd4b263dff9c553e51a8c59a82ffdc563648a35c4b66c1e1d1e3`
+- **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `f3a8d9a442b36f7b125de775d4d798399ed6030baef00c97ba6080e868119f5c`

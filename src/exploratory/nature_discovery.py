@@ -1,4 +1,4 @@
-"""Nature discovery pack (build D1-D5). EXPLORATORY, not pre-registered.
+"""Nature discovery pack (build D1-D7). EXPLORATORY, not pre-registered.
 
 Four descriptive analyses of how the Qur'an handles nature words, each with a null
 model. All use the STRICT lexicon (data/reference/nature_science_lexicon_v1.csv minus
@@ -34,6 +34,14 @@ D4  Closing formula (Q1). Does the nature content of the ayahs a closing formula
 D5  Ordering tendencies (Q8). Adjacent "N wa-N" noun pairs (same case, different lemma):
     does the majority order follow short-first, frequent-first, masculine-first or
     singular-first? Spec committed before running (docs/nature_discovery.md, D5).
+
+D6  Semantic ordering constraints on the D5 binomials: animate-first, concrete-first
+    (WordNet class of each lemma) and positive-first (blind lemma-level valence coding).
+    Spec committed before running (docs/nature_discovery.md, D6).
+
+D7  Pair-level relations on the D5 binomials: is the earlier, causing or greater member first?
+    Blind pair coding by two LLM coders (consensus), with a Quranic-order guesser as a
+    memorisation probe. Spec committed before any coding (docs/nature_discovery.md, D7).
 
 Outputs: results/exploratory/nature_discovery/*.csv, each with a manifest.
 """
@@ -960,6 +968,367 @@ def d5_ml(b, rng):
     return pd.DataFrame(rows)
 
 
+# ----------------------------------------------------------------------------- D6
+# Spec committed before running: docs/nature_discovery.md, section D6 (commit 7b7c5e0).
+D6_SEED = SEED + 3
+SEMDOM = PROCESSED / "world" / "word_semantic_domains.csv"
+LEMMA_SEM = PROCESSED.parent / "reference" / "binomial_lemma_semantics_v1.csv"
+# Added after the run (not in the spec): blind class coding, because the WordNet classes proved noisy.
+LEMMA_ANIM = PROCESSED.parent / "reference" / "binomial_lemma_animacy_v1.csv"
+ANIMATE = {"noun.person", "noun.animal"}
+CONCRETE = {"noun.artifact", "noun.body", "noun.food", "noun.object", "noun.location", "noun.plant",
+            "noun.substance", "noun.phenomenon"}
+ABSTRACT = {"noun.act", "noun.attribute", "noun.communication", "noun.state", "noun.cognition", "noun.event",
+            "noun.feeling", "noun.quantity", "noun.possession", "noun.process", "noun.relation", "noun.time",
+            "noun.motive", "noun.shape"}
+SEM_TESTS = [("H5_animate_first", "animate"), ("H6_concrete_first", "concrete"),
+             ("H7_positive_first", "valence")]
+D6_POLICY = POLICY.replace("no glosses or tafsir", "D6 uses the repo's automatic WordNet class per lemma "
+                           "and a blind lemma-level valence/vertical coding; no tafsir")
+VERT = {"high": 1, "none": 0, "low": -1}
+
+
+def d6_lemma_semantics(lemmas):
+    """Majority WordNet lexname per lemma (ties: alphabetical), class, level, blind valence/vertical."""
+    w = pd.read_csv(SEMDOM, usecols=["lemma", "lexname"], keep_default_na=False)
+    w = w[w.lemma.isin(lemmas) & (w.lexname != "")]
+    cnt = w.groupby(["lemma", "lexname"]).size().reset_index(name="n")
+    cnt = cnt.sort_values(["lemma", "n", "lexname"], ascending=[True, False, True])
+    top = cnt.drop_duplicates("lemma").set_index("lemma")
+    code = pd.read_csv(LEMMA_SEM, keep_default_na=False).set_index("lemma")
+    rows = []
+    for x in sorted(lemmas):
+        lx = top.lexname.get(x, "")
+        cls = ("animate" if lx in ANIMATE else "concrete" if lx in CONCRETE else
+               "abstract" if lx in ABSTRACT else "unclassified")
+        rows.append({"lemma": x, "lexname": lx, "lexname_share": (top.n.get(x, 0) /
+                     max(1, int(cnt.n[cnt.lemma == x].sum()))) if lx else np.nan,
+                     "sem_class": cls, "animacy_level": {"animate": 3, "concrete": 2, "abstract": 1}.get(cls, 0),
+                     "gloss_used": code.gloss_used.get(x, ""), "valence": int(code.valence.get(x, 0)),
+                     "vertical": code.vertical.get(x, "none")})
+    out = pd.DataFrame(rows)
+    anim = pd.read_csv(LEMMA_ANIM, keep_default_na=False).set_index("lemma").sem_class
+    out["sem_class_blind"] = out.lemma.map(anim).fillna("")
+    out["animacy_level_blind"] = out.sem_class_blind.map({"animate": 3, "concrete": 2, "abstract": 1}).fillna(0).astype(int)
+    return out
+
+
+def sem_agree(df, sem, kind):
+    """+1 order agrees, -1 against, 0 undecided; df has first/second lemma columns."""
+    s = sem.set_index("lemma")
+    a, b = df.iloc[:, 0].to_numpy(), df.iloc[:, 1].to_numpy()
+    if kind in ("animate", "concrete", "animate_blind", "concrete_blind"):
+        col = "animacy_level_blind" if kind.endswith("_blind") else "animacy_level"
+        la, lb = s[col].reindex(a).to_numpy(), s[col].reindex(b).to_numpy()
+        if kind.startswith("animate"):
+            ok = ((la == 3) & np.isin(lb, [1, 2])) | ((lb == 3) & np.isin(la, [1, 2]))
+        else:
+            ok = ((la == 2) & (lb == 1)) | ((la == 1) & (lb == 2))
+        return np.where(ok, np.sign(la - lb), 0).astype(int)
+    if kind == "valence":
+        return np.sign(s.valence.reindex(a).to_numpy() - s.valence.reindex(b).to_numpy()).astype(int)
+    va = s.vertical.reindex(a).map(VERT).to_numpy()
+    vb = s.vertical.reindex(b).map(VERT).to_numpy()
+    if kind == "vertical_strict":
+        return np.where(np.abs(va - vb) == 2, np.sign(va - vb), 0).astype(int)
+    return np.sign(va - vb).astype(int)
+
+
+def d6_tests(b, ty, sem, rng):
+    rows = []
+
+    def add(subset, test, agree, role):
+        agree = np.asarray(agree)
+        k, n = int((agree > 0).sum()), int((agree != 0).sum())
+        rows.append({"subset": subset, "test": test, "unit": "type", "n_decided": n, "n_agree": k,
+                     "share_agree": k / n if n else np.nan,
+                     "binom_p": binomtest(k, n, 0.5).pvalue if n else np.nan, "role": role})
+
+    tcols = ["first", "second"]
+    for sub, d, role in [("all_nouns", ty, "primary"), ("types_under5_tokens", ty[ty.n_tokens < 5], "sensitivity"),
+                         ("nature_pairs", ty[ty.nature_pair], "secondary_descriptive")]:
+        for name, kind in SEM_TESTS:
+            add(sub, name, sem_agree(d[tcols], sem, kind), role)
+        add(sub, "H8_high_first_strict", sem_agree(d[tcols], sem, "vertical_strict"), "secondary_descriptive")
+        add(sub, "H8_high_first_ordinal", sem_agree(d[tcols], sem, "vertical"), "secondary_descriptive")
+    for sub, d in [("all_nouns", ty), ("types_under5_tokens", ty[ty.n_tokens < 5])]:
+        add(sub, "H5_animate_first_blindclass", sem_agree(d[tcols], sem, "animate_blind"), "exploratory_recoded")
+        add(sub, "H6_concrete_first_blindclass", sem_agree(d[tcols], sem, "concrete_blind"), "exploratory_recoded")
+    t = pd.DataFrame(rows)
+    prim = (t.role == "primary").to_numpy()
+    t["q_primary"] = np.nan
+    t.loc[prim, "q_primary"] = bh(t.loc[prim, "binom_p"])
+    t["boot_ci_low"] = np.nan
+    t["boot_ci_high"] = np.nan
+    bcols = ["lemma_first", "lemma_second"]
+    tarr = b.type.to_numpy()
+    types = np.unique(tarr)
+    idx = {x: np.flatnonzero(tarr == x) for x in types}
+    draws = [np.concatenate([idx[x] for x in rng.choice(types, len(types))]) for _ in range(D5_BOOT)]
+    boot = []
+    for name, kind in SEM_TESTS + [("H8_high_first_strict", "vertical_strict")]:
+        ag = sem_agree(b[bcols], sem, kind)
+        dec = ag != 0
+        sims = []
+        for pick in draws:
+            a2 = ag[pick]
+            d2 = a2 != 0
+            sims.append((a2[d2] > 0).mean() if d2.any() else np.nan)
+        lo, hi = np.nanpercentile(sims, [2.5, 97.5])
+        boot.append({"subset": "all_nouns", "test": name, "unit": "token", "n_decided": int(dec.sum()),
+                     "n_agree": int((ag[dec] > 0).sum()), "share_agree": (ag[dec] > 0).mean(),
+                     "binom_p": np.nan, "role": "sensitivity", "q_primary": np.nan,
+                     "boot_ci_low": lo, "boot_ci_high": hi})
+    t = pd.concat([t, pd.DataFrame(boot)], ignore_index=True)
+    t["decision"] = ""
+    pm = t.role == "primary"
+    t.loc[pm, "decision"] = np.where(t.loc[pm, "q_primary"] < 0.05,
+                                     np.where(t.loc[pm, "share_agree"] > 0.5, "followed", "reversed"),
+                                     "no evidence either way")
+    return t
+
+
+def d6_ml(b, sem, rng):
+    from sklearn.metrics import roc_auc_score
+    flip = rng.random(len(b)) < 0.5
+    X = d5_features(b, flip)
+    s = sem.set_index("lemma")
+    A = np.where(flip, b.lemma_second, b.lemma_first)
+    B = np.where(flip, b.lemma_first, b.lemma_second)
+    la, lb = s.animacy_level.reindex(A).to_numpy(), s.animacy_level.reindex(B).to_numpy()
+    X["d_animacy"] = np.where((la > 0) & (lb > 0), la - lb, 0)
+    X["d_valence"] = s.valence.reindex(A).to_numpy() - s.valence.reindex(B).to_numpy()
+    X["d_vertical"] = s.vertical.reindex(A).map(VERT).to_numpy() - s.vertical.reindex(B).map(VERT).to_numpy()
+    y = (~flip).astype(int)
+    groups = b.type.to_numpy()
+    folds = list(GroupKFold(D5_FOLDS).split(X, y, groups))
+    ug, inv = np.unique(groups, return_inverse=True)
+    null_flips = [(rng.random(len(ug)) < 0.5)[inv] for _ in range(D5_PERM)]
+    rows = []
+    for label, cols in [("form_plus_semantic", list(X.columns)),
+                        ("semantic_only", ["d_animacy", "d_valence", "d_vertical"])]:
+        Xs = X[cols]
+
+        def cv_auc(yy):
+            aucs = []
+            for tr, te in folds:
+                mdl = LogisticRegression(max_iter=1000).fit(Xs.iloc[tr], yy[tr])
+                aucs.append(roc_auc_score(yy[te], mdl.predict_proba(Xs.iloc[te])[:, 1]))
+            return float(np.mean(aucs))
+
+        obs = cv_auc(y)
+        null = np.array([cv_auc(np.where(f, 1 - y, y)) for f in null_flips])
+        full = LogisticRegression(max_iter=1000).fit(Xs, y)
+        rows += [{"model": label, "metric": "cv_auc_observed", "value": obs},
+                 {"model": label, "metric": "cv_auc_null_mean", "value": float(null.mean())},
+                 {"model": label, "metric": "cv_auc_null_p95", "value": float(np.percentile(null, 95))},
+                 {"model": label, "metric": "cv_auc_perm_p", "value": (1 + int((null >= obs).sum())) / (1 + len(null))}]
+        rows += [{"model": label, "metric": "coef_" + c, "value": float(v)} for c, v in zip(cols, full.coef_[0])]
+    rows += [{"model": "all", "metric": "n_tokens", "value": len(b)}, {"model": "all", "metric": "n_types", "value": len(ug)}]
+    return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------------------- D7
+# Spec committed before any coding: docs/nature_discovery.md, section D7 (commit 8f6c52a).
+D7_SEED = SEED + 4
+REF = PROCESSED.parent / "reference"
+PAIR_IN = REF / "binomial_pair_relations_v1_input.csv"
+PAIR_A = REF / "binomial_pair_relations_v1_coderA.csv"
+PAIR_B = REF / "binomial_pair_relations_v1_coderB.csv"
+PAIR_G = REF / "binomial_pair_relations_v1_guess.csv"
+# Added after the v1 run (post hoc): v1 glosses leaked order through "and ..." word forms; v2 = head gloss only.
+PAIR_IN2 = REF / "binomial_pair_relations_v2_clean_input.csv"
+PAIR_A2 = REF / "binomial_pair_relations_v2_coderA.csv"
+PAIR_B2 = REF / "binomial_pair_relations_v2_coderB.csv"
+PAIR_G2 = REF / "binomial_pair_relations_v2_guess.csv"
+RELATIONS = [("H9_earlier_first", "earlier"), ("H10_cause_first", "cause"), ("H11_greater_first", "greater")]
+KAPPA_MIN = 0.4
+D7_POLICY = POLICY.replace("no glosses or tafsir", "D7 uses blind pair-level LLM coding of English glosses "
+                           "(two coders plus a Quranic-order guesser); no tafsir")
+
+
+def d7_pairs(ty):
+    """One row per majority-order type: coder answers mapped to the member named (first / second / neither)."""
+    inp = pd.read_csv(PAIR_IN, keep_default_na=False)
+    a = pd.read_csv(PAIR_A, keep_default_na=False).set_index("pair_id")
+    b = pd.read_csv(PAIR_B, keep_default_na=False).set_index("pair_id")
+    g = pd.read_csv(PAIR_G, keep_default_na=False).set_index("pair_id").guess
+    d = ty[["type", "first", "second", "n_tokens", "n_majority", "nature_pair"]].merge(
+        inp[["type", "pair_id", "lemma_A", "lemma_B"]], on="type", how="left", validate="one_to_one")
+    a_first = (d.lemma_A == d["first"]).to_numpy()
+
+    def side(x):
+        x = np.asarray(x)
+        return np.where(x == "neither", "neither", np.where((x == "A") == a_first, "first", "second"))
+
+    out = d[["type", "first", "second", "n_tokens", "n_majority", "nature_pair", "pair_id"]].copy()
+    for _, rel in RELATIONS:
+        ca, cb = side(a[rel].reindex(d.pair_id)), side(b[rel].reindex(d.pair_id))
+        out["coderA_" + rel] = ca
+        out["coderB_" + rel] = cb
+        out["consensus_" + rel] = np.where((ca == cb) & (ca != "neither"), ca, "undecided")
+    gg = g.reindex(d.pair_id).to_numpy()
+    out["guess"] = np.where(gg == "unknown", "unknown", side(gg))
+    a2 = pd.read_csv(PAIR_A2, keep_default_na=False).set_index("pair_id")
+    b2 = pd.read_csv(PAIR_B2, keep_default_na=False).set_index("pair_id")
+    for _, rel in RELATIONS:
+        ca, cb = side(a2[rel].reindex(d.pair_id)), side(b2[rel].reindex(d.pair_id))
+        out["v2_consensus_" + rel] = np.where((ca == cb) & (ca != "neither"), ca, "undecided")
+    g2 = pd.read_csv(PAIR_G2, keep_default_na=False).set_index("pair_id").guess.reindex(d.pair_id).to_numpy()
+    out["v2_guess"] = np.where(g2 == "unknown", "unknown", side(g2))
+    return out
+
+
+def rel_agree(col):
+    col = np.asarray(col)
+    return np.where(col == "first", 1, np.where(col == "second", -1, 0))
+
+
+def d7_tests(bt, pr, rng):
+    from sklearn.metrics import cohen_kappa_score
+    a = pd.read_csv(PAIR_A, keep_default_na=False).set_index("pair_id").sort_index()
+    b = pd.read_csv(PAIR_B, keep_default_na=False).set_index("pair_id").sort_index()
+    kappa = {rel: float(cohen_kappa_score(a[rel], b[rel].reindex(a.index))) for _, rel in RELATIONS}
+    va = pd.read_csv(PAIR_A2, keep_default_na=False).set_index("pair_id").sort_index()
+    vb = pd.read_csv(PAIR_B2, keep_default_na=False).set_index("pair_id").sort_index()
+    kappa2 = {rel: float(cohen_kappa_score(va[rel], vb[rel].reindex(va.index))) for _, rel in RELATIONS}
+    rows = []
+
+    def add(subset, test, agree, role):
+        agree = np.asarray(agree)
+        k, n = int((agree > 0).sum()), int((agree != 0).sum())
+        rows.append({"subset": subset, "test": test, "unit": "type", "coding": subset if subset.startswith("coder") else
+                     "v2_clean_consensus" if subset.startswith("v2") else "consensus", "n_types": len(agree), "n_decided": n,
+                     "n_agree": k, "share_agree": k / n if n else np.nan,
+                     "binom_p": binomtest(k, n, 0.5).pvalue if n else np.nan, "role": role})
+
+    subsets = [("all_types", pr, "primary"), ("single_token_types", pr[pr.n_tokens == 1], "sensitivity"),
+               ("guess_unknown_types", pr[pr.guess == "unknown"], "sensitivity"),
+               ("single_token_and_guess_unknown", pr[(pr.n_tokens == 1) & (pr.guess == "unknown")], "sensitivity"),
+               ("nature_pairs", pr[pr.nature_pair], "secondary_descriptive")]
+    for sub, d, role in subsets:
+        for name, rel in RELATIONS:
+            add(sub, name, rel_agree(d["consensus_" + rel]), role)
+    for coder in ("coderA", "coderB"):
+        for name, rel in RELATIONS:
+            add(coder + "_alone", name, rel_agree(pr[coder + "_" + rel]), "sensitivity")
+    for sub, d in [("v2_all_types", pr), ("v2_single_token_types", pr[pr.n_tokens == 1]),
+                   ("v2_guess_unknown_types", pr[pr.v2_guess == "unknown"])]:
+        for name, rel in RELATIONS:
+            add(sub, name, rel_agree(d["v2_consensus_" + rel]), "exploratory_recoded")
+    # any-relation score: >= 1 decided consensus relation and no conflict between relations
+    m = np.column_stack([rel_agree(pr["consensus_" + rel]) for _, rel in RELATIONS])
+    has = (m != 0).any(axis=1)
+    conflict = (m > 0).any(axis=1) & (m < 0).any(axis=1)
+    sc = np.where(has & ~conflict, np.sign(m.sum(axis=1)), 0)
+    add("all_types", "any_relation_first", sc, "secondary_descriptive")
+    add("single_token_types", "any_relation_first", sc[(pr.n_tokens == 1).to_numpy()], "secondary_descriptive")
+    t = pd.DataFrame(rows)
+    prim = (t.role == "primary").to_numpy()
+    t["q_primary"] = np.nan
+    t.loc[prim, "q_primary"] = bh(t.loc[prim, "binom_p"])
+    t["boot_ci_low"] = np.nan
+    t["boot_ci_high"] = np.nan
+
+    # token level: each token agrees if its first lemma is the member the consensus names
+    member = {}
+    for _, rel in RELATIONS:
+        c = pr["consensus_" + rel].to_numpy()
+        member[rel] = dict(zip(pr.type, np.where(c == "first", pr["first"], np.where(c == "second", pr["second"], ""))))
+    tarr = bt.type.to_numpy()
+    types = np.unique(tarr)
+    idx = {x: np.flatnonzero(tarr == x) for x in types}
+    draws = [np.concatenate([idx[x] for x in rng.choice(types, len(types))]) for _ in range(D5_BOOT)]
+    boot = []
+    for name, rel in RELATIONS:
+        mem = np.array([member[rel].get(x, "") for x in tarr], dtype=object)
+        ag = np.where(mem == "", 0, np.where(bt.lemma_first.to_numpy() == mem, 1, -1))
+        dec = ag != 0
+        sims = []
+        for pick in draws:
+            a2 = ag[pick]
+            d2 = a2 != 0
+            sims.append((a2[d2] > 0).mean() if d2.any() else np.nan)
+        lo, hi = np.nanpercentile(sims, [2.5, 97.5])
+        boot.append({"subset": "all_types", "test": name, "unit": "token", "coding": "consensus",
+                     "n_types": len(tarr), "n_decided": int(dec.sum()), "n_agree": int((ag[dec] > 0).sum()),
+                     "share_agree": (ag[dec] > 0).mean() if dec.any() else np.nan, "binom_p": np.nan,
+                     "role": "sensitivity", "q_primary": np.nan, "boot_ci_low": lo, "boot_ci_high": hi})
+    t = pd.concat([t, pd.DataFrame(boot)], ignore_index=True)
+    t["kappa_AB"] = t.test.map({n: kappa[r] for n, r in RELATIONS})
+    v2 = t.coding == "v2_clean_consensus"
+    t.loc[v2, "kappa_AB"] = t.loc[v2, "test"].map({n: kappa2[r] for n, r in RELATIONS})
+    t["reliability"] = np.where(t.kappa_AB.isna(), "", np.where(t.kappa_AB < KAPPA_MIN, "unreliable (kappa < 0.4)", "ok"))
+    t["decision"] = ""
+    pm = t.role == "primary"
+    t.loc[pm, "decision"] = np.where(t.loc[pm, "q_primary"] < 0.05,
+                                     np.where(t.loc[pm, "share_agree"] > 0.5, "followed", "reversed"),
+                                     "no evidence either way")
+
+    # metrics: reliability, leakage probe, coverage
+    mt = []
+    for _, rel in RELATIONS:
+        agree = float((a[rel] == b[rel].reindex(a.index)).mean())
+        mt += [{"metric": "kappa_AB", "subset": rel, "value": kappa[rel], "n": len(a)},
+               {"metric": "raw_agreement_AB", "subset": rel, "value": agree, "n": len(a)},
+               {"metric": "consensus_decided", "subset": rel,
+                "value": int((pr["consensus_" + rel] != "undecided").sum()), "n": len(pr)}]
+    for _, rel in RELATIONS:
+        mt += [{"metric": "v2_kappa_AB", "subset": rel, "value": kappa2[rel], "n": len(va)},
+               {"metric": "v2_consensus_decided", "subset": rel,
+                "value": int((pr["v2_consensus_" + rel] != "undecided").sum()), "n": len(pr)},
+               {"metric": "v1_v2_consensus_same_member", "subset": rel,
+                "value": int(((pr["consensus_" + rel] == pr["v2_consensus_" + rel]) &
+                              (pr["consensus_" + rel] != "undecided")).sum()),
+                "n": int((pr["consensus_" + rel] != "undecided").sum())}]
+    for pre, gcol in (("", "guess"), ("v2_", "v2_guess")):
+        for sub, d in [("all_types", pr), ("single_token_types", pr[pr.n_tokens == 1]),
+                       ("types_5plus_tokens", pr[pr.n_tokens >= 5])]:
+            ans = d[d[gcol] != "unknown"]
+            k = int((ans[gcol] == "first").sum())
+            mt += [{"metric": pre + "guess_answered", "subset": sub, "value": len(ans), "n": len(d)},
+                   {"metric": pre + "guess_accuracy", "subset": sub, "value": k / len(ans) if len(ans) else np.nan, "n": len(ans)},
+                   {"metric": pre + "guess_accuracy_binom_p", "subset": sub,
+                    "value": binomtest(k, len(ans), 0.5).pvalue if len(ans) else np.nan, "n": len(ans)}]
+    mt += [{"metric": "types_with_any_decided_relation", "subset": "all_types", "value": int(has.sum()), "n": len(pr)},
+           {"metric": "types_with_conflicting_relations", "subset": "all_types", "value": int(conflict.sum()), "n": len(pr)}]
+    return t, pd.DataFrame(mt)
+
+
+# Human replication sheet (D7h). Drawn after the D7 run; the spec for scoring it is in
+# docs/nature_discovery.md, section D7h, committed with the sheet before any human coding.
+D7H_SEED = SEED + 5
+D7H_HUMAN = ["earlier", "cause", "greater", "recognise", "notes"]
+
+
+def d7_human_sheet(pr):
+    """Every type with a decided relation in v1 or v2, plus as many random undecided types as
+    controls. Head glosses only; rows shuffled and A/B redrawn, so the sheet shows neither the
+    Quranic order nor which pairs the LLM coders decided."""
+    rng = np.random.default_rng(D7H_SEED)
+    rels = [r for _, r in RELATIONS]
+    p = pr.sort_values("pair_id").reset_index(drop=True)
+    dec = ((p[["consensus_" + r for r in rels]] != "undecided").any(axis=1) |
+           (p[["v2_consensus_" + r for r in rels]] != "undecided").any(axis=1)).to_numpy()
+    ctrl = rng.choice(np.flatnonzero(~dec), size=int(dec.sum()), replace=False)
+    pick = np.sort(np.concatenate([np.flatnonzero(dec), ctrl]))
+    d = p.iloc[pick].reset_index(drop=True)
+    d["set"] = np.where(dec[pick], "llm_decided", "control")
+    gl = pd.read_csv(PAIR_IN2, keep_default_na=False).set_index("pair_id")
+    swap = rng.random(len(d)) < 0.5
+    ga, gb = gl.gloss_A.reindex(d.pair_id).to_numpy(), gl.gloss_B.reindex(d.pair_id).to_numpy()
+    d["word_A"] = np.where(swap, gb, ga)
+    d["word_B"] = np.where(swap, ga, gb)
+    d["a_is_input_A"] = ~swap
+    d = d.iloc[rng.permutation(len(d))].reset_index(drop=True)
+    d["review_id"] = [f"RP{i + 1:03d}" for i in range(len(d))]
+    sheet = d[["review_id", "word_A", "word_B"]].copy()
+    for c in D7H_HUMAN:
+        sheet[c] = ""
+    key = d[["review_id", "pair_id", "set", "a_is_input_A"]].copy()
+    return sheet, key
+
+
 # ----------------------------------------------------------------------------- writing
 DESC = {
     "binomial_tokens": {
@@ -982,6 +1351,48 @@ DESC = {
         "gender_first": "Majority gender of the first lemma", "gender_second": "Majority gender of the second lemma",
         "number_first": "Majority number of the first member in majority-order tokens",
         "number_second": "Majority number of the second member in majority-order tokens"},
+    "binomial_lemma_semantics": {
+        "lemma": "QAC noun lemma in a D5 binomial", "lexname": "Majority WordNet lexicographer class over the lemma's tokens",
+        "lexname_share": "Share of the lemma's classified tokens with that class", "sem_class": "animate, concrete, abstract or unclassified (D6 spec)",
+        "animacy_level": "3 animate, 2 concrete, 1 abstract, 0 unclassified", "gloss_used": "Blind coder's short gloss",
+        "valence": "Blind coding: +1 positive, 0 neutral, -1 negative", "vertical": "Blind coding: high, low or none",
+        "sem_class_blind": "Second blind coding of animate / concrete / abstract (added after the run)",
+        "animacy_level_blind": "3 animate, 2 concrete, 1 abstract from sem_class_blind"},
+    "binomial_semantic_tests": {
+        "subset": "all_nouns, types_under5_tokens or nature_pairs", "test": "Semantic constraint tested",
+        "unit": "type (one per type, majority order) or token", "n_decided": "Units where the constraint tells the members apart",
+        "n_agree": "Units whose order agrees with the constraint", "share_agree": "n_agree / n_decided",
+        "binom_p": "Two-sided exact binomial p vs 0.5 (type unit only)", "q_primary": "BH q over the three primary tests (H5-H7)",
+        "role": "primary, sensitivity, secondary_descriptive or exploratory_recoded (blind classes, added after the run)", "boot_ci_low": "Token unit: 2.5 % bootstrap (types resampled)",
+        "boot_ci_high": "Token unit: 97.5 % bootstrap (types resampled)", "decision": "Primary rows: followed / reversed / no evidence either way"},
+    "binomial_pair_relations": {
+        "type": "Unordered lemma pair", "first": "Lemma first in the majority order", "second": "Lemma second in the majority order",
+        "n_tokens": "Tokens of the type (both orders)", "n_majority": "Tokens in the majority order",
+        "nature_pair": "Both lemmas are in the strict nature lexicon", "pair_id": "Row id in the blind coding input",
+        "coderA_earlier": "Coder A: member that comes earlier (first / second in majority order, or neither)",
+        "coderB_earlier": "Coder B: member that comes earlier", "consensus_earlier": "Member both coders name, else undecided",
+        "coderA_cause": "Coder A: member that causes or is the source of the other", "coderB_cause": "Coder B: causing member",
+        "consensus_cause": "Member both coders name, else undecided",
+        "coderA_greater": "Coder A: member greater in rank, power, size or scope", "coderB_greater": "Coder B: greater member",
+        "consensus_greater": "Member both coders name, else undecided",
+        "guess": "Coder G's guess of the Quranic first member (first / second in majority order, or unknown)",
+        "v2_consensus_earlier": "v2 clean recheck (head gloss only, added after the run): consensus member, else undecided",
+        "v2_consensus_cause": "v2 clean recheck: consensus causing member", "v2_consensus_greater": "v2 clean recheck: consensus greater member",
+        "v2_guess": "v2 guesser G2 on head glosses: first / second / unknown"},
+    "binomial_relation_tests": {
+        "subset": "all_types, single_token_types, guess_unknown_types, single_token_and_guess_unknown, nature_pairs, coderA_alone, coderB_alone, or v2_* (clean recheck)",
+        "test": "Relation tested (H9-H11) or any_relation_first", "unit": "type (majority order) or token",
+        "coding": "consensus of coders A and B, one coder alone, or v2_clean_consensus (head-gloss recheck, added after the run)", "n_types": "Units in the subset",
+        "n_decided": "Units where the relation names a member", "n_agree": "Units whose order puts that member first",
+        "share_agree": "n_agree / n_decided", "binom_p": "Two-sided exact binomial p vs 0.5 (type unit only)",
+        "role": "primary, sensitivity, secondary_descriptive or exploratory_recoded (v2, added after the run)", "q_primary": "BH q over the three primary tests (H9-H11)",
+        "boot_ci_low": "Token unit: 2.5 % bootstrap (types resampled)", "boot_ci_high": "Token unit: 97.5 % bootstrap",
+        "kappa_AB": "Cohen's kappa between coders A and B for the relation (three classes)",
+        "reliability": "unreliable when kappa < 0.4 (spec rule)", "decision": "Primary rows: followed / reversed / no evidence either way"},
+    "binomial_relation_metrics": {"metric": "Metric name", "subset": "Relation or subset of types",
+                                  "value": "Value", "n": "Units the value is computed on"},
+    "binomial_semantic_ml": {"model": "form_plus_semantic (spec) or semantic_only (added, descriptive)",
+                             "metric": "Metric name", "value": "Value"},
     "binomial_tests": {
         "subset": "all_nouns, all_nouns_types_n2plus or nature_pairs", "test": "Constraint tested",
         "unit": "type (one per type, majority order) or token", "n_decided": "Units where the constraint tells the members apart",
@@ -1079,13 +1490,13 @@ DESC = {
 }
 
 
-def write(df, name, keys, desc_key, inputs, extra=None):
+def write(df, name, keys, desc_key, inputs, extra=None, policy=None):
     out = OUT / name
     df.to_csv(out, index=False, float_format="%.10g")
     desc = dict(DESC["voice_transitions" if desc_key == "voice_switches" else desc_key])
     if "text" in df.columns and "text" not in desc:
         desc["text"] = "Tanzil Uthmani text of the ayah"
-    write_manifest(out, df, BUILDER, inputs, keys, desc, POLICY,
+    write_manifest(out, df, BUILDER, inputs, keys, desc, policy or POLICY,
                    extra={**STATUS, "parameters": PARAMS, **(extra or {})})
 
 
@@ -1151,6 +1562,45 @@ def main():
     bml = d5_ml(bt, d5_rng)
     write(bml, "binomial_ml.csv", ["metric"], "metric", base, d5x)
 
+    d6_rng = np.random.default_rng(D6_SEED)
+    d6x = {"d6_parameters": {"seed": D6_SEED, "bootstrap": D5_BOOT, "perm": D5_PERM, "folds": D5_FOLDS,
+                             "spec_commit": "7b7c5e0"}}
+    sem = d6_lemma_semantics(set(bt.lemma_first) | set(bt.lemma_second))
+    d6in = base + [SEMDOM, LEMMA_SEM, LEMMA_ANIM]
+    write(sem, "binomial_lemma_semantics.csv", ["lemma"], "binomial_lemma_semantics", d6in, d6x, D6_POLICY)
+    s6 = d6_tests(bt, ty, sem, d6_rng)
+    write(s6, "binomial_semantic_tests.csv", ["subset", "test", "unit"], "binomial_semantic_tests", d6in, d6x, D6_POLICY)
+    m6 = d6_ml(bt, sem, d6_rng)
+    write(m6, "binomial_semantic_ml.csv", ["model", "metric"], "binomial_semantic_ml", d6in, d6x, D6_POLICY)
+
+    d7_rng = np.random.default_rng(D7_SEED)
+    d7x = {"d7_parameters": {"seed": D7_SEED, "bootstrap": D5_BOOT, "kappa_min": KAPPA_MIN, "spec_commit": "8f6c52a"}}
+    d7in = base + [PAIR_IN, PAIR_A, PAIR_B, PAIR_G, PAIR_IN2, PAIR_A2, PAIR_B2, PAIR_G2]
+    pr = d7_pairs(ty)
+    write(pr, "binomial_pair_relations.csv", ["type"], "binomial_pair_relations", d7in, d7x, D7_POLICY)
+    t7, mt7 = d7_tests(bt, pr, d7_rng)
+    write(t7, "binomial_relation_tests.csv", ["subset", "test", "unit"], "binomial_relation_tests", d7in, d7x, D7_POLICY)
+    write(mt7, "binomial_relation_metrics.csv", ["metric", "subset"], "binomial_relation_metrics", d7in, d7x, D7_POLICY)
+    sheet_p = OUT.parents[2] / "docs/review/d7_pair_relations_human.csv"
+    key_p = OUT.parents[2] / "docs/review/d7_pair_relations_human_key.csv"
+    hs, hk = d7_human_sheet(pr)
+    hs = write_frozen_sample(sheet_p, hs, ["word_A", "word_B"], D7H_HUMAN)
+    hk = write_frozen_sample(key_p, hk, ["pair_id", "set", "a_is_input_A"], [])
+    hpar = {**STATUS, "note": "D7h human coding sheet; human columns blank until coded; frozen once written",
+            "parameters": {"seed": D7H_SEED, "spec": "docs/nature_discovery.md section D7h"}}
+    write_manifest(sheet_p, hs, BUILDER, d7in, ["review_id"], {
+        "review_id": "Row id (RP001...)", "word_A": "English meaning of the first word shown",
+        "word_B": "English meaning of the second word shown",
+        "earlier": "HUMAN: A, B or neither: which typically comes first in time or in a sequence",
+        "cause": "HUMAN: A, B or neither: which typically causes or is the source of the other",
+        "greater": "HUMAN: A, B or neither: which is clearly greater in rank, power, size or scope",
+        "recognise": "HUMAN: yes / no: do you recognise this pair as a phrase from a text you know",
+        "notes": "HUMAN: free notes"}, D7_POLICY, extra=hpar)
+    write_manifest(key_p, hk, BUILDER, d7in, ["review_id"], {
+        "review_id": "Row id in the human sheet", "pair_id": "pair_id in the D7 coding inputs",
+        "set": "llm_decided (a relation decided in v1 or v2) or control (random undecided type)",
+        "a_is_input_A": "True if word_A is the coding input's A member"}, D7_POLICY, extra=hpar)
+
     pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_colwidth", 60)
     print(po.head(25).to_string())
     print(pd.read_csv(OUT / "order_linearity.csv").to_string())
@@ -1165,6 +1615,11 @@ def main():
     print(enr.head(15).to_string())
     print(bts.to_string())
     print(bml.to_string())
+    print(sem.sem_class.value_counts().to_string())
+    print(s6.to_string())
+    print(m6.to_string())
+    print(t7.to_string())
+    print(mt7.to_string())
 
 
 if __name__ == "__main__":
