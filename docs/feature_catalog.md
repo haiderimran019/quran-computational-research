@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 79 |
 | `raw` | 12 |
-| `results` | 183 |
+| `results` | 184 |
 | `validated` | 4 |
 
 ## Datasets
@@ -4312,7 +4312,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_surah_revelation.py`
 - **Builder code SHA-256:** `src/build_surah_revelation.py`: `7fb48c10d7ae9e40b1528de9699caeb2fe616ce95b396e5142cdcc7fdb4b183e`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_ml_scout.py`, `tests/test_surah_revelation.py`
+- **Test coverage:** `tests/test_ml_scout.py`, `tests/test_period_second_classification.py`, `tests/test_surah_revelation.py`
 - **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Primary source recorded as published; exception notes are source claims, kept verbatim, never resolved.
@@ -7411,6 +7411,43 @@ this catalog is not a clean-release lockfile.
 | `reason` | `str` | Why (the user's words) | manifest |
 | `decided_by` | `str` | Who decided | manifest |
 | `decided_on` | `str` | Date (YYYY-MM-DD) | manifest |
+
+### `noldeke_primary.csv`
+
+- **Path:** `results/exploratory/period_second_classification/noldeke_primary.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 3 × 16
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/period_second_classification.py`
+- **Builder code SHA-256:** `src/exploratory/period_second_classification.py`: `b3cc42b527c9e2b5e8874cc408a4e49fd5b2c7822c2f8df8c10cd51ebda2662f`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_period_second_classification.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory, post hoc robustness check of the pre-registered C1-C3 under a second classification (Noldeke). Not part of the pre-registration; cannot change its verdicts. Reads the revelation tables, which the confirmatory run already unblinded.
+- **SHA-256:** `deb0997a46f3364b253e09f4465b2d145b466eff93e5252f7d01fe72ff39bbf2`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Pre-registered test id (C1-C3) | manifest |
+| `classification` | `str` | Makki/Madani labels used: Noldeke via Robinson 2003, ranks 91-114 Madani | manifest |
+| `n_madani_surahs` | `int64` | Number of surahs labelled Madani | manifest |
+| `n_units` | `int64` | Ayahs in the test | manifest |
+| `n_madani_units` | `int64` | Of which in Madani surahs | manifest |
+| `share_madani` | `float64` | Raw outcome share in Madani ayahs | manifest |
+| `share_makki` | `float64` | Raw outcome share in Makki ayahs | manifest |
+| `estimate` | `float64` | CMH odds ratio, Madani vs Makki, within length deciles | manifest |
+| `ci_low` | `float64` | 95% surah-bootstrap CI, lower | manifest |
+| `ci_high` | `float64` | 95% surah-bootstrap CI, upper | manifest |
+| `p_two_sided` | `float64` | Surah-label permutation p (10,000) | manifest |
+| `p_holm` | `float64` | Holm-adjusted over C1-C3 | manifest |
+| `direction_as_predicted` | `bool` | Odds ratio on the pre-registered side of 1 | manifest |
+| `holm_below_005` | `bool` | Holm-adjusted p < 0.05 (descriptive here: exploratory) | manifest |
+| `surah_level_auc` | `float64` | Stratified AUC, surahs as units (length tertiles) | manifest |
+| `surah_level_p` | `float64` | Permutation p for the surah-level AUC | manifest |
 
 ### `passages.csv`
 

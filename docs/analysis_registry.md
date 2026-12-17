@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 183
-- Producer families: 52
+- Result datasets: 184
+- Producer families: 53
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -678,6 +678,23 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** None, except Wilson intervals where stated.
 - **Multiplicity scope:** None; descriptive, no tests.
 - **Selection / normalization:** Atlas read with surah, ayah, rhy_rhyme_class, ruku_global_start only. No nature words, no revelation period or order.
+
+### `src/exploratory/period_second_classification`
+
+- **Producer(s):** `src/exploratory/period_second_classification.py`
+- **Review:** exploratory (post hoc robustness check of a pre-registered result)
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** Not mapped
+- **Outputs:**
+  - `results/exploratory/period_second_classification/noldeke_primary.csv`
+- **Question:** EXPLORATORY, POST HOC: do the pre-registered C1-C3 keep their direction under a second Makki/Madani classification (Noldeke via Robinson 2003; ranks 91-114 Madani)? Spec docs/paper/second_classification_check.md written before the script; not part of the pre-registration and cannot change its verdicts.
+- **Tested variants:** {'C1-C3': 'frozen confirmatory code, only the surah labels changed (24 Madani)', 'surah_level': 'stratified AUC (f), length tertiles'}
+- **Null model:** Surah-label permutation (10,000), 24 Madani labels across 114 surahs.
+- **Dependence assumptions:** Labels belong to surahs; permutation and bootstrap are at surah level.
+- **Effect estimates:** ['CMH odds ratio within length deciles', 'stratified surah-level AUC']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000), stratified by period.
+- **Multiplicity scope:** Holm over C1-C3 as in the pre-registration; descriptive here.
+- **Selection / normalization:** Strict mention table; the same ayah variables as the confirmatory module. Noldeke ranks are an interim secondary transcription.
 
 ### `src/exploratory/verb_aspect`
 
@@ -2214,6 +2231,18 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
+
+### `results/exploratory/period_second_classification/noldeke_primary.csv`
+
+- **Family:** `src/exploratory/period_second_classification`
+- **Shape:** 3 rows x 16 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `deb0997a46f3364b253e09f4465b2d145b466eff93e5252f7d01fe72ff39bbf2`
+- **p-value columns:** ['surah_level_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_low']
 
 ### `results/exploratory/segmentation/passages.csv`
 
