@@ -172,13 +172,13 @@ Rhetorical questions and polemic that use nature.
 
 ## Predictions to pre-register (NOT to be checked now)
 
-These are written down now so they cannot be invented after seeing the data. Each will be
+These are written down now so they cannot be invented after seeing the data. **A full draft now exists:** `docs/natural_world_preregistration.md` (FROZEN 2026-12-16; C1–C3 primary, P1 becomes C2). Each will be
 operationalised in `docs/natural_world_preregistration.md` (Step 12) before any period or order
 data is joined.
 
 | ID | Prediction | Source of the idea | Status |
 |---|---|---|---|
-| P1 | Nature ayahs framed as **legal or ritual rulings** (Task 2, secondary solution, cluster 2: 2nd-person plural address, imperatives; e.g. 5:96, 2:267, 6:142, 8:60) are **expected to be more frequent in Medinan surahs**. | Task 2 cluster inspection (no period data used) | **Prediction only. Not checked.** |
+| P1 | Nature ayahs framed as **legal or ritual rulings** (Task 2, secondary solution, cluster 2: 2nd-person plural address, imperatives; e.g. 5:96, 2:267, 6:142, 8:60) are **expected to be more frequent in Medinan surahs**. | Task 2 cluster inspection (no period data used) | **Pre-registered as C2 and confirmed** (OR 1.98, Holm p = 0.03; `docs/natural_world_preregistration.md`). |
 
 Rule: `results/exploratory/ml_scout/category_cluster_assignments.csv` carries surah numbers. It
 must not be joined to `data/validated/surah_revelation.csv` (or any period/order source) until P1

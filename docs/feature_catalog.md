@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 79 |
 | `raw` | 12 |
-| `results` | 179 |
+| `results` | 183 |
 | `validated` | 4 |
 
 ## Datasets
@@ -1443,7 +1443,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_master_word_dataset.py`
 - **Builder code SHA-256:** `src/build_master_word_dataset.py`: `dac0627e89984051fbdbfca4b94c5c3ed109aed4f4c79baad8a987ef6a44a6f7`
 - **Audit(s):** `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_letter_bigram_features.py`, `src/audit/audit_word_trigram_features.py`, `src/audit_morphology_text_alignment.py`
-- **Test coverage:** `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_review_sheets.py`
+- **Test coverage:** `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_morphology_alignment.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_period.py`, `tests/test_review_sheets.py`
 - **Source datasets:** `data/raw/quran-uthmani.txt`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
@@ -1774,7 +1774,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_morphology_dataset.py`
 - **Builder code SHA-256:** `src/build_morphology_dataset.py`: `f85fd2184213597aec66bbb4b8381feafe9109f2ba44b8d2074c879b43192f89`
 - **Audit(s):** `src/audit/audit_ayah_morphology_composition.py`, `src/audit/audit_ayah_morphology_features.py`, `src/audit/audit_dataset_inventory.py`, `src/audit/audit_feature_integration.py`, `src/audit/audit_surah_morphology.py`, `src/audit_morphology_text_alignment.py`, `src/audit_unified_morphology_quality.py`
-- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_discovery.py`, `tests/test_nature_questions.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_aspect.py`, `tests/test_verb_class_candidates.py`
+- **Test coverage:** `tests/test_ayah_morphology_composition.py`, `tests/test_ayah_morphology_features.py`, `tests/test_closing_formulas.py`, `tests/test_feature_catalog.py`, `tests/test_feature_integration.py`, `tests/test_ml_scout.py`, `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_natural_world_period.py`, `tests/test_nature_discovery.py`, `tests/test_nature_questions.py`, `tests/test_oath_detector.py`, `tests/test_surah_morphology_features.py`, `tests/test_verb_aspect.py`, `tests/test_verb_class_candidates.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/raw/quranic-corpus-morphology-0.4.txt`
 - **Provenance metadata:** `data/processed/morphology_source_metadata.json`
 - **Provenance / limitations:** Only strict one-to-one morphology annotations are joined. Source-omitted basmalah tokens and known many-to-one tokenization differences remain unannotated; coverage is 77,425/77,881 master word occurrences.
@@ -1904,7 +1904,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_natural_world_mentions.py`
 - **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_nature_questions.py`, `tests/test_verb_aspect.py`
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_natural_world_period.py`, `tests/test_nature_questions.py`, `tests/test_verb_aspect.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
@@ -4676,6 +4676,148 @@ this catalog is not a clean-release lockfile.
 
 **Definition gaps:** `feature`, `block_size`, `observed_residual_correlation`, `null_mean`, `null_sd`, `significant_fdr_05`
 
+### `period_sensitivity.csv`
+
+- **Path:** `results/confirmatory/natural_world_period/period_sensitivity.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 21 × 10
+- **Primary key:** `test`, `variant`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/confirmatory/natural_world_period.py`
+- **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_period.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
+- **SHA-256:** `c6c85986f484aa554f27cb6e0a456659fa83cfa799e061db542bebe775e50969`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6) | manifest |
+| `variant` | `str` | Sensitivity analysis (pre-registration section 5, a-g) | manifest |
+| `statistic` | `str` | What the estimate is | manifest |
+| `estimate` | `float64` | Point estimate | manifest |
+| `p_two_sided` | `float64` | Two-sided p: surah-label permutation (10,000); Spearman p for S1 | manifest |
+| `n_units` | `int64` | Units in the test | manifest |
+| `n_madani_units` | `int64` | Of those, units labelled Madani | manifest |
+| `share_madani` | `float64` | Outcome share among Madani units (pooled) | manifest |
+| `share_makki` | `float64` | Outcome share among Makki units (pooled) | manifest |
+| `detail` | `str` | Notes | manifest |
+
+### `period_tests.csv`
+
+- **Path:** `results/confirmatory/natural_world_period/period_tests.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 8 × 19
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/confirmatory/natural_world_period.py`
+- **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_period.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
+- **SHA-256:** `dda28b676e15efb74ab70adc7ec9ff95da083f0def20fb13bdeecacbbedc178c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6) | manifest |
+| `family` | `str` | primary / secondary / secondary (equivalence) / secondary sensitivity | manifest |
+| `units` | `str` | Units of the test | manifest |
+| `outcome` | `str` | Outcome variable (pre-registration section 3) | manifest |
+| `n_units` | `int64` | Units in the test | manifest |
+| `n_madani_units` | `float64` | Of those, units labelled Madani | manifest |
+| `share_madani` | `float64` | Outcome share among Madani units (pooled) | manifest |
+| `share_makki` | `float64` | Outcome share among Makki units (pooled) | manifest |
+| `statistic` | `str` | What the estimate is | manifest |
+| `estimate` | `float64` | Point estimate | manifest |
+| `ci_low` | `float64` | Lower CI bound (stratified surah bootstrap) | manifest |
+| `ci_high` | `float64` | Upper CI bound | manifest |
+| `ci_level` | `float64` | CI level (0.95 primary, 0.90 for the S4 equivalence) | manifest |
+| `p_two_sided` | `float64` | Two-sided p: surah-label permutation (10,000); Spearman p for S1 | manifest |
+| `p_holm` | `float64` | Holm-adjusted p within the family (C1-C3; S1-S3) | manifest |
+| `predicted` | `str` | Direction stated in the pre-registration | manifest |
+| `verdict` | `str` | Decision rule of the pre-registration | manifest |
+| `negligible` | `object` | True if the OR lies between 0.9 and 1.1 (described as negligible) | manifest |
+| `detail` | `str` | Notes | manifest |
+
+### `period_sensitivity.csv`
+
+- **Path:** `results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 21 × 10
+- **Primary key:** `test`, `variant`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/confirmatory/natural_world_period.py`
+- **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_period.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
+- **SHA-256:** `3b40f5261e0021c333cfa78e209913b3a95b652ae160352e3bbf605b30153dd2`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6) | manifest |
+| `variant` | `str` | Sensitivity analysis (pre-registration section 5, a-g) | manifest |
+| `statistic` | `str` | What the estimate is | manifest |
+| `estimate` | `float64` | Point estimate | manifest |
+| `p_two_sided` | `float64` | Two-sided p: surah-label permutation (10,000); Spearman p for S1 | manifest |
+| `n_units` | `int64` | Units in the test | manifest |
+| `n_madani_units` | `int64` | Of those, units labelled Madani | manifest |
+| `share_madani` | `float64` | Outcome share among Madani units (pooled) | manifest |
+| `share_makki` | `float64` | Outcome share among Makki units (pooled) | manifest |
+| `detail` | `str` | Notes | manifest |
+
+### `period_tests.csv`
+
+- **Path:** `results/confirmatory/natural_world_period_scrambled/period_tests.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 8 × 19
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/confirmatory/natural_world_period.py`
+- **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_natural_world_period.py`
+- **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
+- **SHA-256:** `9c746d3b9f4fb661ee10678864f99e1b085a097e64aa26d0074a62ea15f9986d`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6) | manifest |
+| `family` | `str` | primary / secondary / secondary (equivalence) / secondary sensitivity | manifest |
+| `units` | `str` | Units of the test | manifest |
+| `outcome` | `str` | Outcome variable (pre-registration section 3) | manifest |
+| `n_units` | `int64` | Units in the test | manifest |
+| `n_madani_units` | `float64` | Of those, units labelled Madani | manifest |
+| `share_madani` | `float64` | Outcome share among Madani units (pooled) | manifest |
+| `share_makki` | `float64` | Outcome share among Makki units (pooled) | manifest |
+| `statistic` | `str` | What the estimate is | manifest |
+| `estimate` | `float64` | Point estimate | manifest |
+| `ci_low` | `float64` | Lower CI bound (stratified surah bootstrap) | manifest |
+| `ci_high` | `float64` | Upper CI bound | manifest |
+| `ci_level` | `float64` | CI level (0.95 primary, 0.90 for the S4 equivalence) | manifest |
+| `p_two_sided` | `float64` | Two-sided p: surah-label permutation (10,000); Spearman p for S1 | manifest |
+| `p_holm` | `float64` | Holm-adjusted p within the family (C1-C3; S1-S3) | manifest |
+| `predicted` | `str` | Direction stated in the pre-registration | manifest |
+| `verdict` | `str` | Decision rule of the pre-registration | manifest |
+| `negligible` | `object` | True if the OR lies between 0.9 and 1.1 (described as negligible) | manifest |
+| `detail` | `str` | Notes | manifest |
+
 ### `continuity_detrending_robustness.csv`
 
 - **Path:** `results/continuity_detrending_robustness.csv`
@@ -7115,7 +7257,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/exploratory/oath_detector.py`
 - **Builder code SHA-256:** `src/exploratory/oath_detector.py`: `c867d72c61bc93f7a6a0a24ca949171dd4d999499bc381a1334d21578dbf2e1e`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_oath_detector.py`
+- **Test coverage:** `tests/test_natural_world_period.py`, `tests/test_oath_detector.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory rule-based oath detection on QAC v0.4 morphology and Tanzil word forms. No dating data, no access-limited data, no glosses or third-party text. Speaker attribution is heuristic. Not a finding.

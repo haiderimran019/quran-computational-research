@@ -125,6 +125,21 @@ FAMILY_DESIGNS = {
         ),
         "review_status": 'exploratory (not pre-registered); several tests post hoc; 3MS referent check pending',
     },
+    "src/confirmatory/natural_world_period.py": {
+        "analysis_question": (
+            'CONFIRMATORY (pre-registered, docs/natural_world_preregistration.md, frozen f6897f8): Madani vs Makki surahs within ayah-length deciles: C1 share of nature ayahs (OR < 1), C2 ruling frame among nature ayahs (OR > 1), C3 appeal to observation among nature ayahs (OR < 1); secondary S1-S4. The _scrambled outputs are a development run on random labels, not a result.'
+        ),
+        "tested_variants": {'primary': 'C1-C3, CMH OR within length deciles', 'sensitivity': 'exceptions applied, exact length, non-narrative, leave one surah out, without sky/earth-only, surah-level van Elteren, full lexicon (not run)', 'secondary': 'S1 Spearman trend in Makki surahs (Noldeke as sensitivity), S2 nature oaths, S3 D8 aspect effect by period, S4 equivalence of pair order'},
+        "null_model": 'Period labels permuted across the 114 surahs (28 Madani kept); within length tertiles for the surah-level version.',
+        "dependence_assumption": 'Ayahs share their surah label, so labels are permuted and resampled at surah level.',
+        "effect_estimates": ['CMH odds ratio', 'difference in log OR', 'difference in share', 'Spearman rho', 'stratified AUC'],
+        "confidence_intervals": "Bootstrap of surahs drawn separately within Makki and Madani (2,000): 95 % for C1-C3, 90 % for the S4 equivalence.",
+        "multiplicity_scope": "Holm over C1-C3; Holm over S1-S3; S4 decided by its equivalence CI; sensitivities not decisive.",
+        "selection_and_normalization": (
+            'Strict lexicon only. Inputs checked against hashes frozen in the pre-registration before the real labels are read. Default run uses scrambled labels and opens no revelation file.'
+        ),
+        "review_status": 'pre-registered (frozen f6897f8); real run done once (d06c996): C1-C3 confirmed, S1 reversed',
+    },
     "src/exploratory/nature_questions.py": {
         "analysis_question": (
             'EXPLORATORY (D9; Q5): within the same surah and ayah-length decile, are ayahs with a strict nature mention more often questions (H13), more often negated "have you not" questions among questions (H14), and more often with a verb of seeing (H15)? Spec committed (27d0879) before any code ran.'
@@ -597,6 +612,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/nature_questions/[a-z0-9_]+\.csv"),
         "src/exploratory/nature_questions.py",
+    ),
+    (
+        re.compile(r"results/confirmatory/natural_world_period(?:_scrambled)?/[a-z0-9_]+\.csv"),
+        "src/confirmatory/natural_world_period.py",
     ),
 ]
 

@@ -14,15 +14,30 @@ offered as proof of where it came from.
 * **What we have built:** a verified word-by-word dataset of the Qur'an (6,236 ayahs, 77,881
   words), a list of 162 nature concepts, and a table of every nature word in the text (3,099
   mentions in 1,735 ayahs), with grammar details for each one.
-* **What we have found:** 11 findings so far, all *exploratory* (see below). The plain-language
+* **What we have found:** 11 exploratory findings and 3 confirmed ones (see below). The plain-language
   list is in **[docs/FINDINGS.md](docs/FINDINGS.md)**.
-* **What we have not done yet, on purpose:** the second half of the question, *does it change
-  over time?* The revelation order stays hidden until we write down our predictions in advance
-  (the pre-registration). That way the data can't steer the predictions.
+* **First confirmed results (pre-registered):** in Madani surahs, nature verses are about twice
+  as often framed as rulings, and about half as often an appeal to "look" or "have you not seen".
+  Predictions were frozen before the Makki/Madani labels were read
+  ([docs/natural_world_preregistration.md](docs/natural_world_preregistration.md)).
 * **What is waiting on people, not code:** four short review sheets (see
   [docs/review/README.md](docs/review/README.md)).
 
 ## What we have found
+
+### Confirmed (pre-registered, run once)
+
+| # | In plain words | How sure |
+|---|---|---|
+| C3 | **Arguing *from* nature ("have you not seen …?", "look at …") is a Makki form**: half as common in Madani nature verses. | Strong |
+| C2 | **Madani surahs put nature inside rulings** ("O you who believe …", commands): twice as common. | Moderate |
+| C1 | **At equal verse length, Makki verses mention nature more.** | Weak–moderate |
+
+The fixed order of nature pairs is the **same** in both periods. One prediction was **reversed**:
+within Makki surahs nature does not fade along the traditional order (it rises; not with
+Nöldeke's order).
+
+### Exploratory
 
 All exploratory: real patterns in the text, but not yet confirmed by a test written in advance
 of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
@@ -52,8 +67,8 @@ of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
 | 3. Machine-learning scouting (clusters, embeddings, style model) | ✅ Done (exploratory) |
 | 4. Nature dataset: concept list, mention table, grammar columns | 🟡 Built; final version waits on the human review sheets |
 | 5. Exploratory tests (D1–D9) | 🟡 Ongoing: 9 tests run, 11 findings |
-| 6. Pre-registration: write the predictions down before looking | ⬜ Next big step |
-| 7. Confirmatory tests, including change across revelation | ⬜ After step 6 |
+| 6. Pre-registration: write the predictions down before looking | ✅ Frozen 2026-12-16: [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md) |
+| 7. Confirmatory tests, including change across revelation | ✅ Run once (d06c996): C1–C3 confirmed, S1 reversed |
 
 ## The questions
 
@@ -168,6 +183,7 @@ Currently archived: the "numerical architecture" family (primes, digit sums, rem
 * [docs/FINDINGS.md](docs/FINDINGS.md): everything found so far, in plain words
 * [docs/research_questions.md](docs/research_questions.md): the questions and their status
 * [docs/data_gap_report.md](docs/data_gap_report.md): what to build next
+* [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md): the frozen pre-registration (predictions for the change across revelation)
 * [docs/review/README.md](docs/review/README.md): the human review sheets
 * [docs/nature_discovery.md](docs/nature_discovery.md): full methods and numbers for D1–D9
 

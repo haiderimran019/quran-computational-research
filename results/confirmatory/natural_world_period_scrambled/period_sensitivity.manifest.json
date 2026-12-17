@@ -1,0 +1,88 @@
+{
+  "dataset_name": "period_sensitivity.csv",
+  "dataset_layer": "results/confirmatory",
+  "builder": "src/confirmatory/natural_world_period.py",
+  "built_at_utc": "2026-12-16T13:35:09+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/master_word_dataset.csv",
+      "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    },
+    {
+      "path": "results/exploratory/oaths/oath_objects.csv",
+      "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0"
+    }
+  ],
+  "output_sha256": "3b40f5261e0021c333cfa78e209913b3a95b652ae160352e3bbf605b30153dd2",
+  "row_count": 21,
+  "key_columns": [
+    "test",
+    "variant"
+  ],
+  "provenance_policy": "Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "test": {
+      "dtype": "str",
+      "description": "C1-C3 primary, S1-S4 secondary, S1_noldeke sensitivity (pre-registration sections 4 and 6)"
+    },
+    "variant": {
+      "dtype": "str",
+      "description": "Sensitivity analysis (pre-registration section 5, a-g)"
+    },
+    "statistic": {
+      "dtype": "str",
+      "description": "What the estimate is"
+    },
+    "estimate": {
+      "dtype": "float64",
+      "description": "Point estimate"
+    },
+    "p_two_sided": {
+      "dtype": "float64",
+      "description": "Two-sided p: surah-label permutation (10,000); Spearman p for S1"
+    },
+    "n_units": {
+      "dtype": "int64",
+      "description": "Units in the test"
+    },
+    "n_madani_units": {
+      "dtype": "int64",
+      "description": "Of those, units labelled Madani"
+    },
+    "share_madani": {
+      "dtype": "float64",
+      "description": "Outcome share among Madani units (pooled)"
+    },
+    "share_makki": {
+      "dtype": "float64",
+      "description": "Outcome share among Makki units (pooled)"
+    },
+    "detail": {
+      "dtype": "str",
+      "description": "Notes"
+    }
+  },
+  "status": "development run on SCRAMBLED labels: not a result",
+  "label_mode": "scrambled",
+  "preregistration": "docs/natural_world_preregistration.md",
+  "freeze_commit": "f6897f8",
+  "parameters": {
+    "seed": 20261218,
+    "scramble_seed": 777,
+    "n_perm": 10000,
+    "n_boot": 2000
+  }
+}

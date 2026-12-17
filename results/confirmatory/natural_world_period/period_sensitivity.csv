@@ -1,0 +1,22 @@
+test,variant,statistic,estimate,p_two_sided,n_units,n_madani_units,share_madani,share_makki,detail
+C1,a_exceptions_applied,CMH odds ratio,0.780531,0.0133987,6236,1762,0.321226,0.261287,
+C1,b_exact_length,CMH odds ratio,0.752044,0.0115988,6236,1623,0.32594,0.261435,
+C1,c_non_narrative,CMH odds ratio,0.748334,0.0109989,5237,1335,0.323596,0.264736,
+C1,e_without_sky_earth_only,CMH odds ratio,0.816913,0.0814919,5928,1542,0.290532,0.22321,
+C1,d_leave_one_surah_out,CMH odds ratio,,,6236,1623,,,min 0.7471 (without surah 55); max 0.8380 (without surah 4)
+C1,f_surah_level_van_elteren,"stratified AUC (Madani > Makki), length tertiles",0.524411,0.741926,114,28,,,surahs as units
+C1,g_full_lexicon,,,,0,0,,,"not run (pre-registration section 9, decision 2)"
+C2,a_exceptions_applied,CMH odds ratio,2.02313,0.0039996,1735,566,0.196113,0.06929,
+C2,b_exact_length,CMH odds ratio,1.81919,0.0220978,1735,529,0.198488,0.0721393,
+C2,c_non_narrative,CMH odds ratio,2.39868,0.0019998,1465,432,0.199074,0.0590513,
+C2,e_without_sky_earth_only,CMH odds ratio,2.0467,0.0113989,1427,448,0.200893,0.0674157,
+C2,d_leave_one_surah_out,CMH odds ratio,,,1735,529,,,min 1.8872 (without surah 5); max 2.2594 (without surah 7)
+C2,f_surah_level_van_elteren,"stratified AUC (Madani > Makki), length tertiles",0.60305,0.163084,103,27,,,surahs as units
+C2,g_full_lexicon,,,,0,0,,,"not run (pre-registration section 9, decision 2)"
+C3,a_exceptions_applied,CMH odds ratio,0.510288,0.00159984,1735,566,0.0936396,0.11805,
+C3,b_exact_length,CMH odds ratio,0.524622,0.00309969,1735,529,0.0926276,0.117745,
+C3,c_non_narrative,CMH odds ratio,0.435064,0.00109989,1465,432,0.0856481,0.121007,
+C3,e_without_sky_earth_only,CMH odds ratio,0.460129,0.00419958,1427,448,0.0848214,0.11951,
+C3,d_leave_one_surah_out,CMH odds ratio,,,1735,529,,,min 0.4670 (without surah 22); max 0.5544 (without surah 4)
+C3,f_surah_level_van_elteren,"stratified AUC (Madani > Makki), length tertiles",0.290406,0.00709929,103,27,,,surahs as units
+C3,g_full_lexicon,,,,0,0,,,"not run (pre-registration section 9, decision 2)"
