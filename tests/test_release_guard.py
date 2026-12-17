@@ -1,5 +1,6 @@
 import csv
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,7 +13,17 @@ from scripts import release_guard as g  # noqa: E402
 PRIVATE_ONLY = ROOT / "scripts" / "build_release_export.py"
 
 
-@unittest.skipUnless(PRIVATE_ONLY.exists(), "export builder is only in the private repository")
+def _have_prereg_commits() -> bool:
+    """The export records five old commits; a shallow clone (e.g. CI) does not have them."""
+    if not PRIVATE_ONLY.exists():
+        return False
+    from scripts.build_release_export import PREREG_COMMITS
+    return all(subprocess.run(["git", "cat-file", "-e", c + "^{commit}"], cwd=ROOT,
+                              capture_output=True).returncode == 0 for c in PREREG_COMMITS)
+
+
+@unittest.skipUnless(_have_prereg_commits(),
+                     "needs the private repository with full history (export builder, old commits)")
 class ExportGuardTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
