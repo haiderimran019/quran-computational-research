@@ -112,6 +112,7 @@ Rhetorical questions and polemic that use nature.
   QAC. Task 2: `A:INTG` is among the top tokens of cluster 3, and cluster 1 (secondary) is the
   polemic cluster (3rd-person plural, *kafara*, negation).
 * **Now also exists (scout-builds, exploratory):** A1 detects polemic closings (*akthar … lā*, *bal … lā*, *afalā*, *qawm* + predicate) as context; A3 passages give argument-sized units.
+* **Now also exists (D9, exploratory, planned):** within surah and length, nature ayahs are not questions more often (OR 1.16, q = 0.10), but among questions the negated "have you not …?" form leans to nature (OR 1.76, q = 0.006; fragile to length), and verbs of seeing lean to nature (OR 1.55, q = 0.002) (`docs/nature_discovery.md`, D9; `docs/FINDINGS.md`, Finding 11).
 * **Missing:** the rhetorical-function annotation (Step 10), whose category list should add
   "polemic/refutation" (Task 2 suggestion); a rhetorical-vs-genuine question flag.
 * **Manual labels:** yes (rhetorical function; question type).
@@ -171,13 +172,13 @@ Rhetorical questions and polemic that use nature.
 
 ## Predictions to pre-register (NOT to be checked now)
 
-These are written down now so they cannot be invented after seeing the data. Each will be
+These are written down now so they cannot be invented after seeing the data. **A full draft now exists:** `docs/natural_world_preregistration.md` (FROZEN 2026-12-16; C1–C3 primary, P1 becomes C2). Each will be
 operationalised in `docs/natural_world_preregistration.md` (Step 12) before any period or order
 data is joined.
 
 | ID | Prediction | Source of the idea | Status |
 |---|---|---|---|
-| P1 | Nature ayahs framed as **legal or ritual rulings** (Task 2, secondary solution, cluster 2: 2nd-person plural address, imperatives; e.g. 5:96, 2:267, 6:142, 8:60) are **expected to be more frequent in Medinan surahs**. | Task 2 cluster inspection (no period data used) | **Prediction only. Not checked.** |
+| P1 | Nature ayahs framed as **legal or ritual rulings** (Task 2, secondary solution, cluster 2: 2nd-person plural address, imperatives; e.g. 5:96, 2:267, 6:142, 8:60) are **expected to be more frequent in Medinan surahs**. | Task 2 cluster inspection (no period data used) | **Pre-registered as C2 and confirmed** (OR 1.98, Holm p = 0.03; `docs/natural_world_preregistration.md`). |
 
 Rule: `results/exploratory/ml_scout/category_cluster_assignments.csv` carries surah numbers. It
 must not be joined to `data/validated/surah_revelation.csv` (or any period/order source) until P1

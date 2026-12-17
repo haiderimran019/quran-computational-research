@@ -1,0 +1,9 @@
+test,family,units,outcome,n_units,n_madani_units,share_madani,share_makki,statistic,estimate,ci_low,ci_high,ci_level,p_two_sided,p_holm,predicted,verdict,negligible,detail
+C1,primary,ayahs (all),nature,6236,1427,0.295725,0.27303,"CMH odds ratio, Madani vs Makki, within length deciles",1.13545,0.922421,1.46428,0.95,0.254675,0.509349,OR < 1,not confirmed,False,
+C2,primary,ayahs (nature),ruling,1735,422,0.118483,0.108149,"CMH odds ratio, Madani vs Makki, within length deciles",1.08421,0.701058,1.58766,0.95,0.748225,0.748225,OR > 1,not confirmed,True,
+C3,primary,ayahs (nature),appeal,1735,422,0.149289,0.0974867,"CMH odds ratio, Madani vs Makki, within length deciles",1.5706,1.05689,2.33647,0.95,0.0452955,0.135886,OR < 1,not confirmed,False,
+S1,secondary,Makki surahs,nature share (length-adjusted),86,,,,Spearman rho with revelation order,-0.0516534,,,,0.636699,1,rho < 0,not confirmed,,
+S2,secondary,oath objects,"nature object, divine speaker",121,45,0.177778,0.276316,difference in share,-0.098538,,,,0.488951,1,difference < 0,not confirmed,,"difference in share, Madani minus Makki"
+S3,secondary,PERF/IMPF verb tokens,imperfect near nature (within lemma),17480,3946,,,difference in log CMH OR,0.0445803,,,,0.758224,1,difference > 0,not confirmed,,"log OR Makki minus log OR Madani; OR Makki 1.1771, OR Madani 1.1258"
+S4,secondary (equivalence),ordered nature-pair instances,follows whole-text majority order,1290,317,0.861199,0.829394,difference in share,0.0318051,-0.0325669,0.0982233,0.9,,,|difference| < 0.10,same (equivalent within +-0.10),,"share of pair instances in the whole-text majority order, Madani minus Makki"
+S1_noldeke,secondary sensitivity,Makki surahs,nature share (length-adjusted),86,,,,Spearman rho with Noldeke rank,-0.171187,,,,0.115037,,rho < 0,,,

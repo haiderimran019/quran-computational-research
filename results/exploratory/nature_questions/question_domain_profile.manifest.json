@@ -1,0 +1,79 @@
+{
+  "dataset_name": "question_domain_profile.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/nature_questions.py",
+  "built_at_utc": "2026-12-16T12:28:42+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/master_word_dataset.csv",
+      "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    }
+  ],
+  "output_sha256": "2faec39e00d7ae304cccf81321f367fed849384dd883cf38e975f83fc68e5544",
+  "row_count": 11,
+  "key_columns": [
+    "domain"
+  ],
+  "provenance_policy": "Exploratory ayah-level comparison of question form and verbs of seeing in ayahs with and without strict nature mentions, within surah and length strata, QAC v0.4. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "domain": {
+      "dtype": "str",
+      "description": "Lexicon domain of the nature mentions"
+    },
+    "ayahs_domain": {
+      "dtype": "int64",
+      "description": "Ayahs with a mention of this domain"
+    },
+    "question_share_domain": {
+      "dtype": "float64",
+      "description": "Share of those ayahs that contain a question"
+    },
+    "ayahs_in_strata": {
+      "dtype": "int64",
+      "description": "Ayahs (domain ayahs + non-nature ayahs) in usable strata"
+    },
+    "cmh_odds_ratio": {
+      "dtype": "float64",
+      "description": "Mantel-Haenszel common odds ratio of the outcome, nature vs other, within stratum"
+    },
+    "perm_p_two_sided": {
+      "dtype": "float64",
+      "description": "Two-sided permutation p: nature labels shuffled within stratum"
+    },
+    "n_perm": {
+      "dtype": "int64",
+      "description": "Permutations"
+    },
+    "status": {
+      "dtype": "str",
+      "description": "Status of the row"
+    }
+  },
+  "status": "exploratory (not pre-registered)",
+  "spec_commit": "27d0879",
+  "parameters": {
+    "seed": 20261217,
+    "n_perm": 10000,
+    "n_perm_descriptive": 2000,
+    "n_boot": 2000,
+    "length_bands": 10,
+    "sight_lemmas": [
+      "ra'aA",
+      "n~aZara",
+      ">aboSara"
+    ]
+  }
+}

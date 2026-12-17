@@ -1,13 +1,33 @@
 # Findings so far (plain-language summary)
 
-**Last updated:** 2026-12-16. **Status of everything here: exploratory.** No finding has been
-tested against a committed pre-registration yet. The patterns are observations about the text,
+**Last updated:** 2026-12-16. **Three findings are now confirmed** by a pre-registered test
+(the section right below). Everything else here is exploratory. The patterns are observations about the text,
 not evidence of its origin (research rule 2). Numbers, methods and caveats are in
 [nature_discovery.md](nature_discovery.md); this page is the short version.
 
-The second half of the main question, *does the use of nature change across revelation?*, has
-**not** been looked at. That is on purpose: revelation period and order stay hidden until the
-pre-registration (Step 12) is written.
+## Confirmed: how nature changes between Makki and Madani surahs (pre-registered)
+
+Predictions written and frozen first ([natural_world_preregistration.md](natural_world_preregistration.md),
+f6897f8), code committed before the real labels were read (621c017), run once (d06c996).
+Compared at the same ayah length.
+
+| # | Confirmed finding | Evidence | Strength |
+|---|---|---|---|
+| C3 | **The argument *from* nature is a Makki form.** In Madani surahs, nature verses say "have you not seen …?" or "look at …" about half as often. | OR 0.52 (CI 0.34–0.76), Holm p = 0.008; holds in every check, including surah by surah | Strong |
+| C2 | **In Madani surahs, nature comes inside rulings.** Nature verses are framed as "O you who believe …" or as commands to "you all" about twice as often. | OR 1.98 (CI 1.38–2.97), Holm p = 0.03; holds in every ayah-level check, not at surah level | Moderate |
+| C1 | **At the same verse length, Makki verses mention nature more.** Raw shares point the other way (Madani verses are longer), so this is only an "equal length" statement. | OR 0.78 (CI 0.63–0.97), Holm p = 0.03; not at surah level | Weak–moderate |
+
+Also from the same run:
+* **Reversed:** within Makki surahs, nature does **not** fade along the traditional (Tanzil)
+  order; it rises (ρ = +0.28). With Nöldeke's order there is no clear trend, so this depends on
+  the order used.
+* **Same in both periods:** the fixed order of nature pairs (Finding 1), and the imperfect lean
+  near nature (Finding 10).
+* **Not confirmed:** nature oaths. The Madani surahs have none among their 12 oath objects, but
+  the numbers are too small for the test.
+
+The exploratory findings below were found without any period data.
+
 
 ## Strongest
 
@@ -28,6 +48,12 @@ directions. Near nature, **bring-forth and send-down verbs shift to the imperfec
 l-arḍa*, "He *made* the earth for you"). This is Q2's classic contrast ("creation done, sustaining
 ongoing"), but found inside the same verbs. Held back by unreviewed verb classes, 11 classes
 scanned, and aspect ≠ tense (a perfect after "if" points to the future).
+
+## New (2026-12-16): nature in questions (D9, planned test)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 11 | **Nature verses are not questions more often than other verses of the same surah and length, but when they ask, they ask "have you not …?", and they ask the reader to look.** The raw excess (17 % vs 12 % of ayahs) is mostly surah and length (OR 1.16, q = 0.10). Among questions, the negated *a-lam / a-fa-lā* form is more frequent with nature (34 % vs 22 %, OR 1.76, q = 0.006), and nature ayahs carry a verb of seeing or looking more often (14 % vs 8 %, OR 1.55, q = 0.002). | Spec committed before any code ran; compared within surah and length band; BH over three tests; surah-bootstrap CIs exclude 1 for H14 and H15; H15 survives the narrative control | Moderate for the seeing result and for the negative on questions; lead for "have you not" (it weakens to OR 1.30, p = 0.34 when length is also controlled) |
 
 ## Promising leads
 

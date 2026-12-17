@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 175
-- Producer families: 50
+- Result datasets: 183
+- Producer families: 52
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -332,6 +332,26 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
 
+### `src/confirmatory/natural_world_period`
+
+- **Producer(s):** `src/confirmatory/natural_world_period.py`
+- **Review:** pre-registered (frozen f6897f8); real run done once (d06c996): C1-C3 confirmed, S1 reversed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
+- **Outputs:**
+  - `results/confirmatory/natural_world_period/period_sensitivity.csv`
+  - `results/confirmatory/natural_world_period/period_tests.csv`
+  - `results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv`
+  - `results/confirmatory/natural_world_period_scrambled/period_tests.csv`
+- **Question:** CONFIRMATORY (pre-registered, docs/natural_world_preregistration.md, frozen f6897f8): Madani vs Makki surahs within ayah-length deciles: C1 share of nature ayahs (OR < 1), C2 ruling frame among nature ayahs (OR > 1), C3 appeal to observation among nature ayahs (OR < 1); secondary S1-S4. The _scrambled outputs are a development run on random labels, not a result.
+- **Tested variants:** {'primary': 'C1-C3, CMH OR within length deciles', 'sensitivity': 'exceptions applied, exact length, non-narrative, leave one surah out, without sky/earth-only, surah-level van Elteren, full lexicon (not run)', 'secondary': 'S1 Spearman trend in Makki surahs (Noldeke as sensitivity), S2 nature oaths, S3 D8 aspect effect by period, S4 equivalence of pair order'}
+- **Null model:** Period labels permuted across the 114 surahs (28 Madani kept); within length tertiles for the surah-level version.
+- **Dependence assumptions:** Ayahs share their surah label, so labels are permuted and resampled at surah level.
+- **Effect estimates:** ['CMH odds ratio', 'difference in log OR', 'difference in share', 'Spearman rho', 'stratified AUC']
+- **Confidence intervals:** Bootstrap of surahs drawn separately within Makki and Madani (2,000): 95 % for C1-C3, 90 % for the S4 equivalence.
+- **Multiplicity scope:** Holm over C1-C3; Holm over S1-S3; S4 decided by its equivalence CI; sensitivities not decisive.
+- **Selection / normalization:** Strict lexicon only. Inputs checked against hashes frozen in the pre-registration before the real labels are read. Default run uses scrambled labels and opens no revelation file.
+
 ### `src/est_block_permutation_continuity`
 
 - **Producer(s):** `src/est_block_permutation_continuity.py`
@@ -597,6 +617,26 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** D5/D6/D7 token shares: type bootstrap 95 % CIs; otherwise permutation and exact p values.
 - **Multiplicity scope:** BH within each table (pairs; lemmas; nouns per cue variant; enrichment cells). No correction across tables.
 - **Selection / normalization:** Strict lexicon (gloss-dependent entries excluded). Verb classes from the A4 candidate list. 3MS referent not resolved. Post hoc tests are labelled in the outputs and in docs/nature_discovery.md. No revelation period or order read.
+
+### `src/exploratory/nature_questions`
+
+- **Producer(s):** `src/exploratory/nature_questions.py`
+- **Review:** exploratory (not pre-registered); planned tests specified before running
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`
+- **Outputs:**
+  - `results/exploratory/nature_questions/question_domain_profile.csv`
+  - `results/exploratory/nature_questions/question_forms.csv`
+  - `results/exploratory/nature_questions/question_position.csv`
+  - `results/exploratory/nature_questions/question_tests.csv`
+- **Question:** EXPLORATORY (D9; Q5): within the same surah and ayah-length decile, are ayahs with a strict nature mention more often questions (H13), more often negated "have you not" questions among questions (H14), and more often with a verb of seeing (H15)? Spec committed (27d0879) before any code ran.
+- **Tested variants:** {'H13': 'question (A:INTG+ or INTG stem), strata surah x length decile', 'H14': 'negated question among question ayahs, strata surah', 'H15': "verb ra'aA / n~aZara / >aboSara, strata surah x length decile", 'confound': 'strata x narrative (Task 2 cue) for H13, H15', 'sensitivity': 'H13 exact length, without sky/earth-only, without human-biology-only, prefix only, non-narrative only; H14 surah x length', 'descriptive': 'per lexicon domain OR (2,000 permutations, uncorrected); question forms; question-before-mention share'}
+- **Null model:** Nature labels shuffled within stratum.
+- **Dependence assumptions:** Ayahs cluster in surahs; strata are within surah, and a surah-resampling bootstrap CI is reported for the planned tests and confound checks.
+- **Effect estimates:** ['CMH odds ratio', 'outcome shares in nature and other ayahs']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000 resamples) for the planned tests and confound checks.
+- **Multiplicity scope:** Benjamini-Hochberg over the three planned tests; sensitivities and domain rows reported without correction and not decisive.
+- **Selection / normalization:** Strict mention table (data/processed/natural_world_mentions.csv). Questions found by form; rhetorical vs genuine not separated. No revelation period or order read.
 
 ### `src/exploratory/oath_detector`
 
@@ -1106,6 +1146,54 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** ['fdr_adjusted_p', 'significant_fdr_05']
 - **Possible effect-summary columns:** ['observed_residual_correlation']
 - **Interval columns:** None detected by name
+
+### `results/confirmatory/natural_world_period/period_sensitivity.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 21 rows x 10 columns
+- **Primary key candidate:** ['test', 'variant'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `c6c85986f484aa554f27cb6e0a456659fa83cfa799e061db542bebe775e50969`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/confirmatory/natural_world_period/period_tests.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 8 rows x 19 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `dda28b676e15efb74ab70adc7ec9ff95da083f0def20fb13bdeecacbbedc178c`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_level', 'ci_low']
+
+### `results/confirmatory/natural_world_period_scrambled/period_sensitivity.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 21 rows x 10 columns
+- **Primary key candidate:** ['test', 'variant'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `3b40f5261e0021c333cfa78e209913b3a95b652ae160352e3bbf605b30153dd2`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/confirmatory/natural_world_period_scrambled/period_tests.csv`
+
+- **Family:** `src/confirmatory/natural_world_period`
+- **Shape:** 8 rows x 19 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `9c746d3b9f4fb661ee10678864f99e1b085a097e64aa26d0074a62ea15f9986d`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_level', 'ci_low']
 
 ### `results/continuity_detrending_robustness.csv`
 
@@ -2006,6 +2094,54 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_domain_profile.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 11 rows x 8 columns
+- **Primary key candidate:** ['domain'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `2faec39e00d7ae304cccf81321f367fed849384dd883cf38e975f83fc68e5544`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_forms.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 123 rows x 5 columns
+- **Primary key candidate:** ['question_form_lemma'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `31d1193b60b1b01c10084ec93221bf77e55a31a567f7538a6945d219aaa81704`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_position.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 1 rows x 4 columns
+- **Primary key candidate:** ['nature_question_ayahs'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `812a63742f04924b45814547a599bde83b287b55d9103b66ebe969cd66f6f5a4`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/nature_questions/question_tests.csv`
+
+- **Family:** `src/exploratory/nature_questions`
+- **Shape:** 11 rows x 16 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `afc10b252324da59623b37eb32db1fffc3c36628f9c8cc2d2e87d0a0866b55c8`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['boot_ci_high', 'boot_ci_low']
 
 ### `results/exploratory/oaths/oath_counts.csv`
 
