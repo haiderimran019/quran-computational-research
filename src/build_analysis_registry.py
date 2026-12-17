@@ -155,6 +155,21 @@ FAMILY_DESIGNS = {
         ),
         "review_status": 'exploratory (not pre-registered); planned tests specified before running',
     },
+    "src/exploratory/period_second_classification.py": {
+        "analysis_question": (
+            'EXPLORATORY, POST HOC: do the pre-registered C1-C3 keep their direction under a second Makki/Madani classification (Noldeke via Robinson 2003; ranks 91-114 Madani)? Spec docs/paper/second_classification_check.md written before the script; not part of the pre-registration and cannot change its verdicts.'
+        ),
+        "tested_variants": {'C1-C3': 'frozen confirmatory code, only the surah labels changed (24 Madani)', 'surah_level': 'stratified AUC (f), length tertiles'},
+        "null_model": 'Surah-label permutation (10,000), 24 Madani labels across 114 surahs.',
+        "dependence_assumption": 'Labels belong to surahs; permutation and bootstrap are at surah level.',
+        "effect_estimates": ['CMH odds ratio within length deciles', 'stratified surah-level AUC'],
+        "confidence_intervals": "Surah bootstrap 95 % CI (2,000), stratified by period.",
+        "multiplicity_scope": "Holm over C1-C3 as in the pre-registration; descriptive here.",
+        "selection_and_normalization": (
+            'Strict mention table; the same ayah variables as the confirmatory module. Noldeke ranks are an interim secondary transcription.'
+        ),
+        "review_status": 'exploratory (post hoc robustness check of a pre-registered result)',
+    },
     "src/exploratory/verb_aspect.py": {
         "analysis_question": (
             'EXPLORATORY (D8; Q2): within the same verb lemma, is the imperfect (vs perfect) more frequent within 5 words of a strict nature mention than elsewhere? Spec committed (a741477) before any code ran. Per-class contrasts (A4 classes) descriptive only.'
@@ -612,6 +627,10 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/nature_questions/[a-z0-9_]+\.csv"),
         "src/exploratory/nature_questions.py",
+    ),
+    (
+        re.compile(r"results/exploratory/period_second_classification/[a-z0-9_]+\.csv"),
+        "src/exploratory/period_second_classification.py",
     ),
     (
         re.compile(r"results/confirmatory/natural_world_period(?:_scrambled)?/[a-z0-9_]+\.csv"),

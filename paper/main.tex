@@ -1,0 +1,384 @@
+% DRAFT, 2026-12-17. Not compiled yet (no LaTeX on the drafting machine): compile on Overleaf
+% or with pdflatex + bibtex and check the 8-page limit. Anonymous ("review") mode.
+% Markers that MUST be resolved before submission:
+%   \unv{}   = a source or fact the drafter could not verify online
+%   \todo{}  = something only the author can supply or decide
+% See paper/README.md for the checklist.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\newcommand{\unv}{\textsuperscript{\textcolor{red}{\textbf{[UNVERIFIED]}}}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\ayn}{\textquoteleft}   % transliteration of 'ayn
+\newcommand{\hmz}{\textquoteright}  % transliteration of hamza
+
+\title{From Argument to Instruction: A Pre-registered, Length-controlled Test of\\
+How the Qur\hmz{}an Uses the Natural World in Makki and Madani Surahs}
+
+\author{Anonymous submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computational studies of the Qur\hmz{}an often compare Makki (Meccan) and Madani (Medinan)
+surahs, but Madani verses are much longer, so almost any count separates the two groups.
+We test three predictions about how the text uses the natural world, written down and frozen
+before revelation labels were joined to the data and run exactly once. Every comparison is
+made between verses of the same length (Cochran--Mantel--Haenszel odds ratios within length
+deciles), and uncertainty is computed at the level of the surah, the unit the labels apply to.
+All three predictions are confirmed. Among verses that mention nature, Madani verses appeal to
+observation (``have you not seen \ldots?'', ``look at \ldots'') about half as often as Makki
+verses of the same length (OR 0.52, Holm-adjusted $p=0.008$), and are framed as rulings about
+twice as often (OR 1.98, $p=0.03$). At equal length, Makki verses mention nature more often
+(OR 0.78, $p=0.03$), although raw shares point the other way. The appeal result also holds
+with surahs as units; the other two do not. An exploratory check with N\"oldeke's
+classification gives the same directions. We release a strict, morphology-based lexicon of
+nature words and the full analysis.
+\end{abstract}
+
+% =========================================================================================
+\section{Introduction}
+
+The division of the Qur\hmz{}an's 114 surahs into Makki and Madani is old, widely used, and
+contested in its details \citep{noldeke2013history,robinson2003discovering}. Computational work
+has used it as a classification target \citep{nassourou2012using,arkok2020classification} and,
+in stylometry, as a check on proposed chronologies \citep{sadeghi2011chronology}. Two problems
+make such comparisons easy to over-read. First, \emph{length}: Madani verses are much longer,
+and in our data verse length alone separates Makki from Madani surahs with an AUC of 0.89.
+A longer verse contains more of everything, so raw counts of almost any feature differ between
+the groups. Second, \emph{flexibility}: with many features and many ways to slice a 6,236-verse
+text, some contrast will always look striking.
+
+We address one question about content: \emph{does the Qur\hmz{}an use the natural world
+differently in Makki and Madani surahs?} Natural phenomena are often described as signs
+(\emph{\=ay\=at}) to be reflected on \citep{yazar2025rhetorical}, and Makki surahs are commonly
+characterised as argument and warning, Madani surahs as addressing a community with law
+\todo{cite a specific source for this common characterisation, checked in the original}. We turn
+this description into three testable predictions about grammatical form, which require no
+reading of meaning, and test them under safeguards against both problems:
+
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \textbf{Blind until the end.} No revelation period or order was joined to any nature data
+during the exploratory phase.
+\item \textbf{Predictions frozen first.} Hypotheses, variable definitions, test statistic,
+multiple-testing correction and decision rules were fixed in a written pre-registration
+\citep{nosek2018preregistration} before the analysis. This pre-registration was frozen in a
+git commit in the project's private repository, \textbf{not} on a public registry such as OSF
+(Section~\ref{sec:prereg}).
+\item \textbf{Length control and surah-level inference.} All comparisons are between verses of
+the same length, and $p$ values come from permuting labels across whole surahs.
+\end{itemize}
+
+\noindent Our contributions are: (1) to our knowledge, the first pre-registered, length-controlled
+test of how the Qur\hmz{}an's use of nature differs between Makki and Madani surahs;
+(2) a strict lexicon of 147 nature concepts matched on root, lemma and part of speech in the
+Quranic Arabic Corpus \citep{dukes2010morphological}; and (3) results showing a shift from
+nature as \emph{evidence to look at} toward nature \emph{inside instruction}, together with a
+caution about raw counts.
+
+% =========================================================================================
+\section{Related Work}
+
+\paragraph{Chronology and classification.}
+N\"oldeke's division of the surahs into three Meccan periods and one Medinan period still frames
+Western discussion of Qur\hmz{}anic chronology \citep{noldeke2013history}; \citet{robinson2003discovering}
+tabulates it beside the traditional (Egyptian standard) order. \citet{neuwirth1981studien}\unv{}
+studies the composition of Meccan surahs. \citet{sadeghi2011chronology} uses stylometry, based in
+part on verse length, to argue for a sequence of phases. Our study does not propose a chronology;
+it takes two existing classifications as given.
+
+\paragraph{Machine learning on Makki/Madani labels.}
+Several studies train classifiers to predict the label of a surah or verse
+\citep{nassourou2012using,arkok2020classification}. Their aim is prediction; ours is a test of
+specific, directional hypotheses about one content area. Because length predicts the label so
+well, a classifier's accuracy says little about which content differs; we therefore hold length
+fixed. \todo{add 1--2 recent Arabic NLP papers on Qur\hmz{}anic text classification after a
+proper search; none were checked for this draft}
+
+\paragraph{Nature in the Qur\hmz{}an.}
+Most work on nature in the Qur\hmz{}an is interpretive. \citet{yazar2025rhetorical} compare
+natural figures in the Qur\hmz{}an and pre-Islamic poetry and describe natural phenomena as
+signs. \todo{add 1--2 scholarly (non-computational) works on nature as \=ay\=at; check each one
+in the original} To our knowledge, no previous study has tested a period contrast in this
+content area with a pre-registered, length-controlled design.
+
+% =========================================================================================
+\section{Data}
+
+\paragraph{Text and morphology.}
+We use the Tanzil Uthmani text (6,236 verses, Kufi numbering) and the Quranic Arabic Corpus
+(QAC) morphology v0.4 \citep{dukes2010morphological}, aligned word by word (77,881 words).
+
+\paragraph{Nature lexicon.}
+A word is a nature mention if its QAC root, lemma and part of speech match one of 147 lexicon
+entries in 11 domains (astronomy, time cycles, earth science, weather, plants, animals, the human
+body, general biology, matter and energy, materials, number). Homographs are split by lemma
+(\emph{ra\d{h}im} `womb' vs.\ \emph{ra\d{h}ma} `mercy'; \emph{r\={\i}\d{h}} `wind' vs.\
+\emph{r\={u}\d{h}} `spirit'). Fifteen further entries need word-sense review (e.g.\ \emph{\ayn{}ayn}
+`eye' or `spring') and are \emph{not} used. The strict lexicon gives 3,099 mentions in 1,735
+verses. The lexicon was drafted with an AI assistant and has not yet had expert review
+(see Use of AI Assistants).
+
+\paragraph{Makki/Madani labels.}
+\label{sec:labels}
+The pre-registered classification is Tanzil's revelation-order table \citep{tanzilrevelation},
+which states that it follows al-Zanj\={a}n\={\i}'s \emph{T\={a}r\={\i}kh al-Qur\hmz{}\={a}n}
+\citep{zanjani}: 86 Makki and 28 Madani surahs. We chose it before the analysis because it is
+machine-readable, held as a fixed raw copy with a hash, and agrees 114/114 with two other
+transcriptions of the traditional list (which are probably not independent of it). It also lists
+verses inside a surah said to come from the other period; these are used only in a sensitivity
+check. As a second classification (exploratory, Section~\ref{sec:noldeke}) we use N\"oldeke's,
+as tabulated by \citet{robinson2003discovering} and transcribed from a secondary source: his last
+24 surahs are Medinan. The two agree except for surahs 13, 55, 76 and 99, which are Madani for
+Tanzil and Meccan for N\"oldeke.
+
+% =========================================================================================
+\section{Method}
+
+\subsection{Variables}
+All variables are computed per verse from the QAC morphology alone.
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \textbf{Nature verse}: at least one strict-lexicon mention.
+\item \textbf{Ruling frame}: a second-person masculine plural imperative (``you all, do''), or
+the address \emph{y\=a ayyuh\=a lladh\={\i}na \=aman\=u} (``O you who believe'').
+\item \textbf{Appeal to observation}: a negated question introduced by the interrogative
+particle (\emph{a-lam}, \emph{a-fa-l\=a}, \emph{a-laysa}: ``have you not \ldots?''), or a verb of
+seeing or looking (\emph{ra\hmz{}\=a}, \emph{na\d{z}ara}, \emph{ab\d{s}ara}).
+\item \textbf{Length band}: decile of the verse's word count.
+\end{itemize}
+
+\subsection{Hypotheses}
+Directions were fixed in advance; each idea came from earlier work that used no period data.
+\begin{description}
+\setlength\itemsep{0pt}
+\item[C1] Among all verses, nature verses are less common in Madani surahs (OR $<1$).
+\item[C2] Among nature verses, ruling frames are more common in Madani surahs (OR $>1$).
+\item[C3] Among nature verses, appeals to observation are less common in Madani surahs (OR $<1$).
+\end{description}
+C2 came from an exploratory clustering of nature verses; C3 from an exploratory test showing that
+nature verses lean toward negated questions and verbs of seeing. Four secondary hypotheses (S1--S4)
+are reported in Appendix~\ref{app:secondary}.
+
+\subsection{Statistics}
+For each hypothesis we compute the Cochran--Mantel--Haenszel common odds ratio, Madani vs.\
+Makki, within the ten length deciles \citep{mantel1959statistical}. Because the labels belong to
+surahs, not verses, the two-sided $p$ value comes from 10,000 random reassignments of the 28
+Madani labels across the 114 surahs, and the 95\% confidence interval from 2,000 bootstrap
+resamples of whole surahs, drawn separately within each period \citep{efron1993introduction}.
+The three $p$ values are adjusted with Holm's method \citep{holm1979simple}; a prediction is
+confirmed if its adjusted $p<0.05$ and the odds ratio is on the predicted side of 1. Odds ratios
+in 0.9--1.1 were declared negligible in advance. The seed (20261218) was fixed in the
+pre-registration. Sensitivity checks, also fixed in advance: (a) moving exception verses to their
+claimed period; (b) exact word count instead of deciles; (c) without narrative verses;
+(d) leaving out each surah in turn; (e) without verses whose only nature words are ``sky'' and
+``earth''; (f) surahs as units, using a stratified AUC of the surah-level share
+\citep{vanelteren1960} within length tertiles. Plain-language explanations of each test are in
+the supplementary notes.
+
+\subsection{The pre-registration and its limits}
+\label{sec:prereg}
+The pre-registration was written and \textbf{frozen in a git commit} in the project's private
+repository, together with SHA-256 hashes of all seven input files. It was \textbf{not}
+deposited on OSF or another public registry. The sequence was: exploratory tests without period
+data; pre-registration drafted and frozen; analysis code written and tested only on scrambled
+labels (28 surahs chosen at random), where it found no effect and recovered a planted effect;
+then one run on the real labels, committed unchanged before any interpretation. All four steps
+took place on one day (2026-12-16) and the freeze-to-run interval was 41 minutes. Git
+timestamps are recorded by the author's own tools; they can be rewritten by whoever controls
+the repository and are not an independent attestation. Readers must therefore take the order of
+events partly on trust; the commit history will be released with the code.
+\todo{decide whether to deposit the frozen pre-registration on OSF now, clearly dated as a
+retrospective deposit of the 2026-12-16 text, and say so here}
+
+% =========================================================================================
+\section{Results}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & C1 & C2 & C3 \\
+ & nature & ruling & appeal \\
+\midrule
+Verses (Madani) & 6,236 (1,623) & 1,735 (529) & 1,735 (529) \\
+Raw share Makki & 26.1\% & 7.2\% & 11.8\% \\
+Raw share Madani & 32.6\% & 19.8\% & 9.3\% \\
+OR, same length & \textbf{0.78} & \textbf{1.98} & \textbf{0.52} \\
+95\% CI & 0.63--0.97 & 1.38--2.97 & 0.34--0.76 \\
+Holm $p$ & 0.030 & 0.030 & 0.008 \\
+Verdict & confirmed & confirmed & confirmed \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered tests. OR: Cochran--Mantel--Haenszel odds ratio, Madani vs.\ Makki,
+within verse-length deciles. CI: surah bootstrap. $p$: surah-label permutation, Holm-adjusted.}
+\label{tab:primary}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_confirmed_results.png}
+\caption{The three pre-registered tests: odds ratios with 95\% surah-bootstrap intervals
+(log scale). Left of 1: more common in Makki surahs.}
+\label{fig:primary}
+\end{figure}
+
+Table~\ref{tab:primary} and Figure~\ref{fig:primary} give the primary results. All three
+predictions are confirmed, and none of the odds ratios is in the negligible band.
+
+\paragraph{C3: the argument from nature is a Makki form.}
+Among nature verses of the same length, Madani verses appeal to observation about half as often
+(OR 0.52). A typical Makki case is Q~88:17--20, which asks whether people do not look at the
+camels, the sky, the mountains and the earth. This is the most robust result: it holds in every
+sensitivity check (Table~\ref{tab:sens}), including with surahs as units (AUC 0.29, $p=0.007$).
+
+\paragraph{C2: in Madani surahs, nature appears inside instruction.}
+Madani nature verses are framed as rulings about twice as often (OR 1.98), for example
+Q~2:267, where believers are told to spend from what they have earned and from what has been
+brought forth from the earth. The effect holds in every verse-level check (OR 1.82--2.40), but not
+with surahs as units (AUC 0.60, $p=0.16$).
+
+\paragraph{C1: the raw count points the wrong way.}
+Counted naively, more Madani verses mention nature (32.6\% vs.\ 26.1\%), the opposite of C1. At
+equal length, Makki verses are the ones more likely to mention nature (OR 0.78). This is the
+weakest result: it is not significant without the verses that mention only ``sky'' and ``earth''
+($p=0.08$) or with surahs as units (AUC 0.52, $p=0.74$).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Check & C1 & C2 & C3 \\
+\midrule
+Pre-registered & 0.78 & 1.98 & 0.52 \\
+(a) exceptions moved & 0.78 & 2.02 & 0.51 \\
+(b) exact length & 0.75 & 1.82 & 0.52 \\
+(c) no narrative & 0.75 & 2.40 & 0.44 \\
+(d) leave one surah out & 0.75--0.84 & 1.89--2.26 & 0.47--0.55 \\
+(e) not sky/earth only & 0.82$^{\dagger}$ & 2.05 & 0.46 \\
+(f) surah AUC & 0.52$^{\dagger}$ & 0.60$^{\dagger}$ & 0.29 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Exploratory, post hoc: N\"oldeke classification}} \\
+OR & 0.71 & 2.10 & 0.47 \\
+95\% CI & 0.56--0.88 & 1.47--3.10 & 0.30--0.70 \\
+Holm $p$ & 0.007 & 0.012 & 0.005 \\
+(f) surah AUC & 0.45$^{\dagger}$ & 0.64$^{\dagger}$ & 0.17 \\
+\bottomrule
+\end{tabular}
+\caption{Sensitivity checks (odds ratios, except AUC rows). $^{\dagger}$: $p\geq0.05$ for that
+check. All other entries have $p<0.05$ (unadjusted for the checks).}
+\label{tab:sens}
+\end{table}
+
+\subsection{A second classification (exploratory)}
+\label{sec:noldeke}
+After the pre-registered run, we repeated C1--C3 with N\"oldeke's classification (24 Madani
+surahs), with the same code, seed and settings; only the labels changed
+(Table~\ref{tab:sens}, bottom). This check was not pre-registered and cannot change any verdict.
+All three effects keep their direction and become slightly larger (C1 0.71, C2 2.10, C3 0.47).
+The surah-level pattern is the same: C3 holds with surahs as units (AUC 0.17, $p<0.001$),
+C1 and C2 do not. The four surahs on which the classifications disagree are therefore not driving
+the results. N\"oldeke's ranks come from a secondary transcription that we could not cross-check
+against a second machine-readable source.
+
+\subsection{Secondary results}
+Of the four secondary predictions, one was reversed and one confirmed an equivalence
+(Appendix~\ref{app:secondary}). Most notably, the fixed order of nature pairs (sky before earth,
+night before day) is the same in both periods (84.0\% vs.\ 83.6\% of pairs in their usual order;
+difference within $\pm0.05$), so it is a property of the whole text rather than of one period.
+
+% =========================================================================================
+\section{Discussion}
+
+The results support a simple description: in Makki surahs, nature is mostly \emph{evidence}
+presented for the hearer to look at and draw a conclusion from; in Madani surahs, it more often
+appears as the \emph{material of instruction} to a community (what to eat, what to spend). The
+strongest evidence is for the first half of this description (C3). It holds at both the verse
+and surah level and under both classifications.
+
+The raw-share reversal for C1 is a methodological lesson for computational Qur\hmz{}anic studies:
+without length control, the naive conclusion (``Madani surahs talk more about nature'') is the
+opposite of the length-controlled one. Because verse length differs so strongly between
+the periods, raw counts and unadjusted classifier accuracies should be read with care.
+
+We stress what the study does not show. It does not date any verse: the labels are traditional,
+surah-level, and partly contested. It makes no claim about the text's origin or about any
+``scientific'' content. Its variables are grammatical forms, not readings: a form-based question
+may be rhetorical or genuine, and a form-based ruling frame may not be a legal ruling.
+
+% =========================================================================================
+\section*{Limitations}
+\textbf{Surah-level power.} Only 28 (or 24) surahs are Madani; C1 and C2 are verse-level results
+that the surah-level check does not confirm. \textbf{Pre-registration in git, not a registry.}
+The freeze is evidenced only by commits in a private repository controlled by the author
+(Section~\ref{sec:prereg}). \textbf{Lexicon.} The strict lexicon was drafted with an AI assistant,
+has no expert review yet, and omits 15 entries that need sense disambiguation.
+\textbf{Forms, not functions.} The variables are grammatical; a study of rhetorical function
+annotated by people would test the same ideas more directly. \textbf{Classifications.} Both
+classifications come from secondary, machine-readable transcriptions; the N\"oldeke ranks were
+not cross-checked. \textbf{Single text, single morphology.} Results depend on the QAC analysis;
+errors in it propagate.
+
+\section*{Ethical Considerations}
+The Qur\hmz{}an is a sacred text for Muslims. We describe its language statistically and make no
+claim about its origin, truth or authorship. Revelation labels are used as traditional
+categories, not as historical facts we verify. The study uses no personal data.
+\todo{check whether your institution requires any review for this kind of text study}
+
+\section*{Use of AI Assistants}
+\label{sec:ai}
+\todo{the author must review, correct and complete this section; it was drafted by the AI
+assistant from the project record.}
+AI assistants were used extensively. An AI coding assistant (Anthropic's Claude, used through
+Claude Code) wrote most of the analysis code and tests, drafted the nature lexicon, proposed
+the exploratory tests and their specifications, drafted the pre-registration and this paper,
+and suggested which sources to cite. In exploratory work not used in the confirmatory tests,
+LLM coders also labelled word senses and word-pair relations; those labels do not enter C1--C3.
+The confirmatory variables are rule-based and computed from the QAC morphology without any
+model judgement. The author \todo{describe your own role: e.g.\ set the research question,
+approved each specification, made the decisions recorded in the pre-registration, checked
+outputs, and verified the references}. Every citation in this paper was to be checked by the
+author against the original; those not yet checked are marked in the draft. The author takes
+full responsibility for the content.
+
+\bibliography{refs}
+
+\appendix
+\section{Secondary Hypotheses}
+\label{app:secondary}
+Holm correction over S1--S3; S4 is an equivalence test: equivalent if the 90\% CI lies within $\pm0.10$ \citep{schuirmann1987comparison}.
+\begin{description}
+\setlength\itemsep{0pt}
+\item[S1] Within Makki surahs, length-adjusted nature share falls along the traditional order.
+\emph{Reversed}: it rises (Spearman $\rho=+0.28$, Holm $p=0.03$). With N\"oldeke's order,
+$\rho=+0.10$, $p=0.37$. Because the order of individual surahs is contested, we treat this as
+a lead, not a finding.
+\item[S2] Oaths by nature objects are more frequent in Makki surahs. Makki 27\% of 109 oath
+objects; Madani 0 of 12. \emph{Not confirmed} (Holm $p=0.09$): too few Madani oaths.
+\item[S3] The lean toward the imperfect verb form near nature words is stronger in Makki
+surahs. \emph{Not confirmed}: OR 1.17 (Makki) vs.\ 1.21 (Madani), $p=0.80$.
+\item[S4] The usual order of nature pairs is the same in both periods. \emph{Equivalent}:
+83.6\% (Makki) vs.\ 84.0\% (Madani), difference 0.004, 90\% CI $-0.052$ to $0.051$.
+\end{description}
+
+\section{Reproducibility}
+All inputs are fixed by SHA-256 hash; reruns give byte-identical outputs; 10,000 permutations,
+2,000 bootstrap resamples, seed 20261218. Code, the frozen pre-registration, its commit
+history and all outputs will be released with the camera-ready version
+\todo{replace with an anonymized link for review, e.g.\ via anonymous.4open.science, only after
+the uncleared third-party files are removed (see the release audit)}.
+
+\end{document}

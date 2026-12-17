@@ -1,0 +1,116 @@
+{
+  "dataset_name": "noldeke_primary.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/period_second_classification.py",
+  "built_at_utc": "2026-12-17T07:22:16+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/master_word_dataset.csv",
+      "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    },
+    {
+      "path": "data/validated/surah_revelation.csv",
+      "sha256": "db296e9ea2628e975d220e1fba921bf915538885112e7fd310aab9c5d3f0eddf"
+    },
+    {
+      "path": "data/validated/surah_revelation_exceptions.csv",
+      "sha256": "8ea80b65e6655efc071c0801cf5c6ce3f4a14dc1cd9426bfee54e573a2a1af2a"
+    },
+    {
+      "path": "data/processed/revelation/noldeke_order_interim.csv",
+      "sha256": "0ee7891675d3064e20518229013ae855e0e8beeb32f0e4b4b39615734a43f846"
+    }
+  ],
+  "output_sha256": "deb0997a46f3364b253e09f4465b2d145b466eff93e5252f7d01fe72ff39bbf2",
+  "row_count": 3,
+  "key_columns": [
+    "test"
+  ],
+  "provenance_policy": "Exploratory, post hoc robustness check of the pre-registered C1-C3 under a second classification (Noldeke). Not part of the pre-registration; cannot change its verdicts. Reads the revelation tables, which the confirmatory run already unblinded.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "test": {
+      "dtype": "str",
+      "description": "Pre-registered test id (C1-C3)"
+    },
+    "classification": {
+      "dtype": "str",
+      "description": "Makki/Madani labels used: Noldeke via Robinson 2003, ranks 91-114 Madani"
+    },
+    "n_madani_surahs": {
+      "dtype": "int64",
+      "description": "Number of surahs labelled Madani"
+    },
+    "n_units": {
+      "dtype": "int64",
+      "description": "Ayahs in the test"
+    },
+    "n_madani_units": {
+      "dtype": "int64",
+      "description": "Of which in Madani surahs"
+    },
+    "share_madani": {
+      "dtype": "float64",
+      "description": "Raw outcome share in Madani ayahs"
+    },
+    "share_makki": {
+      "dtype": "float64",
+      "description": "Raw outcome share in Makki ayahs"
+    },
+    "estimate": {
+      "dtype": "float64",
+      "description": "CMH odds ratio, Madani vs Makki, within length deciles"
+    },
+    "ci_low": {
+      "dtype": "float64",
+      "description": "95% surah-bootstrap CI, lower"
+    },
+    "ci_high": {
+      "dtype": "float64",
+      "description": "95% surah-bootstrap CI, upper"
+    },
+    "p_two_sided": {
+      "dtype": "float64",
+      "description": "Surah-label permutation p (10,000)"
+    },
+    "p_holm": {
+      "dtype": "float64",
+      "description": "Holm-adjusted over C1-C3"
+    },
+    "direction_as_predicted": {
+      "dtype": "bool",
+      "description": "Odds ratio on the pre-registered side of 1"
+    },
+    "holm_below_005": {
+      "dtype": "bool",
+      "description": "Holm-adjusted p < 0.05 (descriptive here: exploratory)"
+    },
+    "surah_level_auc": {
+      "dtype": "float64",
+      "description": "Stratified AUC, surahs as units (length tertiles)"
+    },
+    "surah_level_p": {
+      "dtype": "float64",
+      "description": "Permutation p for the surah-level AUC"
+    }
+  },
+  "status": "exploratory, post hoc",
+  "spec": "docs/paper/second_classification_check.md",
+  "parameters": {
+    "seed": 20261218,
+    "n_perm": 10000,
+    "n_boot": 2000
+  }
+}

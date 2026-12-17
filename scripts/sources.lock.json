@@ -1,0 +1,34 @@
+{
+  "description": "Third-party sources that the paper release does NOT ship. scripts/fetch_sources.py places each one at its path and checks the SHA-256. See docs/public_release_plan.md, section 8.",
+  "sources": [
+    {
+      "name": "Quranic Arabic Corpus morphology v0.4",
+      "path": "data/raw/quranic-corpus-morphology-0.4.txt",
+      "url": "http://corpus.quran.com/download/",
+      "fetch": "manual",
+      "instructions": "Download 'quranic-corpus-morphology-0.4.txt' from the page (the site asks for an e-mail address) and place it at the path.",
+      "license": "QAC terms in the file header: verbatim copies may be distributed; changing the file is not allowed; derived works must reproduce the notice and link to corpus.quran.com",
+      "sha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+    },
+    {
+      "name": "Tanzil, Revelation Order page",
+      "path": "data/raw/tanzil_revelation_order/revelation_order.html",
+      "url": "https://tanzil.net/docs/revelation_order",
+      "fetch": "http",
+      "retrieved": "2026-11-27",
+      "license": "none stated on the page (footer: Tanzil (c) 2007-2026)",
+      "sha256": "f5efdc522335536cb8456ba0d5385a546b80db544f9240bffdd6455819185fa7",
+      "note": "A live page may have changed since 2026-11-27; a different hash means the bytes differ, and the frozen analysis will refuse to run on derived tables that differ."
+    },
+    {
+      "name": "Wikipedia, List of chapters in the Quran (wikitext), revision 1385978971",
+      "path": "data/raw/noldeke_secondary/wikipedia_list_of_chapters_in_the_quran.wikitext",
+      "url": "https://en.wikipedia.org/w/index.php?title=List_of_chapters_in_the_Quran&oldid=1385978971&action=raw",
+      "fetch": "http",
+      "retrieved": "2026-11-27",
+      "license": "CC BY-SA 4.0",
+      "sha256": "94dcbe5ee87503e2f310d07b4b1d301597837600459fca13fd7ed2d6da51f123",
+      "note": "Not yet checked that action=raw returns these exact bytes (e.g. trailing newline)."
+    }
+  ]
+}

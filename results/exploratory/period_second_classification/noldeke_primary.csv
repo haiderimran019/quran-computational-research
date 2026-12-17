@@ -1,0 +1,4 @@
+test,classification,n_madani_surahs,n_units,n_madani_units,share_madani,share_makki,estimate,ci_low,ci_high,p_two_sided,p_holm,direction_as_predicted,holm_below_005,surah_level_auc,surah_level_p
+C1,noldeke_robinson,24,6236,1463,0.326042,0.263566,0.707417,0.56083,0.879158,0.00329967,0.00659934,True,True,0.448589,0.530547
+C2,noldeke_robinson,24,1735,477,0.213836,0.0715421,2.09508,1.46926,3.10239,0.0119988,0.0119988,True,True,0.640751,0.109889
+C3,noldeke_robinson,24,1735,477,0.0901468,0.117647,0.474037,0.298958,0.697919,0.00179982,0.00539946,True,True,0.172922,9.999e-05

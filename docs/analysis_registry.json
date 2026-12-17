@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 183,
-  "analysis_family_count": 52,
+  "dataset_count": 184,
+  "analysis_family_count": 53,
   "unmapped_dataset_count": 5,
   "analysis_families": [
     {
@@ -1488,6 +1488,38 @@
         "multiplicity_scope": "None; descriptive, no tests.",
         "selection_and_normalization": "Atlas read with surah, ayah, rhy_rhyme_class, ruku_global_start only. No nature words, no revelation period or order.",
         "review_status": "exploratory baseline (not pre-registered); k/m conventions need human review"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/period_second_classification",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/period_second_classification.py",
+          "sha256": "b3cc42b527c9e2b5e8874cc408a4e49fd5b2c7822c2f8df8c10cd51ebda2662f"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/period_second_classification/noldeke_primary.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "exploratory (post hoc robustness check of a pre-registered result)",
+      "design": {
+        "analysis_question": "EXPLORATORY, POST HOC: do the pre-registered C1-C3 keep their direction under a second Makki/Madani classification (Noldeke via Robinson 2003; ranks 91-114 Madani)? Spec docs/paper/second_classification_check.md written before the script; not part of the pre-registration and cannot change its verdicts.",
+        "tested_variants": {
+          "C1-C3": "frozen confirmatory code, only the surah labels changed (24 Madani)",
+          "surah_level": "stratified AUC (f), length tertiles"
+        },
+        "null_model": "Surah-label permutation (10,000), 24 Madani labels across 114 surahs.",
+        "dependence_assumption": "Labels belong to surahs; permutation and bootstrap are at surah level.",
+        "effect_estimates": [
+          "CMH odds ratio within length deciles",
+          "stratified surah-level AUC"
+        ],
+        "confidence_intervals": "Surah bootstrap 95 % CI (2,000), stratified by period.",
+        "multiplicity_scope": "Holm over C1-C3 as in the pre-registration; descriptive here.",
+        "selection_and_normalization": "Strict mention table; the same ayah variables as the confirmatory module. Noldeke ranks are an interim secondary transcription.",
+        "review_status": "exploratory (post hoc robustness check of a pre-registered result)"
       }
     },
     {
@@ -6937,6 +6969,33 @@
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
       "interval_columns": []
+    },
+    {
+      "dataset_name": "noldeke_primary.csv",
+      "file_path": "results/exploratory/period_second_classification/noldeke_primary.csv",
+      "sha256": "deb0997a46f3364b253e09f4465b2d145b466eff93e5252f7d01fe72ff39bbf2",
+      "row_count": 3,
+      "column_count": 16,
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_unique": true,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/period_second_classification.py"
+      ],
+      "source_datasets": [],
+      "analysis_family_id": "src/exploratory/period_second_classification",
+      "p_value_columns": [
+        "surah_level_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "ci_high",
+        "ci_low"
+      ]
     },
     {
       "dataset_name": "passages.csv",
