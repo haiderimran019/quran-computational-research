@@ -51,7 +51,12 @@ of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
 | 10 | **Near nature words, the same verb leans toward the ongoing form** (*yunzilu*, "He sends down", rather than *anzala*, "He sent down"). Creation verbs lean the other way, toward a finished act. | Moderate (small effect) |
 | 11 | **Nature verses don't ask more questions, but they ask "have you not …?" and tell you to look.** Verbs of seeing are almost twice as common in them, in the same surah at the same verse length. | Moderate (the "have you not" part is a lead) |
 
+| 12 | **The hadith quotes nature verses at the normal rate**, and for law, worship and the Last Day, not for "look at the sky" (D10). | Moderate (null); lead on "look" verses |
+| 14 | **Since the 1970s, English translations pull a few nature words toward modern science** ("We are expanding it", 51:47: 0/9 before 1975, 7/18 after) (D12). | Moderate (reception, not text) |
+| 15 | **Nature verses are the most translatable part of the Qur'an**: 24 translators agree on them more than on other verses (D13). | High |
+
 **Things that turned out *not* to be true** (also useful):
+* What the Qur'an swears by ("by the dawn …") is not repeated later in the surah (D11).
 * The famous switch to "We" at rain and plants (6:99, 27:60) is not a general pattern.
 * Nature content does not predict the verse ending ("for people who reflect …").
 * The order of "X and Y" pairs is not explained by word length, frequency, gender or broad
@@ -80,9 +85,10 @@ of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
 | 4 | When is nature the actor (praising, prostrating, obeying)? | Needs syntax data |
 | 5 | How is nature used in argument (questions, polemic)? | D9 |
 | 6 | Do near-synonyms differ in tone (*rīḥ* vs *riyāḥ*, wind)? | D3: lead |
-| 7 | Oaths by natural things ("by the sun …") | Detector built, not tested |
+| 7 | Oaths by natural things ("by the sun …") | D11: no word echo |
 | 8 | Fixed pairs and sequences | D1, D5, D6, D7 |
-| 9 | Which nature verses the hadith quote | Not started |
+| 9 | Which nature verses the hadith quote | D10: first pass |
+| 10 | How have translators rendered nature verses over time? | D12, D13 |
 
 Status and data needs per question: [docs/research_questions.md](docs/research_questions.md).
 
