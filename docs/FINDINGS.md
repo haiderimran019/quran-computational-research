@@ -65,6 +65,12 @@ Data issue: the hadith `formulaic` flag misses the dhikr ending *lahu l-mulku wa
 (all 90 "quotes" of 64:1) and *iqām aṣ-ṣalāh wa ītāʾ az-zakāh* (24:37). Use the strict level until
 the builder is fixed. Details: [hadith_nature.md](hadith_nature.md).
 
+## New (2026-12-20): do oaths echo in their surah? (D11, exploratory)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 13 | **What the Qur'an swears by is not repeated later in the surah.** Sworn-by roots come back no more than roots sworn by in other surahs (ratio 1.04, p = 0.43); the answer ayah never repeats the oath word. A meaning-level (LSA) link leans positive (ratio 1.20, p = 0.11). | Swap permutation among the 25 oath surahs (controls style and length) | Moderate negative for word echo; weak lead for a meaning link. Details: [oath_echo.md](oath_echo.md) |
+
 ## Promising leads
 
 | # | Lead | What holds it back |
