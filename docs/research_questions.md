@@ -160,7 +160,8 @@ Rhetorical questions and polemic that use nature.
 
 ### 9. Which nature verses the hadith quotes
 
-* **Status:** ready to build.
+* **Status:** first pass done (D10, exploratory, 2026-12-20): no excess or deficit for nature
+  verses; quoted ones are law/worship/eschatology. See [hadith_nature.md](hadith_nature.md).
 * **Data needed:** hadith quotations per ayah, joined to nature ayahs.
 * **Exists:** `ayah_hadith_quotation_counts.csv` (6,236 rows) and `hadith_quran_quotations.csv`:
   5-gram span matching, ambiguity and formula flags, explicit-citation markers; Sunni and Shia
