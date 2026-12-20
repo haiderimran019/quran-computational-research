@@ -23,6 +23,20 @@ offered as proof of where it came from.
 * **What is waiting on people, not code:** four short review sheets (see
   [docs/review/README.md](docs/review/README.md)).
 
+## New direction: the Qur'an Knowledge Graph
+
+Since 2026-12-20 the project also links every word to its root, its classical dictionary meanings,
+dated tafsirs, translations, graded hadith and cited science facts, and uses that to ask questions
+that have not been tested with data. Four layers are always kept apart and labelled: **(a)** the
+Arabic text, **(b)** what scholars said it means, **(c)** what science says now, **(d)** our own
+hypotheses.
+
+* Reports, phase by phase: [reports/](reports/)
+* Pre-registrations, each committed before its test was run: [prereg/](prereg/)
+* Sources and licences: [data/SOURCES.md](data/SOURCES.md)
+* Code: `src/kg/`. Setup: `uv venv --python 3.12 .venv-embed`, then
+  `uv pip install --python .venv-embed/bin/python -r requirements-kg.txt`
+
 ## What we have found
 
 ### Confirmed (pre-registered, run once)
