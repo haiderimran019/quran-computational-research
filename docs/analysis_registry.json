@@ -2,9 +2,9 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 184,
-  "analysis_family_count": 53,
-  "unmapped_dataset_count": 5,
+  "dataset_count": 207,
+  "analysis_family_count": 59,
+  "unmapped_dataset_count": 7,
   "analysis_families": [
     {
       "analysis_family_id": "src/analyze_all_surah_trend_robustness",
@@ -785,10 +785,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/nature_word_matches.csv",
-          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
         }
       ],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
@@ -824,10 +820,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
@@ -1030,6 +1022,54 @@
         "results/exploratory/nature_engine/n5_dense_ayahs.csv"
       ],
       "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/hadith_nature.py",
+          "sha256": "1b4d445c560bb4645696579e0b3f0b0335dce3e193fba934c0e3787ba3103aa4"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/hadith_nature/loose/d10_ayah_table.csv",
+        "results/exploratory/hadith_nature/loose/d10_by_domain.csv",
+        "results/exploratory/hadith_nature/loose/d10_frame_within_nature.csv",
+        "results/exploratory/hadith_nature/loose/d10_overall.csv",
+        "results/exploratory/hadith_nature/loose/d10_top_quoted_nature_ayahs.csv",
+        "results/exploratory/hadith_nature/strict/d10_ayah_table.csv",
+        "results/exploratory/hadith_nature/strict/d10_by_domain.csv",
+        "results/exploratory/hadith_nature/strict/d10_frame_within_nature.csv",
+        "results/exploratory/hadith_nature/strict/d10_overall.csv",
+        "results/exploratory/hadith_nature/strict/d10_top_quoted_nature_ayahs.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
       "metadata_review_status": "catalog-only; method review needed",
       "design": {
@@ -1248,10 +1288,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -1429,6 +1465,50 @@
       }
     },
     {
+      "analysis_family_id": "src/exploratory/oath_echo",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/oath_echo.py",
+          "sha256": "d804f2da4c0ddfe7ed5942710f1f876c44306da9123836b461a10fd12bbda074"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/oath_echo/d11_per_surah.csv",
+        "results/exploratory/oath_echo/d11_swap_tests.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_lemma_lsa.csv",
+          "sha256": "a64a44a95794fad24848e5c58ca696bbb219c2e42377df9f0b4d0e0b8b70eab8"
+        },
+        {
+          "file_path": "data/processed/unified_root_occurrences.csv",
+          "sha256": "fe4897d38a3d49d98cb8d75174b7bb377eb6af41064747cda0767fe29430ed7e"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_objects.csv",
+          "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_series.csv",
+          "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
       "analysis_family_id": "src/exploratory/passage_segmentation",
       "producer_scripts": [
         {
@@ -1520,6 +1600,87 @@
         "multiplicity_scope": "Holm over C1-C3 as in the pre-registration; descriptive here.",
         "selection_and_normalization": "Strict mention table; the same ayah variables as the confirmatory module. Noldeke ranks are an interim secondary transcription.",
         "review_status": "exploratory (post hoc robustness check of a pre-registered result)"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/translation_disagreement",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/translation_disagreement.py",
+          "sha256": "6c2a0be504df854033cf6c6ed8523e935253efb729acf28e97c26aca446c3215"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/translation_disagreement/d13_ayah_disagreement.csv",
+        "results/exploratory/translation_disagreement/d13_concept_difficulty.csv",
+        "results/exploratory/translation_disagreement/d13_tests.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv",
+          "sha256": "5432a82bfce3ac3ea8ee76113b148b56208adf3928061d0bffee0bbe7a85f2f2"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv",
+          "sha256": "2c287f46740af7d3440fbf499d2b491375ae191b30859d55f9c06b67f2dc5de4"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/translation_science_drift",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/translation_science_drift.py",
+          "sha256": "3785d8048c45728a9ec0e189e867012f983b03da0d71778b869cbca155d78a2a"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/translation_science_drift/d12_first_modern_rendering.csv",
+        "results/exploratory/translation_science_drift/d12_item_by_era.csv",
+        "results/exploratory/translation_science_drift/d12_key_item_codes.csv",
+        "results/exploratory/translation_science_drift/d12_modern_index_by_translator.csv",
+        "results/exploratory/translation_science_drift/d12_science_vocab_rates.csv",
+        "results/exploratory/translation_science_drift/d12_trend_tests.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
       }
     },
     {
@@ -2171,6 +2332,48 @@
       "producer_scripts": [],
       "output_datasets": [
         "results/ayah_counts_by_surah.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "unmapped::results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv",
+      "producer_scripts": [],
+      "output_datasets": [
+        "results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv"
+      ],
+      "input_datasets": [],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
+      }
+    },
+    {
+      "analysis_family_id": "unmapped::results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv",
+      "producer_scripts": [],
+      "output_datasets": [
+        "results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv"
       ],
       "input_datasets": [],
       "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
@@ -3108,10 +3311,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/nature_word_matches.csv",
-          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
         }
       ],
       "analysis_family_id": "src/exploratory/atmosphere_pilot",
@@ -3141,10 +3340,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/nature_word_matches.csv",
-          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
         }
       ],
       "analysis_family_id": "src/exploratory/atmosphere_pilot",
@@ -3170,10 +3365,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/nature_word_matches.csv",
-          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
         }
       ],
       "analysis_family_id": "src/exploratory/atmosphere_pilot",
@@ -3201,10 +3392,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/nature_word_matches.csv",
-          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
         }
       ],
       "analysis_family_id": "src/exploratory/atmosphere_pilot",
@@ -3232,10 +3419,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/nature_word_matches.csv",
-          "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e"
         }
       ],
       "analysis_family_id": "src/exploratory/atmosphere_pilot",
@@ -3264,10 +3447,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "results/exploratory/atmosphere_pilot/ap1_passages.csv",
@@ -3591,6 +3770,362 @@
         }
       ],
       "analysis_family_id": "src/exploratory/closing_formulas",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_ayah_table.csv",
+      "file_path": "results/exploratory/hadith_nature/loose/d10_ayah_table.csv",
+      "sha256": "6f41aa8971487b493ba6a4828164fb1d0f2b8d21fd60392ff1c2b0c7fd110990",
+      "row_count": 6236,
+      "column_count": 14,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_by_domain.csv",
+      "file_path": "results/exploratory/hadith_nature/loose/d10_by_domain.csv",
+      "sha256": "618f27acc5e0622ae96eea948afc13ee12ec1b8838c205de211e926cec2c743a",
+      "row_count": 11,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [
+        "holm_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_frame_within_nature.csv",
+      "file_path": "results/exploratory/hadith_nature/loose/d10_frame_within_nature.csv",
+      "sha256": "3b2dba40934f8261cc872953bb63be917a41fed58b8f4be0ef64bff47c7636da",
+      "row_count": 6,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_overall.csv",
+      "file_path": "results/exploratory/hadith_nature/loose/d10_overall.csv",
+      "sha256": "c2a4f50e34bae6b87b0e9f8db84dcc8dbaf7ab020b170d8b819c94739a5c154c",
+      "row_count": 3,
+      "column_count": 11,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [
+        "logit_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "logit_ci_high",
+        "logit_ci_low"
+      ]
+    },
+    {
+      "dataset_name": "d10_top_quoted_nature_ayahs.csv",
+      "file_path": "results/exploratory/hadith_nature/loose/d10_top_quoted_nature_ayahs.csv",
+      "sha256": "2a447271149f55bc2f135eb029e371df0bb19a4b979a0150e5badb866e54904a",
+      "row_count": 40,
+      "column_count": 8,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_ayah_table.csv",
+      "file_path": "results/exploratory/hadith_nature/strict/d10_ayah_table.csv",
+      "sha256": "752f2b294f387bfa0f460bedc71aa741c64c857a8549196acbf507fe82741b91",
+      "row_count": 6236,
+      "column_count": 14,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_by_domain.csv",
+      "file_path": "results/exploratory/hadith_nature/strict/d10_by_domain.csv",
+      "sha256": "ccfd9137a97fad56ec8b597dc0ea637caef318728e133241a260b8835fe18a8c",
+      "row_count": 11,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [
+        "holm_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_frame_within_nature.csv",
+      "file_path": "results/exploratory/hadith_nature/strict/d10_frame_within_nature.csv",
+      "sha256": "48d153232d4d54b1fd14c7737791baa0582abda5a667a67ce7fe3e7b4eb59f9b",
+      "row_count": 6,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d10_overall.csv",
+      "file_path": "results/exploratory/hadith_nature/strict/d10_overall.csv",
+      "sha256": "f01a0e2ec034a65e92e0e3b8cfdee069a9c27ca3f2246e3b57285db7fb74601b",
+      "row_count": 3,
+      "column_count": 11,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
+      "p_value_columns": [
+        "logit_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "logit_ci_high",
+        "logit_ci_low"
+      ]
+    },
+    {
+      "dataset_name": "d10_top_quoted_nature_ayahs.csv",
+      "file_path": "results/exploratory/hadith_nature/strict/d10_top_quoted_nature_ayahs.csv",
+      "sha256": "a331dcefa7f0ded9d692b1b25abdf806979e0211852ac7a60e8d4345949dacc3",
+      "row_count": 40,
+      "column_count": 8,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/hadith_nature.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "data/processed/world/hadith_quran_quotations.csv",
+          "sha256": "464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/hadith_nature",
       "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
@@ -4196,10 +4731,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -4277,10 +4808,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -4365,10 +4892,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -4448,10 +4971,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -4529,10 +5048,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -4615,10 +5130,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -4698,10 +5209,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -4789,10 +5296,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -4872,10 +5375,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -4964,10 +5463,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -5054,10 +5549,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -5135,10 +5626,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -5222,10 +5709,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -5305,10 +5788,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -5391,10 +5870,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -5474,10 +5949,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -5555,10 +6026,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -5643,10 +6110,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -5729,10 +6192,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -5810,10 +6269,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -5894,10 +6349,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -5982,10 +6433,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -6063,10 +6510,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -6150,10 +6593,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -6235,10 +6674,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -6316,10 +6751,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -6405,10 +6836,6 @@
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
         },
         {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
-        },
-        {
           "file_path": "data/raw/quran-uthmani.txt",
           "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
         },
@@ -6488,10 +6915,6 @@
         {
           "file_path": "data/processed/morphology_word_dataset.csv",
           "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
-        },
-        {
-          "file_path": "data/processed/world/word_semantic_domains.csv",
-          "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b"
         },
         {
           "file_path": "data/raw/quran-uthmani.txt",
@@ -6805,6 +7228,82 @@
       ]
     },
     {
+      "dataset_name": "d11_per_surah.csv",
+      "file_path": "results/exploratory/oath_echo/d11_per_surah.csv",
+      "sha256": "026c2133e41a8a4cd1d91a3478d8d22749f7ce1ba69ff0167f946eb40a1a9569",
+      "row_count": 27,
+      "column_count": 9,
+      "primary_key": [
+        "surah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_echo.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_lemma_lsa.csv",
+          "sha256": "a64a44a95794fad24848e5c58ca696bbb219c2e42377df9f0b4d0e0b8b70eab8"
+        },
+        {
+          "file_path": "data/processed/unified_root_occurrences.csv",
+          "sha256": "fe4897d38a3d49d98cb8d75174b7bb377eb6af41064747cda0767fe29430ed7e"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_objects.csv",
+          "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_series.csv",
+          "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_echo",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d11_swap_tests.csv",
+      "file_path": "results/exploratory/oath_echo/d11_swap_tests.csv",
+      "sha256": "95b675963f94f51d5b8120ae03d1be2da483c080ce30900177982190c5d2a488",
+      "row_count": 5,
+      "column_count": 6,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/oath_echo.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/atlas/ayah_lemma_lsa.csv",
+          "sha256": "a64a44a95794fad24848e5c58ca696bbb219c2e42377df9f0b4d0e0b8b70eab8"
+        },
+        {
+          "file_path": "data/processed/unified_root_occurrences.csv",
+          "sha256": "fe4897d38a3d49d98cb8d75174b7bb377eb6af41064747cda0767fe29430ed7e"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_objects.csv",
+          "sha256": "c23d7d4f90644c926c71a5a0bc0fff5f0ba4f8acd9a821aec6e10ccc01d023b0"
+        },
+        {
+          "file_path": "results/exploratory/oaths/oath_series.csv",
+          "sha256": "fdb8f2282a5cd974fdf2ff77f8b0d782028cf13eeebbb17176d63caee183f9a3"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/oath_echo",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
       "dataset_name": "oath_counts.csv",
       "file_path": "results/exploratory/oaths/oath_counts.csv",
       "sha256": "d50b31bdc30c36c3f6369ba9e2ff28d23d5425bd4137e243a288fadc176d2781",
@@ -7104,6 +7603,325 @@
       "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d13_ayah_disagreement.csv",
+      "file_path": "results/exploratory/translation_disagreement/d13_ayah_disagreement.csv",
+      "sha256": "2e8b104ada35edf23187cd7a667c39f9345adaf214697bb784b89bb5402edc53",
+      "row_count": 6236,
+      "column_count": 13,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_disagreement.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv",
+          "sha256": "5432a82bfce3ac3ea8ee76113b148b56208adf3928061d0bffee0bbe7a85f2f2"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv",
+          "sha256": "2c287f46740af7d3440fbf499d2b491375ae191b30859d55f9c06b67f2dc5de4"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_disagreement",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d13_concept_difficulty.csv",
+      "file_path": "results/exploratory/translation_disagreement/d13_concept_difficulty.csv",
+      "sha256": "60ebdfc2544bb2e4558fa3dad6ba066764e21a205755be41a24c5286e7343fe5",
+      "row_count": 54,
+      "column_count": 4,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_disagreement.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv",
+          "sha256": "5432a82bfce3ac3ea8ee76113b148b56208adf3928061d0bffee0bbe7a85f2f2"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv",
+          "sha256": "2c287f46740af7d3440fbf499d2b491375ae191b30859d55f9c06b67f2dc5de4"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_disagreement",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d13_easiest_nature_ayahs.csv",
+      "file_path": "results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv",
+      "sha256": "5432a82bfce3ac3ea8ee76113b148b56208adf3928061d0bffee0bbe7a85f2f2",
+      "row_count": 15,
+      "column_count": 6,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [],
+      "source_datasets": [],
+      "analysis_family_id": "unmapped::results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d13_hardest_nature_ayahs.csv",
+      "file_path": "results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv",
+      "sha256": "2c287f46740af7d3440fbf499d2b491375ae191b30859d55f9c06b67f2dc5de4",
+      "row_count": 30,
+      "column_count": 6,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [],
+      "source_datasets": [],
+      "analysis_family_id": "unmapped::results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d13_tests.csv",
+      "file_path": "results/exploratory/translation_disagreement/d13_tests.csv",
+      "sha256": "cc00c38df44e6fbb382b87aa940a13e7dcde1d262fe8b2f1d0057adfd7deaeec",
+      "row_count": 12,
+      "column_count": 9,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "inferential",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_disagreement.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/master_ayah_dataset.csv",
+          "sha256": "2d7c2929fc551eaac30007f455c7ca9f2b175abbc0c2cba78fc959b938ee8363"
+        },
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv",
+          "sha256": "5432a82bfce3ac3ea8ee76113b148b56208adf3928061d0bffee0bbe7a85f2f2"
+        },
+        {
+          "file_path": "results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv",
+          "sha256": "2c287f46740af7d3440fbf499d2b491375ae191b30859d55f9c06b67f2dc5de4"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_disagreement",
+      "p_value_columns": [
+        "holm_p"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": [
+        "ci_high",
+        "ci_low"
+      ]
+    },
+    {
+      "dataset_name": "d12_first_modern_rendering.csv",
+      "file_path": "results/exploratory/translation_science_drift/d12_first_modern_rendering.csv",
+      "sha256": "e806083d3487797cde53b5219e56937a432d9db8328787f4f28996e5ab3c72f3",
+      "row_count": 8,
+      "column_count": 6,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": true,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_science_drift.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_science_drift",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d12_item_by_era.csv",
+      "file_path": "results/exploratory/translation_science_drift/d12_item_by_era.csv",
+      "sha256": "2e600edaee1e7e7adb249e99d586b37a2e78de7a7683dcf207a03afb85a4924b",
+      "row_count": 10,
+      "column_count": 3,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_science_drift.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_science_drift",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d12_key_item_codes.csv",
+      "file_path": "results/exploratory/translation_science_drift/d12_key_item_codes.csv",
+      "sha256": "0a9ef37af57f523e37417a09cdf612dd4edca84330c07daf0aaeb71431f77b79",
+      "row_count": 405,
+      "column_count": 8,
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_science_drift.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_science_drift",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d12_modern_index_by_translator.csv",
+      "file_path": "results/exploratory/translation_science_drift/d12_modern_index_by_translator.csv",
+      "sha256": "4aaa34f054afab70f6adc5f4ffebfe57698d51136f91f3b93613b4d4f26bdf02",
+      "row_count": 27,
+      "column_count": 14,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_science_drift.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_science_drift",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d12_science_vocab_rates.csv",
+      "file_path": "results/exploratory/translation_science_drift/d12_science_vocab_rates.csv",
+      "sha256": "af469c1b6ab2dbb5725eb621c23ce07980889b58b350f8cce4369c35c73d7a73",
+      "row_count": 54,
+      "column_count": 7,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_science_drift.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_science_drift",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d12_trend_tests.csv",
+      "file_path": "results/exploratory/translation_science_drift/d12_trend_tests.csv",
+      "sha256": "66136257f54e17cbea68e7a73e4edb3d999729efdeebb205e4563dbef13e9c48",
+      "row_count": 7,
+      "column_count": 5,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/translation_science_drift.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/processed/natural_world_mentions.csv",
+          "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+        }
+      ],
+      "analysis_family_id": "src/exploratory/translation_science_drift",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [
+        "rho"
+      ],
       "interval_columns": []
     },
     {

@@ -3,9 +3,9 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 184
-- Producer families: 53
-- Datasets without a mapped producer: 5
+- Result datasets: 207
+- Producer families: 59
+- Datasets without a mapped producer: 7
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
 ## Families
@@ -391,7 +391,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Producer(s):** `src/exploratory/atmosphere_pilot.py`
 - **Review:** catalog-only; method review needed
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
-- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Inputs:** `data/processed/morphology_word_dataset.csv`
 - **Outputs:**
   - `results/exploratory/atmosphere_pilot/ap1_calibration.csv`
   - `results/exploratory/atmosphere_pilot/ap1_passages.csv`
@@ -412,7 +412,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Producer(s):** `src/exploratory/atmosphere_pilot.py`, `src/exploratory/atmosphere_pilot_verify.py`
 - **Review:** catalog-only; method review needed
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
-- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
 - **Outputs:**
   - `results/exploratory/atmosphere_pilot/ap1_verification.csv`
 - **Question:** Not registered in the curated analysis metadata.
@@ -511,6 +511,32 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
 
+### `src/exploratory/hadith_nature`
+
+- **Producer(s):** `src/exploratory/hadith_nature.py`
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/master_ayah_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/world/hadith_quran_quotations.csv`
+- **Outputs:**
+  - `results/exploratory/hadith_nature/loose/d10_ayah_table.csv`
+  - `results/exploratory/hadith_nature/loose/d10_by_domain.csv`
+  - `results/exploratory/hadith_nature/loose/d10_frame_within_nature.csv`
+  - `results/exploratory/hadith_nature/loose/d10_overall.csv`
+  - `results/exploratory/hadith_nature/loose/d10_top_quoted_nature_ayahs.csv`
+  - `results/exploratory/hadith_nature/strict/d10_ayah_table.csv`
+  - `results/exploratory/hadith_nature/strict/d10_by_domain.csv`
+  - `results/exploratory/hadith_nature/strict/d10_frame_within_nature.csv`
+  - `results/exploratory/hadith_nature/strict/d10_overall.csv`
+  - `results/exploratory/hadith_nature/strict/d10_top_quoted_nature_ayahs.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
 ### `src/exploratory/ml_scout_categories`
 
 - **Producer(s):** `src/exploratory/ml_scout_categories.py`
@@ -579,7 +605,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Producer(s):** `src/exploratory/nature_discovery.py`
 - **Review:** exploratory (not pre-registered); several tests post hoc; 3MS referent check pending
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
-- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Outputs:**
   - `results/exploratory/nature_discovery/above_below_pairs.csv`
   - `results/exploratory/nature_discovery/above_below_tests.csv`
@@ -660,6 +686,24 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Multiplicity scope:** None; descriptive, no tests.
 - **Selection / normalization:** Reads QAC morphology and the strict nature lexicon only. Speaker attribution is heuristic. No revelation period or order read.
 
+### `src/exploratory/oath_echo`
+
+- **Producer(s):** `src/exploratory/oath_echo.py`
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/atlas/ayah_lemma_lsa.csv`, `data/processed/unified_root_occurrences.csv`, `results/exploratory/oaths/oath_objects.csv`, `results/exploratory/oaths/oath_series.csv`
+- **Outputs:**
+  - `results/exploratory/oath_echo/d11_per_surah.csv`
+  - `results/exploratory/oath_echo/d11_swap_tests.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
 ### `src/exploratory/passage_segmentation`
 
 - **Producer(s):** `src/exploratory/passage_segmentation.py`
@@ -695,6 +739,47 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** Surah bootstrap 95 % CI (2,000), stratified by period.
 - **Multiplicity scope:** Holm over C1-C3 as in the pre-registration; descriptive here.
 - **Selection / normalization:** Strict mention table; the same ayah variables as the confirmatory module. Noldeke ranks are an interim secondary transcription.
+
+### `src/exploratory/translation_disagreement`
+
+- **Producer(s):** `src/exploratory/translation_disagreement.py`
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/master_ayah_dataset.csv`, `data/processed/natural_world_mentions.csv`, `results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv`, `results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv`
+- **Outputs:**
+  - `results/exploratory/translation_disagreement/d13_ayah_disagreement.csv`
+  - `results/exploratory/translation_disagreement/d13_concept_difficulty.csv`
+  - `results/exploratory/translation_disagreement/d13_tests.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
+### `src/exploratory/translation_science_drift`
+
+- **Producer(s):** `src/exploratory/translation_science_drift.py`
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/natural_world_mentions.csv`
+- **Outputs:**
+  - `results/exploratory/translation_science_drift/d12_first_modern_rendering.csv`
+  - `results/exploratory/translation_science_drift/d12_item_by_era.csv`
+  - `results/exploratory/translation_science_drift/d12_key_item_codes.csv`
+  - `results/exploratory/translation_science_drift/d12_modern_index_by_translator.csv`
+  - `results/exploratory/translation_science_drift/d12_science_vocab_rates.csv`
+  - `results/exploratory/translation_science_drift/d12_trend_tests.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
 
 ### `src/exploratory/verb_aspect`
 
@@ -965,6 +1050,40 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Inputs:** Not mapped
 - **Outputs:**
   - `results/ayah_counts_by_surah.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
+### `unmapped::results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv`
+
+- **Producer(s):** Unmapped
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** Not mapped
+- **Outputs:**
+  - `results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
+### `unmapped::results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv`
+
+- **Producer(s):** Unmapped
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** Not mapped
+- **Outputs:**
+  - `results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv`
 - **Question:** Not registered in the curated analysis metadata.
 - **Tested variants:** Not reviewed; inspect the producer before use.
 - **Null model:** Not reviewed; not inferred from output column names.
@@ -1519,6 +1638,126 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** ['surah', 'ayah', 'word_start', 'word_end', 'formula_type'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `88dd894747cb9c61e16ef3ec485354e6ac5da4503637205732bd5a013ab8ff3d`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/loose/d10_ayah_table.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 6236 rows x 14 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `6f41aa8971487b493ba6a4828164fb1d0f2b8d21fd60392ff1c2b0c7fd110990`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/loose/d10_by_domain.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 11 rows x 8 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `618f27acc5e0622ae96eea948afc13ee12ec1b8838c205de211e926cec2c743a`
+- **p-value columns:** ['holm_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/loose/d10_frame_within_nature.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 6 rows x 8 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `3b2dba40934f8261cc872953bb63be917a41fed58b8f4be0ef64bff47c7636da`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/loose/d10_overall.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 3 rows x 11 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `c2a4f50e34bae6b87b0e9f8db84dcc8dbaf7ab020b170d8b819c94739a5c154c`
+- **p-value columns:** ['logit_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['logit_ci_high', 'logit_ci_low']
+
+### `results/exploratory/hadith_nature/loose/d10_top_quoted_nature_ayahs.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 40 rows x 8 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `2a447271149f55bc2f135eb029e371df0bb19a4b979a0150e5badb866e54904a`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/strict/d10_ayah_table.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 6236 rows x 14 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `752f2b294f387bfa0f460bedc71aa741c64c857a8549196acbf507fe82741b91`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/strict/d10_by_domain.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 11 rows x 8 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `ccfd9137a97fad56ec8b597dc0ea637caef318728e133241a260b8835fe18a8c`
+- **p-value columns:** ['holm_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/strict/d10_frame_within_nature.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 6 rows x 8 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `48d153232d4d54b1fd14c7737791baa0582abda5a667a67ce7fe3e7b4eb59f9b`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/hadith_nature/strict/d10_overall.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 3 rows x 11 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `f01a0e2ec034a65e92e0e3b8cfdee069a9c27ca3f2246e3b57285db7fb74601b`
+- **p-value columns:** ['logit_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['logit_ci_high', 'logit_ci_low']
+
+### `results/exploratory/hadith_nature/strict/d10_top_quoted_nature_ayahs.csv`
+
+- **Family:** `src/exploratory/hadith_nature`
+- **Shape:** 40 rows x 8 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `a331dcefa7f0ded9d692b1b25abdf806979e0211852ac7a60e8d4345949dacc3`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -2160,6 +2399,30 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** ['boot_ci_high', 'boot_ci_low']
 
+### `results/exploratory/oath_echo/d11_per_surah.csv`
+
+- **Family:** `src/exploratory/oath_echo`
+- **Shape:** 27 rows x 9 columns
+- **Primary key candidate:** ['surah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `026c2133e41a8a4cd1d91a3478d8d22749f7ce1ba69ff0167f946eb40a1a9569`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/oath_echo/d11_swap_tests.csv`
+
+- **Family:** `src/exploratory/oath_echo`
+- **Shape:** 5 rows x 6 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `95b675963f94f51d5b8120ae03d1be2da483c080ce30900177982190c5d2a488`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
 ### `results/exploratory/oaths/oath_counts.csv`
 
 - **Family:** `src/exploratory/oath_detector`
@@ -2278,6 +2541,138 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_disagreement/d13_ayah_disagreement.csv`
+
+- **Family:** `src/exploratory/translation_disagreement`
+- **Shape:** 6236 rows x 13 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `2e8b104ada35edf23187cd7a667c39f9345adaf214697bb784b89bb5402edc53`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_disagreement/d13_concept_difficulty.csv`
+
+- **Family:** `src/exploratory/translation_disagreement`
+- **Shape:** 54 rows x 4 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `60ebdfc2544bb2e4558fa3dad6ba066764e21a205755be41a24c5286e7343fe5`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv`
+
+- **Family:** `unmapped::results/exploratory/translation_disagreement/d13_easiest_nature_ayahs.csv`
+- **Shape:** 15 rows x 6 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `5432a82bfce3ac3ea8ee76113b148b56208adf3928061d0bffee0bbe7a85f2f2`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv`
+
+- **Family:** `unmapped::results/exploratory/translation_disagreement/d13_hardest_nature_ayahs.csv`
+- **Shape:** 30 rows x 6 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `2c287f46740af7d3440fbf499d2b491375ae191b30859d55f9c06b67f2dc5de4`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_disagreement/d13_tests.csv`
+
+- **Family:** `src/exploratory/translation_disagreement`
+- **Shape:** 12 rows x 9 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `cc00c38df44e6fbb382b87aa940a13e7dcde1d262fe8b2f1d0057adfd7deaeec`
+- **p-value columns:** ['holm_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_low']
+
+### `results/exploratory/translation_science_drift/d12_first_modern_rendering.csv`
+
+- **Family:** `src/exploratory/translation_science_drift`
+- **Shape:** 8 rows x 6 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `e806083d3487797cde53b5219e56937a432d9db8328787f4f28996e5ab3c72f3`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_science_drift/d12_item_by_era.csv`
+
+- **Family:** `src/exploratory/translation_science_drift`
+- **Shape:** 10 rows x 3 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `2e600edaee1e7e7adb249e99d586b37a2e78de7a7683dcf207a03afb85a4924b`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_science_drift/d12_key_item_codes.csv`
+
+- **Family:** `src/exploratory/translation_science_drift`
+- **Shape:** 405 rows x 8 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `0a9ef37af57f523e37417a09cdf612dd4edca84330c07daf0aaeb71431f77b79`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_science_drift/d12_modern_index_by_translator.csv`
+
+- **Family:** `src/exploratory/translation_science_drift`
+- **Shape:** 27 rows x 14 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `4aaa34f054afab70f6adc5f4ffebfe57698d51136f91f3b93613b4d4f26bdf02`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_science_drift/d12_science_vocab_rates.csv`
+
+- **Family:** `src/exploratory/translation_science_drift`
+- **Shape:** 54 rows x 7 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `af469c1b6ab2dbb5725eb621c23ce07980889b58b350f8cce4369c35c73d7a73`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/translation_science_drift/d12_trend_tests.csv`
+
+- **Family:** `src/exploratory/translation_science_drift`
+- **Shape:** 7 rows x 5 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `66136257f54e17cbea68e7a73e4edb3d999729efdeebb205e4563dbef13e9c48`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** ['rho']
 - **Interval columns:** None detected by name
 
 ### `results/exploratory/verb_aspect/aspect_class_profile.csv`
