@@ -44,5 +44,5 @@ passes over.
   *iqām aṣ-ṣalāti wa ītāʾ az-zakāh* to the formula list (they cause false "quotes" of 64:1 and 24:37).
 * Use the D13 disagreement score as a covariate in later tests (it is in
   `results/exploratory/translation_disagreement/d13_ayah_disagreement.csv`).
-* Add the translation fetch to the build (a script that downloads the 34 editions to
-  `data/restricted/translations/` with checksums), so D12 and D13 are reproducible on your Mac.
+* Done: `scripts/fetch_translations.py` downloads the 40 editions to
+  `data/restricted/translations/` and checks SHA-256 sums, so D12 and D13 rerun on any machine.
