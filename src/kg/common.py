@@ -36,7 +36,7 @@ def norm(text: str) -> str:
 
 
 # Buckwalter code used by the Quranic Arabic Corpus -> Arabic letters (consonants only)
-BW = {"'": "ء", "|": "آ", ">": "أ", "&": "ؤ", "<": "إ", "}": "ئ", "A": "ا", "b": "ب", "p": "ة",
+BW = {"'": "ء", "|": "آ", ">": "أ", "&": "ؤ", "<": "إ", "}": "ئ", "A": "أ", "b": "ب", "p": "ة",
       "t": "ت", "v": "ث", "j": "ج", "H": "ح", "x": "خ", "d": "د", "*": "ذ", "r": "ر", "z": "ز",
       "s": "س", "$": "ش", "S": "ص", "D": "ض", "T": "ط", "Z": "ظ", "E": "ع", "g": "غ", "f": "ف",
       "q": "ق", "k": "ك", "l": "ل", "m": "م", "n": "ن", "h": "ه", "w": "و", "Y": "ى", "y": "ي",
@@ -51,13 +51,14 @@ def root_ar(root_bw: str) -> str:
 def root_key(root_arabic: str) -> str:
     """One key per root, so dictionaries that spell hamza or weak letters differently still meet.
 
-    hamza forms -> alef; final ya/alef maqsura -> waw; doubled last letter kept once (رجج -> رج).
+    hamza forms -> alef; final weak letter (و ي ى or a plain alef) -> waw; doubled last letter kept
+    once (رجج -> رج). QAC writes hamza as 'A', so there a final 'A' is a hamza, not a weak letter.
     """
     r = re.sub("[^\u0621-\u064a]", "", _MARKS.sub("", root_arabic))
+    if len(r) == 3 and r[2] in "اويى":
+        r = r[:2] + "و"
     r = r.translate(str.maketrans({"ء": "ا", "أ": "ا", "إ": "ا", "آ": "ا", "ؤ": "ا", "ئ": "ا",
                                    "ٱ": "ا", "ى": "و", "ة": "ه"}))
-    if len(r) == 3 and r[2] in "ايو" and r[2] != "ا":
-        r = r[:2] + "و"
     if len(r) == 3 and r[1] == r[2]:
         r = r[:2]
     return r
