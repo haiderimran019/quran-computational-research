@@ -1,7 +1,7 @@
 # Phase 2: translations, tafsir and meaning spread
 
 **Built.** 29 translations in 12 languages (9 English, 8 Urdu), all 6,236 verses each. 84 tafsirs (104-1447 AH),
-218,530 entries, 96.4% matched to their verses. A "meaning spread" score per verse: how far readers differ.
+161,952 entries in the final table (218,530 source rows; 96.4% of the source rows matched to verses). A "meaning spread" score per verse: how far readers differ.
 
 **Found.** The score is only moderately repeatable. Split-half agreement after removing verse length:
 English 0.46, Urdu 0.49, tafsir 0.23. English and Urdu translators find partly the same verses hard (0.27).
