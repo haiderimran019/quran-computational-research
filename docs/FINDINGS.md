@@ -71,6 +71,12 @@ the builder is fixed. Details: [hadith_nature.md](hadith_nature.md).
 |---|---|---|---|
 | 13 | **What the Qur'an swears by is not repeated later in the surah.** Sworn-by roots come back no more than roots sworn by in other surahs (ratio 1.04, p = 0.43); the answer ayah never repeats the oath word. A meaning-level (LSA) link leans positive (ratio 1.20, p = 0.11). | Swap permutation among the 25 oath surahs (controls style and length) | Moderate negative for word echo; weak lead for a meaning link. Details: [oath_echo.md](oath_echo.md) |
 
+## New (2026-12-20): translations of nature verses drift toward science (D12, exploratory)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 14 | **English translations render contested nature words with modern-science readings far more after 1975.** "We are expanding it" (51:47): 0 of 9 translators before 1975, 7 of 18 after; *ʿalaqa* "clot" becomes "clinging thing". The drift is selective ("pegs", "regions", "spread out" stay classical). In Urdu, one translator (Ṭāhir al-Qādirī) carries it almost alone. | 27 English translations 1734–2016, rule-coded and spot-read; ρ = 0.61 with year, p = 0.0007 | Moderate. It is about reception, not the text. Details: [translation_science_drift.md](translation_science_drift.md) |
+
 ## Promising leads
 
 | # | Lead | What holds it back |

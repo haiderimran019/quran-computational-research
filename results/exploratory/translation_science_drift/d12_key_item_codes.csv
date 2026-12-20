@@ -1,0 +1,406 @@
+edition,translator,year,background,item,surah,ayah,code
+eng_georgesale,George Sale,1734,non-Muslim,alaqa,22,5,classical
+eng_georgesale,George Sale,1734,non-Muslim,alaqa,23,14,classical
+eng_georgesale,George Sale,1734,non-Muslim,alaqa,40,67,classical
+eng_georgesale,George Sale,1734,non-Muslim,alaqa,75,38,classical
+eng_georgesale,George Sale,1734,non-Muslim,alaqa,96,2,classical
+eng_georgesale,George Sale,1734,non-Muslim,musiun,51,47,classical
+eng_georgesale,George Sale,1734,non-Muslim,falak,21,33,classical
+eng_georgesale,George Sale,1734,non-Muslim,falak,36,40,both
+eng_georgesale,George Sale,1734,non-Muslim,mustaqarr,36,38,classical
+eng_georgesale,George Sale,1734,non-Muslim,dukhan,41,11,classical
+eng_georgesale,George Sale,1734,non-Muslim,aqtar,55,33,classical
+eng_georgesale,George Sale,1734,non-Muslim,dahaha,79,30,classical
+eng_georgesale,George Sale,1734,non-Muslim,awtad,78,7,classical
+eng_georgesale,George Sale,1734,non-Muslim,raj,86,11,classical
+eng_georgesale,George Sale,1734,non-Muslim,jibal_marr,27,88,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,alaqa,22,5,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,alaqa,23,14,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,alaqa,40,67,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,alaqa,75,38,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,alaqa,96,2,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,musiun,51,47,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,falak,21,33,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,falak,36,40,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,mustaqarr,36,38,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,dukhan,41,11,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,aqtar,55,33,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,dahaha,79,30,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,awtad,78,7,classical
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,raj,86,11,modern
+eng_johnmedowsrodwe,J. M. Rodwell,1861,non-Muslim,jibal_marr,27,88,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,alaqa,22,5,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,alaqa,23,14,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,alaqa,40,67,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,alaqa,75,38,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,alaqa,96,2,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,musiun,51,47,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,falak,21,33,neither
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,falak,36,40,neither
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,mustaqarr,36,38,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,dukhan,41,11,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,aqtar,55,33,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,dahaha,79,30,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,awtad,78,7,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,raj,86,11,classical
+eng_edwardhenrypalm,E. H. Palmer,1880,non-Muslim,jibal_marr,27,88,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,alaqa,22,5,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,alaqa,23,14,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,alaqa,40,67,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,alaqa,75,38,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,alaqa,96,2,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,musiun,51,47,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,falak,21,33,modern
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,falak,36,40,modern
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,mustaqarr,36,38,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,dukhan,41,11,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,aqtar,55,33,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,dahaha,79,30,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,awtad,78,7,neither
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,raj,86,11,classical
+eng_mohammedmarmadu,M. Pickthall,1930,Muslim,jibal_marr,27,88,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,alaqa,22,5,both
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,alaqa,23,14,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,alaqa,40,67,both
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,alaqa,75,38,both
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,alaqa,96,2,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,musiun,51,47,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,falak,21,33,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,falak,36,40,modern
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,mustaqarr,36,38,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,dukhan,41,11,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,aqtar,55,33,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,dahaha,79,30,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,awtad,78,7,classical
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,raj,86,11,neither
+eng_yusufaliorig,Yusuf Ali (original),1934,Muslim,jibal_marr,27,88,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,alaqa,22,5,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,alaqa,23,14,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,alaqa,40,67,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,alaqa,75,38,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,alaqa,96,2,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,musiun,51,47,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,falak,21,33,neither
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,falak,36,40,modern
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,mustaqarr,36,38,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,dukhan,41,11,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,aqtar,55,33,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,dahaha,79,30,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,awtad,78,7,classical
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,raj,86,11,neither
+eng_abdulmajiddarya,A. M. Daryabadi,1941,Muslim,jibal_marr,27,88,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,alaqa,22,5,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,alaqa,23,14,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,alaqa,40,67,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,alaqa,75,38,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,alaqa,96,2,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,musiun,51,47,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,falak,21,33,neither
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,falak,36,40,neither
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,mustaqarr,36,38,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,dukhan,41,11,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,aqtar,55,33,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,dahaha,79,30,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,awtad,78,7,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,raj,86,11,classical
+eng_ajarberry,A. J. Arberry,1955,non-Muslim,jibal_marr,27,88,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,alaqa,22,5,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,alaqa,23,14,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,alaqa,40,67,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,alaqa,75,38,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,alaqa,96,2,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,musiun,51,47,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,falak,21,33,modern
+eng_njdawood,N. J. Dawood,1956,non-Muslim,falak,36,40,modern
+eng_njdawood,N. J. Dawood,1956,non-Muslim,mustaqarr,36,38,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,dukhan,41,11,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,aqtar,55,33,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,dahaha,79,30,classical
+eng_njdawood,N. J. Dawood,1956,non-Muslim,awtad,78,7,neither
+eng_njdawood,N. J. Dawood,1956,non-Muslim,raj,86,11,modern
+eng_njdawood,N. J. Dawood,1956,non-Muslim,jibal_marr,27,88,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,alaqa,22,5,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,alaqa,23,14,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,alaqa,40,67,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,alaqa,75,38,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,alaqa,96,2,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,musiun,51,47,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,falak,21,33,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,falak,36,40,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,mustaqarr,36,38,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,dukhan,41,11,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,aqtar,55,33,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,dahaha,79,30,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,awtad,78,7,neither
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,raj,86,11,classical
+eng_mohammadhabibsh,M. H. Shakir,1968,Muslim,jibal_marr,27,88,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,alaqa,22,5,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,alaqa,23,14,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,alaqa,40,67,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,alaqa,75,38,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,alaqa,96,2,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,musiun,51,47,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,falak,21,33,modern
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,falak,36,40,modern
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,mustaqarr,36,38,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,dukhan,41,11,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,aqtar,55,33,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,dahaha,79,30,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,awtad,78,7,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,raj,86,11,classical
+eng_muhammadtaqiudd,Hilali & Khan,1977,Muslim,jibal_marr,27,88,classical
+eng_muhammadasad,Muhammad Asad,1980,Muslim,alaqa,22,5,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,alaqa,23,14,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,alaqa,40,67,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,alaqa,75,38,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,alaqa,96,2,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,musiun,51,47,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,falak,21,33,neither
+eng_muhammadasad,Muhammad Asad,1980,Muslim,falak,36,40,neither
+eng_muhammadasad,Muhammad Asad,1980,Muslim,mustaqarr,36,38,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,dukhan,41,11,classical
+eng_muhammadasad,Muhammad Asad,1980,Muslim,aqtar,55,33,classical
+eng_muhammadasad,Muhammad Asad,1980,Muslim,dahaha,79,30,classical
+eng_muhammadasad,Muhammad Asad,1980,Muslim,awtad,78,7,classical
+eng_muhammadasad,Muhammad Asad,1980,Muslim,raj,86,11,modern
+eng_muhammadasad,Muhammad Asad,1980,Muslim,jibal_marr,27,88,classical
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,alaqa,22,5,classical
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,alaqa,23,14,neither
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,alaqa,40,67,classical
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,alaqa,75,38,neither
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,alaqa,96,2,classical
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,musiun,51,47,modern
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,falak,21,33,modern
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,falak,36,40,modern
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,mustaqarr,36,38,modern
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,dukhan,41,11,classical
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,aqtar,55,33,neither
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,dahaha,79,30,classical
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,awtad,78,7,both
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,raj,86,11,modern
+eng_muhammadsarwar,M. Sarwar,1981,Muslim,jibal_marr,27,88,classical
+eng_ahmedali,Ahmed Ali,1984,Muslim,alaqa,22,5,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,alaqa,23,14,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,alaqa,40,67,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,alaqa,75,38,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,alaqa,96,2,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,musiun,51,47,classical
+eng_ahmedali,Ahmed Ali,1984,Muslim,falak,21,33,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,falak,36,40,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,mustaqarr,36,38,modern
+eng_ahmedali,Ahmed Ali,1984,Muslim,dukhan,41,11,classical
+eng_ahmedali,Ahmed Ali,1984,Muslim,aqtar,55,33,classical
+eng_ahmedali,Ahmed Ali,1984,Muslim,dahaha,79,30,classical
+eng_ahmedali,Ahmed Ali,1984,Muslim,awtad,78,7,classical
+eng_ahmedali,Ahmed Ali,1984,Muslim,raj,86,11,classical
+eng_ahmedali,Ahmed Ali,1984,Muslim,jibal_marr,27,88,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,alaqa,22,5,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,alaqa,23,14,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,alaqa,40,67,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,alaqa,75,38,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,alaqa,96,2,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,musiun,51,47,neither
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,falak,21,33,modern
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,falak,36,40,modern
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,mustaqarr,36,38,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,dukhan,41,11,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,aqtar,55,33,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,dahaha,79,30,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,awtad,78,7,classical
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,raj,86,11,both
+eng_abulalamaududi,Maududi (tr. Ansari),1988,Muslim,jibal_marr,27,88,classical
+eng_ummmuhammad,Saheeh International,1997,Muslim,alaqa,22,5,both
+eng_ummmuhammad,Saheeh International,1997,Muslim,alaqa,23,14,both
+eng_ummmuhammad,Saheeh International,1997,Muslim,alaqa,40,67,both
+eng_ummmuhammad,Saheeh International,1997,Muslim,alaqa,75,38,both
+eng_ummmuhammad,Saheeh International,1997,Muslim,alaqa,96,2,modern
+eng_ummmuhammad,Saheeh International,1997,Muslim,musiun,51,47,modern
+eng_ummmuhammad,Saheeh International,1997,Muslim,falak,21,33,both
+eng_ummmuhammad,Saheeh International,1997,Muslim,falak,36,40,modern
+eng_ummmuhammad,Saheeh International,1997,Muslim,mustaqarr,36,38,classical
+eng_ummmuhammad,Saheeh International,1997,Muslim,dukhan,41,11,classical
+eng_ummmuhammad,Saheeh International,1997,Muslim,aqtar,55,33,classical
+eng_ummmuhammad,Saheeh International,1997,Muslim,dahaha,79,30,classical
+eng_ummmuhammad,Saheeh International,1997,Muslim,awtad,78,7,classical
+eng_ummmuhammad,Saheeh International,1997,Muslim,raj,86,11,classical
+eng_ummmuhammad,Saheeh International,1997,Muslim,jibal_marr,27,88,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,alaqa,22,5,both
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,alaqa,23,14,both
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,alaqa,40,67,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,alaqa,75,38,both
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,alaqa,96,2,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,musiun,51,47,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,falak,21,33,modern
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,falak,36,40,modern
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,mustaqarr,36,38,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,dukhan,41,11,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,aqtar,55,33,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,dahaha,79,30,classical
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,awtad,78,7,neither
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,raj,86,11,both
+eng_muhammadmahmoud,M. M. Ghali,1997,Muslim,jibal_marr,27,88,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,alaqa,22,5,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,alaqa,23,14,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,alaqa,40,67,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,alaqa,75,38,neither
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,alaqa,96,2,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,musiun,51,47,both
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,falak,21,33,modern
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,falak,36,40,modern
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,mustaqarr,36,38,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,dukhan,41,11,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,aqtar,55,33,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,dahaha,79,30,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,awtad,78,7,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,raj,86,11,classical
+eng_safiurrahmanalm,Mubarakpuri (Ibn Kathir abr.),2000,Muslim,jibal_marr,27,88,classical
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,alaqa,22,5,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,alaqa,23,14,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,alaqa,40,67,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,alaqa,75,38,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,alaqa,96,2,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,musiun,51,47,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,falak,21,33,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,falak,36,40,modern
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,mustaqarr,36,38,classical
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,dukhan,41,11,classical
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,aqtar,55,33,classical
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,dahaha,79,30,classical
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,awtad,78,7,classical
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,raj,86,11,neither
+eng_aliquliqarai,A. Q. Qarai,2003,Muslim,jibal_marr,27,88,classical
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,alaqa,22,5,modern
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,alaqa,23,14,modern
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,alaqa,40,67,modern
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,alaqa,75,38,modern
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,alaqa,96,2,modern
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,musiun,51,47,classical
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,falak,21,33,modern
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,falak,36,40,modern
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,mustaqarr,36,38,classical
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,dukhan,41,11,classical
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,aqtar,55,33,classical
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,dahaha,79,30,classical
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,awtad,78,7,neither
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,raj,86,11,classical
+eng_abdelhaleem,M. A. S. Abdel Haleem,2004,Muslim,jibal_marr,27,88,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,alaqa,22,5,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,alaqa,23,14,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,alaqa,40,67,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,alaqa,75,38,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,alaqa,96,2,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,musiun,51,47,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,falak,21,33,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,falak,36,40,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,mustaqarr,36,38,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,dukhan,41,11,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,aqtar,55,33,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,dahaha,79,30,neither
+eng_aishabewley,Aisha Bewley,2005,Muslim,awtad,78,7,classical
+eng_aishabewley,Aisha Bewley,2005,Muslim,raj,86,11,modern
+eng_aishabewley,Aisha Bewley,2005,Muslim,jibal_marr,27,88,classical
+eng_aliunal,Ali Unal,2006,Muslim,alaqa,22,5,both
+eng_aliunal,Ali Unal,2006,Muslim,alaqa,23,14,both
+eng_aliunal,Ali Unal,2006,Muslim,alaqa,40,67,both
+eng_aliunal,Ali Unal,2006,Muslim,alaqa,75,38,both
+eng_aliunal,Ali Unal,2006,Muslim,alaqa,96,2,both
+eng_aliunal,Ali Unal,2006,Muslim,musiun,51,47,both
+eng_aliunal,Ali Unal,2006,Muslim,falak,21,33,both
+eng_aliunal,Ali Unal,2006,Muslim,falak,36,40,both
+eng_aliunal,Ali Unal,2006,Muslim,mustaqarr,36,38,both
+eng_aliunal,Ali Unal,2006,Muslim,dukhan,41,11,modern
+eng_aliunal,Ali Unal,2006,Muslim,aqtar,55,33,classical
+eng_aliunal,Ali Unal,2006,Muslim,dahaha,79,30,both
+eng_aliunal,Ali Unal,2006,Muslim,awtad,78,7,neither
+eng_aliunal,Ali Unal,2006,Muslim,raj,86,11,both
+eng_aliunal,Ali Unal,2006,Muslim,jibal_marr,27,88,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,alaqa,22,5,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,alaqa,23,14,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,alaqa,40,67,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,alaqa,75,38,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,alaqa,96,2,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,musiun,51,47,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,falak,21,33,modern
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,falak,36,40,modern
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,mustaqarr,36,38,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,dukhan,41,11,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,aqtar,55,33,neither
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,dahaha,79,30,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,awtad,78,7,classical
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,raj,86,11,neither
+eng_drlalehbakhtiar,Laleh Bakhtiar,2007,Muslim,jibal_marr,27,88,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,alaqa,22,5,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,alaqa,23,14,modern
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,alaqa,40,67,modern
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,alaqa,75,38,both
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,alaqa,96,2,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,musiun,51,47,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,falak,21,33,modern
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,falak,36,40,modern
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,mustaqarr,36,38,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,dukhan,41,11,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,aqtar,55,33,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,dahaha,79,30,classical
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,awtad,78,7,neither
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,raj,86,11,modern
+eng_wahiduddinkhan,Wahiduddin Khan,2009,Muslim,jibal_marr,27,88,classical
+eng_talalitani,Talal Itani,2012,Muslim,alaqa,22,5,both
+eng_talalitani,Talal Itani,2012,Muslim,alaqa,23,14,classical
+eng_talalitani,Talal Itani,2012,Muslim,alaqa,40,67,modern
+eng_talalitani,Talal Itani,2012,Muslim,alaqa,75,38,classical
+eng_talalitani,Talal Itani,2012,Muslim,alaqa,96,2,classical
+eng_talalitani,Talal Itani,2012,Muslim,musiun,51,47,modern
+eng_talalitani,Talal Itani,2012,Muslim,falak,21,33,modern
+eng_talalitani,Talal Itani,2012,Muslim,falak,36,40,modern
+eng_talalitani,Talal Itani,2012,Muslim,mustaqarr,36,38,neither
+eng_talalitani,Talal Itani,2012,Muslim,dukhan,41,11,classical
+eng_talalitani,Talal Itani,2012,Muslim,aqtar,55,33,classical
+eng_talalitani,Talal Itani,2012,Muslim,dahaha,79,30,classical
+eng_talalitani,Talal Itani,2012,Muslim,awtad,78,7,classical
+eng_talalitani,Talal Itani,2012,Muslim,raj,86,11,neither
+eng_talalitani,Talal Itani,2012,Muslim,jibal_marr,27,88,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,alaqa,22,5,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,alaqa,23,14,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,alaqa,40,67,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,alaqa,75,38,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,alaqa,96,2,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,musiun,51,47,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,falak,21,33,modern
+eng_thestudyquran,The Study Quran,2015,Muslim,falak,36,40,modern
+eng_thestudyquran,The Study Quran,2015,Muslim,mustaqarr,36,38,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,dukhan,41,11,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,aqtar,55,33,neither
+eng_thestudyquran,The Study Quran,2015,Muslim,dahaha,79,30,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,awtad,78,7,classical
+eng_thestudyquran,The Study Quran,2015,Muslim,raj,86,11,neither
+eng_thestudyquran,The Study Quran,2015,Muslim,jibal_marr,27,88,classical
+eng_safikaskas,Safi Kaskas,2015,Muslim,alaqa,22,5,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,alaqa,23,14,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,alaqa,40,67,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,alaqa,75,38,classical
+eng_safikaskas,Safi Kaskas,2015,Muslim,alaqa,96,2,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,musiun,51,47,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,falak,21,33,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,falak,36,40,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,mustaqarr,36,38,classical
+eng_safikaskas,Safi Kaskas,2015,Muslim,dukhan,41,11,classical
+eng_safikaskas,Safi Kaskas,2015,Muslim,aqtar,55,33,classical
+eng_safikaskas,Safi Kaskas,2015,Muslim,dahaha,79,30,classical
+eng_safikaskas,Safi Kaskas,2015,Muslim,awtad,78,7,classical
+eng_safikaskas,Safi Kaskas,2015,Muslim,raj,86,11,modern
+eng_safikaskas,Safi Kaskas,2015,Muslim,jibal_marr,27,88,classical
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,alaqa,22,5,both
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,alaqa,23,14,both
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,alaqa,40,67,both
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,alaqa,75,38,both
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,alaqa,96,2,both
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,musiun,51,47,modern
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,falak,21,33,modern
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,falak,36,40,modern
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,mustaqarr,36,38,classical
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,dukhan,41,11,classical
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,aqtar,55,33,classical
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,dahaha,79,30,classical
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,awtad,78,7,classical
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,raj,86,11,modern
+eng_mustafakhattabg,Mustafa Khattab,2016,Muslim,jibal_marr,27,88,classical
