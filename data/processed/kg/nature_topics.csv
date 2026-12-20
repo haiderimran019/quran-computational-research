@@ -944,6 +944,7 @@ iron,57,25,True,0.455,word only
 iron,76,15,True,0.0,word only
 iron,76,16,True,0.0,word only
 iron,76,21,True,0.0,word only
+iron,112,1,False,0.5,tafsir only
 honey,2,57,False,0.714,tafsir only
 honey,16,68,True,0.375,word only
 honey,16,69,False,1.0,tafsir only
@@ -952,6 +953,7 @@ honey,47,15,False,0.571,tafsir only
 honey,54,54,False,0.5,tafsir only
 honey,76,6,False,0.667,tafsir only
 honey,86,4,False,0.714,tafsir only
+honey,108,1,False,0.667,tafsir only
 sleep,2,51,True,0.0,word only
 sleep,2,164,True,,word only
 sleep,2,187,True,,word only

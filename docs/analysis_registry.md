@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 184
-- Producer families: 53
+- Result datasets: 193
+- Producer families: 55
 - Datasets without a mapped producer: 5
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -424,6 +424,27 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
 
+### `src/exploratory/citation_network`
+
+- **Producer(s):** `src/exploratory/citation_network.py`
+- **Review:** exploratory (planned in writing before running, not pre-registered)
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** Not mapped
+- **Outputs:**
+  - `results/exploratory/citation_network/citation_network_tests.csv`
+  - `results/exploratory/citation_network/citations.csv`
+  - `results/exploratory/citation_network/cited_together.csv`
+  - `results/exploratory/citation_network/key_verses.csv`
+  - `results/exploratory/citation_network/link_recovery.csv`
+- **Question:** EXPLORATORY (D11): how does Ibn Kathir explain the Qur'an by the Qur'an? Verified citations between ayahs as a network.
+- **Tested variants:** {'planned': 'N1-N5 (docs/citation_network.md)', 'post_hoc': 'N3 split by whether the explained passage mentions nature', 'descriptive': 'link recovery by three similarity methods, most cited ayahs, ayahs cited together'}
+- **Null model:** Same-length ayahs (N1); length-rate redraw (N2); labels shuffled within surah x length (N3); targets shuffled across arrows (N4); citing ayahs shuffled within work (N5).
+- **Dependence assumptions:** Arrows cluster in passages and surahs: N1 flips whole surahs, N3 has a surah bootstrap; N2, N4 and N5 treat arrows or references as exchangeable.
+- **Effect estimates:** ['mean percentile', 'share difference', 'CMH odds ratio', 'ratio to null']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000) for N1 and N3.
+- **Multiplicity scope:** Holm over five planned tests; others not decisive.
+- **Selection / normalization:** Only citations whose quoted Arabic matches the cited ayah (94.7 %); own-passage citations dropped. Urdu edition with editor-added labels. No revelation period or order read.
+
 ### `src/exploratory/closing_formulas`
 
 - **Producer(s):** `src/exploratory/closing_formulas.py`
@@ -659,6 +680,26 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** None, except Wilson intervals where stated.
 - **Multiplicity scope:** None; descriptive, no tests.
 - **Selection / normalization:** Reads QAC morphology and the strict nature lexicon only. Speaker attribution is heuristic. No revelation period or order read.
+
+### `src/exploratory/open_meaning`
+
+- **Producer(s):** `src/exploratory/open_meaning.py`
+- **Review:** exploratory; planned H19 and H20 withdrawn as biased; no supported result
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/world/tafsir_entries.csv`
+- **Outputs:**
+  - `results/exploratory/open_meaning/ayah_openness.csv`
+  - `results/exploratory/open_meaning/open_meaning_tests.csv`
+  - `results/exploratory/open_meaning/parallel_supply.csv`
+  - `results/exploratory/open_meaning/parallel_supply_corrected.csv`
+- **Question:** EXPLORATORY (D10): are some ayahs more open to several readings (recorded alternatives, translator spread), and does an ayah's closest root parallel contain the words commentators add to it?
+- **Tested variants:** {'planned': 'H16-H20 (docs/open_meaning.md)', 'corrected': 'H19c, H19n, H20c, post hoc after the placebo showed the planned score is biased', 'replication': 'al-Jalalayn', 'calibration': 'commentary swapped for that of other ayahs'}
+- **Null model:** Labels shuffled within surah x length decile (H16-H18, H20); whole-surah sign flips (H19); placebo commentary (corrected tests).
+- **Dependence assumptions:** Ayahs cluster in surahs; sign flips and bootstrap are by surah.
+- **Effect estimates:** ['stratified mean difference', 'CMH odds ratio', 'gain over control ayahs']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000).
+- **Multiplicity scope:** Benjamini-Hochberg over five planned tests; Holm over three corrected tests; others not decisive.
+- **Selection / normalization:** English translations and tafsir; light stemming. No revelation period or order read. No commentary text in outputs.
 
 ### `src/exploratory/passage_segmentation`
 
@@ -1399,6 +1440,66 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** [] (unique: False)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/citation_network_tests.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 14 rows x 10 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `45faa13b2a8c317c836460b0d62b695bbf00bbe8c2f80a05eb6f08e029b675f4`
+- **p-value columns:** ['holm_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_low']
+
+### `results/exploratory/citation_network/citations.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 5644 rows x 11 columns
+- **Primary key candidate:** ['passage_surah', 'passage_first_ayah', 'cited_surah', 'cited_ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `65558570adf1b8a420f35867fd29e268548af7af04b89e20130a6760578fab17`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/cited_together.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 97 rows x 6 columns
+- **Primary key candidate:** ['surah_a', 'ayah_a', 'surah_b', 'ayah_b'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `577d826bd7517834d7f4fed8ad34eb542ebf62a7a950f6fcddbb7d41fa8ac29f`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/key_verses.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 6236 rows x 5 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `858ff59c2685821ad24ed07e67ea1e9d422199fa61fa760b5f4a395cff5b639e`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/link_recovery.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 4 rows x 8 columns
+- **Primary key candidate:** ['method'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `7fa823c84be1e74e1e752a5bdf92c160eb02cef944004129e29af07c18413e9c`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -2227,6 +2328,54 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** ['series_id', 'decision_field'] (unique: True)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `4ca4831927ea32d1d0f6ee420e1020b17bccb457937cba4d12f279ce225384dc`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/open_meaning/ayah_openness.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 6236 rows x 8 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b4bf234c36968773f899ca96e55cd0224727793e89d92f3134ccd8f3253723d1`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/open_meaning/open_meaning_tests.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 33 rows x 12 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `ebf9870f60ef6604a813e1264405f9caa4be468a952414dadacd05e8559d130a`
+- **p-value columns:** ['holm_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_low']
+
+### `results/exploratory/open_meaning/parallel_supply.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 8888 rows x 12 columns
+- **Primary key candidate:** ['work', 'surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `4e5ba65d83e71df39524f041d727c74ea82885285880aa485e1a7be15fedf56c`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/open_meaning/parallel_supply_corrected.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 7945 rows x 14 columns
+- **Primary key candidate:** ['work', 'surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `729aa7f98f2032f9a83ed6c141f1bb6e438569974ab52d4858c197adc0d4fe94`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name

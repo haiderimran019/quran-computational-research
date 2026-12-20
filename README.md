@@ -14,7 +14,7 @@ offered as proof of where it came from.
 * **What we have built:** a verified word-by-word dataset of the Qur'an (6,236 ayahs, 77,881
   words), a list of 162 nature concepts, and a table of every nature word in the text (3,099
   mentions in 1,735 ayahs), with grammar details for each one.
-* **What we have found:** 11 exploratory findings and 3 confirmed ones (see below). The plain-language
+* **What we have found:** 12 exploratory findings and 3 confirmed ones (see below). The plain-language
   list is in **[docs/FINDINGS.md](docs/FINDINGS.md)**.
 * **First confirmed results (pre-registered):** in Madani surahs, nature verses are about twice
   as often framed as rulings, and about half as often an appeal to "look" or "have you not seen".
@@ -64,6 +64,7 @@ of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
 | 9 | **The earlier thing comes first in fixed pairs** (parents → children, morning → evening, this world → hereafter). | Lead: human check pending |
 | 10 | **Near nature words, the same verb leans toward the ongoing form** (*yunzilu*, "He sends down", rather than *anzala*, "He sent down"). Creation verbs lean the other way, toward a finished act. | Moderate (small effect) |
 | 11 | **Nature verses don't ask more questions, but they ask "have you not …?" and tell you to look.** Verbs of seeing are almost twice as common in them, in the same surah at the same verse length. | Moderate (the "have you not" part is a lead) |
+| 12 | **Classical commentary links verses that word matching cannot.** Three similarity methods together find only 37 % of Ibn Kathir's 5,367 cross-surah links in their top 100; 22 % share no Arabic root. | Moderate (one commentator) |
 
 **Things that turned out *not* to be true** (also useful):
 * The famous switch to "We" at rain and plants (6:99, 27:60) is not a general pattern.
@@ -80,7 +81,7 @@ of the data. Details and caveats: [docs/FINDINGS.md](docs/FINDINGS.md) and
 | 2. Revelation table (Makki/Madani, order) | ✅ Done, kept hidden from the nature analyses |
 | 3. Machine-learning scouting (clusters, embeddings, style model) | ✅ Done (exploratory) |
 | 4. Nature dataset: concept list, mention table, grammar columns | 🟡 Built; final version waits on the human review sheets |
-| 5. Exploratory tests (D1–D9) | 🟡 Ongoing: 9 tests run, 11 findings |
+| 5. Exploratory tests (D1–D11) | 🟡 Ongoing: 11 tests run, 12 findings |
 | 6. Pre-registration: write the predictions down before looking | ✅ Frozen 2026-12-16: [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md) |
 | 7. Confirmatory tests, including change across revelation | ✅ Run once (d06c996): C1–C3 confirmed, S1 reversed |
 
@@ -159,7 +160,7 @@ data/validated/    audited, research-ready tables
 data/reference/    the nature concept list
 data/restricted/   not in git: text we may not share, blind keys
 src/               the code that builds everything
-src/exploratory/   the tests D1–D9 and the ML scouting
+src/exploratory/   the tests D1–D11 and the ML scouting
 tests/             automatic checks
 results/           outputs of every analysis
 docs/              findings, methods, questions, review sheets
@@ -199,6 +200,8 @@ Currently archived: the "numerical architecture" family (primes, digit sums, rem
 * [docs/data_gap_report.md](docs/data_gap_report.md): what to build next
 * [docs/natural_world_preregistration.md](docs/natural_world_preregistration.md): the frozen pre-registration (predictions for the change across revelation)
 * [docs/review/README.md](docs/review/README.md): the human review sheets
+* [docs/citation_network.md](docs/citation_network.md): how Ibn Kathir explains the Qur'an by the Qur'an (D11), with seven readings
+* [docs/open_meaning.md](docs/open_meaning.md): which verses are open to several readings (D10, no supported result)
 * [docs/nature_discovery.md](docs/nature_discovery.md): full methods and numbers for D1–D9
 
 ## Author
