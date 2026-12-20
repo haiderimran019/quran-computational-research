@@ -3,8 +3,8 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 207
-- Producer families: 59
+- Result datasets: 210
+- Producer families: 60
 - Datasets without a mapped producer: 7
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
@@ -599,6 +599,25 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** SD over CV repeats only.
 - **Multiplicity scope:** Six model rows plus two sensitivity rows; descriptive sanity check, no correction.
 - **Selection / normalization:** No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).
+
+### `src/exploratory/musiun_world`
+
+- **Producer(s):** `src/exploratory/musiun_world.py`
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/reference/musiun_51_47_codes.csv`
+- **Outputs:**
+  - `results/exploratory/musiun_world/d14_by_era_dated_only.csv`
+  - `results/exploratory/musiun_world/d14_by_language.csv`
+  - `results/exploratory/musiun_world/d14_overall.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
 
 ### `src/exploratory/nature_discovery`
 
@@ -1951,6 +1970,42 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Research class / validation:** inferential / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `3d63c1049d9ccf3afa05642054d8e4378ccd7311a6e2482fb0f46c1c4748ae32`
 - **p-value columns:** ['perm_p_value']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/musiun_world/d14_by_era_dated_only.csv`
+
+- **Family:** `src/exploratory/musiun_world`
+- **Shape:** 3 rows x 6 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `1b42ee3e2117f24b127671b8e76fbf3f41bfb152f72417ef33032274bff1e275`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/musiun_world/d14_by_language.csv`
+
+- **Family:** `src/exploratory/musiun_world`
+- **Shape:** 32 rows x 8 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `db8269699843099fc38bbb084038e99563e633eb8253bec0142cfb46e3493b4f`
+- **p-value columns:** ['share_P']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/musiun_world/d14_overall.csv`
+
+- **Family:** `src/exploratory/musiun_world`
+- **Shape:** 4 rows x 2 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `aa679f1fbd1c122a4d30b9af7cef93f3ea02b0ffa9b03ca9131adca370d8eb8a`
+- **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name

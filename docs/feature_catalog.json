@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 296,
+  "dataset_count": 299,
   "datasets": [
     {
       "file_type": "csv",
@@ -21956,6 +21956,225 @@
       "limitations": "Exploratory sanity benchmark: style-only features vs surah-level Meccan/Medinan label. Aggregate metrics only; no per-surah or per-ayah predictions are written.",
       "research_class": "inferential",
       "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "d14_by_era_dated_only.csv",
+      "file_path": "results/exploratory/musiun_world/d14_by_era_dated_only.csv",
+      "dataset_layer": "results",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 3,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "1b42ee3e2117f24b127671b8e76fbf3f41bfb152f72417ef33032274bff1e275",
+      "column_definitions": {
+        "era": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `era`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "P": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `P`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "W": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `W`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "A": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `A`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "E": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `E`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `n`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/reference/musiun_51_47_codes.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/musiun_world.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/musiun_world.py",
+          "sha256": "8ad5e9f936d70d9b8750b1a73826e19d43b9a5a7184c9065227eed4b51e7b23e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "exploratory",
+      "undocumented_columns": [
+        "era",
+        "P",
+        "W",
+        "A",
+        "E",
+        "n"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "d14_by_language.csv",
+      "file_path": "results/exploratory/musiun_world/d14_by_language.csv",
+      "dataset_layer": "results",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 32,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "db8269699843099fc38bbb084038e99563e633eb8253bec0142cfb46e3493b4f",
+      "column_definitions": {
+        "lang": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `lang`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "P": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `P`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "W": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `W`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "A": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `A`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "E": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `E`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `n`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "share_E": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `share_E`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "share_P": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `share_P`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/reference/musiun_51_47_codes.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/musiun_world.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/musiun_world.py",
+          "sha256": "8ad5e9f936d70d9b8750b1a73826e19d43b9a5a7184c9065227eed4b51e7b23e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "exploratory",
+      "undocumented_columns": [
+        "lang",
+        "P",
+        "W",
+        "A",
+        "E",
+        "n",
+        "share_E",
+        "share_P"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "d14_overall.csv",
+      "file_path": "results/exploratory/musiun_world/d14_overall.csv",
+      "dataset_layer": "results",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 4,
+      "column_count": 2,
+      "empty_header_columns": [],
+      "sha256": "aa679f1fbd1c122a4d30b9af7cef93f3ea02b0ffa9b03ca9131adca370d8eb8a",
+      "column_definitions": {
+        "code": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `code`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "count": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `count`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/reference/musiun_51_47_codes.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/musiun_world.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/musiun_world.py",
+          "sha256": "8ad5e9f936d70d9b8750b1a73826e19d43b9a5a7184c9065227eed4b51e7b23e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "exploratory",
+      "undocumented_columns": [
+        "code",
+        "count"
+      ]
     },
     {
       "file_type": "csv",

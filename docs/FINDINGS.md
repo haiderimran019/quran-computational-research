@@ -83,6 +83,12 @@ the builder is fixed. Details: [hadith_nature.md](hadith_nature.md).
 |---|---|---|---|
 | 15 | **Nature verses are the most translatable part of the Qur'an.** Translators agree on them more than on other verses of the same surah and length (−0.054 disagreement, p < 10⁻¹⁵, every domain). The moon is the most agreed-on concept; *nuṭfa* (sperm-drop) is the least. | Disagreement score validated: the top of the list is the classically hard words (*īlāf*, *dhū mirra*, *man rāq*) | High for direction; method is new. Details: [translation_disagreement.md](translation_disagreement.md) |
 
+## New (2026-12-20): 51:47 in 30 languages (D14, exploratory)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 16 | **"We are expanding it" (51:47) is a late-20th-century reading that spread across languages.** Among dated translations: 5 % before 1975, 21 % in 1975–99, 56 % from 2000. All French translations read it; Indonesia's ministry switched from "powerful" to "expanding"; Asad's reading travels into Spanish, Turkish and Swedish. Classical (Jalālayn) and Saudi (*Muyassar*) tafsirs do not say it. | 146 translations, 31 languages, each read and coded with the deciding words quoted | Moderate. Codes need a human check. Details: [musiun_world.md](musiun_world.md) |
+
 ## Promising leads
 
 | # | Lead | What holds it back |

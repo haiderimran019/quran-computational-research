@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 74 |
 | `raw` | 11 |
-| `results` | 207 |
+| `results` | 210 |
 | `validated` | 4 |
 
 ## Datasets
@@ -6212,6 +6212,91 @@ this catalog is not a clean-release lockfile.
 | `perm_p_value` | `float64` | (null >= observed + 1)/(N + 1) | manifest |
 | `beats_chance_clearly` | `bool` | surah_auc_mean > null p95 and p < 0.01 | manifest |
 | `auc_change_vs_style_full` | `float64` | surah_auc_mean minus the style_full value for the same unit | manifest |
+
+### `d14_by_era_dated_only.csv`
+
+- **Path:** `results/exploratory/musiun_world/d14_by_era_dated_only.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 3 × 6
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/musiun_world.py`
+- **Builder code SHA-256:** `src/exploratory/musiun_world.py`: `8ad5e9f936d70d9b8750b1a73826e19d43b9a5a7184c9065227eed4b51e7b23e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/reference/musiun_51_47_codes.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `1b42ee3e2117f24b127671b8e76fbf3f41bfb152f72417ef33032274bff1e275`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `era` | `str` | No curated definition is available for `era`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `P` | `float64` | No curated definition is available for `P`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `W` | `float64` | No curated definition is available for `W`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `A` | `float64` | No curated definition is available for `A`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `E` | `float64` | No curated definition is available for `E`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n` | `int64` | No curated definition is available for `n`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `era`, `P`, `W`, `A`, `E`, `n`
+
+### `d14_by_language.csv`
+
+- **Path:** `results/exploratory/musiun_world/d14_by_language.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 32 × 8
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/musiun_world.py`
+- **Builder code SHA-256:** `src/exploratory/musiun_world.py`: `8ad5e9f936d70d9b8750b1a73826e19d43b9a5a7184c9065227eed4b51e7b23e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/reference/musiun_51_47_codes.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `db8269699843099fc38bbb084038e99563e633eb8253bec0142cfb46e3493b4f`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `lang` | `str` | No curated definition is available for `lang`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `P` | `int64` | No curated definition is available for `P`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `W` | `int64` | No curated definition is available for `W`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `A` | `int64` | No curated definition is available for `A`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `E` | `int64` | No curated definition is available for `E`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n` | `int64` | No curated definition is available for `n`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `share_E` | `float64` | No curated definition is available for `share_E`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `share_P` | `float64` | No curated definition is available for `share_P`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `lang`, `P`, `W`, `A`, `E`, `n`, `share_E`, `share_P`
+
+### `d14_overall.csv`
+
+- **Path:** `results/exploratory/musiun_world/d14_overall.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 4 × 2
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/musiun_world.py`
+- **Builder code SHA-256:** `src/exploratory/musiun_world.py`: `8ad5e9f936d70d9b8750b1a73826e19d43b9a5a7184c9065227eed4b51e7b23e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/reference/musiun_51_47_codes.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `aa679f1fbd1c122a4d30b9af7cef93f3ea02b0ffa9b03ca9131adca370d8eb8a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `code` | `str` | No curated definition is available for `code`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `count` | `int64` | No curated definition is available for `count`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `code`, `count`
 
 ### `above_below_pairs.csv`
 

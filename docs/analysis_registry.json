@@ -2,8 +2,8 @@
   "registry_version": 1,
   "generated_by": "src/build_analysis_registry.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 207,
-  "analysis_family_count": 59,
+  "dataset_count": 210,
+  "analysis_family_count": 60,
   "unmapped_dataset_count": 7,
   "analysis_families": [
     {
@@ -1242,6 +1242,39 @@
         "multiplicity_scope": "Six model rows plus two sensitivity rows; descriptive sanity check, no correction.",
         "selection_and_normalization": "No lemma, root, LSA, trigram, nature-lexicon or Task 2 features; no mushaf position or surah size. Only aggregate metrics are written (no per-surah or per-ayah predictions).",
         "review_status": "exploratory (not pre-registered); data-quality sanity check"
+      }
+    },
+    {
+      "analysis_family_id": "src/exploratory/musiun_world",
+      "producer_scripts": [
+        {
+          "file_path": "src/exploratory/musiun_world.py",
+          "sha256": "8ad5e9f936d70d9b8750b1a73826e19d43b9a5a7184c9065227eed4b51e7b23e"
+        }
+      ],
+      "output_datasets": [
+        "results/exploratory/musiun_world/d14_by_era_dated_only.csv",
+        "results/exploratory/musiun_world/d14_by_language.csv",
+        "results/exploratory/musiun_world/d14_overall.csv"
+      ],
+      "input_datasets": [
+        {
+          "file_path": "data/reference/musiun_51_47_codes.csv",
+          "sha256": null
+        }
+      ],
+      "registration_status": "No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.",
+      "metadata_review_status": "catalog-only; method review needed",
+      "design": {
+        "analysis_question": "Not registered in the curated analysis metadata.",
+        "tested_variants": "Not reviewed; inspect the producer before use.",
+        "null_model": "Not reviewed; not inferred from output column names.",
+        "dependence_assumption": "Not reviewed.",
+        "effect_estimates": "Not reviewed.",
+        "confidence_intervals": "Not reviewed.",
+        "multiplicity_scope": "Not reviewed.",
+        "selection_and_normalization": "Not reviewed.",
+        "review_status": "catalog-only; method review needed"
       }
     },
     {
@@ -4705,6 +4738,83 @@
       "p_value_columns": [
         "perm_p_value"
       ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d14_by_era_dated_only.csv",
+      "file_path": "results/exploratory/musiun_world/d14_by_era_dated_only.csv",
+      "sha256": "1b42ee3e2117f24b127671b8e76fbf3f41bfb152f72417ef33032274bff1e275",
+      "row_count": 3,
+      "column_count": 6,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/musiun_world.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/reference/musiun_51_47_codes.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/musiun_world",
+      "p_value_columns": [],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d14_by_language.csv",
+      "file_path": "results/exploratory/musiun_world/d14_by_language.csv",
+      "sha256": "db8269699843099fc38bbb084038e99563e633eb8253bec0142cfb46e3493b4f",
+      "row_count": 32,
+      "column_count": 8,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/musiun_world.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/reference/musiun_51_47_codes.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/musiun_world",
+      "p_value_columns": [
+        "share_P"
+      ],
+      "adjustment_columns": [],
+      "possible_effect_summary_columns": [],
+      "interval_columns": []
+    },
+    {
+      "dataset_name": "d14_overall.csv",
+      "file_path": "results/exploratory/musiun_world/d14_overall.csv",
+      "sha256": "aa679f1fbd1c122a4d30b9af7cef93f3ea02b0ffa9b03ca9131adca370d8eb8a",
+      "row_count": 4,
+      "column_count": 2,
+      "primary_key": [],
+      "primary_key_unique": false,
+      "research_class": "exploratory",
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "builder_scripts": [
+        "src/exploratory/musiun_world.py"
+      ],
+      "source_datasets": [
+        {
+          "file_path": "data/reference/musiun_51_47_codes.csv",
+          "sha256": null
+        }
+      ],
+      "analysis_family_id": "src/exploratory/musiun_world",
+      "p_value_columns": [],
       "adjustment_columns": [],
       "possible_effect_summary_columns": [],
       "interval_columns": []
