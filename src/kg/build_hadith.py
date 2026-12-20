@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from .build_tafsir import verse_table
-from .common import PRIVATE, PUBLIC, RAW, norm
+from .common import MODEL, PRIVATE, PUBLIC, RAW, norm
 
 COLL = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik"]
 
@@ -111,7 +111,7 @@ def build(semantic: bool) -> None:
         ["hadith_id", "surah", "ayah", "link_type"])
     if semantic:
         from sentence_transformers import SentenceTransformer
-        m = SentenceTransformer("sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+        m = SentenceTransformer(str(MODEL))
         tr = pd.read_parquet(PRIVATE / "translations.parquet")
         q = tr[tr.translation == "en.sahih"].sort_values(["surah", "ayah"])
         qv = m.encode(q.text.tolist(), batch_size=256, normalize_embeddings=True)

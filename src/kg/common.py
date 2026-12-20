@@ -17,6 +17,7 @@ PRIVATE = PUBLIC / "private"                        # tables that hold third-par
 RESULTS = ROOT / "results" / "kg"
 DB = PRIVATE / "quran_kg.duckdb"                    # the graph itself, one SQL file
 
+MODEL = RAW / "models/minilm"                       # language model, fetched by download.py
 SEED = 20261220                                     # every random step uses this seed
 
 # Marks to remove: vowels, Qur'anic signs, superscript alef, tatweel
@@ -75,3 +76,10 @@ def sha256(path: Path) -> str:
 def save_json(obj, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+# Tafsir editions print the surah name after every quotation ("... النمل"), so these words are often
+# references, not content. Anything that counts nature words must skip them.
+SURAH_NAME_WORDS = set(norm("""البقرة الأنعام الرعد النحل النمل الحديد القمر الشمس البروج النجم الزلزلة العنكبوت
+الفيل الدخان الطور الليل الفجر الضحى النور التين الذاريات المرسلات الطارق الكهف الحجر الأحقاف العلق العصر الفلق
+التكوير الانفطار الانشقاق القارعة العاديات المائدة الأعراف البلد الجن الإنسان الناس النساء""").split())

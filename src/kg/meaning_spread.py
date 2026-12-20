@@ -18,9 +18,8 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from .build_tafsir import verse_table
-from .common import PRIVATE, PUBLIC, RESULTS, SEED, norm, save_json
+from .common import MODEL, PRIVATE, PUBLIC, RESULTS, SEED, norm, save_json
 
-MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 # works with about one entry per verse, different authors, three or more traditions
 FINE = ["jalalayn", "alusi", "haqqi", "atfayyish", "samin", "tabarani", "tabari", "qasimi", "qushayri",
         "ibn_ashur", "razi", "zamakhshari", "tusi", "qurtubi", "janabidhi"]
@@ -45,7 +44,7 @@ def translation_vectors(lang: str):
     t = t[t.lang == lang].sort_values(["translation", "surah", "ayah"])
     cache = PRIVATE / f"emb_{lang}.npy"
     if not cache.exists():
-        m = SentenceTransformer(MODEL)
+        m = SentenceTransformer(str(MODEL))
         # brackets hold the translator's own additions: keep them, they are part of the reading
         np.save(cache, m.encode(t.text.tolist(), batch_size=256, normalize_embeddings=True))
     x = np.load(cache)

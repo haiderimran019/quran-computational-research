@@ -52,6 +52,10 @@ def targets() -> list[tuple[str, str]]:
     for lang, names in TRANSLATIONS.items():
         for n in names.split():
             out.append((f"https://tanzil.net/trans/?transID={lang}.{n}&type=txt-2", f"translations/{lang}.{n}.txt"))
+    for f in ("modules.json config.json config_sentence_transformers.json sentence_bert_config.json special_tokens_map.json "
+              "tokenizer_config.json tokenizer.json 1_Pooling/config.json model.safetensors").split():
+        out.append(("https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/"
+                    f"e8f8c211226b894fcb81acc59f3b34ba3efd5f42/{f}", f"models/minilm/{f}"))
     import csv
     meta = RAW / "poetry" / "openiti_meta.csv"
     if not meta.exists():
