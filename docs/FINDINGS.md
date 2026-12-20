@@ -77,6 +77,12 @@ the builder is fixed. Details: [hadith_nature.md](hadith_nature.md).
 |---|---|---|---|
 | 14 | **English translations render contested nature words with modern-science readings far more after 1975.** "We are expanding it" (51:47): 0 of 9 translators before 1975, 7 of 18 after; *ʿalaqa* "clot" becomes "clinging thing". The drift is selective ("pegs", "regions", "spread out" stay classical). In Urdu, one translator (Ṭāhir al-Qādirī) carries it almost alone. | 27 English translations 1734–2016, rule-coded and spot-read; ρ = 0.61 with year, p = 0.0007 | Moderate. It is about reception, not the text. Details: [translation_science_drift.md](translation_science_drift.md) |
 
+## New (2026-12-20): a difficulty map from 24 translations (D13, exploratory)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 15 | **Nature verses are the most translatable part of the Qur'an.** Translators agree on them more than on other verses of the same surah and length (−0.054 disagreement, p < 10⁻¹⁵, every domain). The moon is the most agreed-on concept; *nuṭfa* (sperm-drop) is the least. | Disagreement score validated: the top of the list is the classically hard words (*īlāf*, *dhū mirra*, *man rāq*) | High for direction; method is new. Details: [translation_disagreement.md](translation_disagreement.md) |
+
 ## Promising leads
 
 | # | Lead | What holds it back |
