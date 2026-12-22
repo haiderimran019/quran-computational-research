@@ -29,3 +29,7 @@ The two grades are separate: a verse can get 2 for both. If you cannot decide, w
 | 69:16 the sky splits | 0 | 1, `end_time` | Not the present world |
 
 Use the plain wording of the verse. Do not use modern science. "Ruling" here is about wording; it is not a legal opinion.
+
+**Also:** practical requests between people in a story ("bring him to me") are ruling 0. Commands spoken in the hereafter are 0. The fire of
+Hell is nature 1; "the Garden" alone is 0. A body part named in passing is nature 1. A threat against one specific act is ruling 2.
+Do not open `project_reading.csv` before you finish: it is the project's own provisional reading, not an independent one.

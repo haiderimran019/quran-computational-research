@@ -23,6 +23,11 @@ class SheetTests(unittest.TestCase):
         self.assertEqual({x: g.count(x) for x in set(g)}, dict.fromkeys(["ruling_only", "nature_only", "both", "neither"], 75))
         self.assertNotIn("old_group", rows(L1 / "reader_A.csv")[0])
 
+    def test_project_reading_is_complete(self):
+        ok = {"0", "1", "2", "unsure"}; q = ("ruling_0_1_2_unsure", "nature_0_1_2_unsure")
+        done = rows(L1 / "project_reading.csv")
+        self.assertEqual(len(done), 300); self.assertTrue(all(r[c] in ok for r in done for c in q))
+
 
 class AgreementTests(unittest.TestCase):
     def setUp(self):

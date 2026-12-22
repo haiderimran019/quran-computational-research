@@ -89,3 +89,8 @@ The rules use the plain wording of the verse. They never use modern science, a t
 * Allowed use: to describe how the old labels differ from the written rules, weighted by the size of the four groups.
 * Not allowed: calling the new labels validated, or using them in a main test. Steps 3 to 7 stay open for later readers.
 * The old-label key is opened only after all 300 grades are saved in a commit.
+
+**2026-12-22, after the 300 grades were saved (`b21e8cc`).** Cases the rules did not settle, and what the project reading did:
+practical requests between people in a story ("bring him to me") = ruling 0; commands spoken in the hereafter = 0; the word for
+Hell-fire = nature 1, "the Garden" alone = 0; a body part named in passing = nature 1; a threat against one specific act
+(eating orphans' property) = ruling 2. Later readers need these written into the guide before they start.

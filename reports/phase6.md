@@ -90,6 +90,21 @@ nature word. Both are broad stand-ins. They blur S2, and the nature label also b
 could be hidden. Those "not supported" results are therefore weaker evidence of "no effect" than they look. The results
 themselves are unchanged: we did not rerun anything with new labels, because the results were already known.
 
+## L1: how far off are the old labels?
+
+300 verses were graded with the written rules in [prereg/L1_labels.md](../prereg/L1_labels.md), and the grades were saved before the old
+labels were opened. **Provisional:** one reading by the project itself, because no independent readers were available.
+
+| Old label | Verses with it that deserve it (grade 2) | Deserving verses it finds |
+|---|---|---|
+| Ruling | 28 % (95 % interval 21-36 %) | 49 % (33-76 %) |
+| Nature | 13 % (6-20 %) | 66 % (38-100 %) |
+
+Most verses with the nature label only mention a natural thing in passing, or speak of the hereafter. The intervals cover
+sampling only, not mistakes in the reading. Nature looks worse than in the first reading (14 of 30) partly because the rule is now stricter.
+**So S1, S2 and S4 did not really test "nature verses" or "ruling verses"; they tested verses with certain words or verb forms.**
+Describe them that way. Figures: `results/kg/L1/old_labels.json`.
+
 ## Could misrepresent the Qur'an, tafsir or hadith
 
 * **S3** is the sensitive one. Never quote it without the "does not support" line.
