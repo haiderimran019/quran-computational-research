@@ -21,3 +21,17 @@ Earlier pre-registration (kept where it was frozen, because its commit hash is c
 **Shared rules.** Eight main tests, corrected together with Holm's method at 0.05 ("adjusted p"). Seed 20261220. Everything else is labelled
 exploratory. Word lists are in `lists/`, verse groups in `src/kg/study_sets.py`; both are frozen too. A bug fix is allowed only if logged under
 *Amendments* with the before and after result.
+
+## Amendments (Phase 6)
+
+| Study | Change | Why | Before -> after |
+|---|---|---|---|
+| S2, S3, S4 | Qur'an words are now searched in modern as well as Uthmanic spelling (`src/kg/spelling.py`) | Tafsirs write لواقح, our word table لوقح, so uses were missed | S3 H3b 72.4% -> 86.2% (chance 36.7% -> 38.8%), p unchanged at 0.0002. S2 poetry control rho 0.284 -> 0.287. S4: fixed before any result was seen |
+
+Choices the registrations left open, made before the results were seen:
+- S1/S4: the word table keeps the basmala at the head of 112 surahs, so those first verses count four words too long.
+- S2: if a root has several chapters in a wujuh book, their sense counts are averaged. Poetry has no root labels, so only word forms known from the Qur'an are counted.
+- S3: the root word itself cannot count as its own explanation.
+- S4: an entry covering 2-3 verses is scored on its first verse. Verses with under 20 words of early tafsir are left out. The equal-length control uses 100 query and 300 pool words.
+
+Added **after** seeing results, so exploratory: S1 without the word الحكماء (it often means "wise men").
