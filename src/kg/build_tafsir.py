@@ -84,9 +84,12 @@ def build() -> None:
     raw["bone"] = raw.a.map({x: bones(x) for x in raw.a.unique()})
     name_to_num: dict[str, int] = {}
     for name, g in raw.groupby("s"):
-        sample = [b for b in g.bone.unique() if len(b) > 12][:40]
-        votes = {s: sum(locate(b, *strings[s]) is not None for b in sample) for s in strings}
+        # longest blocks first: they identify a surah best (short surahs only have short blocks)
+        sample = sorted(g.bone.unique(), key=len, reverse=True)[:40]
+        votes = {s: sum(len(b) for b in sample if locate(b, *strings[s])) for s in strings}
         name_to_num[name] = max(votes, key=votes.get)
+    assert len(set(name_to_num.values())) == len(name_to_num), "two surah names point to one surah"
+    print("surahs not in the source:", sorted(set(strings) - set(name_to_num.values())))
     cache: dict[tuple, tuple | None] = {}
     rng = []
     for s, b in zip(raw.s, raw.bone):

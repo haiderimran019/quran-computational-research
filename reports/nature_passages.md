@@ -16,8 +16,8 @@ Layers are always labelled: **(a)** Arabic text, **(b)** what scholars said, **(
 | [Winds as lawaqih](#wind-rain) | 15:22 | OBSERVABLE | 22 / 18 / 38 |
 | [Piled clouds, hail and lightning](#storm) | 24:43 | OBSERVABLE | 3 / 12 / 7 |
 | [Two seas and a barrier](#sea-barrier) | 55:20 | ONE_READING | 1 / 45 / 3 |
-| [Iron sent down](#iron) | 57:25 | ONE_READING | 2 / 18 / 4 |
-| [Bees and honey](#honey) | 16:69 | ONE_READING | 0 / 1 / 7 |
+| [Iron sent down](#iron) | 57:25 | ONE_READING | 2 / 18 / 5 |
+| [Bees and honey](#honey) | 16:69 | ONE_READING | 0 / 1 / 8 |
 | [Sleep as subat](#sleep) | 78:9 | OBSERVABLE | 4 / 85 / 17 |
 | [Skins replaced](#skin) | 4:56 | NOT_TESTABLE | 2 / 5 / 9 |
 | [Plants and pairs](#plants-pairs) | 36:36 | ONE_READING | 23 / 76 / 39 |
