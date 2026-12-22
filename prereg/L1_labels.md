@@ -82,4 +82,10 @@ The rules use the plain wording of the verse. They never use modern science, a t
 
 ## Amendments
 
-None.
+**2026-12-22, before any verse was graded.** No independent readers are available. So the project reads the 300 verses itself.
+
+* Steps 3, 4, 5 and 7 cannot be done: one reading by the side that wrote the rules says nothing about agreement or accuracy.
+* The grades are saved as `docs/review/kg/L1/project_reading.csv` and are **provisional**. The two reader sheets stay blank.
+* Allowed use: to describe how the old labels differ from the written rules, weighted by the size of the four groups.
+* Not allowed: calling the new labels validated, or using them in a main test. Steps 3 to 7 stay open for later readers.
+* The old-label key is opened only after all 300 grades are saved in a commit.
