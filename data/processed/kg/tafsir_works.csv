@@ -1,85 +1,85 @@
 work,author,death_ah,death_ce,century_ah,tradition,method,entries,words,verses_covered,verses_per_entry,rows_aligned_pct
-mujahid,Mujahid b. Jabr,104,722,2,sunni,mathur,499,89750,5865,11.8,92.5
-zayd,Zayd b. Ali (attributed),120,738,2,zaydi,gloss,2142,78692,2142,1.0,97.2
-muqatil,Muqatil b. Sulayman,150,767,2,sunni,mathur,1501,426524,6132,4.1,94.8
+mujahid,Mujahid b. Jabr,104,722,2,sunni,mathur,508,91346,5900,11.6,96.2
+zayd,Zayd b. Ali (attributed),120,738,2,zaydi,gloss,2164,79620,2164,1.0,98.6
+muqatil,Muqatil b. Sulayman,150,767,2,sunni,mathur,1509,430499,6180,4.1,97.0
 thawri,Sufyan al-Thawri,161,778,2,sunni,mathur,595,34459,4186,7.0,98.2
-sanani,Abd al-Razzaq al-Sanani,211,826,3,sunni,mathur,1855,173517,5956,3.2,96.6
-hawwari,Hud al-Huwwari,280,893,3,ibadi,mathur,1574,446303,6144,3.9,96.2
-tustari,Sahl al-Tustari,283,896,3,sunni,sufi,816,64380,5653,6.9,93.7
+sanani,Abd al-Razzaq al-Sanani,211,826,3,sunni,mathur,1875,175306,5996,3.2,98.1
+hawwari,Hud al-Huwwari,280,893,3,ibadi,mathur,1585,448011,6192,3.9,98.4
+tustari,Sahl al-Tustari,283,896,3,sunni,sufi,847,66992,5698,6.7,98.0
 hibari,al-Hibari,286,899,3,shii,mathur,72,7529,1840,25.6,98.8
-furat,Furat al-Kufi,300,913,3,shii,mathur,345,117504,4677,13.6,90.2
-nasai,al-Nasai,303,916,4,sunni,mathur,407,74120,4678,11.5,93.3
-tabari,al-Tabari,310,922,4,sunni,mathur,3808,3106077,6142,1.6,97.1
-qummi,Ali b. Ibrahim al-Qummi,329,941,4,shii,mathur,2669,276762,6138,2.3,97.0
-sijistani,Abu Bakr al-Sijistani,330,942,4,sunni,gloss,1687,66483,1687,1.0,97.0
-maturidi,al-Maturidi,333,945,4,sunni,ray,1071,1637656,6147,5.7,95.7
-tabarani,al-Tabarani (attributed),360,971,4,sunni,mathur,4309,806770,6151,1.4,97.3
-samarqandi,al-Samarqandi,375,985,4,sunni,mathur,1293,658205,6148,4.8,96.1
-zamanin,Ibn Abi Zamanin,399,1009,4,sunni,mathur,1110,240233,6137,5.5,95.9
-sulami,al-Sulami,412,1021,5,sunni,sufi,1952,231783,5825,3.0,97.4
-thalabi,al-Thalabi,427,1036,5,sunni,mathur,626,1149277,6154,9.8,95.1
-makki,Makki b. Abi Talib,437,1046,5,sunni,mathur,1621,1025739,6143,3.8,96.1
-mawardi,al-Mawardi,450,1058,5,sunni,ray,1639,519746,6148,3.8,96.5
-tusi,al-Tusi,460,1068,5,shii,ray,2412,1284397,6151,2.6,97.0
-qushayri,al-Qushayri,465,1073,5,sunni,sufi,3595,374032,6148,1.7,97.4
-wahidi,al-Wahidi (al-Wajiz),468,1076,5,sunni,gloss,1097,213905,1097,1.0,95.3
-baghawi,al-Baghawi,516,1122,6,sunni,mathur,1855,884111,6152,3.3,96.7
-zamakhshari,al-Zamakhshari,538,1144,6,mutazili,linguistic,2850,779903,6150,2.2,97.3
-ibn_atiyya,Ibn Atiyya,546,1151,6,sunni,ray,1583,1237370,6133,3.9,96.0
-tabarsi,al-Tabarsi,548,1153,6,shii,ray,1513,1491018,6146,4.1,96.0
-ibn_jawzi,Ibn al-Jawzi,597,1201,6,sunni,mathur,2125,751323,6148,2.9,97.0
-ibn_jawzi_gharib,Ibn al-Jawzi (Tadhkira),597,1201,6,sunni,gloss,3111,96918,3111,1.0,97.4
-baqli,Ruzbihan al-Baqli,606,1210,7,sunni,sufi,1616,447722,6107,3.8,96.5
-razi,Fakhr al-Din al-Razi,606,1210,7,sunni,ray,3208,3240697,6147,1.9,97.0
-kubra,Najm al-Din Kubra,618,1221,7,sunni,sufi,1011,636562,5853,5.8,95.7
-ibn_abdsalam,al-Izz b. Abd al-Salam,660,1262,7,sunni,ray,3497,244971,6093,1.7,97.2
-rasani,al-Rasani,661,1263,7,sunni,mathur,961,534384,4324,4.5,95.6
-qurtubi,al-Qurtubi,671,1273,7,sunni,legal,3104,2195358,6148,2.0,97.3
-baydawi,al-Baydawi,685,1286,7,sunni,ray,1929,578570,6150,3.2,96.2
-nasafi,al-Nasafi,710,1310,8,sunni,ray,927,577128,6141,6.6,95.4
-jilani,al-Jilani (attributed),713,1313,8,sunni,sufi,1088,585254,6147,5.6,96.0
-khazin,al-Khazin,725,1325,8,sunni,mathur,1443,1160040,6151,4.3,95.0
-nisaburi,al-Nisaburi,728,1328,8,sunni,ray,343,1631173,6156,17.9,94.1
-kashani,al-Kashani (printed as Ibn Arabi),736,1336,8,sunni,sufi,810,233862,6153,7.6,94.2
-ibn_juzayy,Ibn Juzayy,741,1341,8,sunni,ray,2516,348465,6119,2.4,96.8
-abu_hayyan_nahr,Abu Hayyan (al-Nahr),754,1353,8,sunni,linguistic,574,600860,6156,10.7,94.5
-abu_hayyan,Abu Hayyan,754,1353,8,sunni,linguistic,752,2291315,6142,8.2,94.8
-samin,al-Samin al-Halabi,756,1355,8,sunni,linguistic,4419,1494274,6116,1.4,97.7
-ibn_kathir,Ibn Kathir,774,1373,8,sunni,mathur,1824,1641265,6148,3.4,96.6
+furat,Furat al-Kufi,300,913,3,shii,mathur,350,118762,4704,13.4,95.9
+nasai,al-Nasai,303,916,4,sunni,mathur,417,75491,4713,11.3,97.3
+tabari,al-Tabari,310,922,4,sunni,mathur,3816,3124723,6190,1.6,98.2
+qummi,Ali b. Ibrahim al-Qummi,329,941,4,shii,mathur,2699,278870,6186,2.3,98.8
+sijistani,Abu Bakr al-Sijistani,330,942,4,sunni,gloss,1701,67164,1701,1.0,98.0
+maturidi,al-Maturidi,333,945,4,sunni,ray,1079,1652322,6195,5.7,98.4
+tabarani,al-Tabarani (attributed),360,971,4,sunni,mathur,4337,810385,6199,1.4,98.5
+samarqandi,al-Samarqandi,375,985,4,sunni,mathur,1302,661835,6196,4.8,98.5
+zamanin,Ibn Abi Zamanin,399,1009,4,sunni,mathur,1118,241198,6185,5.5,98.5
+sulami,al-Sulami,412,1021,5,sunni,sufi,1969,235072,5865,3.0,98.6
+thalabi,al-Thalabi,427,1036,5,sunni,mathur,635,1160309,6202,9.8,98.6
+makki,Makki b. Abi Talib,437,1046,5,sunni,mathur,1629,1032171,6191,3.8,98.2
+mawardi,al-Mawardi,450,1058,5,sunni,ray,1647,525201,6196,3.8,98.5
+tusi,al-Tusi,460,1068,5,shii,ray,2420,1290896,6199,2.6,98.6
+qushayri,al-Qushayri,465,1073,5,sunni,sufi,3604,375744,6196,1.7,98.6
+wahidi,al-Wahidi (al-Wajiz),468,1076,5,sunni,gloss,1106,214927,1106,1.0,98.0
+baghawi,al-Baghawi,516,1122,6,sunni,mathur,1870,889955,6200,3.3,98.7
+zamakhshari,al-Zamakhshari,538,1144,6,mutazili,linguistic,2860,785218,6198,2.2,98.7
+ibn_atiyya,Ibn Atiyya,546,1151,6,sunni,ray,1591,1242098,6181,3.9,98.2
+tabarsi,al-Tabarsi,548,1153,6,shii,ray,1521,1503121,6194,4.1,98.2
+ibn_jawzi,Ibn al-Jawzi,597,1201,6,sunni,mathur,2133,755476,6196,2.9,98.7
+ibn_jawzi_gharib,Ibn al-Jawzi (Tadhkira),597,1201,6,sunni,gloss,3134,97649,3134,1.0,98.6
+baqli,Ruzbihan al-Baqli,606,1210,7,sunni,sufi,1638,450756,6155,3.8,98.7
+razi,Fakhr al-Din al-Razi,606,1210,7,sunni,ray,3246,3273969,6195,1.9,98.5
+kubra,Najm al-Din Kubra,618,1221,7,sunni,sufi,1019,640325,5901,5.8,98.4
+ibn_abdsalam,al-Izz b. Abd al-Salam,660,1262,7,sunni,ray,3535,247545,6141,1.7,98.5
+rasani,al-Rasani,661,1263,7,sunni,mathur,969,538893,4372,4.5,98.4
+qurtubi,al-Qurtubi,671,1273,7,sunni,legal,3129,2210777,6196,2.0,98.8
+baydawi,al-Baydawi,685,1286,7,sunni,ray,1937,581314,6198,3.2,98.1
+nasafi,al-Nasafi,710,1310,8,sunni,ray,935,580815,6189,6.6,98.3
+jilani,al-Jilani (attributed),713,1313,8,sunni,sufi,1097,588261,6195,5.6,98.7
+khazin,al-Khazin,725,1325,8,sunni,mathur,1455,1169249,6199,4.3,97.3
+nisaburi,al-Nisaburi,728,1328,8,sunni,ray,351,1644810,6204,17.7,98.2
+kashani,al-Kashani (printed as Ibn Arabi),736,1336,8,sunni,sufi,821,236228,6201,7.6,97.3
+ibn_juzayy,Ibn Juzayy,741,1341,8,sunni,ray,2525,352904,6167,2.4,98.4
+abu_hayyan_nahr,Abu Hayyan (al-Nahr),754,1353,8,sunni,linguistic,582,603575,6204,10.7,97.9
+abu_hayyan,Abu Hayyan,754,1353,8,sunni,linguistic,760,2298624,6190,8.1,97.9
+samin,al-Samin al-Halabi,756,1355,8,sunni,linguistic,4452,1503094,6162,1.4,98.6
+ibn_kathir,Ibn Kathir,774,1373,8,sunni,mathur,1832,1652008,6196,3.4,98.5
 ibn_arafa,Ibn Arafa,803,1401,9,sunni,ray,267,111205,293,1.1,97.1
-firuzabadi,al-Firuzabadi (Tanwir al-miqbas),817,1414,9,sunni,mathur,633,279344,6141,9.7,94.1
-aqam,al-Aqam,850,1446,9,zaydi,ray,749,351051,6149,8.2,95.6
-jalalayn,al-Mahalli and al-Suyuti,864,1460,9,sunni,gloss,5899,326082,5899,1.0,97.0
-thaalibi,al-Thaalibi,875,1471,9,sunni,mathur,1440,529501,6156,4.3,96.7
-ibn_adil,Ibn Adil,880,1475,9,sunni,ray,1834,3462119,6148,3.4,97.0
-biqai,al-Biqai,885,1480,9,sunni,ray,1289,1981310,6145,4.8,96.1
-suyuti,al-Suyuti,911,1505,10,sunni,mathur,2028,1845627,6137,3.0,96.7
-kazaruni,al-Kazaruni,923,1517,10,sunni,ray,745,243884,6156,8.3,95.1
-abu_suud,Abu al-Suud,951,1544,10,sunni,ray,2194,1158916,6152,2.8,95.7
+firuzabadi,al-Firuzabadi (Tanwir al-miqbas),817,1414,9,sunni,mathur,641,280645,6189,9.7,97.4
+aqam,al-Aqam,850,1446,9,zaydi,ray,757,353529,6197,8.2,98.7
+jalalayn,al-Mahalli and al-Suyuti,864,1460,9,sunni,gloss,5945,327639,5945,1.0,97.8
+thaalibi,al-Thaalibi,875,1471,9,sunni,mathur,1448,532479,6204,4.3,98.9
+ibn_adil,Ibn Adil,880,1475,9,sunni,ray,1844,3481483,6196,3.4,99.0
+biqai,al-Biqai,885,1480,9,sunni,ray,1297,2013368,6193,4.8,98.5
+suyuti,al-Suyuti,911,1505,10,sunni,mathur,2036,1865275,6185,3.0,98.5
+kazaruni,al-Kazaruni,923,1517,10,sunni,ray,753,245227,6204,8.2,98.3
+abu_suud,Abu al-Suud,951,1544,10,sunni,ray,2206,1163398,6200,2.8,97.5
 sadra,Mulla Sadra,1050,1640,11,shii,ray,273,688219,626,2.3,98.0
-fayd,al-Fayd al-Kashani,1090,1679,11,shii,mathur,985,655697,6157,6.3,95.5
-bahrani,al-Bahrani,1107,1696,12,shii,mathur,1767,1487079,6150,3.5,96.9
-haqqi,Ismail Haqqi,1127,1715,12,sunni,sufi,5622,2645792,6151,1.1,96.4
-ibn_ajiba,Ibn Ajiba,1224,1809,13,sunni,sufi,1769,1191756,6147,3.5,96.6
-sawi,al-Sawi,1241,1826,13,sunni,ray,1666,777835,6148,3.7,96.7
-shawkani,al-Shawkani,1250,1834,13,sunni,ray,807,1535435,6138,7.6,95.1
-alusi,al-Alusi,1270,1854,13,sunni,ray,5749,3952586,6149,1.1,96.6
-janabidhi,al-Janabidhi,1327,1909,14,shii,sufi,4788,826006,6153,1.3,96.2
-qasimi,al-Qasimi,1332,1914,14,sunni,modern,3808,1439168,6148,1.6,97.3
-atfayyish_taysir,Atfayyish (Taysir),1332,1914,14,ibadi,ray,4868,1657633,6156,1.3,96.5
-atfayyish,Atfayyish (Himyan),1332,1914,14,ibadi,ray,5437,2325705,6149,1.1,96.6
+fayd,al-Fayd al-Kashani,1090,1679,11,shii,mathur,994,660094,6205,6.2,98.3
+bahrani,al-Bahrani,1107,1696,12,shii,mathur,1775,1498630,6198,3.5,99.0
+haqqi,Ismail Haqqi,1127,1715,12,sunni,sufi,5666,2660109,6199,1.1,97.3
+ibn_ajiba,Ibn Ajiba,1224,1809,13,sunni,sufi,1777,1198594,6195,3.5,98.5
+sawi,al-Sawi,1241,1826,13,sunni,ray,1675,784892,6196,3.7,98.8
+shawkani,al-Shawkani,1250,1834,13,sunni,ray,815,1547385,6186,7.6,98.1
+alusi,al-Alusi,1270,1854,13,sunni,ray,5793,3978839,6197,1.1,97.5
+janabidhi,al-Janabidhi,1327,1909,14,shii,sufi,4822,832814,6201,1.3,97.3
+qasimi,al-Qasimi,1332,1914,14,sunni,modern,3818,1449116,6196,1.6,98.5
+atfayyish_taysir,Atfayyish (Taysir),1332,1914,14,ibadi,ray,4911,1667055,6204,1.3,97.6
+atfayyish,Atfayyish (Himyan),1332,1914,14,ibadi,ray,5480,2336976,6197,1.1,97.5
 manar,Rashid Rida (al-Manar),1354,1935,14,sunni,modern,555,2198515,1707,3.1,98.1
-saadi,al-Saadi,1376,1957,14,sunni,modern,1685,581608,6135,3.6,96.2
-muntakhab,Azhar committee (al-Muntakhab),1381,1961,14,sunni,modern,1062,191359,6152,5.8,95.3
-shinqiti,al-Shinqiti,1393,1973,14,sunni,legal,2046,1449380,6093,3.0,96.9
-ibn_ashur,Ibn Ashur,1393,1973,14,sunni,linguistic,3617,3073337,6147,1.7,96.4
-tabatabai,al-Tabatabai,1402,1982,15,shii,modern,572,2681297,6140,10.7,94.8
-qattan,al-Qattan,1404,1984,15,sunni,modern,1214,418030,6137,5.1,95.4
+saadi,al-Saadi,1376,1957,14,sunni,modern,1693,583265,6183,3.7,98.1
+muntakhab,Azhar committee (al-Muntakhab),1381,1961,14,sunni,modern,1070,191888,6200,5.8,98.0
+shinqiti,al-Shinqiti,1393,1973,14,sunni,legal,2070,1468573,6141,3.0,98.8
+ibn_ashur,Ibn Ashur,1393,1973,14,sunni,linguistic,3639,3090281,6195,1.7,97.6
+tabatabai,al-Tabatabai,1402,1982,15,shii,modern,580,2691070,6188,10.7,98.3
+qattan,al-Qattan,1404,1984,15,sunni,modern,1222,419959,6185,5.1,97.9
 sharawi,al-Sharawi,1419,1998,15,sunni,modern,4250,3381753,4901,1.2,98.1
-wasit,Sayyid Tantawi (al-Wasit),1431,2010,15,sunni,modern,1148,1979079,6133,5.3,95.5
-hawmad,Asad Hawmad,1432,2011,15,sunni,modern,5900,485603,6149,1.0,96.3
-jazairi,Abu Bakr al-Jazairi,1439,2018,15,sunni,modern,1236,717968,6148,5.0,96.1
+wasit,Sayyid Tantawi (al-Wasit),1431,2010,15,sunni,modern,1156,1986400,6181,5.3,98.1
+hawmad,Asad Hawmad,1432,2011,15,sunni,modern,5946,487707,6197,1.0,97.2
+jazairi,Abu Bakr al-Jazairi,1439,2018,15,sunni,modern,1244,721426,6196,5.0,98.5
 sabuni_ahkam,al-Sabuni (Ahkam),1442,2021,15,sunni,legal,65,259755,1258,19.4,98.7
-sabuni,al-Sabuni (Safwa),1442,2021,15,sunni,modern,324,655518,6156,19.0,93.9
-sabuni_ibnkathir,al-Sabuni (abridged Ibn Kathir),1442,2021,15,sunni,mathur,1836,921712,6148,3.3,96.6
+sabuni,al-Sabuni (Safwa),1442,2021,15,sunni,modern,332,661691,6204,18.7,98.1
+sabuni_ibnkathir,al-Sabuni (abridged Ibn Kathir),1442,2021,15,sunni,mathur,1844,927071,6196,3.4,98.5
 khalili,al-Khalili,1447,2025,15,ibadi,modern,71,293941,388,5.5,98.6

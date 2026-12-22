@@ -1,9 +1,9 @@
 {
-  "corr_en_tafsir_adj": -0.076,
+  "corr_en_tafsir_adj": -0.079,
   "corr_en_ur_adj": 0.274,
-  "corr_ur_tafsir_adj": -0.052,
+  "corr_ur_tafsir_adj": -0.058,
   "split_half_en_adj": 0.461,
-  "split_half_tafsir_adj": 0.233,
+  "split_half_tafsir_adj": 0.234,
   "split_half_ur_adj": 0.487,
-  "verses_with_tafsir_spread": 4567
+  "verses_with_tafsir_spread": 4595
 }
