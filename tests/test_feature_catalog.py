@@ -31,6 +31,9 @@ class FeatureCatalogTests(unittest.TestCase):
             # git-ignored third-party clones (provenance kept in atlas/world manifests)
             and (ROOT / "data" / "raw" / "github") not in path.parents
         )
+        # The Knowledge Graph has its own register (data/SOURCES.md, data/raw_kg.lock.json)
+        kg = ("data/raw/kg/", "data/processed/kg/", "results/kg/")
+        expected = {p for p in expected if not p.startswith(kg)}
         # Catalogued files that are git-ignored are absent from a clean clone (CI).
         # They may be missing here, but every file that IS present must be catalogued.
         extra = set(self.datasets) - expected

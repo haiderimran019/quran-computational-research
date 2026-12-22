@@ -1200,13 +1200,15 @@ def _classify(
 # Git-ignored third-party clones are not project datasets; each file actually
 # used from them is recorded with path + sha256 in the atlas/world manifests.
 EXCLUDED_RAW = ROOT / "data" / "raw" / "github"
+# The Knowledge Graph keeps its own register: data/SOURCES.md and data/raw_kg.lock.json
+KG_ROOTS = tuple(ROOT / p for p in ("data/raw/kg", "data/processed/kg", "results/kg"))
 # Git-ignored restricted data (uncleared text, blind keys, period-joinable scores) is
 # never catalogued, so it cannot appear as a dataset or as a script input.
 EXCLUDED_RESTRICTED = ROOT / "data" / "restricted"
 
 
 def _excluded(path):
-    return EXCLUDED_RAW in path.parents or EXCLUDED_RESTRICTED in path.parents
+    return any(root in path.parents for root in (EXCLUDED_RAW, EXCLUDED_RESTRICTED, *KG_ROOTS))
 
 
 def build_catalog():
