@@ -1,0 +1,101 @@
+{
+  "H4_main": {
+    "gap": 0.0259,
+    "null_mean": -0.0019,
+    "null_sd": 0.0058,
+    "p_two_sided": 0.0004997501249375312,
+    "queries": 61318,
+    "success_nature": 0.9261,
+    "success_plain": 0.9002,
+    "works": 51
+  },
+  "H4_no_copying": {
+    "gap": 0.0313,
+    "null_mean": -0.0023,
+    "null_sd": 0.0064,
+    "p_two_sided": 0.0004997501249375312,
+    "queries": 60810,
+    "success_nature": 0.9158,
+    "success_plain": 0.8845,
+    "works": 51
+  },
+  "by_era_no_copying": {
+    "1001-1300": {
+      "gap_no_copying": 0.045,
+      "success_nature_no_copying": 0.915,
+      "success_plain_no_copying": 0.87
+    },
+    "1301+": {
+      "gap_no_copying": 0.037,
+      "success_nature_no_copying": 0.922,
+      "success_plain_no_copying": 0.885
+    },
+    "401-700": {
+      "gap_no_copying": 0.014,
+      "success_nature_no_copying": 0.896,
+      "success_plain_no_copying": 0.882
+    },
+    "701-1000": {
+      "gap_no_copying": 0.038,
+      "success_nature_no_copying": 0.932,
+      "success_plain_no_copying": 0.894
+    }
+  },
+  "by_method_gap_no_copying": {
+    "legal": [
+      2,
+      0.033
+    ],
+    "linguistic": [
+      4,
+      0.048
+    ],
+    "mathur": [
+      11,
+      0.018
+    ],
+    "modern": [
+      8,
+      0.028
+    ],
+    "ray": [
+      19,
+      0.023
+    ],
+    "sufi": [
+      7,
+      0.07
+    ]
+  },
+  "control_equal_length": {
+    "gap": 0.0069,
+    "null_mean": 0.0029,
+    "null_sd": 0.015,
+    "p_two_sided": 0.7951024487756122,
+    "queries": 50335,
+    "success_nature": 0.6097,
+    "success_plain": 0.6028,
+    "works": 51
+  },
+  "control_shuffled_pool": {
+    "gap": 0.0003,
+    "queries": 61355,
+    "success_nature": 0.0485,
+    "success_plain": 0.0482,
+    "works": 51
+  },
+  "control_vs_legal": {
+    "gap": -0.0256,
+    "null_mean": -0.0075,
+    "null_sd": 0.0106,
+    "p_two_sided": 0.08595702148925537,
+    "queries": 11303,
+    "success_legal": 0.941,
+    "success_nature": 0.9153,
+    "works": 51
+  },
+  "works_with_negative_gap_no_copying": [
+    11,
+    51
+  ]
+}
