@@ -73,3 +73,13 @@ spread  وسع بسط | السعه البسط
 Facts: sun-light, sun-heat, moon-light, moon-turning, star-light, earth-turning, sky-spread, mountain-split,
 cloud-rain, wind-cloud, lightning-thunder, sea-cloud, rain-river, water-plant, light-plant, seed-tree,
 wind-seed, tree-fruit, bone-blood, womb-blood, blood-milk, blood-iron, skin-heat, fire-heat.
+
+## Amendments
+
+**2026-12-22, before any matching was run.** Only root-finder accuracy had been seen (69 % on rooted words; the gate was 60 %).
+
+1. The Qur'an text is Tanzil's *simple clean* edition, because the poetry files use modern spelling too.
+2. Letters-only spelling turns ماء (water) into ما (what). So water words are recognised by their hamza, in both
+   texts, and all other words of one or two letters are skipped.
+3. Qur'an quotations and poetry lines inside Ibn Faris' articles are removed before looking for gloss words.
+4. Units do not cross a surah or a poem.
