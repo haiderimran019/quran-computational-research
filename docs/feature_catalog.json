@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 279,
+  "dataset_count": 288,
   "datasets": [
     {
       "file_type": "csv",
@@ -4415,8 +4415,15 @@
       ],
       "audit_scripts": [],
       "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
+      "test_coverage": [
+        "tests/test_release_guard.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_release_guard.py",
+          "sha256": "ef1cff2fff5aeffecac175402549b07effa221e2dda1e1c3b63d8409c38c09c0"
+        }
+      ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
       "provenance": {
         "manifest": "data/processed/atlas/edition_token_discrepancies.manifest.json",
@@ -7758,6 +7765,7 @@
         "tests/test_natural_world_mentions.py",
         "tests/test_natural_world_period.py",
         "tests/test_nature_questions.py",
+        "tests/test_open_meaning.py",
         "tests/test_verb_aspect.py"
       ],
       "test_script_hashes": [
@@ -7776,6 +7784,10 @@
         {
           "file_path": "tests/test_nature_questions.py",
           "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
+        },
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
         },
         {
           "file_path": "tests/test_verb_aspect.py",
@@ -13656,9 +13668,14 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
+        "tests/test_release_guard.py",
         "tests/test_world.py"
       ],
       "test_script_hashes": [
+        {
+          "file_path": "tests/test_release_guard.py",
+          "sha256": "ef1cff2fff5aeffecac175402549b07effa221e2dda1e1c3b63d8409c38c09c0"
+        },
         {
           "file_path": "tests/test_world.py",
           "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
@@ -17512,12 +17529,17 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
-        "tests/test_natural_world_period.py"
+        "tests/test_natural_world_period.py",
+        "tests/test_release_guard.py"
       ],
       "test_script_hashes": [
         {
           "file_path": "tests/test_natural_world_period.py",
           "sha256": "ea9698b8c92703cb732fb9d1c184aae2152df5b01ae8c1936697983456cf6d0b"
+        },
+        {
+          "file_path": "tests/test_release_guard.py",
+          "sha256": "ef1cff2fff5aeffecac175402549b07effa221e2dda1e1c3b63d8409c38c09c0"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -17768,12 +17790,17 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
-        "tests/test_natural_world_period.py"
+        "tests/test_natural_world_period.py",
+        "tests/test_release_guard.py"
       ],
       "test_script_hashes": [
         {
           "file_path": "tests/test_natural_world_period.py",
           "sha256": "ea9698b8c92703cb732fb9d1c184aae2152df5b01ae8c1936697983456cf6d0b"
+        },
+        {
+          "file_path": "tests/test_release_guard.py",
+          "sha256": "ef1cff2fff5aeffecac175402549b07effa221e2dda1e1c3b63d8409c38c09c0"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -19126,6 +19153,434 @@
         "T_verify",
         "p_exact_one_sided"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "citation_network_tests.csv",
+      "file_path": "results/exploratory/citation_network/citation_network_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 14,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "45faa13b2a8c317c836460b0d62b695bbf00bbe8c2f80a05eb6f08e029b675f4",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "Test name (docs/citation_network.md).",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "planned | sensitivity | post_hoc.",
+          "definition_source": "manifest"
+        },
+        "n": {
+          "dtype": "int64",
+          "definition": "Arrows, ayahs or references.",
+          "definition_source": "manifest"
+        },
+        "observed": {
+          "dtype": "float64",
+          "definition": "Observed share or mean.",
+          "definition_source": "manifest"
+        },
+        "expected": {
+          "dtype": "float64",
+          "definition": "Null mean, 0.5, or the other group's share.",
+          "definition_source": "manifest"
+        },
+        "estimate": {
+          "dtype": "float64",
+          "definition": "Difference (N1, N2, N5), odds ratio (N3) or ratio (N4).",
+          "definition_source": "manifest"
+        },
+        "ci_low": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 2.5 %.",
+          "definition_source": "manifest"
+        },
+        "ci_high": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 97.5 %.",
+          "definition_source": "manifest"
+        },
+        "p": {
+          "dtype": "float64",
+          "definition": "Permutation or sign-flip p (N2, N4, N5 one-sided as predicted).",
+          "definition_source": "manifest"
+        },
+        "holm_p": {
+          "dtype": "float64",
+          "definition": "Holm over the five planned tests.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/citation_network_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "citations.csv",
+      "file_path": "results/exploratory/citation_network/citations.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "passage_surah",
+        "passage_first_ayah",
+        "cited_surah",
+        "cited_ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 5644,
+      "column_count": 11,
+      "empty_header_columns": [],
+      "sha256": "65558570adf1b8a420f35867fd29e268548af7af04b89e20130a6760578fab17",
+      "column_definitions": {
+        "passage_surah": {
+          "dtype": "int64",
+          "definition": "Surah explained.",
+          "definition_source": "manifest"
+        },
+        "passage_first_ayah": {
+          "dtype": "int64",
+          "definition": "First ayah explained.",
+          "definition_source": "manifest"
+        },
+        "passage_last_ayah": {
+          "dtype": "int64",
+          "definition": "Last ayah explained.",
+          "definition_source": "manifest"
+        },
+        "cited_surah": {
+          "dtype": "int64",
+          "definition": "Cited surah.",
+          "definition_source": "manifest"
+        },
+        "cited_ayah": {
+          "dtype": "int64",
+          "definition": "Cited ayah.",
+          "definition_source": "manifest"
+        },
+        "shared_content_roots": {
+          "dtype": "int64",
+          "definition": "Shared roots found in at most 100 ayahs.",
+          "definition_source": "manifest"
+        },
+        "shared_roots": {
+          "dtype": "int64",
+          "definition": "All shared roots.",
+          "definition_source": "manifest"
+        },
+        "mutual": {
+          "dtype": "bool",
+          "definition": "The cited ayah's passage cites this passage back.",
+          "definition_source": "manifest"
+        },
+        "rank_roots": {
+          "dtype": "float64",
+          "definition": "Rank of the cited ayah by roots similarity (other surahs).",
+          "definition_source": "manifest"
+        },
+        "rank_translations": {
+          "dtype": "float64",
+          "definition": "Rank of the cited ayah by translations similarity (other surahs).",
+          "definition_source": "manifest"
+        },
+        "rank_latent_semantic": {
+          "dtype": "float64",
+          "definition": "Rank of the cited ayah by latent_semantic similarity (other surahs).",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/citations.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "cited_together.csv",
+      "file_path": "results/exploratory/citation_network/cited_together.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah_a",
+        "ayah_a",
+        "surah_b",
+        "ayah_b"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 97,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "577d826bd7517834d7f4fed8ad34eb542ebf62a7a950f6fcddbb7d41fa8ac29f",
+      "column_definitions": {
+        "surah_a": {
+          "dtype": "int64",
+          "definition": "First ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_a": {
+          "dtype": "int64",
+          "definition": "First ayah.",
+          "definition_source": "manifest"
+        },
+        "surah_b": {
+          "dtype": "int64",
+          "definition": "Second ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_b": {
+          "dtype": "int64",
+          "definition": "Second ayah.",
+          "definition_source": "manifest"
+        },
+        "passages": {
+          "dtype": "int64",
+          "definition": "Passages citing both (3 or more).",
+          "definition_source": "manifest"
+        },
+        "shared_roots": {
+          "dtype": "int64",
+          "definition": "Roots the two share.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/cited_together.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "key_verses.csv",
+      "file_path": "results/exploratory/citation_network/key_verses.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 6236,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "858ff59c2685821ad24ed07e67ea1e9d422199fa61fa760b5f4a395cff5b639e",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_word_count": {
+          "dtype": "int64",
+          "definition": "Words.",
+          "definition_source": "manifest"
+        },
+        "nature": {
+          "dtype": "bool",
+          "definition": "Strict nature mention.",
+          "definition_source": "manifest"
+        },
+        "times_cited": {
+          "dtype": "int64",
+          "definition": "Passages citing this ayah.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/key_verses.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "link_recovery.csv",
+      "file_path": "results/exploratory/citation_network/link_recovery.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "method"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 4,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "7fa823c84be1e74e1e752a5bdf92c160eb02cef944004129e29af07c18413e9c",
+      "column_definitions": {
+        "method": {
+          "dtype": "str",
+          "definition": "Similarity used.",
+          "definition_source": "manifest"
+        },
+        "arrows": {
+          "dtype": "int64",
+          "definition": "Cross-surah arrows.",
+          "definition_source": "manifest"
+        },
+        "mean_percentile": {
+          "dtype": "float64",
+          "definition": "Mean percentile among same-length ayahs.",
+          "definition_source": "manifest"
+        },
+        "median_rank": {
+          "dtype": "int64",
+          "definition": "Median rank among all other-surah ayahs.",
+          "definition_source": "manifest"
+        },
+        "recall_at_1": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 1.",
+          "definition_source": "manifest"
+        },
+        "recall_at_10": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 10.",
+          "definition_source": "manifest"
+        },
+        "recall_at_100": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 100.",
+          "definition_source": "manifest"
+        },
+        "recall_at_1000": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 1000.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/link_recovery.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
     },
     {
       "file_type": "csv",
@@ -26130,6 +26585,416 @@
         "manifest_provenance": "The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule."
       },
       "limitations": "The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "ayah_openness.csv",
+      "file_path": "results/exploratory/open_meaning/ayah_openness.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 6236,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "b4bf234c36968773f899ca96e55cd0224727793e89d92f3134ccd8f3253723d1",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_word_count": {
+          "dtype": "int64",
+          "definition": "Words.",
+          "definition_source": "manifest"
+        },
+        "nature": {
+          "dtype": "bool",
+          "definition": "Strict nature mention.",
+          "definition_source": "manifest"
+        },
+        "rare_root": {
+          "dtype": "bool",
+          "definition": "Has a root found in at most 5 ayahs.",
+          "definition_source": "manifest"
+        },
+        "alternative": {
+          "dtype": "bool",
+          "definition": "Tanwir records an alternative reading.",
+          "definition_source": "manifest"
+        },
+        "alternatives": {
+          "dtype": "int64",
+          "definition": "Number of alternative markers.",
+          "definition_source": "manifest"
+        },
+        "spread": {
+          "dtype": "float64",
+          "definition": "1 - mean pairwise cosine of five translations.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/world/tafsir_entries.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/ayah_openness.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "open_meaning_tests.csv",
+      "file_path": "results/exploratory/open_meaning/open_meaning_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 33,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "ebf9870f60ef6604a813e1264405f9caa4be468a952414dadacd05e8559d130a",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "Test name (docs/open_meaning.md).",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "planned | corrected (post hoc, Amendment 1) | replication | sensitivity | calibration | reliability.",
+          "definition_source": "manifest"
+        },
+        "measure": {
+          "dtype": "str",
+          "definition": "What estimate is.",
+          "definition_source": "manifest"
+        },
+        "estimate": {
+          "dtype": "float64",
+          "definition": "Effect estimate.",
+          "definition_source": "manifest"
+        },
+        "ci_low": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 2.5 %.",
+          "definition_source": "manifest"
+        },
+        "ci_high": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 97.5 %.",
+          "definition_source": "manifest"
+        },
+        "p": {
+          "dtype": "float64",
+          "definition": "Two-sided permutation or sign-flip p.",
+          "definition_source": "manifest"
+        },
+        "ayahs": {
+          "dtype": "int64",
+          "definition": "Ayahs used.",
+          "definition_source": "manifest"
+        },
+        "group_mean": {
+          "dtype": "float64",
+          "definition": "Raw mean or share: exposed group, or the parallel.",
+          "definition_source": "manifest"
+        },
+        "other_mean": {
+          "dtype": "float64",
+          "definition": "Raw mean or share: other group, or the control.",
+          "definition_source": "manifest"
+        },
+        "holm_p": {
+          "dtype": "float64",
+          "definition": "Holm-adjusted p over the three corrected tests.",
+          "definition_source": "manifest"
+        },
+        "bh_q": {
+          "dtype": "float64",
+          "definition": "Benjamini-Hochberg q over the five planned tests.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/world/tafsir_entries.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/open_meaning_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "parallel_supply.csv",
+      "file_path": "results/exploratory/open_meaning/parallel_supply.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "work",
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 8888,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "4e5ba65d83e71df39524f041d727c74ea82885285880aa485e1a7be15fedf56c",
+      "column_definitions": {
+        "work": {
+          "dtype": "str",
+          "definition": "Commentary.",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "parallel_surah": {
+          "dtype": "int64",
+          "definition": "Parallel's surah.",
+          "definition_source": "manifest"
+        },
+        "parallel_ayah": {
+          "dtype": "int64",
+          "definition": "Parallel's ayah.",
+          "definition_source": "manifest"
+        },
+        "cosine": {
+          "dtype": "float64",
+          "definition": "IDF-weighted root cosine.",
+          "definition_source": "manifest"
+        },
+        "shared_roots": {
+          "dtype": "int64",
+          "definition": "Roots in both.",
+          "definition_source": "manifest"
+        },
+        "alternative": {
+          "dtype": "bool",
+          "definition": "Tanwir records an alternative.",
+          "definition_source": "manifest"
+        },
+        "added_strict": {
+          "dtype": "int64",
+          "definition": "Added words after removing synonyms of shared roots.",
+          "definition_source": "manifest"
+        },
+        "strict_parallel": {
+          "dtype": "float64",
+          "definition": "Weighted share found in the parallel.",
+          "definition_source": "manifest"
+        },
+        "strict_control": {
+          "dtype": "float64",
+          "definition": "Same for the controls.",
+          "definition_source": "manifest"
+        },
+        "strict_gain": {
+          "dtype": "float64",
+          "definition": "Parallel minus control.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/world/tafsir_entries.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/parallel_supply.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "parallel_supply_corrected.csv",
+      "file_path": "results/exploratory/open_meaning/parallel_supply_corrected.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "work",
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 7945,
+      "column_count": 14,
+      "empty_header_columns": [],
+      "sha256": "729aa7f98f2032f9a83ed6c141f1bb6e438569974ab52d4858c197adc0d4fe94",
+      "column_definitions": {
+        "work": {
+          "dtype": "str",
+          "definition": "Commentary.",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "parallel_surah": {
+          "dtype": "int64",
+          "definition": "Parallel's surah.",
+          "definition_source": "manifest"
+        },
+        "parallel_ayah": {
+          "dtype": "int64",
+          "definition": "Parallel's ayah.",
+          "definition_source": "manifest"
+        },
+        "cosine": {
+          "dtype": "float64",
+          "definition": "IDF-weighted root cosine.",
+          "definition_source": "manifest"
+        },
+        "alternative": {
+          "dtype": "bool",
+          "definition": "Tanwir records an alternative.",
+          "definition_source": "manifest"
+        },
+        "hit_parallel": {
+          "dtype": "float64",
+          "definition": "Weighted share of the parallel's novel words that the commentary added.",
+          "definition_source": "manifest"
+        },
+        "hit_control": {
+          "dtype": "float64",
+          "definition": "Same, controls.",
+          "definition_source": "manifest"
+        },
+        "gain": {
+          "dtype": "float64",
+          "definition": "Parallel minus control.",
+          "definition_source": "manifest"
+        },
+        "placebo_gain": {
+          "dtype": "float64",
+          "definition": "Gain with other surahs' commentary.",
+          "definition_source": "manifest"
+        },
+        "neighbour_gain": {
+          "dtype": "float64",
+          "definition": "Gain with neighbouring ayahs' commentary.",
+          "definition_source": "manifest"
+        },
+        "net_gain": {
+          "dtype": "float64",
+          "definition": "gain - placebo_gain.",
+          "definition_source": "manifest"
+        },
+        "net_neighbour_gain": {
+          "dtype": "float64",
+          "definition": "gain - neighbour_gain.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [
+        "data/processed/world/tafsir_entries.csv"
+      ],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/parallel_supply_corrected.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },

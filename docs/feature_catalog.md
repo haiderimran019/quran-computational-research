@@ -13,7 +13,7 @@ this catalog is not a clean-release lockfile.
 | --- | ---: |
 | `processed` | 79 |
 | `raw` | 12 |
-| `results` | 184 |
+| `results` | 193 |
 | `validated` | 4 |
 
 ## Datasets
@@ -1037,7 +1037,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/atlas/build_edition_concordance.py`
 - **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_release_guard.py`
 - **Source datasets:** Not discovered
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
@@ -1904,7 +1904,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_natural_world_mentions.py`
 - **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_natural_world_period.py`, `tests/test_nature_questions.py`, `tests/test_verb_aspect.py`
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_natural_world_period.py`, `tests/test_nature_questions.py`, `tests/test_open_meaning.py`, `tests/test_verb_aspect.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
@@ -3556,7 +3556,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/world/build_tafsir_layer.py`
 - **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_world.py`
+- **Test coverage:** `tests/test_release_guard.py`, `tests/test_world.py`
 - **Source datasets:** `data/processed/world/nature_passages.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
@@ -4719,7 +4719,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/confirmatory/natural_world_period.py`
 - **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_period.py`
+- **Test coverage:** `tests/test_natural_world_period.py`, `tests/test_release_guard.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
@@ -4790,7 +4790,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/confirmatory/natural_world_period.py`
 - **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_period.py`
+- **Test coverage:** `tests/test_natural_world_period.py`, `tests/test_release_guard.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
@@ -5300,6 +5300,151 @@ this catalog is not a clean-release lockfile.
 | `p_exact_one_sided` | `float64` | No curated definition is available for `p_exact_one_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `n_passages_verify`, `n_passages_primary`, `passage_sets_identical`, `only_in_primary`, `only_in_verify`, `T_verify`, `p_exact_one_sided`
+
+### `citation_network_tests.csv`
+
+- **Path:** `results/exploratory/citation_network/citation_network_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 14 × 10
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `45faa13b2a8c317c836460b0d62b695bbf00bbe8c2f80a05eb6f08e029b675f4`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Test name (docs/citation_network.md). | manifest |
+| `role` | `str` | planned \| sensitivity \| post_hoc. | manifest |
+| `n` | `int64` | Arrows, ayahs or references. | manifest |
+| `observed` | `float64` | Observed share or mean. | manifest |
+| `expected` | `float64` | Null mean, 0.5, or the other group's share. | manifest |
+| `estimate` | `float64` | Difference (N1, N2, N5), odds ratio (N3) or ratio (N4). | manifest |
+| `ci_low` | `float64` | Surah-bootstrap 2.5 %. | manifest |
+| `ci_high` | `float64` | Surah-bootstrap 97.5 %. | manifest |
+| `p` | `float64` | Permutation or sign-flip p (N2, N4, N5 one-sided as predicted). | manifest |
+| `holm_p` | `float64` | Holm over the five planned tests. | manifest |
+
+### `citations.csv`
+
+- **Path:** `results/exploratory/citation_network/citations.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 5,644 × 11
+- **Primary key:** `passage_surah`, `passage_first_ayah`, `cited_surah`, `cited_ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `65558570adf1b8a420f35867fd29e268548af7af04b89e20130a6760578fab17`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `passage_surah` | `int64` | Surah explained. | manifest |
+| `passage_first_ayah` | `int64` | First ayah explained. | manifest |
+| `passage_last_ayah` | `int64` | Last ayah explained. | manifest |
+| `cited_surah` | `int64` | Cited surah. | manifest |
+| `cited_ayah` | `int64` | Cited ayah. | manifest |
+| `shared_content_roots` | `int64` | Shared roots found in at most 100 ayahs. | manifest |
+| `shared_roots` | `int64` | All shared roots. | manifest |
+| `mutual` | `bool` | The cited ayah's passage cites this passage back. | manifest |
+| `rank_roots` | `float64` | Rank of the cited ayah by roots similarity (other surahs). | manifest |
+| `rank_translations` | `float64` | Rank of the cited ayah by translations similarity (other surahs). | manifest |
+| `rank_latent_semantic` | `float64` | Rank of the cited ayah by latent_semantic similarity (other surahs). | manifest |
+
+### `cited_together.csv`
+
+- **Path:** `results/exploratory/citation_network/cited_together.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 97 × 6
+- **Primary key:** `surah_a`, `ayah_a`, `surah_b`, `ayah_b`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `577d826bd7517834d7f4fed8ad34eb542ebf62a7a950f6fcddbb7d41fa8ac29f`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah_a` | `int64` | First ayah. | manifest |
+| `ayah_a` | `int64` | First ayah. | manifest |
+| `surah_b` | `int64` | Second ayah. | manifest |
+| `ayah_b` | `int64` | Second ayah. | manifest |
+| `passages` | `int64` | Passages citing both (3 or more). | manifest |
+| `shared_roots` | `int64` | Roots the two share. | manifest |
+
+### `key_verses.csv`
+
+- **Path:** `results/exploratory/citation_network/key_verses.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 6,236 × 5
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `858ff59c2685821ad24ed07e67ea1e9d422199fa61fa760b5f4a395cff5b639e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `ayah_word_count` | `int64` | Words. | manifest |
+| `nature` | `bool` | Strict nature mention. | manifest |
+| `times_cited` | `int64` | Passages citing this ayah. | manifest |
+
+### `link_recovery.csv`
+
+- **Path:** `results/exploratory/citation_network/link_recovery.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 4 × 8
+- **Primary key:** `method`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `7fa823c84be1e74e1e752a5bdf92c160eb02cef944004129e29af07c18413e9c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `method` | `str` | Similarity used. | manifest |
+| `arrows` | `int64` | Cross-surah arrows. | manifest |
+| `mean_percentile` | `float64` | Mean percentile among same-length ayahs. | manifest |
+| `median_rank` | `int64` | Median rank among all other-surah ayahs. | manifest |
+| `recall_at_1` | `float64` | Share ranked in the top 1. | manifest |
+| `recall_at_10` | `float64` | Share ranked in the top 10. | manifest |
+| `recall_at_100` | `float64` | Share ranked in the top 100. | manifest |
+| `recall_at_1000` | `float64` | Share ranked in the top 1000. | manifest |
 
 ### `closing_formula_recall_ai_judgement.csv`
 
@@ -7411,6 +7556,136 @@ this catalog is not a clean-release lockfile.
 | `reason` | `str` | Why (the user's words) | manifest |
 | `decided_by` | `str` | Who decided | manifest |
 | `decided_on` | `str` | Date (YYYY-MM-DD) | manifest |
+
+### `ayah_openness.csv`
+
+- **Path:** `results/exploratory/open_meaning/ayah_openness.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 6,236 × 8
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/world/tafsir_entries.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `b4bf234c36968773f899ca96e55cd0224727793e89d92f3134ccd8f3253723d1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `ayah_word_count` | `int64` | Words. | manifest |
+| `nature` | `bool` | Strict nature mention. | manifest |
+| `rare_root` | `bool` | Has a root found in at most 5 ayahs. | manifest |
+| `alternative` | `bool` | Tanwir records an alternative reading. | manifest |
+| `alternatives` | `int64` | Number of alternative markers. | manifest |
+| `spread` | `float64` | 1 - mean pairwise cosine of five translations. | manifest |
+
+### `open_meaning_tests.csv`
+
+- **Path:** `results/exploratory/open_meaning/open_meaning_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 33 × 12
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** `data/processed/world/tafsir_entries.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `ebf9870f60ef6604a813e1264405f9caa4be468a952414dadacd05e8559d130a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Test name (docs/open_meaning.md). | manifest |
+| `role` | `str` | planned \| corrected (post hoc, Amendment 1) \| replication \| sensitivity \| calibration \| reliability. | manifest |
+| `measure` | `str` | What estimate is. | manifest |
+| `estimate` | `float64` | Effect estimate. | manifest |
+| `ci_low` | `float64` | Surah-bootstrap 2.5 %. | manifest |
+| `ci_high` | `float64` | Surah-bootstrap 97.5 %. | manifest |
+| `p` | `float64` | Two-sided permutation or sign-flip p. | manifest |
+| `ayahs` | `int64` | Ayahs used. | manifest |
+| `group_mean` | `float64` | Raw mean or share: exposed group, or the parallel. | manifest |
+| `other_mean` | `float64` | Raw mean or share: other group, or the control. | manifest |
+| `holm_p` | `float64` | Holm-adjusted p over the three corrected tests. | manifest |
+| `bh_q` | `float64` | Benjamini-Hochberg q over the five planned tests. | manifest |
+
+### `parallel_supply.csv`
+
+- **Path:** `results/exploratory/open_meaning/parallel_supply.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 8,888 × 12
+- **Primary key:** `work`, `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/world/tafsir_entries.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `4e5ba65d83e71df39524f041d727c74ea82885285880aa485e1a7be15fedf56c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | Commentary. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `parallel_surah` | `int64` | Parallel's surah. | manifest |
+| `parallel_ayah` | `int64` | Parallel's ayah. | manifest |
+| `cosine` | `float64` | IDF-weighted root cosine. | manifest |
+| `shared_roots` | `int64` | Roots in both. | manifest |
+| `alternative` | `bool` | Tanwir records an alternative. | manifest |
+| `added_strict` | `int64` | Added words after removing synonyms of shared roots. | manifest |
+| `strict_parallel` | `float64` | Weighted share found in the parallel. | manifest |
+| `strict_control` | `float64` | Same for the controls. | manifest |
+| `strict_gain` | `float64` | Parallel minus control. | manifest |
+
+### `parallel_supply_corrected.csv`
+
+- **Path:** `results/exploratory/open_meaning/parallel_supply_corrected.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 7,945 × 14
+- **Primary key:** `work`, `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/world/tafsir_entries.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `729aa7f98f2032f9a83ed6c141f1bb6e438569974ab52d4858c197adc0d4fe94`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | Commentary. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `parallel_surah` | `int64` | Parallel's surah. | manifest |
+| `parallel_ayah` | `int64` | Parallel's ayah. | manifest |
+| `cosine` | `float64` | IDF-weighted root cosine. | manifest |
+| `alternative` | `bool` | Tanwir records an alternative. | manifest |
+| `hit_parallel` | `float64` | Weighted share of the parallel's novel words that the commentary added. | manifest |
+| `hit_control` | `float64` | Same, controls. | manifest |
+| `gain` | `float64` | Parallel minus control. | manifest |
+| `placebo_gain` | `float64` | Gain with other surahs' commentary. | manifest |
+| `neighbour_gain` | `float64` | Gain with neighbouring ayahs' commentary. | manifest |
+| `net_gain` | `float64` | gain - placebo_gain. | manifest |
+| `net_neighbour_gain` | `float64` | gain - neighbour_gain. | manifest |
 
 ### `noldeke_primary.csv`
 
