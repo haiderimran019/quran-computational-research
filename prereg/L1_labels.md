@@ -1,6 +1,6 @@
 # L1: Better labels for "ruling" and "nature" verses
 
-**Draft, 2026-12-22. Not frozen.** It is frozen by the commit that changes this line. No new labels exist yet.
+**Frozen 2026-12-22, before any sheet was drawn and before any new label.** Later changes go under *Amendments*, with date and reason.
 Seen beforehand: the results of S1, S2 and S4, and the first reading of 60 verses (`docs/review/kg/first_reading/`).
 
 ## Why
@@ -50,7 +50,8 @@ The rules use the plain wording of the verse. They never use modern science, a t
    nature label, 75 with both, 75 with neither. The 60 verses already read are left out, because they shaped these rules.
 3. **Two independent readers** who read Arabic grade all 300. They see the verse and its neighbours, not the old labels, the
    other reader's answers or our results. Doubts are marked "unsure", never guessed.
-4. **Agreement.** Weighted kappa per question, with a bootstrap interval.
+4. **Agreement.** Kappa with linear weights per question, with a bootstrap interval. Verses that either reader marks "unsure"
+   are left out of kappa and counted. If they are more than 10 % for a question, that question counts as a miss (below 0.70).
    * 0.70 or more: go on.
    * 0.50 to 0.69: improve the rules once, log the change here, then use 150 **new** verses.
    * Below 0.50, or a second miss: stop and report that the label cannot be made reliable.
@@ -78,3 +79,7 @@ The rules use the plain wording of the verse. They never use modern science, a t
 * Verses are graded one by one, but some rulings run over several verses.
 * 300 verses give rough figures: 0.85 measured on 100 verses has an interval of about 0.77 to 0.91. Recall is the least
   certain figure, because one missed verse in the large "neither" stratum stands for about 54.
+
+## Amendments
+
+None.
