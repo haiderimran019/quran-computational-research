@@ -1,0 +1,64 @@
+{
+  "H5": {
+    "adjusted_difference": 0.005,
+    "mean_flag": 0.149,
+    "mean_other": 0.134,
+    "n_flag": 150,
+    "n_other": 652,
+    "null_sd": 0.0198,
+    "p_two_sided": 0.8066193380661933
+  },
+  "control_jawzi_above_median": {
+    "adjusted_difference": 0.096,
+    "mean_flag": 0.353,
+    "mean_other": 0.19,
+    "n_flag": 45,
+    "n_other": 65,
+    "null_sd": 0.0462,
+    "p_two_sided": 0.036896310368963105
+  },
+  "control_no_proper_names": {
+    "adjusted_difference": 0.007,
+    "mean_flag": 0.143,
+    "mean_other": 0.126,
+    "n_flag": 146,
+    "n_other": 640,
+    "null_sd": 0.0189,
+    "p_two_sided": 0.7198280171982802
+  },
+  "control_persian": {
+    "adjusted_difference": -0.005,
+    "mean_flag": 0.173,
+    "mean_other": 0.175,
+    "n_flag": 150,
+    "n_other": 652,
+    "null_sd": 0.0227,
+    "p_two_sided": 0.8213178682131786
+  },
+  "each_translator": {
+    "ur.ahmedali": 0.0,
+    "ur.jalandhry": -0.007,
+    "ur.jawadi": -0.001,
+    "ur.junagarhi": -0.007,
+    "ur.kanzuliman": 0.016,
+    "ur.maududi": 0.023,
+    "ur.najafi": 0.014,
+    "ur.qadri": -0.003
+  },
+  "false_rate_persian": 0.006,
+  "false_rate_urdu": 0.004,
+  "kept_rate_persian": 0.18,
+  "kept_rate_urdu": 0.14,
+  "roots": 802,
+  "roots_many": 150,
+  "translators": [
+    "ur.ahmedali",
+    "ur.jalandhry",
+    "ur.jawadi",
+    "ur.junagarhi",
+    "ur.kanzuliman",
+    "ur.maududi",
+    "ur.najafi",
+    "ur.qadri"
+  ]
+}
