@@ -1,0 +1,58 @@
+{
+  "H2a": {
+    "n": 257,
+    "p_one_sided": 9.999000099990002e-05,
+    "rho": 0.416
+  },
+  "H2a_control_askari": {
+    "n": 155,
+    "p_one_sided": 9.999000099990002e-05,
+    "rho": 0.306
+  },
+  "H2a_control_ibn_faris": {
+    "n": 1375,
+    "p_one_sided": 0.021897810218978103,
+    "rho": 0.055
+  },
+  "H2a_control_poetry_frequency": {
+    "n": 257,
+    "p_one_sided": 9.999000099990002e-05,
+    "rho": 0.287
+  },
+  "H2b": {
+    "adjusted_difference": -0.016,
+    "mean_flag": 1.28,
+    "mean_other": 1.261,
+    "n_flag": 82,
+    "n_other": 1293,
+    "null_sd": 0.0657,
+    "p_two_sided": 0.8426157384261573
+  },
+  "H2b_control_askari": {
+    "adjusted_difference": -0.759,
+    "mean_flag": 3.333,
+    "mean_other": 4.184,
+    "n_flag": 6,
+    "n_other": 149,
+    "null_sd": 0.8997,
+    "p_two_sided": 0.42655734426557346
+  },
+  "H2b_control_jawzi": {
+    "adjusted_difference": 0.455,
+    "mean_flag": 5.189,
+    "mean_other": 5.079,
+    "n_flag": 15,
+    "n_other": 242,
+    "null_sd": 0.7267,
+    "p_two_sided": 0.52994700529947
+  },
+  "H2b_control_vs_legal": {
+    "legal_mean": 1.364,
+    "n_legal": 11,
+    "nature_mean": 1.28
+  },
+  "H2b_random_sets": {
+    "sd_of_difference": 0.065,
+    "smallest_difference_likely_seen_80pct": 0.182
+  }
+}
