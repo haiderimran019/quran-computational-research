@@ -1,0 +1,525 @@
+{
+  "dataset_name": "key_verses.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/citation_network.py",
+  "built_at_utc": "2026-12-20T13:30:28+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/canonical/translations.csv",
+      "sha256": "38d58071d9acfb64594995fe4399e52f10900285e5725314836614df96cf1984"
+    },
+    {
+      "path": "data/processed/world/tafsir_entries.csv",
+      "sha256": "ed47c0b2e2fe4a95616f6c3b16a6734700fa01dcdd7729c185e072f6fb591e38"
+    },
+    {
+      "path": "data/raw/quran-uthmani.txt",
+      "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/1.json",
+      "sha256": "6f4c9eae83623a50dceed99338b91bfddf72e78de456cd2c3eaf25d26ca68e8f"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/10.json",
+      "sha256": "62bff207115116cdf5b13d2e7959c2aeed4f5e45ad58e5b2ff2e528864c29050"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/100.json",
+      "sha256": "cea154453948c4647af4d26819a2608a76a4d4ad6660537de8084e04d9d1376d"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/101.json",
+      "sha256": "faba18be3b2220c359877027b91d02310ec8cc6571174f76d3a9661b2f61890d"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/102.json",
+      "sha256": "9c0eda439ab83d17b01cb381e078e3b1d029b2c940d6738736aabadde3311f19"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/103.json",
+      "sha256": "2f999d3f70547c07d221b9f3d48fdd938d7d1fc3e8bf0f7dc27714bc9f77f18c"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/104.json",
+      "sha256": "7f42a9c953cf87f3afa0c27c3f587409d57b7ef0c3df6647c3c89399e02270d6"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/105.json",
+      "sha256": "112b4255b996336a281f6af21477793379620f49823ce3450bd5b33b754d5dbc"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/106.json",
+      "sha256": "6c2924b58fc1252d84863cc05dd40b1b4fdebe39317e210d71b7795f4d5ca9c9"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/107.json",
+      "sha256": "e1dde199fef1a262b69e036028fcf8898017c5bff766ffc7d9a3998a1b9e2bba"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/108.json",
+      "sha256": "bfb7de0a845bc798099472bb3377b0fb64fc7acffad9bee1c027b084295e6321"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/109.json",
+      "sha256": "a17471a5231fcb2f22936767fdd515e988f83c7497b82895d584abf5671bc119"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/11.json",
+      "sha256": "db173a7f84ed1c57ed3969404e1357902a9764c7626a4b5dd7811136cd8156c4"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/110.json",
+      "sha256": "ea0b50d5f9710d4142ac22fae2a67a9ea65b394ac6b3565e8f305c49541352d2"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/111.json",
+      "sha256": "50d863b011b9e0da0e4659c4fda896e9010934cef02f1cfbab9f546e24e3d602"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/112.json",
+      "sha256": "bdbd468e80dcdf956c3957db40fbe0e84448c66407a518e827190c4a2c758039"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/113.json",
+      "sha256": "b26f2029783aa6141b6a26b79829e5eb40583438bea751c3f4558c1948547923"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/114.json",
+      "sha256": "cfb06f6eb0fd7c01a9b49432e10d607b7d5e74c68ca3939041ef605bcb13766c"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/12.json",
+      "sha256": "08761851de867b95b150a0e414ebe61dfe45ebb1e27b55954c7ab2479a51ef1b"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/13.json",
+      "sha256": "83a6152b5a5613a93186939eb30b4193d4292741737e1cfac7d73ec572baf8c5"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/14.json",
+      "sha256": "23218c4e9a80217925a7b3a53fed98b98dfdf4f5439e7fa8a30eb3812e041cce"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/15.json",
+      "sha256": "32bd8111f37fd96a3a7ca3c36813967616b95180c882d87f564b36fd86bf1151"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/16.json",
+      "sha256": "0e0d49fdb24c4bb2a303eb6e3e9c38e23b24a94188c7acff71caef7e8a2e3db9"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/17.json",
+      "sha256": "22bdbdb3ecf2255aa3b7e237dda2c48c99dafe978182f59e73adcf29cf447866"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/18.json",
+      "sha256": "614c2997a0775c05d89ac666f159bd6454665887f722715267db913b46d2813e"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/19.json",
+      "sha256": "d3c92a1b2eea5c951c9473c7f7f771fc7dd75f342f61c752042fbb90e1110715"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/2.json",
+      "sha256": "d921b10fc5005258213130a285b9a7541165702b537025cf92fca3d91e811dc4"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/20.json",
+      "sha256": "d4be49e851d7a4e11ae2eefa34d38d0afc9f5c69a630a041b40288b3c804d93c"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/21.json",
+      "sha256": "22072bb2d77d3f3bbbbe7f16e498801953510b1381a01a2d4cb2ec8ec9a623c5"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/22.json",
+      "sha256": "13faeb7a072a8c5c43ab2a91cbfef13ec29a0092b574ca8d7f239755d057f859"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/23.json",
+      "sha256": "6c95ba6f97a99b14b3b970c2786c4fa0fb0993e9d6d79e8da5196c0a5b0561b3"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/24.json",
+      "sha256": "94370004cc43ebc4ff4790f3485510c91d727ed1036260c84bf59e381a389e9d"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/25.json",
+      "sha256": "74539666f43a5806e7d2c08071312480c09af4fe3c556fe8dc431c086dff323e"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/26.json",
+      "sha256": "b1f4ec6858ebc8b47509ca852881ba5f66ca1286118d0b444ebea95a226aa13d"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/27.json",
+      "sha256": "109cf217672a4aac749905fabd8938b300912537b6b3484ea10dd5f439048442"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/28.json",
+      "sha256": "463f81e8172e595f02a2219f68814854fae60553ddb9f8195e0c78c57341bf8f"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/29.json",
+      "sha256": "738bb1ee879dd460b36fa5441670a5182db810d13ae83101a917b82b1299fb6f"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/3.json",
+      "sha256": "3287f28ac479a0b05db699c67b22cf49f68138d54fddfa363a9bd8b7fc01e9fa"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/30.json",
+      "sha256": "f548e9c065730c53fe0d961febb214c3758c75f6c6343bb82291433a8fcbdeb7"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/31.json",
+      "sha256": "3dcf5948a770dce48b3478761839eda2ea845c7811eda06feaef414e5f9ced29"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/32.json",
+      "sha256": "c91198a384571e24ad1e10bba82dc8a65201d3233f07ab40f301974297c1e279"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/33.json",
+      "sha256": "b78d1221797f5d58acd2771f8b5abf54c9ff0b917833ff73fc4eaac070842e12"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/34.json",
+      "sha256": "c6a73997e3150e631df2ab9867ac9f12bfef5a351cc3ae30215ccd87c1cb7b7c"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/35.json",
+      "sha256": "00e780fc9a06521b34decbc7bed436cc8817e6432cfecaf9799fe5e8fcda2a7b"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/36.json",
+      "sha256": "4e75d730de169066712bc191a5f7e41f42e9527cfe8731d774550708558483d1"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/37.json",
+      "sha256": "0062da7d08cb5f9512451c1560b75e4421a4acf3e98c34eb610a42a6b5c42112"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/38.json",
+      "sha256": "59999d404e9fda98cce3fb9f02fdef42babc1e388482245d51671efa1775d04c"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/39.json",
+      "sha256": "32e3c0bed3c6e50290c6c55e08d41d315643c86939e9a599dfeefec9f958a0de"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/4.json",
+      "sha256": "6876c69aefe02352957b045a538d40b8adc3f97f5acbf1010d67592a9ea3d872"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/40.json",
+      "sha256": "bad9ead86f2bb7989932fc5027d098d7d7a5c8e5b0e33ffe4db5383696db2d2d"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/41.json",
+      "sha256": "a3f9fcdeb4e0933dd26b62d5656ca874a31bc59ae002b3da299e7212e6bb4d8c"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/42.json",
+      "sha256": "37b9156c3e1dcf9a75864fc31833196d1531f9c3288734157a99253579a17c40"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/43.json",
+      "sha256": "de1493b80fa2adb158fd731ef3990fdbe0c148e2ac7a229454f35d6a7b7df487"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/44.json",
+      "sha256": "6f2a0ba60ef7643f7f32adb411915de8720baae94fd83b1b9832355672f747cb"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/45.json",
+      "sha256": "4d9f534151b8e3e6ef8fc07925b10ea5107af60c01f8802e45beb29da7260b10"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/46.json",
+      "sha256": "4b9364b6ca73614ace30142c608a6bf12f678328a320d70604fdcc05abcddc5d"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/47.json",
+      "sha256": "91e19622eec6794f318d8c51aa1bdfe7ee61f7b87da9415cdd502915f7754ea1"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/48.json",
+      "sha256": "d0b787ec19ab74792aa34fe01936d4cb6588e9d37396eb8f5d1ee49466b11ac2"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/49.json",
+      "sha256": "89159e7ea905ef40c6e0a82f906c982a8ebfedea5bbf00c8447928a612cf2eca"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/5.json",
+      "sha256": "086e087d37ff2505e4dfb0d439fc1654f703e104c458edef132b0dccc9f35179"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/50.json",
+      "sha256": "1f599be820cb480c7763f385765487b0f29302a4976544c891af4d09f4569f57"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/51.json",
+      "sha256": "88b35b8d4c739788f019d0321a60e24468677cf016b66c656a0ff87f02e72695"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/52.json",
+      "sha256": "ca76f10c0f690ff7d0d15e14402c8fb2319d59084bf755e399b7c8fc7ca85232"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/53.json",
+      "sha256": "9b491ce813ca69d1eea8dca2c9d4a0b060a46c72ef9c8015e6bc6a76a59f1b98"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/54.json",
+      "sha256": "9f35e7936953873a275015bd1bf8a3a2efa749772e8494ff6256da780a6c25ed"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/55.json",
+      "sha256": "44431fb9fdc0e0aa061657116a182904648f5f2dc3bf18d8b7eb71912a348933"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/56.json",
+      "sha256": "2a6e5b8fa23f3b729ebee7f62cb0105ec0cd64dc0c7f8d999b0ca2e2d9e6dece"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/57.json",
+      "sha256": "bff7ef34f3453057717d0309e9cd3a1e13c36bb9ec118580bdd5b7fb147cd2f8"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/58.json",
+      "sha256": "cd3c8e6b5bdb0037505218abf55eed1ecdb6d89f03fb4db87718332c01f56bdf"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/59.json",
+      "sha256": "febe5173ceb00a782abb787bbcf3d569e6200a8c0ad1544a4a35cc1fd890b4ab"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/6.json",
+      "sha256": "6edd1fa0db97a6ad333b7d0849ae3150dca7003e004ffae1f0edb41acb42a324"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/60.json",
+      "sha256": "016c71e227c2c50a0bc86fdf7a5b825e94fafe0924b16a596f124312009db3f6"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/61.json",
+      "sha256": "c2bb7cc75b088af30db258a571d16f3c4d266d7cb35d893700525c198a0a16de"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/62.json",
+      "sha256": "4c535184a57b0733c4a97cd74f6159e0ec8d5ad9db2453a2d0788a920283e8a0"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/63.json",
+      "sha256": "fac14b8e07f826ed406e37d82727138d416f7ce6d6ce6c8b46c3ca5a81a4f693"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/64.json",
+      "sha256": "0f9ad22437b7ed08628ef4e5f0737a83367a42cbdce30fc03eb16aeb5df94f2f"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/65.json",
+      "sha256": "e686e265942043cf9bfa358db2d3b8bcde443d946e0166965cda7ff6bee6dad2"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/66.json",
+      "sha256": "e646183cadee48d5ece5cb7180a7dbfdafffbf91e46c739a4081008f7ddfdddb"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/67.json",
+      "sha256": "29df3f4620f95a82e0b3ad15e9445590314ac2d786bfe1e56b0fc726379d1e70"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/68.json",
+      "sha256": "31db5c3768e9ca59724041ee8d73506c5780d68ad2235279c99d3a1770e040c0"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/69.json",
+      "sha256": "0f32c32e32a135595bd4d9e9b3d362cce67ebeda9bc89b02495a8288ace40bad"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/7.json",
+      "sha256": "563b6dd02e303079f3263577b1a7b3489a4d9cdffe08c47ee152f12bafb2d93e"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/70.json",
+      "sha256": "79b8704dff87bc920adc8d09b142c0f576de7d626e92c69828398490258a9ec0"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/71.json",
+      "sha256": "b35d8c15de2191e7c809eee346f2da2ad0a698de3f9e7ca757ed5285deb9dc24"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/72.json",
+      "sha256": "33950e39a96d14dea238df167c50f8bb056b53cf3bd2e0fa8dedc994e15dae7d"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/73.json",
+      "sha256": "f582368b57a5e7130c4c42f0147ce7a8e305c161795ffaf9a92f389d7693e273"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/74.json",
+      "sha256": "c46eecaa6f7ecfcc95dfd3c592a7cff6f3a51f97d8f77d2900d8d5b73663c431"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/75.json",
+      "sha256": "2c787a14acd4cf49e46e150df5c46835b449c48251363f33ee96eaa1fdc2b3fc"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/76.json",
+      "sha256": "3c8cd58422ecb88a09e2baec808156a5803462b6ca8da258986add382007d43f"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/77.json",
+      "sha256": "a34edaedb1176b824626ed2917e89154dc01d6b2a45ebddd08b3202507902f8a"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/78.json",
+      "sha256": "52fe162efe3a7d5eb069f30080bc53bc69978e8d8b7973a4eb2ee62fb8b3e48a"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/79.json",
+      "sha256": "0a10ca494de541ba16cc75f7366a1d60ee8ed45228a224231fe1d9bb194ff48e"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/8.json",
+      "sha256": "4aeebcb1d08ef1a8b6e85a46d7c628411e53fd0eb890d06b77de1c8db00b4e88"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/80.json",
+      "sha256": "a98e8811a54a55d9b1f48d64dee32ecd12de982c482d107aeac79b27d437a1a6"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/81.json",
+      "sha256": "e19fd09960125afe86899eaafdfe7c0727896692e1a647a7d55fa5394100cae7"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/82.json",
+      "sha256": "1722d004ea53a64f36e7f8e2ff913e9a0db276c3810aa56c11d9dafffde8932a"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/83.json",
+      "sha256": "f00bc8638e93d277ae6a523e7a3a1689f5c58c02f989388091360625567c5cbc"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/84.json",
+      "sha256": "4577569419e964213da1f65bc4835a0683191b07eeae42a17a0eef790f5da2d2"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/85.json",
+      "sha256": "57d3975a8c138a5c22217eab9259e4dbe2ac24b6664f362fabe1fe4d4a729153"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/86.json",
+      "sha256": "2bc265f3a795942b0dfd2c86b00eebf194b042ae6a59819e82163435318f9b0b"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/87.json",
+      "sha256": "8184011bfc336dd387cb9fea98605d5f38ff3c4996cfb687bf92e8d0708d465f"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/88.json",
+      "sha256": "c86d7189deeb0812ac40f468db15ec82c6cb9ee062d33c81196118ed7f7b39da"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/89.json",
+      "sha256": "39407861962d960ab9ae58066c790ee84bd89a08409ef189152657e96bf84f17"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/9.json",
+      "sha256": "62a785a416fd7d9558fc0a2a94c85536e9fa26cbad1c6d1e284b7711c4862ae9"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/90.json",
+      "sha256": "a6abc6c09217b45efac028d6591def8b5262e14083b7af6d98641a1ae07da244"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/91.json",
+      "sha256": "6803f092ff07b3e6a4a44a0134c33c810ada1264c3b1a5eddc93bdad8681aeef"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/92.json",
+      "sha256": "6e0abde24a6cb0542b5398609808d7c04d5c5334c1b950876fcee074c677a060"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/93.json",
+      "sha256": "3bf5c3536a9a2c741ced909a5c33368de52e9720adecec9d4831d6a8cff0b7a8"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/94.json",
+      "sha256": "f71fa072b137647c29354c080b0d7ceea82584146dae0cc626f283711c62166e"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/95.json",
+      "sha256": "bae0b3d2e77ad57795749fd4d0e148be47876f28a94751c4174e6e965b4e511c"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/96.json",
+      "sha256": "30c8616c18d16882d3a6c6a6d98ca19687b81824d8a050d5bc088aca843f390f"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/97.json",
+      "sha256": "5fbd7af001cf45b86cb582020fc88aae7d68267352fd45395bac2b83077492aa"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/98.json",
+      "sha256": "c85a21ecf1b6583dce52fc092eda5068a733b3ff87f8539428f807bb21cf2b94"
+    },
+    {
+      "path": "data/raw/github/quran-bil-quran/app/data/tafsirs/ibn-kathir-ur/99.json",
+      "sha256": "9e197cde3fd03cb2bc07baf4596c146494076e2159e5bd97f7ddeb2c0cd4f27f"
+    }
+  ],
+  "output_sha256": "858ff59c2685821ad24ed07e67ea1e9d422199fa61fa760b5f4a395cff5b639e",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "ayah_word_count": {
+      "dtype": "int64",
+      "description": "Words."
+    },
+    "nature": {
+      "dtype": "bool",
+      "description": "Strict nature mention."
+    },
+    "times_cited": {
+      "dtype": "int64",
+      "description": "Passages citing this ayah."
+    }
+  },
+  "status": "exploratory (planned, not pre-registered)",
+  "parameters": {
+    "seed": 20261221,
+    "n_perm": 10000,
+    "top": 62,
+    "common_root_ayahs": 100
+  }
+}
