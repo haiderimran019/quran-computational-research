@@ -27,7 +27,8 @@ S1, S4 and S5 could be a short note on negative results. They are not a paper on
 
 1. **Decide on the repository.** It is public. The README says texts with unclear rights must stay private, and older commits contain some.
 2. A tafsir scholar: school and method tags, and the 21 topic summaries.
-3. Two readers for the check sheets in `docs/review/kg/`.
+3. Two independent readers for the check sheets in `docs/review/kg/`. A first reading inside the project is done (see phase6.md):
+   the ruling and nature labels are too broad. Any new study needs better labels, written down before it runs.
 4. A real literature search in Arabic, Urdu, Persian and Turkish.
 5. Seven science papers cited by title only (listed in [phase4.md](phase4.md)). No test uses them.
 

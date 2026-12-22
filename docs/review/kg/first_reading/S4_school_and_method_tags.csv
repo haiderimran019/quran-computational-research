@@ -1,0 +1,85 @@
+﻿id,work,author,death_ah,tradition_we_wrote,method_we_wrote,tradition_right_yes_no,method_right_yes_no,correction
+1,mujahid,Mujahid b. Jabr,104,sunni,mathur,yes,yes,
+2,zayd,Zayd b. Ali (attributed),120,zaydi,gloss,yes,yes,
+3,muqatil,Muqatil b. Sulayman,150,sunni,mathur,yes,unsure,Mostly his own narrative with few chains; his standing is disputed
+4,thawri,Sufyan al-Thawri,161,sunni,mathur,yes,yes,
+5,sanani,Abd al-Razzaq al-Sanani,211,sunni,mathur,yes,yes,
+6,hawwari,Hud al-Huwwari,280,ibadi,mathur,yes,yes,
+7,tustari,Sahl al-Tustari,283,sunni,sufi,yes,yes,
+8,hibari,al-Hibari,286,shii,mathur,yes,yes,"Shii, often counted as Zaydi"
+9,furat,Furat al-Kufi,300,shii,mathur,yes,yes,"Shii, possibly Zaydi"
+10,nasai,al-Nasai,303,sunni,mathur,yes,yes,
+11,tabari,al-Tabari,310,sunni,mathur,yes,yes,
+12,qummi,Ali b. Ibrahim al-Qummi,329,shii,mathur,yes,yes,Death date uncertain (alive in 307)
+13,sijistani,Abu Bakr al-Sijistani,330,sunni,gloss,yes,yes,
+14,maturidi,al-Maturidi,333,sunni,ray,yes,yes,
+15,tabarani,al-Tabarani (attributed),360,sunni,mathur,yes,unsure,Attribution to al-Tabarani is doubted
+16,samarqandi,al-Samarqandi,375,sunni,mathur,yes,yes,
+17,zamanin,Ibn Abi Zamanin,399,sunni,mathur,yes,yes,
+18,sulami,al-Sulami,412,sunni,sufi,yes,yes,
+19,thalabi,al-Thalabi,427,sunni,mathur,yes,yes,
+20,makki,Makki b. Abi Talib,437,sunni,mathur,yes,yes,
+21,mawardi,al-Mawardi,450,sunni,ray,yes,unsure,Collects opinions without chains; fits neither tag well
+22,tusi,al-Tusi,460,shii,ray,yes,yes,
+23,qushayri,al-Qushayri,465,sunni,sufi,yes,yes,
+24,wahidi,al-Wahidi (al-Wajiz),468,sunni,gloss,yes,yes,
+25,baghawi,al-Baghawi,516,sunni,mathur,yes,yes,
+26,zamakhshari,al-Zamakhshari,538,mutazili,linguistic,yes,yes,
+27,ibn_atiyya,Ibn Atiyya,546,sunni,ray,yes,yes,
+28,tabarsi,al-Tabarsi,548,shii,ray,yes,yes,
+29,ibn_jawzi,Ibn al-Jawzi,597,sunni,mathur,yes,yes,
+30,ibn_jawzi_gharib,Ibn al-Jawzi (Tadhkira),597,sunni,gloss,yes,yes,
+31,baqli,Ruzbihan al-Baqli,606,sunni,sufi,yes,yes,
+32,razi,Fakhr al-Din al-Razi,606,sunni,ray,yes,yes,
+33,kubra,Najm al-Din Kubra,618,sunni,sufi,yes,yes,
+34,ibn_abdsalam,al-Izz b. Abd al-Salam,660,sunni,ray,yes,unsure,"Shortens al-Mawardi, same problem"
+35,rasani,al-Rasani,661,sunni,mathur,yes,unsure,"Mixes reports, grammar and law"
+36,qurtubi,al-Qurtubi,671,sunni,legal,yes,yes,
+37,baydawi,al-Baydawi,685,sunni,ray,yes,yes,
+38,nasafi,al-Nasafi,710,sunni,ray,yes,yes,
+39,jilani,al-Jilani (attributed),713,sunni,sufi,yes,yes,Text is usually credited to al-Nakhjawani (d. about 920); check author and date
+40,khazin,al-Khazin,725,sunni,mathur,yes,yes,
+41,nisaburi,al-Nisaburi,728,sunni,ray,yes,yes,
+42,kashani,al-Kashani (printed as Ibn Arabi),736,sunni,sufi,unsure,yes,Sunni or Shii is disputed
+43,ibn_juzayy,Ibn Juzayy,741,sunni,ray,yes,yes,
+44,abu_hayyan_nahr,Abu Hayyan (al-Nahr),754,sunni,linguistic,yes,yes,
+45,abu_hayyan,Abu Hayyan,754,sunni,linguistic,yes,yes,
+46,samin,al-Samin al-Halabi,756,sunni,linguistic,yes,yes,
+47,ibn_kathir,Ibn Kathir,774,sunni,mathur,yes,yes,
+48,ibn_arafa,Ibn Arafa,803,sunni,ray,yes,yes,
+49,firuzabadi,al-Firuzabadi (Tanwir al-miqbas),817,sunni,mathur,yes,yes,Presented as Ibn Abbas through al-Kalbi; weak chain
+50,aqam,al-Aqam,850,zaydi,ray,yes,unsure,Not sure of the method
+51,jalalayn,al-Mahalli and al-Suyuti,864,sunni,gloss,yes,yes,"al-Suyuti died in 911, so 864 fits only the first author"
+52,thaalibi,al-Thaalibi,875,sunni,mathur,yes,unsure,"Mainly shortens Ibn Atiyya, whom we tag ray"
+53,ibn_adil,Ibn Adil,880,sunni,ray,yes,yes,
+54,biqai,al-Biqai,885,sunni,ray,yes,yes,
+55,suyuti,al-Suyuti,911,sunni,mathur,yes,yes,
+56,kazaruni,al-Kazaruni,923,sunni,ray,yes,yes,
+57,abu_suud,Abu al-Suud,951,sunni,ray,yes,yes,
+58,sadra,Mulla Sadra,1050,shii,ray,yes,yes,More exactly philosophical and mystical
+59,fayd,al-Fayd al-Kashani,1090,shii,mathur,yes,yes,
+60,bahrani,al-Bahrani,1107,shii,mathur,yes,yes,
+61,haqqi,Ismail Haqqi,1127,sunni,sufi,yes,yes,
+62,ibn_ajiba,Ibn Ajiba,1224,sunni,sufi,yes,yes,
+63,sawi,al-Sawi,1241,sunni,ray,yes,yes,
+64,shawkani,al-Shawkani,1250,sunni,ray,yes,yes,Zaydi by upbringing; combines reports and reasoning
+65,alusi,al-Alusi,1270,sunni,ray,yes,yes,
+66,janabidhi,al-Janabidhi,1327,shii,sufi,yes,yes,
+67,qasimi,al-Qasimi,1332,sunni,modern,yes,yes,
+68,atfayyish_taysir,Atfayyish (Taysir),1332,ibadi,ray,yes,yes,
+69,atfayyish,Atfayyish (Himyan),1332,ibadi,ray,yes,yes,
+70,manar,Rashid Rida (al-Manar),1354,sunni,modern,yes,yes,
+71,saadi,al-Saadi,1376,sunni,modern,yes,yes,
+72,muntakhab,Azhar committee (al-Muntakhab),1381,sunni,modern,yes,yes,
+73,shinqiti,al-Shinqiti,1393,sunni,legal,yes,yes,"Explains the Quran by the Quran, with much law"
+74,ibn_ashur,Ibn Ashur,1393,sunni,linguistic,yes,yes,
+75,tabatabai,al-Tabatabai,1402,shii,modern,yes,yes,
+76,qattan,al-Qattan,1404,sunni,modern,yes,yes,
+77,sharawi,al-Sharawi,1419,sunni,modern,yes,yes,
+78,wasit,Sayyid Tantawi (al-Wasit),1431,sunni,modern,yes,yes,
+79,hawmad,Asad Hawmad,1432,sunni,modern,yes,yes,
+80,jazairi,Abu Bakr al-Jazairi,1439,sunni,modern,yes,yes,
+81,sabuni_ahkam,al-Sabuni (Ahkam),1442,sunni,legal,yes,yes,
+82,sabuni,al-Sabuni (Safwa),1442,sunni,modern,yes,yes,
+83,sabuni_ibnkathir,al-Sabuni (abridged Ibn Kathir),1442,sunni,mathur,yes,yes,
+84,khalili,al-Khalili,1447,ibadi,modern,yes,yes,Death date not checked
