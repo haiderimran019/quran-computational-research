@@ -11,3 +11,13 @@ Open in Excel or Google Sheets and fill the empty columns with yes or no. Do not
 | S5_urdu_kept_words | 60 | Reads Urdu | Did the program see the kept Arabic word correctly? |
 
 Two people should fill each sheet separately, so that their agreement can be measured.
+
+## First reading
+
+`first_reading/` holds a filled copy of every sheet. It was filled inside the project, by the same side that built the
+studies, so it is **not** one of the two independent readings. The sheets here stay blank: fill them before you look at it.
+"unsure" is used where we could not decide. Rules used:
+
+* **Ruling:** the verse commands, bans or allows a specific act. General calls ("fear God", "respond to your Lord") are "no".
+* **Nature:** the verse is about physical things (sky, sea, plants, the body), also at the end of time. Passing mentions are "no".
+* **Roots right:** both roots must be right. Particles have no root, so a root for them is wrong.

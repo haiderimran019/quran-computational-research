@@ -72,7 +72,23 @@ assistant and found nothing in Hindi script, as it should. Only 119 roots qualif
 ## For people to check
 
 Sheets are in [docs/review/kg](../docs/review/kg/): 60 authority names (S1), 60 ruling/nature verses (S2), 80 flexible
-matches with a separate key (S3), 84 school and method tags (S4), 60 Urdu words (S5). Nobody has filled them in yet.
+matches with a separate key (S3), 84 school and method tags (S4), 60 Urdu words (S5).
+
+**First reading** (done inside the project, not independent; `src/kg/studies/sheet_scores.py`):
+
+| Sheet | Result |
+|---|---|
+| S1 names | 57 of 60 right. Three wrong: Ata b. al-Saib, the Sufi Ibn Ata, and a man called al-Dahhak in a story |
+| S2 ruling label | Only **10 of 30** verses the program calls "ruling" give a specific ruling; 3 of 30 others do too |
+| S2 nature label | Only **14 of 30** verses the program calls "nature" are about nature; 0 of 30 others |
+| S3 matches | Both roots right in 38 of 80. The text really says the claimed fact in **1 of 80** |
+| S4 tags | School: 83 right, 1 unsure. Method: 77 right, 7 unsure. Needs a scholar |
+| S5 Urdu words | 59 of 60 right |
+
+**What this changes.** The ruling label marks any plural command or "O you who believe"; the nature label marks any
+nature word. Both are broad stand-ins. They blur S2, and the nature label also blurs S1 and S4, so a real effect
+could be hidden. Those "not supported" results are therefore weaker evidence of "no effect" than they look. The results
+themselves are unchanged: we did not rerun anything with new labels, because the results were already known.
 
 ## Could misrepresent the Qur'an, tafsir or hadith
 
