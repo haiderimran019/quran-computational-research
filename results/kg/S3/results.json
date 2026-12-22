@@ -1,0 +1,43 @@
+{
+  "H3a": {
+    "null_share": 0.062,
+    "p_one_sided": 9.999000099990002e-05,
+    "share_attested": 0.935
+  },
+  "H3a_control_shuffled_claims": 0.052,
+  "H3a_seen_verses": [
+    10,
+    12
+  ],
+  "H3a_unseen_verses": [
+    19,
+    19
+  ],
+  "H3b": {
+    "attested_claims": 29,
+    "null_share": 0.388,
+    "p_one_sided": 0.0001999600079984003,
+    "share_used_by_2_authors": 0.862
+  },
+  "H3b_by_control: random verse": {
+    "claims": 5,
+    "null_share": 0.021,
+    "share": 0.8
+  },
+  "H3b_by_control: same root elsewhere": {
+    "claims": 24,
+    "null_share": 0.464,
+    "share": 0.875
+  },
+  "H3b_seen_verses": [
+    8,
+    10
+  ],
+  "H3b_unseen_verses": [
+    17,
+    19
+  ],
+  "claims": 31,
+  "poetry_claims_with_sense_near_root": 2,
+  "tafsirs_before_700": 37
+}

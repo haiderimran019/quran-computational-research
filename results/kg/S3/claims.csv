@@ -1,0 +1,32 @@
+id,verse,root,modern_claim,in_early_dictionary,authors_before_700,earliest_author_death,works,control_kind,control_share,read_before_test,poetry_uses_of_root,poetry_uses_near_sense
+1,51:47,وسع,the sky is being widened,True,4,310.0,tabari mawardi tusi ibn_atiyya,same root elsewhere,0.143,True,6,0
+2,21:30,رتق,one joined mass,False,17,150.0,muqatil thawri hawwari tabari maturidi tabarani zamanin thalabi makki mawardi tusi baghawi ibn_atiyya tabarsi ibn_abdsalam qurtubi baydawi,random verse,0.005,True,0,0
+3,23:14,علق,something that clings,True,0,,,same root elsewhere,0.2,True,12,0
+4,23:14,علق,a leech,True,0,,,same root elsewhere,0.0,True,12,0
+5,79:30,دحو,egg-shaped or round,True,4,310.0,tabari tusi tabarsi qurtubi,random verse,0.045,False,0,0
+6,57:25,نزل,came down from the sky,True,11,333.0,maturidi thalabi mawardi tusi baghawi zamakhshari tabarsi razi ibn_abdsalam rasani qurtubi,same root elsewhere,0.405,True,53,0
+7,78:7,وتد,driven deep and firm,False,0,,,same root elsewhere,1.0,True,0,0
+8,6:125,حرج,tightness (breathing),True,18,150.0,muqatil hawwari tabari qummi maturidi tabarani zamanin thalabi makki tusi baghawi ibn_atiyya tabarsi ibn_jawzi razi kubra qurtubi baydawi,same root elsewhere,1.0,False,3,0
+9,24:40,لجج,deep water,True,17,150.0,muqatil sanani hawwari tabari tabarani samarqandi zamanin thalabi makki tusi baghawi ibn_atiyya tabarsi razi ibn_abdsalam qurtubi baydawi,same root elsewhere,0.333,False,7,0
+11,15:22,لقح,pollination of plants,True,11,310.0,tabari sijistani maturidi tabarani thalabi makki mawardi baghawi ibn_atiyya ibn_jawzi_gharib qurtubi,random verse,0.03,True,5,0
+12,41:11,دخن,vapour or gas,True,5,375.0,samarqandi thalabi wahidi baghawi tabarsi,same root elsewhere,1.0,True,5,0
+13,21:33,فلك,a circular path,True,10,150.0,muqatil hawwari maturidi samarqandi thalabi mawardi baghawi ibn_jawzi razi qurtubi,same root elsewhere,0.083,True,0,0
+14,21:33,سبح,moving through a medium,True,6,310.0,tabari maturidi makki ibn_atiyya tabarsi ibn_jawzi,same root elsewhere,0.14,True,3,0
+15,86:11,رجع,returning rain,True,27,104.0,mujahid zayd muqatil sanani hawwari tustari tabari qummi sijistani maturidi samarqandi zamanin thalabi makki mawardi tusi qushayri baghawi ibn_atiyya tabarsi ibn_jawzi ibn_jawzi_gharib razi ibn_abdsalam rasani qurtubi baydawi,same root elsewhere,0.01,False,20,0
+16,86:12,صدع,a crack or fault,True,6,516.0,baghawi tabarsi ibn_jawzi razi qurtubi baydawi,same root elsewhere,0.25,False,5,0
+17,81:15,خنس,hiding or withdrawing,True,8,310.0,tabari tabarani samarqandi thalabi razi rasani qurtubi baydawi,same root elsewhere,1.0,False,2,0
+18,81:16,كنس,sweeping,True,4,427.0,thalabi zamakhshari razi baydawi,random verse,0.0,False,1,0
+19,86:3,ثقب,piercing,True,0,,,same root elsewhere,0.0,False,2,0
+20,75:4,بنن,fingertips,True,6,120.0,zayd muqatil tabari qummi ibn_atiyya qurtubi,same root elsewhere,1.0,False,8,1
+21,51:49,زوج,partners or opposites,True,5,310.0,tabari maturidi mawardi razi ibn_abdsalam,same root elsewhere,0.183,False,2,0
+22,23:12,سلل,something drawn out,True,13,150.0,muqatil sanani tabari sijistani tabarani makki mawardi tusi ibn_jawzi_gharib ibn_jawzi ibn_abdsalam rasani qurtubi,same root elsewhere,0.5,False,0,0
+23,76:2,مشج,a mixture,True,23,120.0,zayd muqatil sanani tabari sijistani maturidi tabarani samarqandi zamanin thalabi makki mawardi tusi qushayri baghawi ibn_atiyya tabarsi ibn_jawzi razi kubra ibn_abdsalam qurtubi baydawi,random verse,0.0,False,0,0
+24,24:43,زجو,driving gently,True,15,120.0,zayd muqatil tabari maturidi samarqandi thalabi makki tusi wahidi baghawi zamakhshari ibn_atiyya ibn_jawzi_gharib ibn_abdsalam qurtubi,same root elsewhere,1.0,True,4,0
+25,24:43,ركم,piled in layers,True,17,120.0,zayd hawwari tabari sijistani maturidi tabarani samarqandi zamanin thalabi makki tusi wahidi baghawi tabarsi ibn_jawzi qurtubi baydawi,same root elsewhere,1.0,True,0,0
+26,27:88,مرر,moving along,True,10,310.0,tabari tabarani thalabi makki baghawi zamakhshari ibn_atiyya ibn_jawzi rasani qurtubi,same root elsewhere,0.194,False,194,2
+27,88:20,سطح,spread out,True,1,597.0,ibn_jawzi,random verse,0.03,False,0,0
+28,16:15,ميد,swaying,True,14,120.0,zayd muqatil sijistani maturidi tabarani samarqandi thalabi baghawi zamakhshari tabarsi razi kubra qurtubi baydawi,same root elsewhere,1.0,False,0,0
+29,21:104,طوي,folding up,True,4,360.0,tabarani thalabi razi qurtubi,same root elsewhere,0.333,False,4,0
+30,77:8,طمس,losing light,True,16,120.0,zayd qummi sijistani maturidi tabarani samarqandi thalabi makki mawardi tusi qushayri baghawi ibn_jawzi ibn_abdsalam rasani qurtubi,same root elsewhere,0.5,False,0,0
+31,81:1,كور,wrapped or darkened,True,19,150.0,muqatil sanani hawwari tabari sijistani maturidi tabarani samarqandi zamanin thalabi makki qushayri wahidi baghawi tabarsi ibn_jawzi razi qurtubi baydawi,same root elsewhere,0.0,False,0,0
+32,29:41,وهن,weakness,True,7,150.0,muqatil samarqandi tusi zamakhshari tabarsi rasani qurtubi,same root elsewhere,0.857,False,18,0
