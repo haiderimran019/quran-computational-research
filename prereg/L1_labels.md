@@ -11,7 +11,8 @@ Seen beforehand: the results of S1, S2 and S4, and the first reading of 60 verse
 | Nature | any word from a nature word list | 1,735 | 14 of 30 (30-64 %) |
 
 192 verses carry both labels. The 60 verses read carried only one, so these rates do not cover the 192. The program also
-misses rulings: 3 of the 30 nature verses held one.
+misses rulings: 3 of the 30 nature verses held one. The first reading counted nature at the end of time as nature. Under the rule below, 69:16 and 18:47 drop out, so
+the nature figure would be 12 of 30.
 
 ## The two questions
 
@@ -19,8 +20,8 @@ Each verse gets two separate grades. A verse can score 2 on both.
 
 | Grade | Ruling | Nature |
 |---|---|---|
-| **2** | Commands, bans, allows or sets a rule for a **specific act** | A physical thing or process is **what the verse is about**, or what it points to as a sign |
-| **1** | A **general** call: fear God, obey, be patient, remember | Nature is only a comparison, a setting, a passing mention or a fixed phrase |
+| **2** | Commands, bans, allows or sets a rule for a **specific act** | A physical thing or process **of the present world** is what the verse is about, or what it points to as a sign |
+| **1** | A **general** call: fear God, obey, be patient, remember | Nature is only a comparison, a setting, a passing mention or a fixed phrase, or belongs to the end of the world or the hereafter |
 | **0** | Neither | No nature |
 
 A tag is added where it applies: `story` (command to people in a story), `prophet` (addressed to the Prophet), `abrogation`
@@ -37,7 +38,8 @@ A tag is added where it applies: `story` (command to people in a story), `prophe
 | 36:36 pairs of what the earth grows | 0 | 2 | Nature as a sign |
 | 10:68 "all in the heavens and the earth" is His | 0 | 1 | Fixed phrase about ownership |
 | 21:47 weight of a mustard seed | 0 | 1 | Comparison |
-| 69:16 the sky splits | 0 | 2 `end_time` | About the sky, but not today's world |
+| 69:16 the sky splits | 0 | 1 `end_time` | About the sky, but not the present world |
+| 78:30 taste the punishment; rivers of Paradise, fire of Hell | 0 | 0, or 1 `end_time` if a physical thing is named | The hereafter, not the present world |
 
 The rules use the plain wording of the verse. They never use modern science, a tafsir's scientific reading, or our results.
 
@@ -61,8 +63,8 @@ The rules use the plain wording of the verse. They never use modern science, a t
 
 ## How the labels may be used
 
-* **Main contrast:** grade 2 against grade 0. Grade 1 is left out. `story` and `end_time` verses are in the main version and
-  out in one planned check.
+* **Main contrast:** grade 2 against grade 0. Grade 1 is left out. Two planned checks: one leaves out `story` verses;
+  one moves verses about nature at the end of the world (`end_time`) from grade 1 to grade 2.
 * **S1, S2 and S4 may be run again only as sensitivity checks.** Their results are known, so a new p-value cannot confirm
   anything. All three are reported together, whatever they show, next to the original results, which stay the main ones.
 * **A real confirmation needs a new question or data nobody here has looked at**, and its own plan in this folder.
