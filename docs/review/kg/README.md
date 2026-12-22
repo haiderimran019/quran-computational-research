@@ -21,3 +21,7 @@ studies, so it is **not** one of the two independent readings. The sheets here s
 * **Ruling:** the verse commands, bans or allows a specific act. General calls ("fear God", "respond to your Lord") are "no".
 * **Nature:** the verse is about physical things (sky, sea, plants, the body), also at the end of time. Passing mentions are "no".
 * **Roots right:** both roots must be right. Particles have no root, so a root for them is wrong.
+
+## L1: new ruling and nature labels
+
+`L1/` holds 300 verses for two independent readers, with its own [guide](L1/README.md). Plan: `prereg/L1_labels.md`.
