@@ -24,6 +24,7 @@ def build() -> None:
                 n += 1
         info.append((path.stem, path.stem[:2], name[1].strip() if name else "", n))
     t = pd.DataFrame(rows, columns=["translation", "lang", "surah", "ayah", "text"])
+    PRIVATE.mkdir(parents=True, exist_ok=True)
     t.to_parquet(PRIVATE / "translations.parquet", index=False)
     i = pd.DataFrame(info, columns=["translation", "lang", "translator", "verses"])
     i.to_csv(PUBLIC / "translations_index.csv", index=False)
