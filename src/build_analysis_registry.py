@@ -140,6 +140,69 @@ FAMILY_DESIGNS = {
         ),
         "review_status": 'pre-registered (frozen f6897f8); real run done once (d06c996): C1-C3 confirmed, S1 reversed',
     },
+    "src/kg/studies/s1_displacement.py": {
+        "analysis_question": "PRE-REGISTERED (S1): do modern tafsirs name early authorities relatively less at nature verses?",
+        "tested_variants": {"planned": "prereg/S1_displacement.md"},
+        "null_model": "Modern/older label shuffled across works.",
+        "dependence_assumption": "The tafsir work is the unit.",
+        "effect_estimates": ["difference in mean Poisson slope"],
+        "confidence_intervals": "Bootstrap over works, 95 %.",
+        "multiplicity_scope": "One main test per study; Holm over the five main tests S1-S5.",
+        "selection_and_normalization": "See the pre-registration. No revelation period or order read.",
+        "review_status": "pre-registered (83de009), run once: not supported",
+    },
+    "src/kg/studies/s4_common_ground.py": {
+        "analysis_question": "PRE-REGISTERED (S4): is the Sunni-Shii wording gap smaller at nature verses?",
+        "tested_variants": {"planned": "prereg/S4_common_ground.md"},
+        "null_model": "School label shuffled across works.",
+        "dependence_assumption": "Pairs of works share works, so whole works are shuffled and redrawn.",
+        "effect_estimates": ["difference in cosine distance"],
+        "confidence_intervals": "Bootstrap over works, 95 %.",
+        "multiplicity_scope": "One main test per study; Holm over the five main tests S1-S5.",
+        "selection_and_normalization": "See the pre-registration. No revelation period or order read.",
+        "review_status": "pre-registered (83de009), run once: not supported",
+    },
+    "src/kg/studies/s5_urdu_retention.py": {
+        "analysis_question": "PRE-REGISTERED (S5): do Urdu translators keep the Arabic root more when it has more listed senses?",
+        "tested_variants": {"planned": "prereg/S5_urdu_retention.md"},
+        "null_model": "Residual ranks shuffled across roots.",
+        "dependence_assumption": "The root is the unit.",
+        "effect_estimates": ["partial rank correlation"],
+        "confidence_intervals": "Bootstrap over roots, 95 %.",
+        "multiplicity_scope": "One main test per study; Holm over the five main tests S1-S5.",
+        "selection_and_normalization": "See the pre-registration. No revelation period or order read.",
+        "review_status": "pre-registered (83de009), run once: not supported",
+    },
+    "src/exploratory/open_meaning.py": {
+        "analysis_question": (
+            "EXPLORATORY (D10): are some ayahs more open to several readings (recorded alternatives, translator spread), and does an ayah's closest root parallel contain the words commentators add to it?"
+        ),
+        "tested_variants": {"planned": "H16-H20 (docs/open_meaning.md)", "corrected": "H19c, H19n, H20c, post hoc after the placebo showed the planned score is biased", "replication": "al-Jalalayn", "calibration": "commentary swapped for that of other ayahs"},
+        "null_model": "Labels shuffled within surah x length decile (H16-H18, H20); whole-surah sign flips (H19); placebo commentary (corrected tests).",
+        "dependence_assumption": "Ayahs cluster in surahs; sign flips and bootstrap are by surah.",
+        "effect_estimates": ["stratified mean difference", "CMH odds ratio", "gain over control ayahs"],
+        "confidence_intervals": "Surah bootstrap 95 % CI (2,000).",
+        "multiplicity_scope": "Benjamini-Hochberg over five planned tests; Holm over three corrected tests; others not decisive.",
+        "selection_and_normalization": (
+            "English translations and tafsir; light stemming. No revelation period or order read. No commentary text in outputs."
+        ),
+        "review_status": "exploratory; planned H19 and H20 withdrawn as biased; no supported result",
+    },
+    "src/exploratory/citation_network.py": {
+        "analysis_question": (
+            "EXPLORATORY (D11): how does Ibn Kathir explain the Qur'an by the Qur'an? Verified citations between ayahs as a network."
+        ),
+        "tested_variants": {"planned": "N1-N5 (docs/citation_network.md)", "post_hoc": "N3 split by whether the explained passage mentions nature", "descriptive": "link recovery by three similarity methods, most cited ayahs, ayahs cited together"},
+        "null_model": "Same-length ayahs (N1); length-rate redraw (N2); labels shuffled within surah x length (N3); targets shuffled across arrows (N4); citing ayahs shuffled within work (N5).",
+        "dependence_assumption": "Arrows cluster in passages and surahs: N1 flips whole surahs, N3 has a surah bootstrap; N2, N4 and N5 treat arrows or references as exchangeable.",
+        "effect_estimates": ["mean percentile", "share difference", "CMH odds ratio", "ratio to null"],
+        "confidence_intervals": "Surah bootstrap 95 % CI (2,000) for N1 and N3.",
+        "multiplicity_scope": "Holm over five planned tests; others not decisive.",
+        "selection_and_normalization": (
+            "Only citations whose quoted Arabic matches the cited ayah (94.7 %); own-passage citations dropped. Urdu edition with editor-added labels. No revelation period or order read."
+        ),
+        "review_status": "exploratory (planned in writing before running, not pre-registered)",
+    },
     "src/exploratory/nature_questions.py": {
         "analysis_question": (
             'EXPLORATORY (D9; Q5): within the same surah and ayah-length decile, are ayahs with a strict nature mention more often questions (H13), more often negated "have you not" questions among questions (H14), and more often with a verb of seeing (H15)? Spec committed (27d0879) before any code ran.'
@@ -623,6 +686,26 @@ OUTPUT_SCRIPT_RULES = [
     (
         re.compile(r"results/exploratory/verb_aspect/[a-z0-9_]+\.csv"),
         "src/exploratory/verb_aspect.py",
+    ),
+    (
+        re.compile(r"results/kg/S1/[a-z0-9_]+\.csv"),
+        "src/kg/studies/s1_displacement.py",
+    ),
+    (
+        re.compile(r"results/kg/S4/[a-z0-9_]+\.csv"),
+        "src/kg/studies/s4_common_ground.py",
+    ),
+    (
+        re.compile(r"results/kg/S5/[a-z0-9_]+\.csv"),
+        "src/kg/studies/s5_urdu_retention.py",
+    ),
+    (
+        re.compile(r"results/exploratory/open_meaning/[a-z0-9_]+\.csv"),
+        "src/exploratory/open_meaning.py",
+    ),
+    (
+        re.compile(r"results/exploratory/citation_network/[a-z0-9_]+\.csv"),
+        "src/exploratory/citation_network.py",
     ),
     (
         re.compile(r"results/exploratory/nature_questions/[a-z0-9_]+\.csv"),

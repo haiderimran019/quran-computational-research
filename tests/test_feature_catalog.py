@@ -23,6 +23,8 @@ class FeatureCatalogTests(unittest.TestCase):
             str(path.relative_to(ROOT))
             for base in ["data/processed", "data/validated", "results"]
             for path in (ROOT / base).rglob("*.csv")
+            # git-ignored tables with third-party text (sources in data/SOURCES.md)
+            if (ROOT / "data" / "processed" / "kg" / "private") not in path.parents
         }
         expected.update(
             str(path.relative_to(ROOT))
@@ -30,6 +32,7 @@ class FeatureCatalogTests(unittest.TestCase):
             if path.is_file() and path.name != "SHA256SUMS.txt"
             # git-ignored third-party clones (provenance kept in atlas/world manifests)
             and (ROOT / "data" / "raw" / "github") not in path.parents
+            and (ROOT / "data" / "raw" / "kg") not in path.parents
         )
         # Catalogued files that are git-ignored are absent from a clean clone (CI).
         # They may be missing here, but every file that IS present must be catalogued.

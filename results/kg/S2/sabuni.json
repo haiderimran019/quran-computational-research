@@ -1,0 +1,15 @@
+{
+  "legal_verses": 65,
+  "sabuni_legal_vs_nature": {
+    "ci95": [
+      -0.0047,
+      0.0947
+    ],
+    "effect": 0.0265,
+    "n_a": 39,
+    "n_a_used": 39,
+    "n_b": 1679,
+    "n_b_used": 326,
+    "p": 0.31957
+  }
+}

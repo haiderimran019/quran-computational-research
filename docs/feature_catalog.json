@@ -2,7 +2,7 @@
   "catalog_version": 1,
   "generated_by": "src/build_feature_catalog.py",
   "snapshot_scope": "Checksums and metadata describe the current working tree, including pre-existing local changes; this is not a clean release lockfile.",
-  "dataset_count": 279,
+  "dataset_count": 295,
   "datasets": [
     {
       "file_type": "csv",
@@ -795,7 +795,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         }
       ],
       "validation_status": "processed and audited",
@@ -3120,8 +3120,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/atlas/ayah_text_editions.csv"
+        "data/processed/atlas/ayah_structure.csv"
       ],
       "builder_scripts": [
         "src/atlas/build_counting_systems.py"
@@ -3945,103 +3944,6 @@
     },
     {
       "file_type": "csv",
-      "dataset_name": "ayah_text_editions.csv",
-      "file_path": "data/processed/atlas/ayah_text_editions.csv",
-      "dataset_layer": "processed",
-      "primary_key": [
-        "edition",
-        "surah",
-        "ayah"
-      ],
-      "primary_key_source": "manifest",
-      "primary_key_unique": true,
-      "row_count": 56124,
-      "column_count": 11,
-      "empty_header_columns": [],
-      "sha256": "4bffd8d06456429e5c203a2567d10f7520a87627ffde7d368359832478538618",
-      "column_definitions": {
-        "edition": {
-          "dtype": "str",
-          "definition": "Edition identifier (see edition_concordance_summary.csv).",
-          "definition_source": "manifest"
-        },
-        "surah": {
-          "dtype": "int64",
-          "definition": "Surah number in the edition's own numbering.",
-          "definition_source": "manifest"
-        },
-        "ayah": {
-          "dtype": "int64",
-          "definition": "Ayah number in the edition's own numbering.",
-          "definition_source": "manifest"
-        },
-        "text": {
-          "dtype": "str",
-          "definition": "Unmodified source text of the ayah.",
-          "definition_source": "manifest"
-        },
-        "raw_whitespace_token_count": {
-          "dtype": "int64",
-          "definition": "Whitespace-delimited tokens, any content.",
-          "definition_source": "manifest"
-        },
-        "word_token_count": {
-          "dtype": "int64",
-          "definition": "word_tokens_v1 count including any leading basmala.",
-          "definition_source": "manifest"
-        },
-        "leading_basmala_present": {
-          "dtype": "bool",
-          "definition": "Surah-initial basmala prefixed to ayah 1 (surahs != 1, 9) and removed from comparison.",
-          "definition_source": "manifest"
-        },
-        "word_token_count_ex_basmala": {
-          "dtype": "int64",
-          "definition": "word_tokens_v1 count after removing a leading basmala.",
-          "definition_source": "manifest"
-        },
-        "letter_count_v1": {
-          "dtype": "int64",
-          "definition": "letters_v1 characters, basmala excluded; orthography-dependent.",
-          "definition_source": "manifest"
-        },
-        "skeleton_letter_count_v1": {
-          "dtype": "int64",
-          "definition": "skeleton_v1 characters, basmala excluded.",
-          "definition_source": "manifest"
-        },
-        "skeleton_tokens": {
-          "dtype": "str",
-          "definition": "Space-joined skeleton_v1 tokens used for alignment.",
-          "definition_source": "manifest"
-        }
-      },
-      "source_datasets": [],
-      "builder_scripts": [
-        "src/atlas/build_edition_concordance.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/atlas/build_edition_concordance.py",
-          "sha256": "1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
-      "provenance": {
-        "manifest": "data/processed/atlas/ayah_text_editions.manifest.json",
-        "metadata_file": null,
-        "manifest_provenance": "Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number."
-      },
-      "limitations": "Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.",
-      "research_class": "processed",
-      "undocumented_columns": []
-    },
-    {
-      "file_type": "csv",
       "dataset_name": "counting_system_breaks.csv",
       "file_path": "data/processed/atlas/counting_system_breaks.csv",
       "dataset_layer": "processed",
@@ -4095,8 +3997,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/atlas/ayah_text_editions.csv"
+        "data/processed/atlas/ayah_structure.csv"
       ],
       "builder_scripts": [
         "src/atlas/build_counting_systems.py"
@@ -4415,8 +4316,15 @@
       ],
       "audit_scripts": [],
       "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
+      "test_coverage": [
+        "tests/test_release_guard.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_release_guard.py",
+          "sha256": "ef1cff2fff5aeffecac175402549b07effa221e2dda1e1c3b63d8409c38c09c0"
+        }
+      ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
       "provenance": {
         "manifest": "data/processed/atlas/edition_token_discrepancies.manifest.json",
@@ -4489,8 +4397,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/atlas/ayah_text_editions.csv"
+        "data/processed/atlas/ayah_structure.csv"
       ],
       "builder_scripts": [
         "src/atlas/build_counting_systems.py"
@@ -4662,7 +4569,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -4731,6 +4638,807 @@
       "research_class": "processed",
       "undocumented_columns": [
         "grammatical_feature"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "hadith_grades.csv",
+      "file_path": "data/processed/kg/hadith_grades.csv",
+      "dataset_layer": "processed",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 36390,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "9a4ea8c3a457a319326d243141bfb3fc072721db5f773bb8576b9a4ac61ac167",
+      "column_definitions": {
+        "hadith_id": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `hadith_id`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "collection": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `collection`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "number": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `number`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "book": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `book`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "book_title": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `book_title`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "grade": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `grade`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "disputed": {
+          "dtype": "bool",
+          "definition": "No curated definition is available for `disputed`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "grades_raw": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `grades_raw`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/kg/build_hadith.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_hadith.py",
+          "sha256": "ad3c1240acc6d00cbc72267eeee3e1dea986efbd3bbca9fa252b633f47e4735f"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "hadith_id",
+        "collection",
+        "number",
+        "book",
+        "book_title",
+        "grade",
+        "disputed",
+        "grades_raw"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "hadith_verse_links.csv",
+      "file_path": "data/processed/kg/hadith_verse_links.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "inferred-nonunique-candidate",
+      "primary_key_unique": false,
+      "row_count": 16720,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "e41166e7b3ec914263fb8f151b91a5bedb73d867ff6b3e8ba8225cf78c7db600",
+      "column_definitions": {
+        "hadith_id": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `hadith_id`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Canonical surah number (1 through 114).",
+          "definition_source": "curated"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Canonical ayah number within the surah.",
+          "definition_source": "curated"
+        },
+        "link_type": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `link_type`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "strength": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `strength`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "grade": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `grade`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "disputed": {
+          "dtype": "bool",
+          "definition": "No curated definition is available for `disputed`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "status": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `status`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/kg/build_hadith.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_hadith.py",
+          "sha256": "ad3c1240acc6d00cbc72267eeee3e1dea986efbd3bbca9fa252b633f47e4735f"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "hadith_id",
+        "link_type",
+        "strength",
+        "grade",
+        "disputed",
+        "status"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "meaning_spread.csv",
+      "file_path": "data/processed/kg/meaning_spread.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "inferred-unique-candidate",
+      "primary_key_unique": true,
+      "row_count": 6236,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "342456ac97f9f0718c008d5a5784fc5c40717dfd4586cf44d8edd9e4e2a5929a",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Canonical surah number (1 through 114).",
+          "definition_source": "curated"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Canonical ayah number within the surah.",
+          "definition_source": "curated"
+        },
+        "n_words": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `n_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "spread_en": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `spread_en`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "spread_ur": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `spread_ur`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "spread_tafsir": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `spread_tafsir`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "tafsir_readers": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `tafsir_readers`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "spread_en_adj": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `spread_en_adj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "spread_ur_adj": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `spread_ur_adj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "spread_tafsir_adj": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `spread_tafsir_adj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "results/kg/meaning_spread/reliability.json"
+      ],
+      "builder_scripts": [
+        "src/kg/meaning_spread.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/meaning_spread.py",
+          "sha256": "bef0392ddcc76e143d5eb4dfafba2f0008396de4a76aedb18116da2a27b567a7"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "n_words",
+        "spread_en",
+        "spread_ur",
+        "spread_tafsir",
+        "tafsir_readers",
+        "spread_en_adj",
+        "spread_ur_adj",
+        "spread_tafsir_adj"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "nature_topics.csv",
+      "file_path": "data/processed/kg/nature_topics.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "inferred-nonunique-candidate",
+      "primary_key_unique": false,
+      "row_count": 1692,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "b36dec769c1dfba0c091a2b85e62d7763c8564f29d9c819a94775c1243938383",
+      "column_definitions": {
+        "topic": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `topic`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Canonical surah number (1 through 114).",
+          "definition_source": "curated"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Canonical ayah number within the surah.",
+          "definition_source": "curated"
+        },
+        "word_hit": {
+          "dtype": "bool",
+          "definition": "No curated definition is available for `word_hit`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "tafsir_share": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `tafsir_share`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "found_by": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `found_by`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/processed/kg/tafsir_works.csv",
+        "data/processed/natural_world_mentions.csv",
+        "data/processed/world/tafsir_works.csv"
+      ],
+      "builder_scripts": [
+        "src/kg/build_nature.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_nature.py",
+          "sha256": "852db4219c61143dde173d9060cda2003fd7a157f432a6cb9a6e1b2678c68b65"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "topic",
+        "word_hit",
+        "tafsir_share",
+        "found_by"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "root_polysemy.csv",
+      "file_path": "data/processed/kg/root_polysemy.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "root"
+      ],
+      "primary_key_source": "inferred-unique-candidate",
+      "primary_key_unique": true,
+      "row_count": 1643,
+      "column_count": 13,
+      "empty_header_columns": [],
+      "sha256": "ab569e6716006843ebd633fc648eacb4899c681b7cc4c0880e48009f99cd833b",
+      "column_definitions": {
+        "root": {
+          "dtype": "str",
+          "definition": "Root label parsed from the source ROOT feature when present.",
+          "definition_source": "curated"
+        },
+        "root_ar": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `root_ar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "key": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `key`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_ayn": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_ayn`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_sihah": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_sihah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_maqayis": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_maqayis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_gharibayn": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_gharibayn`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_mufradat": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_mufradat`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_lisan": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_lisan`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_taj": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_taj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "n_lane": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_lane`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "asl_ibn_faris": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `asl_ibn_faris`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "quran_tokens": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `quran_tokens`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/processed/unified_morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/kg/build_lexicon.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_lexicon.py",
+          "sha256": "cdc34c712da086c36914f28360f34dd6b69670c4be97d9778d3e30114a3981e1"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "root_ar",
+        "key",
+        "n_ayn",
+        "n_sihah",
+        "n_maqayis",
+        "n_gharibayn",
+        "n_mufradat",
+        "n_lisan",
+        "n_taj",
+        "n_lane",
+        "asl_ibn_faris",
+        "quran_tokens"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "science_facts.csv",
+      "file_path": "data/processed/kg/science_facts.csv",
+      "dataset_layer": "processed",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 30,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "9486401b5e1b138a3f6220744f596e40df5d52a387fa9b03233fed7438aa25a6",
+      "column_definitions": {
+        "topic": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `topic`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "key_verse": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `key_verse`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "fact": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `fact`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "source": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `source`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "link": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `link`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/processed/kg/tafsir_works.csv",
+        "data/processed/natural_world_mentions.csv",
+        "data/processed/world/tafsir_works.csv"
+      ],
+      "builder_scripts": [
+        "src/kg/build_nature.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_nature.py",
+          "sha256": "852db4219c61143dde173d9060cda2003fd7a157f432a6cb9a6e1b2678c68b65"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "topic",
+        "key_verse",
+        "fact",
+        "source",
+        "link"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "tafsir_works.csv",
+      "file_path": "data/processed/kg/tafsir_works.csv",
+      "dataset_layer": "processed",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 84,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "7336e45e08e4ae3063a53b18b1d87d70bbd6b891cee4de8266b382409ec93d58",
+      "column_definitions": {
+        "work": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `work`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "author": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `author`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "death_ah": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `death_ah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "death_ce": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `death_ce`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "century_ah": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `century_ah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "tradition": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `tradition`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "method": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `method`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "entries": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `entries`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "words": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "verses_covered": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `verses_covered`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "verses_per_entry": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `verses_per_entry`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "rows_aligned_pct": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `rows_aligned_pct`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/processed/master_ayah_dataset.csv",
+        "data/processed/world/tafsir_works.csv",
+        "data/raw/quran-uthmani.txt"
+      ],
+      "builder_scripts": [
+        "src/kg/build_tafsir.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_tafsir.py",
+          "sha256": "29551e7ae177f11126095eaebc5fbaa328b71a99c02c8eb309e95014dd39a4b7"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_world.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_world.py",
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
+        }
+      ],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "work",
+        "author",
+        "death_ah",
+        "death_ce",
+        "century_ah",
+        "tradition",
+        "method",
+        "entries",
+        "words",
+        "verses_covered",
+        "verses_per_entry",
+        "rows_aligned_pct"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "translations_index.csv",
+      "file_path": "data/processed/kg/translations_index.csv",
+      "dataset_layer": "processed",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 29,
+      "column_count": 4,
+      "empty_header_columns": [],
+      "sha256": "c32766d49b58e02b3dc523e3df2e1fa418fe7e9399f29223d1ea71f00c5bf3ea",
+      "column_definitions": {
+        "translation": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `translation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "lang": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `lang`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "translator": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `translator`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "verses": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `verses`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/kg/build_translations.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_translations.py",
+          "sha256": "9eb459ea0a99a6c3dc9fb2694a28200f9598c0eebf6b4740d49012c549fbea9e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "translation",
+        "lang",
+        "translator",
+        "verses"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "wujuh_counts.csv",
+      "file_path": "data/processed/kg/wujuh_counts.csv",
+      "dataset_layer": "processed",
+      "primary_key": [
+        "root"
+      ],
+      "primary_key_source": "inferred-nonunique-candidate",
+      "primary_key_unique": false,
+      "row_count": 538,
+      "column_count": 4,
+      "empty_header_columns": [],
+      "sha256": "eae3afc8a158959410a8645dd25c630b28838d9e7c067296b592abea4d4923cf",
+      "column_definitions": {
+        "work": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `work`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "headword": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `headword`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "root": {
+          "dtype": "str",
+          "definition": "Root label parsed from the source ROOT feature when present.",
+          "definition_source": "curated"
+        },
+        "n_wujuh": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `n_wujuh`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/processed/unified_morphology_word_dataset.csv"
+      ],
+      "builder_scripts": [
+        "src/kg/build_lexicon.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/build_lexicon.py",
+          "sha256": "cdc34c712da086c36914f28360f34dd6b69670c4be97d9778d3e30114a3981e1"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "processed legacy output; no matched dataset-specific audit",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "processed",
+      "undocumented_columns": [
+        "work",
+        "headword",
+        "n_wujuh"
       ]
     },
     {
@@ -4805,7 +5513,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -4897,7 +5605,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -4994,7 +5702,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -5233,7 +5941,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_surah_revelation.py",
@@ -5381,7 +6089,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         }
       ],
       "validation_status": "processed and audited",
@@ -5735,7 +6443,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         }
       ],
       "validation_status": "processed and audited",
@@ -5932,7 +6640,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -6283,7 +6991,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -6482,7 +7190,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_morphology_alignment.py",
@@ -7361,7 +8069,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -7758,6 +8466,7 @@
         "tests/test_natural_world_mentions.py",
         "tests/test_natural_world_period.py",
         "tests/test_nature_questions.py",
+        "tests/test_open_meaning.py",
         "tests/test_verb_aspect.py"
       ],
       "test_script_hashes": [
@@ -7776,6 +8485,10 @@
         {
           "file_path": "tests/test_nature_questions.py",
           "sha256": "d847bebdbfebc08b4896038e1aea02ad4d5956addbac06580d6b44e7bf1075da"
+        },
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
         },
         {
           "file_path": "tests/test_verb_aspect.py",
@@ -8277,7 +8990,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -9855,7 +10568,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10238,7 +10951,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10522,7 +11235,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -10890,7 +11603,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -11060,7 +11773,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         }
       ],
       "validation_status": "processed legacy output; no matched dataset-specific audit",
@@ -11235,7 +11948,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_letter_bigram_features.py",
@@ -11680,7 +12393,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -11777,7 +12490,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_word_trigram_features.py",
@@ -11852,8 +12565,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/atlas/ayah_text_editions.csv"
+        "data/processed/atlas/ayah_structure.csv"
       ],
       "builder_scripts": [
         "src/world/build_hadith_layer.py"
@@ -11923,7 +12635,6 @@
       },
       "source_datasets": [
         "data/processed/atlas/ayah_structure.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/reference/nature_science_lexicon_v1.csv"
       ],
       "builder_scripts": [
@@ -12333,7 +13044,6 @@
       },
       "source_datasets": [
         "data/processed/atlas/ayah_structure.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/reference/nature_science_lexicon_v1.csv"
       ],
       "builder_scripts": [
@@ -12791,8 +13501,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/atlas/ayah_text_editions.csv"
+        "data/processed/atlas/ayah_structure.csv"
       ],
       "builder_scripts": [
         "src/world/build_hadith_layer.py"
@@ -12892,8 +13601,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/atlas/ayah_text_editions.csv"
+        "data/processed/atlas/ayah_structure.csv"
       ],
       "builder_scripts": [
         "src/world/build_hadith_layer.py"
@@ -13035,8 +13743,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/atlas/ayah_text_editions.csv"
+        "data/processed/atlas/ayah_structure.csv"
       ],
       "builder_scripts": [
         "src/world/build_hadith_layer.py"
@@ -13111,7 +13818,6 @@
       },
       "source_datasets": [
         "data/processed/atlas/ayah_structure.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/reference/nature_science_lexicon_v1.csv"
       ],
       "builder_scripts": [
@@ -13260,8 +13966,7 @@
       "source_datasets": [
         "data/processed/world/hadith_collections.csv",
         "data/processed/world/hadith_quran_quotations.csv",
-        "data/processed/world/nature_passages.csv",
-        "data/processed/world/tafsir_entries.csv"
+        "data/processed/world/nature_passages.csv"
       ],
       "builder_scripts": [
         "src/world/build_passage_dossiers.py"
@@ -13341,7 +14046,6 @@
       },
       "source_datasets": [
         "data/processed/atlas/ayah_structure.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/reference/nature_science_lexicon_v1.csv"
       ],
       "builder_scripts": [
@@ -13360,120 +14064,6 @@
       "validation_status": "processed legacy output; no matched dataset-specific audit",
       "provenance": {
         "manifest": "data/processed/world/nature_passages.manifest.json",
-        "metadata_file": null,
-        "manifest_provenance": "Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations."
-      },
-      "limitations": "Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.",
-      "research_class": "processed",
-      "undocumented_columns": []
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "nature_word_matches.csv",
-      "file_path": "data/processed/world/nature_word_matches.csv",
-      "dataset_layer": "processed",
-      "primary_key": [
-        "surah",
-        "ayah",
-        "word_position_in_ayah",
-        "concept_id"
-      ],
-      "primary_key_source": "manifest",
-      "primary_key_unique": true,
-      "row_count": 3316,
-      "column_count": 11,
-      "empty_header_columns": [],
-      "sha256": "6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e",
-      "column_definitions": {
-        "surah": {
-          "dtype": "int64",
-          "definition": "Surah.",
-          "definition_source": "manifest"
-        },
-        "ayah": {
-          "dtype": "int64",
-          "definition": "Ayah.",
-          "definition_source": "manifest"
-        },
-        "word_position_in_ayah": {
-          "dtype": "int64",
-          "definition": "Master word position.",
-          "definition_source": "manifest"
-        },
-        "lemma": {
-          "dtype": "str",
-          "definition": "QAC lemma.",
-          "definition_source": "manifest"
-        },
-        "root": {
-          "dtype": "str",
-          "definition": "QAC root.",
-          "definition_source": "manifest"
-        },
-        "part_of_speech": {
-          "dtype": "str",
-          "definition": "QAC POS.",
-          "definition_source": "manifest"
-        },
-        "gloss_en": {
-          "dtype": "str",
-          "definition": "Word-by-word English gloss of this token.",
-          "definition_source": "manifest"
-        },
-        "concept_id": {
-          "dtype": "str",
-          "definition": "Lexicon concept.",
-          "definition_source": "manifest"
-        },
-        "domain": {
-          "dtype": "str",
-          "definition": "Lexicon domain.",
-          "definition_source": "manifest"
-        },
-        "subdomain": {
-          "dtype": "str",
-          "definition": "Lexicon subdomain.",
-          "definition_source": "manifest"
-        },
-        "concept_en": {
-          "dtype": "str",
-          "definition": "English concept label.",
-          "definition_source": "manifest"
-        }
-      },
-      "source_datasets": [
-        "data/processed/atlas/ayah_structure.csv",
-        "data/processed/world/word_semantic_domains.csv",
-        "data/reference/nature_science_lexicon_v1.csv"
-      ],
-      "builder_scripts": [
-        "src/world/build_nature_index.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/world/build_nature_index.py",
-          "sha256": "30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [
-        "tests/test_review_sheets.py",
-        "tests/test_world.py"
-      ],
-      "test_script_hashes": [
-        {
-          "file_path": "tests/test_review_sheets.py",
-          "sha256": "1a86db9bbbe6b173d0dff1915032148966b6bb8bb456bf3f8a67984369dad5fa"
-        },
-        {
-          "file_path": "tests/test_world.py",
-          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
-        }
-      ],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
-      "provenance": {
-        "manifest": "data/processed/world/nature_word_matches.manifest.json",
         "metadata_file": null,
         "manifest_provenance": "Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations."
       },
@@ -13538,6 +14128,7 @@
         }
       },
       "source_datasets": [
+        "data/processed/kg/tafsir_works.csv",
         "data/processed/world/nature_passages.csv"
       ],
       "builder_scripts": [
@@ -13556,212 +14147,6 @@
       "validation_status": "processed legacy output; no matched dataset-specific audit",
       "provenance": {
         "manifest": "data/processed/world/tafsir_alignment_summary.manifest.json",
-        "metadata_file": null,
-        "manifest_provenance": "Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context."
-      },
-      "limitations": "Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.",
-      "research_class": "processed",
-      "undocumented_columns": []
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "tafsir_entries.csv",
-      "file_path": "data/processed/world/tafsir_entries.csv",
-      "dataset_layer": "processed",
-      "primary_key": [
-        "work",
-        "surah",
-        "ayah"
-      ],
-      "primary_key_source": "manifest",
-      "primary_key_unique": true,
-      "row_count": 24944,
-      "column_count": 12,
-      "empty_header_columns": [],
-      "sha256": "ed47c0b2e2fe4a95616f6c3b16a6734700fa01dcdd7729c185e072f6fb591e38",
-      "column_definitions": {
-        "work": {
-          "dtype": "str",
-          "definition": "Work slug (see tafsir_works.csv).",
-          "definition_source": "manifest"
-        },
-        "ayah_no_quran": {
-          "dtype": "int64",
-          "definition": "Global ayah index.",
-          "definition_source": "manifest"
-        },
-        "surah": {
-          "dtype": "int64",
-          "definition": "Surah.",
-          "definition_source": "manifest"
-        },
-        "ayah": {
-          "dtype": "int64",
-          "definition": "Ayah.",
-          "definition_source": "manifest"
-        },
-        "text": {
-          "dtype": "str",
-          "definition": "English tafsir text as in source.",
-          "definition_source": "manifest"
-        },
-        "word_count": {
-          "dtype": "int64",
-          "definition": "Whitespace words.",
-          "definition_source": "manifest"
-        },
-        "align_score_own": {
-          "dtype": "float64",
-          "definition": "TF-IDF cosine with this ayah's translations.",
-          "definition_source": "manifest"
-        },
-        "align_score_best": {
-          "dtype": "float64",
-          "definition": "Best cosine over offsets -3..+3.",
-          "definition_source": "manifest"
-        },
-        "align_best_offset": {
-          "dtype": "int64",
-          "definition": "Offset achieving the best score.",
-          "definition_source": "manifest"
-        },
-        "align_status": {
-          "dtype": "str",
-          "definition": "empty | repeat | review_offset | aligned_verified | unverified.",
-          "definition_source": "manifest"
-        },
-        "contamination_with": {
-          "dtype": "str",
-          "definition": "Other work@offset whose entry is near-identical (cosine>=0.9).",
-          "definition_source": "manifest"
-        },
-        "usable_for_ayah": {
-          "dtype": "bool",
-          "definition": "No contamination; status aligned_verified/repeat, or any non-empty status for positional works (jalalayn, ibn_abbas).",
-          "definition_source": "manifest"
-        }
-      },
-      "source_datasets": [
-        "data/processed/world/nature_passages.csv"
-      ],
-      "builder_scripts": [
-        "src/world/build_tafsir_layer.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/world/build_tafsir_layer.py",
-          "sha256": "768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [
-        "tests/test_world.py"
-      ],
-      "test_script_hashes": [
-        {
-          "file_path": "tests/test_world.py",
-          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
-        }
-      ],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
-      "provenance": {
-        "manifest": "data/processed/world/tafsir_entries.manifest.json",
-        "metadata_file": null,
-        "manifest_provenance": "Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context."
-      },
-      "limitations": "Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.",
-      "research_class": "processed",
-      "undocumented_columns": []
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "tafsir_nature_passages.csv",
-      "file_path": "data/processed/world/tafsir_nature_passages.csv",
-      "dataset_layer": "processed",
-      "primary_key": [
-        "domain",
-        "surah",
-        "ayah_start",
-        "work"
-      ],
-      "primary_key_source": "manifest",
-      "primary_key_unique": true,
-      "row_count": 8128,
-      "column_count": 10,
-      "empty_header_columns": [],
-      "sha256": "9d12f1ca49fee1c7fd06a23e23374a3bb52329362413dd422c0279f40af495ff",
-      "column_definitions": {
-        "domain": {
-          "dtype": "str",
-          "definition": "Nature domain of the passage.",
-          "definition_source": "manifest"
-        },
-        "surah": {
-          "dtype": "int64",
-          "definition": "Surah.",
-          "definition_source": "manifest"
-        },
-        "ayah_start": {
-          "dtype": "int64",
-          "definition": "Passage start.",
-          "definition_source": "manifest"
-        },
-        "ayah_end": {
-          "dtype": "int64",
-          "definition": "Passage end.",
-          "definition_source": "manifest"
-        },
-        "concepts": {
-          "dtype": "str",
-          "definition": "Lexicon concepts in the passage.",
-          "definition_source": "manifest"
-        },
-        "work": {
-          "dtype": "str",
-          "definition": "Tafsir work.",
-          "definition_source": "manifest"
-        },
-        "entries": {
-          "dtype": "int64",
-          "definition": "Non-empty entries in span.",
-          "definition_source": "manifest"
-        },
-        "entries_usable": {
-          "dtype": "int64",
-          "definition": "Usable entries.",
-          "definition_source": "manifest"
-        },
-        "statuses": {
-          "dtype": "str",
-          "definition": "Alignment statuses in span.",
-          "definition_source": "manifest"
-        },
-        "text": {
-          "dtype": "str",
-          "definition": "Unique entries, each prefixed [surah:ayah|status].",
-          "definition_source": "manifest"
-        }
-      },
-      "source_datasets": [
-        "data/processed/world/nature_passages.csv"
-      ],
-      "builder_scripts": [
-        "src/world/build_tafsir_layer.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/world/build_tafsir_layer.py",
-          "sha256": "768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
-      "provenance": {
-        "manifest": "data/processed/world/tafsir_nature_passages.manifest.json",
         "metadata_file": null,
         "manifest_provenance": "Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context."
       },
@@ -13836,6 +14221,7 @@
         }
       },
       "source_datasets": [
+        "data/processed/kg/tafsir_works.csv",
         "data/processed/world/nature_passages.csv"
       ],
       "builder_scripts": [
@@ -13866,214 +14252,6 @@
       },
       "limitations": "Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.",
       "research_class": "processed",
-      "undocumented_columns": []
-    },
-    {
-      "file_type": "csv",
-      "dataset_name": "word_semantic_domains.csv",
-      "file_path": "data/processed/world/word_semantic_domains.csv",
-      "dataset_layer": "processed",
-      "primary_key": [
-        "surah",
-        "ayah",
-        "word_position_in_ayah"
-      ],
-      "primary_key_source": "manifest",
-      "primary_key_unique": true,
-      "row_count": 77881,
-      "column_count": 27,
-      "empty_header_columns": [],
-      "sha256": "d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b",
-      "column_definitions": {
-        "surah": {
-          "dtype": "int64",
-          "definition": "Surah.",
-          "definition_source": "manifest"
-        },
-        "ayah": {
-          "dtype": "int64",
-          "definition": "Ayah.",
-          "definition_source": "manifest"
-        },
-        "word_position_in_ayah": {
-          "dtype": "int64",
-          "definition": "Master word position (basmala included in ayah 1).",
-          "definition_source": "manifest"
-        },
-        "lemma": {
-          "dtype": "str",
-          "definition": "QAC lemma (Buckwalter).",
-          "definition_source": "manifest"
-        },
-        "root": {
-          "dtype": "str",
-          "definition": "QAC root.",
-          "definition_source": "manifest"
-        },
-        "part_of_speech": {
-          "dtype": "str",
-          "definition": "QAC POS tag(s).",
-          "definition_source": "manifest"
-        },
-        "gloss_en": {
-          "dtype": "str",
-          "definition": "Word-by-word English gloss (quran.com via quran-bil-quran); empty if not position-alignable.",
-          "definition_source": "manifest"
-        },
-        "method": {
-          "dtype": "str",
-          "definition": "Sense selection method (see module docstring).",
-          "definition_source": "manifest"
-        },
-        "n_awn_candidates": {
-          "dtype": "int64",
-          "definition": "AWN synsets matching lemma skeleton and POS.",
-          "definition_source": "manifest"
-        },
-        "synset": {
-          "dtype": "str",
-          "definition": "Chosen PWN 3.0 synset name.",
-          "definition_source": "manifest"
-        },
-        "lexname": {
-          "dtype": "str",
-          "definition": "PWN lexicographer file of the chosen synset.",
-          "definition_source": "manifest"
-        },
-        "synset_definition": {
-          "dtype": "str",
-          "definition": "PWN gloss of the chosen synset.",
-          "definition_source": "manifest"
-        },
-        "is_person": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) person.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_animal": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) animal.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_plant": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) plant.n.02.",
-          "definition_source": "manifest"
-        },
-        "is_body_part": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) body_part.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_location": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) location.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_body_of_water": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) body_of_water.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_celestial_body": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) celestial_body.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_natural_phenomenon": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) natural_phenomenon.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_food": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) food.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_time_period": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) time_period.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_artifact": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) artifact.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_substance": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) substance.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_social_group": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) social_group.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_feeling": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) feeling.n.01.",
-          "definition_source": "manifest"
-        },
-        "is_color": {
-          "dtype": "bool",
-          "definition": "Chosen synset is (an instance/hyponym of) color.n.01.",
-          "definition_source": "manifest"
-        }
-      },
-      "source_datasets": [
-        "data/processed/morphology_word_dataset.csv"
-      ],
-      "builder_scripts": [
-        "src/world/build_semantic_domains.py"
-      ],
-      "builder_script_hashes": [
-        {
-          "file_path": "src/world/build_semantic_domains.py",
-          "sha256": "8012357a964e1646ebc490ab7ba3a03b847d13849c70311da9ef252847d685ea"
-        }
-      ],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "processed legacy output; no matched dataset-specific audit",
-      "provenance": {
-        "manifest": "data/processed/world/word_semantic_domains.manifest.json",
-        "metadata_file": null,
-        "manifest_provenance": "WordNet senses are assigned automatically; filter by method. gloss_overlap = gloss-confirmed; awn_first_sense / gloss_direct = low confidence."
-      },
-      "limitations": "WordNet senses are assigned automatically; filter by method. gloss_overlap = gloss-confirmed; awn_first_sense / gloss_direct = low confidence.",
-      "research_class": "processed",
-      "undocumented_columns": []
-    },
-    {
-      "file_type": "source",
-      "dataset_name": ".DS_Store",
-      "file_path": "data/raw/.DS_Store",
-      "dataset_layer": "raw",
-      "primary_key": [],
-      "primary_key_source": "not-applicable",
-      "primary_key_unique": false,
-      "row_count": null,
-      "column_count": null,
-      "empty_header_columns": [],
-      "sha256": "2b9841759fb3be7b9fe60ab201f60296a676ce4e0c6a36feed690d23ac42f996",
-      "column_definitions": {},
-      "source_datasets": [],
-      "builder_scripts": [],
-      "builder_script_hashes": [],
-      "audit_scripts": [],
-      "audit_script_hashes": [],
-      "test_coverage": [],
-      "test_script_hashes": [],
-      "validation_status": "source input; immutable",
-      "provenance": {
-        "manifest": null,
-        "manifest_provenance": "Original source input; see data/raw/SHA256SUMS.txt."
-      },
-      "limitations": "Raw source preserved as provided; interpretation and licensing details require source documentation.",
-      "research_class": "source",
       "undocumented_columns": []
     },
     {
@@ -15931,7 +16109,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -16134,7 +16312,7 @@
         },
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         },
         {
           "file_path": "tests/test_feature_integration.py",
@@ -17512,12 +17690,17 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
-        "tests/test_natural_world_period.py"
+        "tests/test_natural_world_period.py",
+        "tests/test_release_guard.py"
       ],
       "test_script_hashes": [
         {
           "file_path": "tests/test_natural_world_period.py",
           "sha256": "ea9698b8c92703cb732fb9d1c184aae2152df5b01ae8c1936697983456cf6d0b"
+        },
+        {
+          "file_path": "tests/test_release_guard.py",
+          "sha256": "ef1cff2fff5aeffecac175402549b07effa221e2dda1e1c3b63d8409c38c09c0"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -17768,12 +17951,17 @@
       "audit_scripts": [],
       "audit_script_hashes": [],
       "test_coverage": [
-        "tests/test_natural_world_period.py"
+        "tests/test_natural_world_period.py",
+        "tests/test_release_guard.py"
       ],
       "test_script_hashes": [
         {
           "file_path": "tests/test_natural_world_period.py",
           "sha256": "ea9698b8c92703cb732fb9d1c184aae2152df5b01ae8c1936697983456cf6d0b"
+        },
+        {
+          "file_path": "tests/test_release_guard.py",
+          "sha256": "ef1cff2fff5aeffecac175402549b07effa221e2dda1e1c3b63d8409c38c09c0"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -18633,8 +18821,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/nature_word_matches.csv"
+        "data/processed/morphology_word_dataset.csv"
       ],
       "builder_scripts": [
         "src/exploratory/atmosphere_pilot.py"
@@ -18717,8 +18904,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/nature_word_matches.csv"
+        "data/processed/morphology_word_dataset.csv"
       ],
       "builder_scripts": [
         "src/exploratory/atmosphere_pilot.py"
@@ -18795,8 +18981,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/nature_word_matches.csv"
+        "data/processed/morphology_word_dataset.csv"
       ],
       "builder_scripts": [
         "src/exploratory/atmosphere_pilot.py"
@@ -18890,8 +19075,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/nature_word_matches.csv"
+        "data/processed/morphology_word_dataset.csv"
       ],
       "builder_scripts": [
         "src/exploratory/atmosphere_pilot.py"
@@ -18992,8 +19176,7 @@
         }
       },
       "source_datasets": [
-        "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/nature_word_matches.csv"
+        "data/processed/morphology_word_dataset.csv"
       ],
       "builder_scripts": [
         "src/exploratory/atmosphere_pilot.py"
@@ -19086,7 +19269,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "results/exploratory/atmosphere_pilot/ap1_passages.csv"
       ],
       "builder_scripts": [
@@ -19126,6 +19308,434 @@
         "T_verify",
         "p_exact_one_sided"
       ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "citation_network_tests.csv",
+      "file_path": "results/exploratory/citation_network/citation_network_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 14,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "45faa13b2a8c317c836460b0d62b695bbf00bbe8c2f80a05eb6f08e029b675f4",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "Test name (docs/citation_network.md).",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "planned | sensitivity | post_hoc.",
+          "definition_source": "manifest"
+        },
+        "n": {
+          "dtype": "int64",
+          "definition": "Arrows, ayahs or references.",
+          "definition_source": "manifest"
+        },
+        "observed": {
+          "dtype": "float64",
+          "definition": "Observed share or mean.",
+          "definition_source": "manifest"
+        },
+        "expected": {
+          "dtype": "float64",
+          "definition": "Null mean, 0.5, or the other group's share.",
+          "definition_source": "manifest"
+        },
+        "estimate": {
+          "dtype": "float64",
+          "definition": "Difference (N1, N2, N5), odds ratio (N3) or ratio (N4).",
+          "definition_source": "manifest"
+        },
+        "ci_low": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 2.5 %.",
+          "definition_source": "manifest"
+        },
+        "ci_high": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 97.5 %.",
+          "definition_source": "manifest"
+        },
+        "p": {
+          "dtype": "float64",
+          "definition": "Permutation or sign-flip p (N2, N4, N5 one-sided as predicted).",
+          "definition_source": "manifest"
+        },
+        "holm_p": {
+          "dtype": "float64",
+          "definition": "Holm over the five planned tests.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/citation_network_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "citations.csv",
+      "file_path": "results/exploratory/citation_network/citations.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "passage_surah",
+        "passage_first_ayah",
+        "cited_surah",
+        "cited_ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 5644,
+      "column_count": 11,
+      "empty_header_columns": [],
+      "sha256": "65558570adf1b8a420f35867fd29e268548af7af04b89e20130a6760578fab17",
+      "column_definitions": {
+        "passage_surah": {
+          "dtype": "int64",
+          "definition": "Surah explained.",
+          "definition_source": "manifest"
+        },
+        "passage_first_ayah": {
+          "dtype": "int64",
+          "definition": "First ayah explained.",
+          "definition_source": "manifest"
+        },
+        "passage_last_ayah": {
+          "dtype": "int64",
+          "definition": "Last ayah explained.",
+          "definition_source": "manifest"
+        },
+        "cited_surah": {
+          "dtype": "int64",
+          "definition": "Cited surah.",
+          "definition_source": "manifest"
+        },
+        "cited_ayah": {
+          "dtype": "int64",
+          "definition": "Cited ayah.",
+          "definition_source": "manifest"
+        },
+        "shared_content_roots": {
+          "dtype": "int64",
+          "definition": "Shared roots found in at most 100 ayahs.",
+          "definition_source": "manifest"
+        },
+        "shared_roots": {
+          "dtype": "int64",
+          "definition": "All shared roots.",
+          "definition_source": "manifest"
+        },
+        "mutual": {
+          "dtype": "bool",
+          "definition": "The cited ayah's passage cites this passage back.",
+          "definition_source": "manifest"
+        },
+        "rank_roots": {
+          "dtype": "float64",
+          "definition": "Rank of the cited ayah by roots similarity (other surahs).",
+          "definition_source": "manifest"
+        },
+        "rank_translations": {
+          "dtype": "float64",
+          "definition": "Rank of the cited ayah by translations similarity (other surahs).",
+          "definition_source": "manifest"
+        },
+        "rank_latent_semantic": {
+          "dtype": "float64",
+          "definition": "Rank of the cited ayah by latent_semantic similarity (other surahs).",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/citations.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "cited_together.csv",
+      "file_path": "results/exploratory/citation_network/cited_together.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah_a",
+        "ayah_a",
+        "surah_b",
+        "ayah_b"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 97,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "577d826bd7517834d7f4fed8ad34eb542ebf62a7a950f6fcddbb7d41fa8ac29f",
+      "column_definitions": {
+        "surah_a": {
+          "dtype": "int64",
+          "definition": "First ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_a": {
+          "dtype": "int64",
+          "definition": "First ayah.",
+          "definition_source": "manifest"
+        },
+        "surah_b": {
+          "dtype": "int64",
+          "definition": "Second ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_b": {
+          "dtype": "int64",
+          "definition": "Second ayah.",
+          "definition_source": "manifest"
+        },
+        "passages": {
+          "dtype": "int64",
+          "definition": "Passages citing both (3 or more).",
+          "definition_source": "manifest"
+        },
+        "shared_roots": {
+          "dtype": "int64",
+          "definition": "Roots the two share.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/cited_together.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "key_verses.csv",
+      "file_path": "results/exploratory/citation_network/key_verses.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 6236,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "858ff59c2685821ad24ed07e67ea1e9d422199fa61fa760b5f4a395cff5b639e",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_word_count": {
+          "dtype": "int64",
+          "definition": "Words.",
+          "definition_source": "manifest"
+        },
+        "nature": {
+          "dtype": "bool",
+          "definition": "Strict nature mention.",
+          "definition_source": "manifest"
+        },
+        "times_cited": {
+          "dtype": "int64",
+          "definition": "Passages citing this ayah.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/key_verses.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "link_recovery.csv",
+      "file_path": "results/exploratory/citation_network/link_recovery.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "method"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 4,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "7fa823c84be1e74e1e752a5bdf92c160eb02cef944004129e29af07c18413e9c",
+      "column_definitions": {
+        "method": {
+          "dtype": "str",
+          "definition": "Similarity used.",
+          "definition_source": "manifest"
+        },
+        "arrows": {
+          "dtype": "int64",
+          "definition": "Cross-surah arrows.",
+          "definition_source": "manifest"
+        },
+        "mean_percentile": {
+          "dtype": "float64",
+          "definition": "Mean percentile among same-length ayahs.",
+          "definition_source": "manifest"
+        },
+        "median_rank": {
+          "dtype": "int64",
+          "definition": "Median rank among all other-surah ayahs.",
+          "definition_source": "manifest"
+        },
+        "recall_at_1": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 1.",
+          "definition_source": "manifest"
+        },
+        "recall_at_10": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 10.",
+          "definition_source": "manifest"
+        },
+        "recall_at_100": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 100.",
+          "definition_source": "manifest"
+        },
+        "recall_at_1000": {
+          "dtype": "float64",
+          "definition": "Share ranked in the top 1000.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/citation_network.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/citation_network.py",
+          "sha256": "8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/citation_network/link_recovery.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
     },
     {
       "file_type": "csv",
@@ -21615,7 +22225,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -21728,7 +22337,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -21841,7 +22449,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -21914,7 +22521,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22082,7 +22688,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22166,7 +22771,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22311,7 +22915,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22390,7 +22993,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22515,7 +23117,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22640,7 +23241,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22795,7 +23395,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -22938,7 +23537,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23053,7 +23651,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23131,7 +23728,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23225,7 +23821,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23348,7 +23943,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23461,7 +24055,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23600,7 +24193,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23678,7 +24270,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23781,7 +24372,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -23920,7 +24510,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -24023,7 +24612,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -24146,7 +24734,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -24259,7 +24846,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -24389,7 +24975,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -24487,7 +25072,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -24612,7 +25196,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -24722,7 +25305,6 @@
       },
       "source_datasets": [
         "data/processed/morphology_word_dataset.csv",
-        "data/processed/world/word_semantic_domains.csv",
         "data/raw/quran-uthmani.txt",
         "data/reference/binomial_lemma_animacy_v1.csv",
         "data/reference/binomial_lemma_semantics_v1.csv",
@@ -26130,6 +26712,408 @@
         "manifest_provenance": "The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule."
       },
       "limitations": "The user's decisions on the rule output. Applied on top of it; the rule output stays visible in speaker / speaker_rule.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "ayah_openness.csv",
+      "file_path": "results/exploratory/open_meaning/ayah_openness.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 6236,
+      "column_count": 8,
+      "empty_header_columns": [],
+      "sha256": "b4bf234c36968773f899ca96e55cd0224727793e89d92f3134ccd8f3253723d1",
+      "column_definitions": {
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "ayah_word_count": {
+          "dtype": "int64",
+          "definition": "Words.",
+          "definition_source": "manifest"
+        },
+        "nature": {
+          "dtype": "bool",
+          "definition": "Strict nature mention.",
+          "definition_source": "manifest"
+        },
+        "rare_root": {
+          "dtype": "bool",
+          "definition": "Has a root found in at most 5 ayahs.",
+          "definition_source": "manifest"
+        },
+        "alternative": {
+          "dtype": "bool",
+          "definition": "Tanwir records an alternative reading.",
+          "definition_source": "manifest"
+        },
+        "alternatives": {
+          "dtype": "int64",
+          "definition": "Number of alternative markers.",
+          "definition_source": "manifest"
+        },
+        "spread": {
+          "dtype": "float64",
+          "definition": "1 - mean pairwise cosine of five translations.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/ayah_openness.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "open_meaning_tests.csv",
+      "file_path": "results/exploratory/open_meaning/open_meaning_tests.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "test"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 33,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "ebf9870f60ef6604a813e1264405f9caa4be468a952414dadacd05e8559d130a",
+      "column_definitions": {
+        "test": {
+          "dtype": "str",
+          "definition": "Test name (docs/open_meaning.md).",
+          "definition_source": "manifest"
+        },
+        "role": {
+          "dtype": "str",
+          "definition": "planned | corrected (post hoc, Amendment 1) | replication | sensitivity | calibration | reliability.",
+          "definition_source": "manifest"
+        },
+        "measure": {
+          "dtype": "str",
+          "definition": "What estimate is.",
+          "definition_source": "manifest"
+        },
+        "estimate": {
+          "dtype": "float64",
+          "definition": "Effect estimate.",
+          "definition_source": "manifest"
+        },
+        "ci_low": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 2.5 %.",
+          "definition_source": "manifest"
+        },
+        "ci_high": {
+          "dtype": "float64",
+          "definition": "Surah-bootstrap 97.5 %.",
+          "definition_source": "manifest"
+        },
+        "p": {
+          "dtype": "float64",
+          "definition": "Two-sided permutation or sign-flip p.",
+          "definition_source": "manifest"
+        },
+        "ayahs": {
+          "dtype": "int64",
+          "definition": "Ayahs used.",
+          "definition_source": "manifest"
+        },
+        "group_mean": {
+          "dtype": "float64",
+          "definition": "Raw mean or share: exposed group, or the parallel.",
+          "definition_source": "manifest"
+        },
+        "other_mean": {
+          "dtype": "float64",
+          "definition": "Raw mean or share: other group, or the control.",
+          "definition_source": "manifest"
+        },
+        "holm_p": {
+          "dtype": "float64",
+          "definition": "Holm-adjusted p over the three corrected tests.",
+          "definition_source": "manifest"
+        },
+        "bh_q": {
+          "dtype": "float64",
+          "definition": "Benjamini-Hochberg q over the five planned tests.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_open_meaning.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_open_meaning.py",
+          "sha256": "e92e6604a9df5dac4037be50e1514c616b3d6b99c173ec1840a863323439d851"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/open_meaning_tests.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
+      "research_class": "inferential",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "parallel_supply.csv",
+      "file_path": "results/exploratory/open_meaning/parallel_supply.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "work",
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 8888,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "4e5ba65d83e71df39524f041d727c74ea82885285880aa485e1a7be15fedf56c",
+      "column_definitions": {
+        "work": {
+          "dtype": "str",
+          "definition": "Commentary.",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "parallel_surah": {
+          "dtype": "int64",
+          "definition": "Parallel's surah.",
+          "definition_source": "manifest"
+        },
+        "parallel_ayah": {
+          "dtype": "int64",
+          "definition": "Parallel's ayah.",
+          "definition_source": "manifest"
+        },
+        "cosine": {
+          "dtype": "float64",
+          "definition": "IDF-weighted root cosine.",
+          "definition_source": "manifest"
+        },
+        "shared_roots": {
+          "dtype": "int64",
+          "definition": "Roots in both.",
+          "definition_source": "manifest"
+        },
+        "alternative": {
+          "dtype": "bool",
+          "definition": "Tanwir records an alternative.",
+          "definition_source": "manifest"
+        },
+        "added_strict": {
+          "dtype": "int64",
+          "definition": "Added words after removing synonyms of shared roots.",
+          "definition_source": "manifest"
+        },
+        "strict_parallel": {
+          "dtype": "float64",
+          "definition": "Weighted share found in the parallel.",
+          "definition_source": "manifest"
+        },
+        "strict_control": {
+          "dtype": "float64",
+          "definition": "Same for the controls.",
+          "definition_source": "manifest"
+        },
+        "strict_gain": {
+          "dtype": "float64",
+          "definition": "Parallel minus control.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/parallel_supply.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
+      "research_class": "exploratory",
+      "undocumented_columns": []
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "parallel_supply_corrected.csv",
+      "file_path": "results/exploratory/open_meaning/parallel_supply_corrected.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "work",
+        "surah",
+        "ayah"
+      ],
+      "primary_key_source": "manifest",
+      "primary_key_unique": true,
+      "row_count": 7945,
+      "column_count": 14,
+      "empty_header_columns": [],
+      "sha256": "729aa7f98f2032f9a83ed6c141f1bb6e438569974ab52d4858c197adc0d4fe94",
+      "column_definitions": {
+        "work": {
+          "dtype": "str",
+          "definition": "Commentary.",
+          "definition_source": "manifest"
+        },
+        "surah": {
+          "dtype": "int64",
+          "definition": "Surah.",
+          "definition_source": "manifest"
+        },
+        "ayah": {
+          "dtype": "int64",
+          "definition": "Ayah.",
+          "definition_source": "manifest"
+        },
+        "parallel_surah": {
+          "dtype": "int64",
+          "definition": "Parallel's surah.",
+          "definition_source": "manifest"
+        },
+        "parallel_ayah": {
+          "dtype": "int64",
+          "definition": "Parallel's ayah.",
+          "definition_source": "manifest"
+        },
+        "cosine": {
+          "dtype": "float64",
+          "definition": "IDF-weighted root cosine.",
+          "definition_source": "manifest"
+        },
+        "alternative": {
+          "dtype": "bool",
+          "definition": "Tanwir records an alternative.",
+          "definition_source": "manifest"
+        },
+        "hit_parallel": {
+          "dtype": "float64",
+          "definition": "Weighted share of the parallel's novel words that the commentary added.",
+          "definition_source": "manifest"
+        },
+        "hit_control": {
+          "dtype": "float64",
+          "definition": "Same, controls.",
+          "definition_source": "manifest"
+        },
+        "gain": {
+          "dtype": "float64",
+          "definition": "Parallel minus control.",
+          "definition_source": "manifest"
+        },
+        "placebo_gain": {
+          "dtype": "float64",
+          "definition": "Gain with other surahs' commentary.",
+          "definition_source": "manifest"
+        },
+        "neighbour_gain": {
+          "dtype": "float64",
+          "definition": "Gain with neighbouring ayahs' commentary.",
+          "definition_source": "manifest"
+        },
+        "net_gain": {
+          "dtype": "float64",
+          "definition": "gain - placebo_gain.",
+          "definition_source": "manifest"
+        },
+        "net_neighbour_gain": {
+          "dtype": "float64",
+          "definition": "gain - neighbour_gain.",
+          "definition_source": "manifest"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [
+        "src/exploratory/open_meaning.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/exploratory/open_meaning.py",
+          "sha256": "fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": "results/exploratory/open_meaning/parallel_supply_corrected.manifest.json",
+        "metadata_file": null,
+        "manifest_provenance": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read."
+      },
+      "limitations": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
       "research_class": "exploratory",
       "undocumented_columns": []
     },
@@ -27545,6 +28529,401 @@
     },
     {
       "file_type": "csv",
+      "dataset_name": "works.csv",
+      "file_path": "results/kg/S1/works.csv",
+      "dataset_layer": "results",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 57,
+      "column_count": 12,
+      "empty_header_columns": [],
+      "sha256": "eaee3d67e3a5e8688eb2d3d0bc86b53f4f0a8f7d080667cd1b8a30d1ab44bfc7",
+      "column_definitions": {
+        "work": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `work`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "death_ah": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `death_ah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "tradition": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `tradition`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "entries": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `entries`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "words": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "auth": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `auth`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "science": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `science`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "gap": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `gap`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "modern": {
+          "dtype": "bool",
+          "definition": "No curated definition is available for `modern`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "gap_short_entries": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `gap_short_entries`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "auth_per_1000": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `auth_per_1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "science_per_1000": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `science_per_1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "results/kg/S1/result.json",
+        "results/kg/S2/result.json",
+        "results/kg/S3/result.json",
+        "results/kg/S4/result.json",
+        "results/kg/S5/result.json"
+      ],
+      "builder_scripts": [
+        "src/kg/studies/s1_displacement.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/studies/s1_displacement.py",
+          "sha256": "6fde83cab8c0d92377281c4b6b848b48d0e183e199efd1ca07f511a72bfa0627"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_world.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_world.py",
+          "sha256": "63ce3d4c63177fd383188027fdf2ca02eb2fb3d29be29a05a280406e757132d3"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "exploratory",
+      "undocumented_columns": [
+        "work",
+        "death_ah",
+        "tradition",
+        "entries",
+        "words",
+        "auth",
+        "science",
+        "gap",
+        "modern",
+        "gap_short_entries",
+        "auth_per_1000",
+        "science_per_1000"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "pairs.csv",
+      "file_path": "results/kg/S4/pairs.csv",
+      "dataset_layer": "results",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 2211,
+      "column_count": 5,
+      "empty_header_columns": [],
+      "sha256": "b279674a05512e025fa345328ff67baefa24bbb55a5202aafca0b484f1348c65",
+      "column_definitions": {
+        "work_a": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `work_a`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "work_b": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `work_b`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "cross_school": {
+          "dtype": "bool",
+          "definition": "No curated definition is available for `cross_school`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "nature_minus_other": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `nature_minus_other`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "mean_distance": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `mean_distance`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "results/kg/S1/result.json",
+        "results/kg/S2/result.json",
+        "results/kg/S3/result.json",
+        "results/kg/S4/result.json",
+        "results/kg/S5/result.json"
+      ],
+      "builder_scripts": [
+        "src/kg/studies/s4_common_ground.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/studies/s4_common_ground.py",
+          "sha256": "3c2fc92c0701bb1648c7d1bd19f49e5364f8cb23549ef2a8135f531f901c9226"
+        }
+      ],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [
+        "tests/test_feature_catalog.py",
+        "tests/test_nature_discovery.py"
+      ],
+      "test_script_hashes": [
+        {
+          "file_path": "tests/test_feature_catalog.py",
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
+        },
+        {
+          "file_path": "tests/test_nature_discovery.py",
+          "sha256": "a05a53aa9a89f64aac7800756a353bc8ac796bd0ac7936b50258584438303185"
+        }
+      ],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "exploratory",
+      "undocumented_columns": [
+        "work_a",
+        "work_b",
+        "cross_school",
+        "nature_minus_other",
+        "mean_distance"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "roots.csv",
+      "file_path": "results/kg/S5/roots.csv",
+      "dataset_layer": "results",
+      "primary_key": [
+        "root"
+      ],
+      "primary_key_source": "inferred-unique-candidate",
+      "primary_key_unique": true,
+      "row_count": 434,
+      "column_count": 10,
+      "empty_header_columns": [],
+      "sha256": "1e93b943575d400f71b12929ceba67501c4eda67e04f81812870c11702c0dcad",
+      "column_definitions": {
+        "root": {
+          "dtype": "str",
+          "definition": "Root label parsed from the source ROOT feature when present.",
+          "definition_source": "curated"
+        },
+        "uses": {
+          "dtype": "int64",
+          "definition": "No curated definition is available for `uses`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "noun": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `noun`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "ar": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `ar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "jawzi": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `jawzi`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "askari": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `askari`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "asl": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `asl`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "excess": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `excess`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "availability": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `availability`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "excess_persian": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `excess_persian`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [
+        "data/processed/kg/root_polysemy.csv",
+        "data/processed/kg/wujuh_counts.csv",
+        "data/processed/unified_morphology_word_dataset.csv",
+        "results/kg/S1/result.json",
+        "results/kg/S2/result.json",
+        "results/kg/S3/result.json",
+        "results/kg/S4/result.json",
+        "results/kg/S5/result.json"
+      ],
+      "builder_scripts": [
+        "src/kg/studies/s5_urdu_retention.py"
+      ],
+      "builder_script_hashes": [
+        {
+          "file_path": "src/kg/studies/s5_urdu_retention.py",
+          "sha256": "12dbf090b9b9e3253bfc8ce5b867ad8c9b054158193bfa7d199e233b9abee7fe"
+        }
+      ],
+      "audit_scripts": [
+        "src/audit_unified_morphology_quality.py"
+      ],
+      "audit_script_hashes": [
+        {
+          "file_path": "src/audit_unified_morphology_quality.py",
+          "sha256": "09b7687befe58b9a777a04c3c4c1edba71015301bef4a551655f77f8e0fe464c"
+        }
+      ],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "exploratory",
+      "undocumented_columns": [
+        "uses",
+        "noun",
+        "ar",
+        "jawzi",
+        "askari",
+        "asl",
+        "excess",
+        "availability",
+        "excess_persian"
+      ]
+    },
+    {
+      "file_type": "csv",
+      "dataset_name": "searches.csv",
+      "file_path": "results/kg/novelty/searches.csv",
+      "dataset_layer": "results",
+      "primary_key": [],
+      "primary_key_source": "not-declared",
+      "primary_key_unique": false,
+      "row_count": 146,
+      "column_count": 6,
+      "empty_header_columns": [],
+      "sha256": "59d2b5888765b01298ecf8699f4c0f49c3fd89089a2707e334c5578ed4fb3fc3",
+      "column_definitions": {
+        "study": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `study`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "query": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `query`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "source": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `source`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "year": {
+          "dtype": "float64",
+          "definition": "No curated definition is available for `year`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "title": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `title`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        },
+        "doi": {
+          "dtype": "str",
+          "definition": "No curated definition is available for `doi`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use.",
+          "definition_source": "undocumented"
+        }
+      },
+      "source_datasets": [],
+      "builder_scripts": [],
+      "builder_script_hashes": [],
+      "audit_scripts": [],
+      "audit_script_hashes": [],
+      "test_coverage": [],
+      "test_script_hashes": [],
+      "validation_status": "analysis-output; not a validated feature dataset",
+      "provenance": {
+        "manifest": null,
+        "metadata_file": null,
+        "manifest_provenance": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use."
+      },
+      "limitations": "No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.",
+      "research_class": "exploratory",
+      "undocumented_columns": [
+        "study",
+        "query",
+        "source",
+        "year",
+        "title",
+        "doi"
+      ]
+    },
+    {
+      "file_type": "csv",
       "dataset_name": "letter_frequencies.csv",
       "file_path": "results/letter_frequencies.csv",
       "dataset_layer": "results",
@@ -27781,7 +29160,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",
@@ -34284,7 +35663,7 @@
       "test_script_hashes": [
         {
           "file_path": "tests/test_feature_catalog.py",
-          "sha256": "706241224caf29133be144b50cb96801afdc5737045c13532d24ac1d64ad8e28"
+          "sha256": "496357119b7164a05eebe81c3a2d9785b6c91a6b3f42625a85c4afa329e3a859"
         }
       ],
       "validation_status": "analysis-output; not a validated feature dataset",

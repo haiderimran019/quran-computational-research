@@ -1,0 +1,62 @@
+{
+  "core": {
+    "D": -0.32,
+    "ci90": [
+      -0.843,
+      0.127
+    ],
+    "ci95": [
+      -0.94,
+      0.215
+    ],
+    "p_equivalence": 0.6465,
+    "poetry": {
+      "scrambled_facts": 0.0046,
+      "true_facts": 0.0075
+    },
+    "quran": {
+      "scrambled_facts": 0.0024,
+      "true_facts": 0.0027
+    },
+    "ratio": 0.726,
+    "verdict": "inconclusive"
+  },
+  "planted_10pct": {
+    "D": 0.182,
+    "ci90": [
+      0.158,
+      0.207
+    ],
+    "ci95": [
+      0.153,
+      0.213
+    ],
+    "p_equivalence": 0.0037,
+    "ratio": 1.2,
+    "verdict": "equivalent"
+  },
+  "planted_5pct": {
+    "D": 0.129,
+    "ci90": [
+      0.104,
+      0.154
+    ],
+    "ci95": [
+      0.099,
+      0.159
+    ],
+    "p_equivalence": 0.0003,
+    "ratio": 1.137,
+    "verdict": "equivalent"
+  },
+  "quran_true_roots_core": {
+    "S": 0.09,
+    "scrambled_facts": 0.0041,
+    "true_facts": 0.0041
+  },
+  "quran_true_roots_flexible": {
+    "S": -0.008,
+    "scrambled_facts": 0.3985,
+    "true_facts": 0.3985
+  }
+}

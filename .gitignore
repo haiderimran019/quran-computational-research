@@ -19,3 +19,9 @@ data/processed/atlas/ayah_text_editions.csv
 
 # Regenerable exploratory visualisations (rebuild with src/exploratory/ml_scout_*.py)
 results/exploratory/ml_scout/*.html
+
+# Quran Knowledge Graph (src/kg): downloaded sources and any table holding third-party text.
+# Rebuild with: python -m src.kg.download  (sources and licences: data/SOURCES.md)
+data/raw/kg/
+data/processed/kg/private/
+.venv-embed/

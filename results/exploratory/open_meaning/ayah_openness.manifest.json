@@ -1,0 +1,83 @@
+{
+  "dataset_name": "ayah_openness.csv",
+  "dataset_layer": "results/exploratory",
+  "builder": "src/exploratory/open_meaning.py",
+  "built_at_utc": "2026-12-20T13:27:43+00:00",
+  "inputs": [
+    {
+      "path": "data/processed/morphology_word_dataset.csv",
+      "sha256": "e59c95f78ec771532c480f601fdd6a2fc02376838175e27cdc54cbdc50324a96"
+    },
+    {
+      "path": "data/processed/master_word_dataset.csv",
+      "sha256": "2594ad1b3add9b2ddd04ca2bff5abe670fe7280bed1f2c3477fc3645d6e6d112"
+    },
+    {
+      "path": "data/processed/natural_world_mentions.csv",
+      "sha256": "ac06fd7c27ccda69f36b125e94479e9ab8ba2f312b35cdbfbe708c31183fc8c7"
+    },
+    {
+      "path": "data/raw/github/QURAN-NLP/data/canonical/translations.csv",
+      "sha256": "38d58071d9acfb64594995fe4399e52f10900285e5725314836614df96cf1984"
+    },
+    {
+      "path": "data/processed/world/tafsir_entries.csv",
+      "sha256": "ed47c0b2e2fe4a95616f6c3b16a6734700fa01dcdd7729c185e072f6fb591e38"
+    }
+  ],
+  "output_sha256": "b4bf234c36968773f899ca96e55cd0224727793e89d92f3134ccd8f3253723d1",
+  "row_count": 6236,
+  "key_columns": [
+    "surah",
+    "ayah"
+  ],
+  "provenance_policy": "Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.",
+  "normalization": {
+    "letters_v1": "Keep Unicode category ``Lo`` characters only, mapping regional\n    letter variants to standard Arabic. Marks (Mn), small high letters (Lm),\n    tatweel (Lm), digits, pause marks and symbols are removed.\n\n    This matches the master dataset's ``Lo``-only convention, plus the\n    variant mapping needed to compare editions encoded differently.",
+    "skeleton_v1": "``letters_v1`` followed by the hamza/alif/final-form collapse.",
+    "word_tokens_v1": "Whitespace tokens that contain at least one ``Lo`` letter.\n\n    Tokens consisting only of pause marks, ayah symbols or other non-letter\n    characters are excluded, matching the master dataset convention."
+  },
+  "columns": {
+    "surah": {
+      "dtype": "int64",
+      "description": "Surah."
+    },
+    "ayah": {
+      "dtype": "int64",
+      "description": "Ayah."
+    },
+    "ayah_word_count": {
+      "dtype": "int64",
+      "description": "Words."
+    },
+    "nature": {
+      "dtype": "bool",
+      "description": "Strict nature mention."
+    },
+    "rare_root": {
+      "dtype": "bool",
+      "description": "Has a root found in at most 5 ayahs."
+    },
+    "alternative": {
+      "dtype": "bool",
+      "description": "Tanwir records an alternative reading."
+    },
+    "alternatives": {
+      "dtype": "int64",
+      "description": "Number of alternative markers."
+    },
+    "spread": {
+      "dtype": "float64",
+      "description": "1 - mean pairwise cosine of five translations."
+    }
+  },
+  "status": "exploratory (planned, not pre-registered)",
+  "parameters": {
+    "seed": 20261220,
+    "n_perm": 10000,
+    "n_boot": 2000,
+    "min_cosine": 0.3,
+    "rare_max_ayahs": 5,
+    "controls": 20
+  }
+}

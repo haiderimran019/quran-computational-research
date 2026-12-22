@@ -1,0 +1,31 @@
+topic,key_verse,fact,source,link
+embryology,23:14,The first 8 weeks are divided into 23 stages by form.,"O'Rahilly & Mueller 2010, Cells Tissues Organs",https://doi.org/10.1159/000289817
+embryology,23:14,"Limb muscle comes from migrating somite cells, which move into the limb bud and become muscle there.","Buckingham et al. 2003, Journal of Anatomy",https://doi.org/10.1046/j.1469-7580.2003.00139.x
+origin_fluid,86:7,Sperm are made in the testes.,"Seminars in Cell & Developmental Biology 2016, review of human spermatogenesis",https://doi.org/10.1016/j.semcdb.2016.04.009
+water_cycle,39:21,Water is a naturally circulating resource that is constantly recharged.,"Oki & Kanae 2006, Science",https://doi.org/10.1126/science.1128845
+mountains,78:7,The Himalaya rose where two continental plates collided; colliding plates also bring large earthquakes.,"USGS, This Dynamic Earth",https://pubs.usgs.gov/gip/dynamic/understanding.html
+mountains,78:7,High ground is supported by lighter material reaching deep below it.,"Airy 1855, Phil. Trans. Royal Society",https://doi.org/10.1098/rstl.1855.0003
+heavens_expand,51:47,Distant galaxies recede faster the farther away they are.,"Hubble 1929, PNAS",https://doi.org/10.1073/pnas.15.3.168
+heavens_expand,51:47,The expansion is speeding up.,"Riess et al. 1998, Astronomical Journal",https://doi.org/10.1086/300499
+heavens_origin,21:30,"Galaxies recede from one another in proportion to distance, the observation behind the hot, dense early universe.","Hubble 1929, PNAS",https://doi.org/10.1073/pnas.15.3.168
+orbits,21:33,The sun orbits the centre of the Milky Way.,"NASA, Sun: Facts",https://science.nasa.gov/sun/facts/
+orbits,21:33,Earth turns once in 23.9 hours.,"NASA, Earth: Facts",https://science.nasa.gov/earth/facts/
+sun_course,36:38,"The sun moves around the Milky Way, carrying the planets.","NASA, Sun: Facts",https://science.nasa.gov/sun/facts/
+sun_course,36:38,The daily path is caused by Earth's rotation.,"NASA, Earth: Facts",https://science.nasa.gov/earth/facts/
+stars_meteors,37:10,"Shooting stars are small rocks heating up and vaporising in the atmosphere, not stars.","NASA, Meteors & Meteorites",https://science.nasa.gov/solar-system/meteors-meteorites/
+wind_rain,15:22,Most flowering plants are pollinated by animals; wind pollinates a minority.,"Ollerton et al. 2011, Oikos",https://doi.org/10.1111/j.1600-0706.2010.18644.x
+wind_rain,15:22,Airborne particles are what cloud droplets form on.,"Andreae & Rosenfeld 2008, Earth-Science Reviews",https://doi.org/10.1016/j.earscirev.2008.03.001
+storm,24:43,Hail forms inside thunderstorm updrafts and grows by collecting freezing water.,"NOAA NSSL, Hail Basics",https://www.nssl.noaa.gov/education/svrwx101/hail/
+sea_barrier,55:20,"In estuaries salt and fresh water form layers and fronts, and they do mix.","MacCready & Geyer 2010, Annual Review of Marine Science",https://doi.org/10.1146/annurev-marine-120308-081015
+sea_barrier,55:20,"Waves also travel inside the sea, below the surface.","Alford et al. 2015, Nature",https://doi.org/10.1038/nature14399
+iron,57:25,Elements heavier than helium are made in the lives and deaths of stars.,"Johnson 2019, Science",https://doi.org/10.1126/science.aau9540
+honey,16:69,A Cochrane review has examined honey as a wound treatment in randomised trials.,"Jull et al. 2015, Cochrane Database",https://doi.org/10.1002/14651858.CD005083.pub4
+sleep,78:9,"In mice, sleep increased clearance of waste from the brain.","Xie et al. 2013, Science",https://doi.org/10.1126/science.1241224
+sleep,78:9,Sleep benefits memory.,"Rasch & Born 2013, Physiological Reviews",https://doi.org/10.1152/physrev.00032.2012
+skin,4:56,Nerve endings called nociceptors detect damaging heat at the skin.,"Dubin & Patapoutian 2010, J. Clinical Investigation",https://doi.org/10.1172/JCI42843
+plants_pairs,36:36,Only 5-6% of flowering plant species have separate male and female plants.,"Renner 2014, American Journal of Botany",https://doi.org/10.3732/ajb.1400196
+animals,16:66,"Milk is made in gland cells, which take its ingredients from the blood side.","Shennan & Peaker 2000, Physiological Reviews",https://doi.org/10.1152/physrev.2000.80.3.925
+animals,16:66,About 8.7 million species are estimated to exist.,"Mora et al. 2011, PLoS Biology",https://doi.org/10.1371/journal.pbio.1001127
+ants,27:18,Some ants make sounds that change how workers behave.,"Barbero et al. 2009, Science",https://doi.org/10.1126/science.1163583
+life_water,21:30,Liquid water is essential to life as we know it.,"Westall & Brack 2018, Space Science Reviews",https://doi.org/10.1007/s11214-018-0476-7
+earthquake,99:1,Large earthquakes are common where plates meet.,"USGS, This Dynamic Earth",https://pubs.usgs.gov/gip/dynamic/understanding.html

@@ -1,0 +1,84 @@
+{
+  "check_science_words": {
+    "mean_slope": 2.013,
+    "modern_works_total_hits": 535,
+    "older_works_total_hits": 90,
+    "works": 3,
+    "works_above_zero": 3
+  },
+  "entries_of_5_verses_or_fewer": {
+    "ci95": [
+      -0.152,
+      0.057
+    ],
+    "difference": -0.046,
+    "modern_gap": -0.038,
+    "n_modern": 8,
+    "n_older": 42,
+    "older_gap": 0.008,
+    "p": 0.46065
+  },
+  "left_out_too_few_citations": [
+    "baydawi",
+    "firuzabadi",
+    "hawmad",
+    "jazairi",
+    "jilani",
+    "kashani",
+    "kazaruni",
+    "kubra",
+    "muntakhab",
+    "qattan",
+    "qushayri",
+    "saadi",
+    "tustari"
+  ],
+  "main": {
+    "ci95": [
+      -0.119,
+      0.071
+    ],
+    "difference": -0.025,
+    "modern_gap": -0.041,
+    "n_modern": 10,
+    "n_older": 47,
+    "older_gap": -0.016,
+    "p": 0.66423
+  },
+  "median": {
+    "ci95": [
+      -0.19,
+      0.108
+    ],
+    "difference": -0.025,
+    "modern_gap": -0.025,
+    "n_modern": 10,
+    "n_older": 47,
+    "older_gap": -0.0,
+    "p": 0.52255
+  },
+  "sunni_only": {
+    "ci95": [
+      -0.089,
+      0.149
+    ],
+    "difference": 0.032,
+    "modern_gap": 0.007,
+    "n_modern": 6,
+    "n_older": 38,
+    "older_gap": -0.025,
+    "p": 0.64604
+  },
+  "without_longest_work": {
+    "ci95": [
+      -0.117,
+      0.091
+    ],
+    "difference": -0.015,
+    "modern_gap": -0.031,
+    "n_modern": 9,
+    "n_older": 47,
+    "older_gap": -0.016,
+    "p": 0.81902
+  }
+}

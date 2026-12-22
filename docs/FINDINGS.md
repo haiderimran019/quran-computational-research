@@ -1,6 +1,6 @@
 # Findings so far (plain-language summary)
 
-**Last updated:** 2026-12-16. **Three findings are now confirmed** by a pre-registered test
+**Last updated:** 2026-12-20. **Three findings are now confirmed** by a pre-registered test
 (the section right below). Everything else here is exploratory. The patterns are observations about the text,
 not evidence of its origin (research rule 2). Numbers, methods and caveats are in
 [nature_discovery.md](nature_discovery.md); this page is the short version.
@@ -54,6 +54,20 @@ scanned, and aspect ≠ tense (a perfect after "if" points to the future).
 | # | Finding | Why it is believable | Confidence |
 |---|---|---|---|
 | 11 | **Nature verses are not questions more often than other verses of the same surah and length, but when they ask, they ask "have you not …?", and they ask the reader to look.** The raw excess (17 % vs 12 % of ayahs) is mostly surah and length (OR 1.16, q = 0.10). Among questions, the negated *a-lam / a-fa-lā* form is more frequent with nature (34 % vs 22 %, OR 1.76, q = 0.006), and nature ayahs carry a verb of seeing or looking more often (14 % vs 8 %, OR 1.55, q = 0.002). | Spec committed before any code ran; compared within surah and length band; BH over three tests; surah-bootstrap CIs exclude 1 for H14 and H15; H15 survives the narrative control | Moderate for the seeing result and for the negative on questions; lead for "have you not" (it weakens to OR 1.30, p = 0.34 when length is also controlled) |
+
+## New (2026-12-20): the Qur'an explaining the Qur'an (D11, planned in writing, not pre-registered)
+
+| # | Finding | Why it is believable | Confidence |
+|---|---|---|---|
+| 12 | **The classical links between verses are mostly invisible to word matching.** Of 5,367 cross-surah links made by Ibn Kathir, three text-similarity methods together put only 37 % in their top 100, and 22 % share no Arabic root. Yet the links are not arbitrary: 12.7 % are returned by the other passage (0.2 % by chance), and al-Jalalayn's printed references match his 25 % of the time (0.4 % by chance). | Each citation was checked against the Arabic it quotes; a wrong verse passes that check about 0.5 % of the time | Moderate: one commentator, Urdu edition, no modern language model tried |
+
+**Nature explains nature.** Nature verses are cited more to explain nature passages (OR 1.67) but less
+to explain other passages (OR 0.76; split made after the result). Seven links, read in the source, are in
+[citation_network.md](citation_network.md).
+
+**Useful negative (D10):** whether a verse has several recorded readings is not predicted by rare words
+or nature content, and the planned word-supply test was withdrawn because a placebo exposed a biased
+score ([open_meaning.md](open_meaning.md)).
 
 ## Promising leads
 
