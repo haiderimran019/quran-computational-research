@@ -11,9 +11,9 @@ this catalog is not a clean-release lockfile.
 
 | Layer | Datasets |
 | --- | ---: |
-| `processed` | 79 |
-| `raw` | 12 |
-| `results` | 184 |
+| `processed` | 83 |
+| `raw` | 11 |
+| `results` | 197 |
 | `validated` | 4 |
 
 ## Datasets
@@ -661,7 +661,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/atlas/build_counting_systems.py`: `87c881819e5ca1d53149af35d10cbd36d1f7e28d0861e4556cc0849948ea98a5`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Source values copied verbatim; totals validated against documented system totals.
 - **SHA-256:** `84be59fd3395eb7c7b42f2415b0eba63a374ab335c4845f195a2e3bb8a864404`
@@ -897,38 +897,6 @@ this catalog is not a clean-release lockfile.
 | `xc_qnlp_sajda_agrees` | `bool` | Cross-source agreement flag: qnlp_sajda_agrees. Disagreement is reported, not resolved. | manifest |
 | `xc_qnlp_revelation_type_agrees` | `bool` | Cross-source agreement flag: qnlp_revelation_type_agrees. Disagreement is reported, not resolved. | manifest |
 
-### `ayah_text_editions.csv`
-
-- **Path:** `data/processed/atlas/ayah_text_editions.csv`
-- **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 56,124 × 11
-- **Primary key:** `edition`, `surah`, `ayah`
-- **Key declaration / uniqueness:** manifest / True
-- **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** `src/atlas/build_edition_concordance.py`
-- **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
-- **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
-- **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
-- **SHA-256:** `4bffd8d06456429e5c203a2567d10f7520a87627ffde7d368359832478538618`
-
-| Column | Dtype | Definition | Status |
-| --- | --- | --- | --- |
-| `edition` | `str` | Edition identifier (see edition_concordance_summary.csv). | manifest |
-| `surah` | `int64` | Surah number in the edition's own numbering. | manifest |
-| `ayah` | `int64` | Ayah number in the edition's own numbering. | manifest |
-| `text` | `str` | Unmodified source text of the ayah. | manifest |
-| `raw_whitespace_token_count` | `int64` | Whitespace-delimited tokens, any content. | manifest |
-| `word_token_count` | `int64` | word_tokens_v1 count including any leading basmala. | manifest |
-| `leading_basmala_present` | `bool` | Surah-initial basmala prefixed to ayah 1 (surahs != 1, 9) and removed from comparison. | manifest |
-| `word_token_count_ex_basmala` | `int64` | word_tokens_v1 count after removing a leading basmala. | manifest |
-| `letter_count_v1` | `int64` | letters_v1 characters, basmala excluded; orthography-dependent. | manifest |
-| `skeleton_letter_count_v1` | `int64` | skeleton_v1 characters, basmala excluded. | manifest |
-| `skeleton_tokens` | `str` | Space-joined skeleton_v1 tokens used for alignment. | manifest |
-
 ### `counting_system_breaks.csv`
 
 - **Path:** `data/processed/atlas/counting_system_breaks.csv`
@@ -942,7 +910,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/atlas/build_counting_systems.py`: `87c881819e5ca1d53149af35d10cbd36d1f7e28d0861e4556cc0849948ea98a5`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Source values copied verbatim; totals validated against documented system totals.
 - **SHA-256:** `d13913b6e620dcc4087b0fc4a42f86974dc8db129fda01b6ccd3d3eb608851de`
@@ -1037,7 +1005,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/atlas/build_edition_concordance.py`
 - **Builder code SHA-256:** `src/atlas/build_edition_concordance.py`: `1588692a11446a45451e2df3861b13a41320adfb05a7a74899f4a430852e5c1e`
 - **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
+- **Test coverage:** `tests/test_release_guard.py`
 - **Source datasets:** Not discovered
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Raw edition texts are read-only. Comparison uses skeleton_v1 tokens with the surah-initial basmala removed from ayah 1 (surahs other than 1 and 9). Alignment is by token sequence within each surah, never by verse number.
@@ -1068,7 +1036,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/atlas/build_counting_systems.py`: `87c881819e5ca1d53149af35d10cbd36d1f7e28d0861e4556cc0849948ea98a5`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_atlas.py`
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Source values copied verbatim; totals validated against documented system totals.
 - **SHA-256:** `5ec81ab8787379d79f2513edd6f458ffd0ee6858909fe0556c8fada57e80edf4`
@@ -1161,6 +1129,283 @@ this catalog is not a clean-release lockfile.
 | `occurrence_count` | `int64` | Count or frequency of occurrence; confirm unit and denominator in its builder. | name-inferred |
 
 **Definition gaps:** `grammatical_feature`
+
+### `hadith_grades.csv`
+
+- **Path:** `data/processed/kg/hadith_grades.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 36,390 × 8
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_hadith.py`
+- **Builder code SHA-256:** `src/kg/build_hadith.py`: `ad3c1240acc6d00cbc72267eeee3e1dea986efbd3bbca9fa252b633f47e4735f`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `9a4ea8c3a457a319326d243141bfb3fc072721db5f773bb8576b9a4ac61ac167`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `hadith_id` | `str` | No curated definition is available for `hadith_id`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `collection` | `str` | No curated definition is available for `collection`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `number` | `float64` | No curated definition is available for `number`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `book` | `int64` | No curated definition is available for `book`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `book_title` | `str` | No curated definition is available for `book_title`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `grade` | `str` | No curated definition is available for `grade`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `disputed` | `bool` | No curated definition is available for `disputed`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `grades_raw` | `float64` | No curated definition is available for `grades_raw`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `hadith_id`, `collection`, `number`, `book`, `book_title`, `grade`, `disputed`, `grades_raw`
+
+### `hadith_verse_links.csv`
+
+- **Path:** `data/processed/kg/hadith_verse_links.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 16,720 × 8
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** inferred-nonunique-candidate / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_hadith.py`
+- **Builder code SHA-256:** `src/kg/build_hadith.py`: `ad3c1240acc6d00cbc72267eeee3e1dea986efbd3bbca9fa252b633f47e4735f`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `e41166e7b3ec914263fb8f151b91a5bedb73d867ff6b3e8ba8225cf78c7db600`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `hadith_id` | `str` | No curated definition is available for `hadith_id`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `link_type` | `str` | No curated definition is available for `link_type`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `strength` | `float64` | No curated definition is available for `strength`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `grade` | `str` | No curated definition is available for `grade`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `disputed` | `bool` | No curated definition is available for `disputed`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `status` | `str` | No curated definition is available for `status`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `hadith_id`, `link_type`, `strength`, `grade`, `disputed`, `status`
+
+### `meaning_spread.csv`
+
+- **Path:** `data/processed/kg/meaning_spread.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 6,236 × 10
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** inferred-unique-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/meaning_spread.py`
+- **Builder code SHA-256:** `src/kg/meaning_spread.py`: `bef0392ddcc76e143d5eb4dfafba2f0008396de4a76aedb18116da2a27b567a7`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `results/kg/meaning_spread/reliability.json`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `342456ac97f9f0718c008d5a5784fc5c40717dfd4586cf44d8edd9e4e2a5929a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `n_words` | `int64` | No curated definition is available for `n_words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spread_en` | `float64` | No curated definition is available for `spread_en`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spread_ur` | `float64` | No curated definition is available for `spread_ur`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spread_tafsir` | `float64` | No curated definition is available for `spread_tafsir`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tafsir_readers` | `float64` | No curated definition is available for `tafsir_readers`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spread_en_adj` | `float64` | No curated definition is available for `spread_en_adj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spread_ur_adj` | `float64` | No curated definition is available for `spread_ur_adj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `spread_tafsir_adj` | `float64` | No curated definition is available for `spread_tafsir_adj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `n_words`, `spread_en`, `spread_ur`, `spread_tafsir`, `tafsir_readers`, `spread_en_adj`, `spread_ur_adj`, `spread_tafsir_adj`
+
+### `nature_topics.csv`
+
+- **Path:** `data/processed/kg/nature_topics.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 1,692 × 6
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** inferred-nonunique-candidate / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_nature.py`
+- **Builder code SHA-256:** `src/kg/build_nature.py`: `852db4219c61143dde173d9060cda2003fd7a157f432a6cb9a6e1b2678c68b65`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/kg/tafsir_works.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/world/tafsir_works.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `b36dec769c1dfba0c091a2b85e62d7763c8564f29d9c819a94775c1243938383`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `topic` | `str` | No curated definition is available for `topic`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `surah` | `int64` | Canonical surah number (1 through 114). | curated |
+| `ayah` | `int64` | Canonical ayah number within the surah. | curated |
+| `word_hit` | `bool` | No curated definition is available for `word_hit`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tafsir_share` | `float64` | No curated definition is available for `tafsir_share`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `found_by` | `str` | No curated definition is available for `found_by`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `topic`, `word_hit`, `tafsir_share`, `found_by`
+
+### `root_polysemy.csv`
+
+- **Path:** `data/processed/kg/root_polysemy.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 1,643 × 13
+- **Primary key:** `root`
+- **Key declaration / uniqueness:** inferred-unique-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_lexicon.py`
+- **Builder code SHA-256:** `src/kg/build_lexicon.py`: `cdc34c712da086c36914f28360f34dd6b69670c4be97d9778d3e30114a3981e1`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `ab569e6716006843ebd633fc648eacb4899c681b7cc4c0880e48009f99cd833b`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `root_ar` | `str` | No curated definition is available for `root_ar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `key` | `str` | No curated definition is available for `key`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_ayn` | `float64` | No curated definition is available for `n_ayn`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_sihah` | `float64` | No curated definition is available for `n_sihah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_maqayis` | `float64` | No curated definition is available for `n_maqayis`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_gharibayn` | `float64` | No curated definition is available for `n_gharibayn`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_mufradat` | `float64` | No curated definition is available for `n_mufradat`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_lisan` | `float64` | No curated definition is available for `n_lisan`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_taj` | `float64` | No curated definition is available for `n_taj`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `n_lane` | `float64` | No curated definition is available for `n_lane`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `asl_ibn_faris` | `float64` | No curated definition is available for `asl_ibn_faris`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `quran_tokens` | `int64` | No curated definition is available for `quran_tokens`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `root_ar`, `key`, `n_ayn`, `n_sihah`, `n_maqayis`, `n_gharibayn`, `n_mufradat`, `n_lisan`, `n_taj`, `n_lane`, `asl_ibn_faris`, `quran_tokens`
+
+### `science_facts.csv`
+
+- **Path:** `data/processed/kg/science_facts.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 30 × 5
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_nature.py`
+- **Builder code SHA-256:** `src/kg/build_nature.py`: `852db4219c61143dde173d9060cda2003fd7a157f432a6cb9a6e1b2678c68b65`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/kg/tafsir_works.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/world/tafsir_works.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `9486401b5e1b138a3f6220744f596e40df5d52a387fa9b03233fed7438aa25a6`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `topic` | `str` | No curated definition is available for `topic`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `key_verse` | `str` | No curated definition is available for `key_verse`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `fact` | `str` | No curated definition is available for `fact`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `source` | `str` | No curated definition is available for `source`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `link` | `str` | No curated definition is available for `link`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `topic`, `key_verse`, `fact`, `source`, `link`
+
+### `tafsir_works.csv`
+
+- **Path:** `data/processed/kg/tafsir_works.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 84 × 12
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_tafsir.py`
+- **Builder code SHA-256:** `src/kg/build_tafsir.py`: `29551e7ae177f11126095eaebc5fbaa328b71a99c02c8eb309e95014dd39a4b7`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `data/processed/master_ayah_dataset.csv`, `data/processed/world/tafsir_works.csv`, `data/raw/quran-uthmani.txt`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `7336e45e08e4ae3063a53b18b1d87d70bbd6b891cee4de8266b382409ec93d58`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | No curated definition is available for `work`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `author` | `str` | No curated definition is available for `author`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `death_ah` | `int64` | No curated definition is available for `death_ah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `death_ce` | `int64` | No curated definition is available for `death_ce`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `century_ah` | `int64` | No curated definition is available for `century_ah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tradition` | `str` | No curated definition is available for `tradition`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `method` | `str` | No curated definition is available for `method`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `entries` | `int64` | No curated definition is available for `entries`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `words` | `int64` | No curated definition is available for `words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `verses_covered` | `int64` | No curated definition is available for `verses_covered`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `verses_per_entry` | `float64` | No curated definition is available for `verses_per_entry`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `rows_aligned_pct` | `float64` | No curated definition is available for `rows_aligned_pct`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `work`, `author`, `death_ah`, `death_ce`, `century_ah`, `tradition`, `method`, `entries`, `words`, `verses_covered`, `verses_per_entry`, `rows_aligned_pct`
+
+### `translations_index.csv`
+
+- **Path:** `data/processed/kg/translations_index.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 29 × 4
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_translations.py`
+- **Builder code SHA-256:** `src/kg/build_translations.py`: `9eb459ea0a99a6c3dc9fb2694a28200f9598c0eebf6b4740d49012c549fbea9e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `c32766d49b58e02b3dc523e3df2e1fa418fe7e9399f29223d1ea71f00c5bf3ea`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `translation` | `str` | No curated definition is available for `translation`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `lang` | `str` | No curated definition is available for `lang`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `translator` | `str` | No curated definition is available for `translator`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `verses` | `int64` | No curated definition is available for `verses`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `translation`, `lang`, `translator`, `verses`
+
+### `wujuh_counts.csv`
+
+- **Path:** `data/processed/kg/wujuh_counts.csv`
+- **Layer / class:** `processed` / `processed`
+- **Rows × columns:** 538 × 4
+- **Primary key:** `root`
+- **Key declaration / uniqueness:** inferred-nonunique-candidate / False
+- **Blank CSV headers:** None
+- **Validation:** processed legacy output; no matched dataset-specific audit
+- **Builder(s):** `src/kg/build_lexicon.py`
+- **Builder code SHA-256:** `src/kg/build_lexicon.py`: `cdc34c712da086c36914f28360f34dd6b69670c4be97d9778d3e30114a3981e1`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/unified_morphology_word_dataset.csv`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `eae3afc8a158959410a8645dd25c630b28838d9e7c067296b592abea4d4923cf`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | No curated definition is available for `work`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `headword` | `str` | No curated definition is available for `headword`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `n_wujuh` | `float64` | No curated definition is available for `n_wujuh`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `work`, `headword`, `n_wujuh`
 
 ### `lemma_occurrences.csv`
 
@@ -1904,7 +2149,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/build_natural_world_mentions.py`
 - **Builder code SHA-256:** `src/build_natural_world_mentions.py`: `40ea372316c479490fc37bd4b437461ebae64b4a1c6a50d26e53a519ca2c394f`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_natural_world_period.py`, `tests/test_nature_questions.py`, `tests/test_verb_aspect.py`
+- **Test coverage:** `tests/test_natural_world_mention_grammar.py`, `tests/test_natural_world_mentions.py`, `tests/test_natural_world_period.py`, `tests/test_nature_questions.py`, `tests/test_open_meaning.py`, `tests/test_verb_aspect.py`
 - **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/reference/gloss_review_label_map.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Descriptive table of nature-lexicon matches in QAC v0.4 morphology and the Tanzil Uthmani text. Gloss-dependent senses come only from the owner's blind review labels. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin.
@@ -3067,7 +3312,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.
 - **SHA-256:** `dbf24edd88de79b0af7b79ddba3742b027b1e7d62d8a44182eeb14f1f40646c7`
@@ -3096,7 +3341,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
 - **SHA-256:** `38f65c4d0466abd65ff62056a3057e76f94dad391eb35deec5b5bfb7c3143c4a`
@@ -3122,7 +3367,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_world.py`
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
 - **SHA-256:** `64e3705562574139466d337abd238b26ca4294ef333042cbed7e9a4d8f763d21`
@@ -3299,7 +3544,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_world.py`
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.
 - **SHA-256:** `65ce78932b534b130109ac65527877612e026eece3a1207ca45738dd31faca81`
@@ -3331,7 +3576,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity. Tier = tabaqa (generation), not a reliability grade.
 - **SHA-256:** `81def728ef8c1d520140998f801861a200b53d787eb479a9d08361bdba79c8e1`
@@ -3362,7 +3607,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_hadith_layer.py`: `366798a9584d47b40dd5949d8cb943fdc5468d2f12970ab5cd0b6fdfc8a939ac`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_world.py`
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/atlas/ayah_text_editions.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Pointers only; texts remain in raw sources. No hadith grade is available or inferred. Collection status is a collection property. Quotation evidences engagement, not authenticity.
 - **SHA-256:** `464623d2a0580cad6be7075f3a770a4d20c6ff6d6e999a71b3a334c7ae0b6203`
@@ -3402,7 +3647,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_world.py`
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
 - **SHA-256:** `3be39345695c501c9adffe841d6a93db11d377df4b80b733f4677022f952c48e`
@@ -3428,7 +3673,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_passage_dossiers.py`: `2df9a5f69827638d9b4f544ceae6337bbc05c68cd8e6c6807986a4fbbe8995db`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/world/hadith_collections.csv`, `data/processed/world/hadith_quran_quotations.csv`, `data/processed/world/nature_passages.csv`, `data/processed/world/tafsir_entries.csv`
+- **Source datasets:** `data/processed/world/hadith_collections.csv`, `data/processed/world/hadith_quran_quotations.csv`, `data/processed/world/nature_passages.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Bridge table. Tafsir and hadith are interpretive/transmission history, not scientific validation.
 - **SHA-256:** `0951ecf017d37357784800a365cf8458ef01362329e37166b74fada8aedefa0a`
@@ -3468,7 +3713,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
+- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/reference/nature_science_lexicon_v1.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
 - **SHA-256:** `fff5dd85b86f1493b1a352a3cb2185c5df748dfc3f736a66dc6510dc25d0eec0`
@@ -3483,38 +3728,6 @@ this catalog is not a clean-release lockfile.
 | `n_ayahs_with_domain` | `int64` | Ayahs in the span with the domain. | manifest |
 | `concepts` | `str` | Concepts in the span. | manifest |
 
-### `nature_word_matches.csv`
-
-- **Path:** `data/processed/world/nature_word_matches.csv`
-- **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 3,316 × 11
-- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`, `concept_id`
-- **Key declaration / uniqueness:** manifest / True
-- **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** `src/world/build_nature_index.py`
-- **Builder code SHA-256:** `src/world/build_nature_index.py`: `30ae5374e33ac38c278afb4266e24c4e2f050309fde9fd777b7da18718d42a59`
-- **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_review_sheets.py`, `tests/test_world.py`
-- **Source datasets:** `data/processed/atlas/ayah_structure.csv`, `data/processed/world/word_semantic_domains.csv`, `data/reference/nature_science_lexicon_v1.csv`
-- **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** Lexicon-based tagging (curated v1, pending expert review). Tags are lexical references, not interpretations.
-- **SHA-256:** `6a1ad0ff8897817b2e0507023b39ee28acd61278817c8649e77f3c185c76527e`
-
-| Column | Dtype | Definition | Status |
-| --- | --- | --- | --- |
-| `surah` | `int64` | Surah. | manifest |
-| `ayah` | `int64` | Ayah. | manifest |
-| `word_position_in_ayah` | `int64` | Master word position. | manifest |
-| `lemma` | `str` | QAC lemma. | manifest |
-| `root` | `str` | QAC root. | manifest |
-| `part_of_speech` | `str` | QAC POS. | manifest |
-| `gloss_en` | `str` | Word-by-word English gloss of this token. | manifest |
-| `concept_id` | `str` | Lexicon concept. | manifest |
-| `domain` | `str` | Lexicon domain. | manifest |
-| `subdomain` | `str` | Lexicon subdomain. | manifest |
-| `concept_en` | `str` | English concept label. | manifest |
-
 ### `tafsir_alignment_summary.csv`
 
 - **Path:** `data/processed/world/tafsir_alignment_summary.csv`
@@ -3528,7 +3741,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/world/nature_passages.csv`
+- **Source datasets:** `data/processed/kg/tafsir_works.csv`, `data/processed/world/nature_passages.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
 - **SHA-256:** `e53d3041f3cfd5616786e0a67d262f843987ba9a14a92515ee5fbd7972f9ab34`
@@ -3544,70 +3757,6 @@ this catalog is not a clean-release lockfile.
 | `contaminated` | `int64` | Count per work: contaminated. | manifest |
 | `usable_for_ayah` | `int64` | Count per work: usable_for_ayah. | manifest |
 
-### `tafsir_entries.csv`
-
-- **Path:** `data/processed/world/tafsir_entries.csv`
-- **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 24,944 × 12
-- **Primary key:** `work`, `surah`, `ayah`
-- **Key declaration / uniqueness:** manifest / True
-- **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** `src/world/build_tafsir_layer.py`
-- **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
-- **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_world.py`
-- **Source datasets:** `data/processed/world/nature_passages.csv`
-- **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
-- **SHA-256:** `ed47c0b2e2fe4a95616f6c3b16a6734700fa01dcdd7729c185e072f6fb591e38`
-
-| Column | Dtype | Definition | Status |
-| --- | --- | --- | --- |
-| `work` | `str` | Work slug (see tafsir_works.csv). | manifest |
-| `ayah_no_quran` | `int64` | Global ayah index. | manifest |
-| `surah` | `int64` | Surah. | manifest |
-| `ayah` | `int64` | Ayah. | manifest |
-| `text` | `str` | English tafsir text as in source. | manifest |
-| `word_count` | `int64` | Whitespace words. | manifest |
-| `align_score_own` | `float64` | TF-IDF cosine with this ayah's translations. | manifest |
-| `align_score_best` | `float64` | Best cosine over offsets -3..+3. | manifest |
-| `align_best_offset` | `int64` | Offset achieving the best score. | manifest |
-| `align_status` | `str` | empty \| repeat \| review_offset \| aligned_verified \| unverified. | manifest |
-| `contamination_with` | `str` | Other work@offset whose entry is near-identical (cosine>=0.9). | manifest |
-| `usable_for_ayah` | `bool` | No contamination; status aligned_verified/repeat, or any non-empty status for positional works (jalalayn, ibn_abbas). | manifest |
-
-### `tafsir_nature_passages.csv`
-
-- **Path:** `data/processed/world/tafsir_nature_passages.csv`
-- **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 8,128 × 10
-- **Primary key:** `domain`, `surah`, `ayah_start`, `work`
-- **Key declaration / uniqueness:** manifest / True
-- **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** `src/world/build_tafsir_layer.py`
-- **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
-- **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/world/nature_passages.csv`
-- **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
-- **SHA-256:** `9d12f1ca49fee1c7fd06a23e23374a3bb52329362413dd422c0279f40af495ff`
-
-| Column | Dtype | Definition | Status |
-| --- | --- | --- | --- |
-| `domain` | `str` | Nature domain of the passage. | manifest |
-| `surah` | `int64` | Surah. | manifest |
-| `ayah_start` | `int64` | Passage start. | manifest |
-| `ayah_end` | `int64` | Passage end. | manifest |
-| `concepts` | `str` | Lexicon concepts in the passage. | manifest |
-| `work` | `str` | Tafsir work. | manifest |
-| `entries` | `int64` | Non-empty entries in span. | manifest |
-| `entries_usable` | `int64` | Usable entries. | manifest |
-| `statuses` | `str` | Alignment statuses in span. | manifest |
-| `text` | `str` | Unique entries, each prefixed [surah:ayah\|status]. | manifest |
-
 ### `tafsir_works.csv`
 
 - **Path:** `data/processed/world/tafsir_works.csv`
@@ -3621,7 +3770,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/world/build_tafsir_layer.py`: `768879b4b1d7442639067bbf51cf943080449b5096c38ca2c8fc7c5f21274be5`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_world.py`
-- **Source datasets:** `data/processed/world/nature_passages.csv`
+- **Source datasets:** `data/processed/kg/tafsir_works.csv`, `data/processed/world/nature_passages.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Tafsir = interpretive history, not validation. Use only usable_for_ayah entries when attaching commentary to a specific ayah; thematic works are passage-level context.
 - **SHA-256:** `581d17cd89b28852234bb6bc3a9813f86aa17190e949630db6fb29595918ab6e`
@@ -3638,75 +3787,6 @@ this catalog is not a clean-release lockfile.
 | `attribution_note` | `str` | Attribution field: attribution_note. | manifest |
 | `attribution_confidence` | `str` | Attribution field: attribution_confidence. | manifest |
 | `source_alignment_claim` | `str` | Attribution field: source_alignment_claim. | manifest |
-
-### `word_semantic_domains.csv`
-
-- **Path:** `data/processed/world/word_semantic_domains.csv`
-- **Layer / class:** `processed` / `processed`
-- **Rows × columns:** 77,881 × 27
-- **Primary key:** `surah`, `ayah`, `word_position_in_ayah`
-- **Key declaration / uniqueness:** manifest / True
-- **Blank CSV headers:** None
-- **Validation:** processed legacy output; no matched dataset-specific audit
-- **Builder(s):** `src/world/build_semantic_domains.py`
-- **Builder code SHA-256:** `src/world/build_semantic_domains.py`: `8012357a964e1646ebc490ab7ba3a03b847d13849c70311da9ef252847d685ea`
-- **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`
-- **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** WordNet senses are assigned automatically; filter by method. gloss_overlap = gloss-confirmed; awn_first_sense / gloss_direct = low confidence.
-- **SHA-256:** `d85c6f1a96cb9eba51b7f6e3d0cdbda229504ddd0249cb89b7778f4d90237b0b`
-
-| Column | Dtype | Definition | Status |
-| --- | --- | --- | --- |
-| `surah` | `int64` | Surah. | manifest |
-| `ayah` | `int64` | Ayah. | manifest |
-| `word_position_in_ayah` | `int64` | Master word position (basmala included in ayah 1). | manifest |
-| `lemma` | `str` | QAC lemma (Buckwalter). | manifest |
-| `root` | `str` | QAC root. | manifest |
-| `part_of_speech` | `str` | QAC POS tag(s). | manifest |
-| `gloss_en` | `str` | Word-by-word English gloss (quran.com via quran-bil-quran); empty if not position-alignable. | manifest |
-| `method` | `str` | Sense selection method (see module docstring). | manifest |
-| `n_awn_candidates` | `int64` | AWN synsets matching lemma skeleton and POS. | manifest |
-| `synset` | `str` | Chosen PWN 3.0 synset name. | manifest |
-| `lexname` | `str` | PWN lexicographer file of the chosen synset. | manifest |
-| `synset_definition` | `str` | PWN gloss of the chosen synset. | manifest |
-| `is_person` | `bool` | Chosen synset is (an instance/hyponym of) person.n.01. | manifest |
-| `is_animal` | `bool` | Chosen synset is (an instance/hyponym of) animal.n.01. | manifest |
-| `is_plant` | `bool` | Chosen synset is (an instance/hyponym of) plant.n.02. | manifest |
-| `is_body_part` | `bool` | Chosen synset is (an instance/hyponym of) body_part.n.01. | manifest |
-| `is_location` | `bool` | Chosen synset is (an instance/hyponym of) location.n.01. | manifest |
-| `is_body_of_water` | `bool` | Chosen synset is (an instance/hyponym of) body_of_water.n.01. | manifest |
-| `is_celestial_body` | `bool` | Chosen synset is (an instance/hyponym of) celestial_body.n.01. | manifest |
-| `is_natural_phenomenon` | `bool` | Chosen synset is (an instance/hyponym of) natural_phenomenon.n.01. | manifest |
-| `is_food` | `bool` | Chosen synset is (an instance/hyponym of) food.n.01. | manifest |
-| `is_time_period` | `bool` | Chosen synset is (an instance/hyponym of) time_period.n.01. | manifest |
-| `is_artifact` | `bool` | Chosen synset is (an instance/hyponym of) artifact.n.01. | manifest |
-| `is_substance` | `bool` | Chosen synset is (an instance/hyponym of) substance.n.01. | manifest |
-| `is_social_group` | `bool` | Chosen synset is (an instance/hyponym of) social_group.n.01. | manifest |
-| `is_feeling` | `bool` | Chosen synset is (an instance/hyponym of) feeling.n.01. | manifest |
-| `is_color` | `bool` | Chosen synset is (an instance/hyponym of) color.n.01. | manifest |
-
-### `.DS_Store`
-
-- **Path:** `data/raw/.DS_Store`
-- **Layer / class:** `raw` / `source`
-- **Rows × columns:** Not tabular source
-- **Primary key:** Not declared
-- **Key declaration / uniqueness:** not-applicable / False
-- **Blank CSV headers:** None
-- **Validation:** source input; immutable
-- **Builder(s):** Not mapped
-- **Builder code SHA-256:** None mapped
-- **Audit(s):** Not mapped
-- **Test coverage:** Not mapped
-- **Source datasets:** Not discovered
-- **Provenance metadata:** `Not separate`
-- **Provenance / limitations:** Raw source preserved as provided; interpretation and licensing details require source documentation.
-- **SHA-256:** `2b9841759fb3be7b9fe60ab201f60296a676ce4e0c6a36feed690d23ac42f996`
-
-| Column | Dtype | Definition | Status |
-| --- | --- | --- | --- |
 
 ### `awn4 (1).xml.gz`
 
@@ -4719,7 +4799,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/confirmatory/natural_world_period.py`
 - **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_period.py`
+- **Test coverage:** `tests/test_natural_world_period.py`, `tests/test_release_guard.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
@@ -4790,7 +4870,7 @@ this catalog is not a clean-release lockfile.
 - **Builder(s):** `src/confirmatory/natural_world_period.py`
 - **Builder code SHA-256:** `src/confirmatory/natural_world_period.py`: `5d76fe773b7c1ddcce7a92f87ebb0e95cdb79d6ff45b52e0210de6ebc1f0f808`
 - **Audit(s):** Not mapped
-- **Test coverage:** `tests/test_natural_world_period.py`
+- **Test coverage:** `tests/test_natural_world_period.py`, `tests/test_release_guard.py`
 - **Source datasets:** `data/processed/master_word_dataset.csv`, `data/processed/morphology_word_dataset.csv`, `data/processed/natural_world_mentions.csv`, `data/processed/revelation/noldeke_order_interim.csv`, `data/validated/surah_revelation.csv`, `data/validated/surah_revelation_exceptions.csv`, `results/exploratory/oaths/oath_objects.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Confirmatory analysis under a frozen pre-registration (docs/natural_world_preregistration.md). Compares the text of surahs classified Makki and Madani, and along one traditional order. Observations about the text, not evidence of origin; the labels are traditional proxies for time.
@@ -5134,7 +5214,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `93ee78d656acbd1295a530febd2380942f002cf542ae6dcd48ab988e45d31e40`
@@ -5162,7 +5242,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
 - **Audit(s):** Not mapped
 - **Test coverage:** Not mapped
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `159a27e7862f9503e23c95247b489c69324f1d33c8445914d1487f2a0b6e6f47`
@@ -5192,7 +5272,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_atmosphere_pilot.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `0f190d3b13f475df90eda44680db4229d851130b2c002521b5b08398348c6bb7`
@@ -5221,7 +5301,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_atmosphere_pilot.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `fe07e03d2bb2472bc77a1b46b43c1dc84018e81c5726e7c0a97d636a8a0bc17e`
@@ -5252,7 +5332,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/atmosphere_pilot.py`: `f91f7da6ac948ef8832f9502a8280737cbed64d0386985083a36b936fc55328f`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_atmosphere_pilot.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `56091d1ec9a50ca5867e465d127fc6d195860d5b796b5222758604c027d87227`
@@ -5284,7 +5364,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/atmosphere_pilot_verify.py`: `a6fa3dc441232a9dc72d9ab5a808eb5b05e472bf0a0d92fdf94a059c08a8ab0c`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_atmosphere_pilot.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
 - **SHA-256:** `b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732`
@@ -5300,6 +5380,151 @@ this catalog is not a clean-release lockfile.
 | `p_exact_one_sided` | `float64` | No curated definition is available for `p_exact_one_sided`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
 
 **Definition gaps:** `n_passages_verify`, `n_passages_primary`, `passage_sets_identical`, `only_in_primary`, `only_in_verify`, `T_verify`, `p_exact_one_sided`
+
+### `citation_network_tests.csv`
+
+- **Path:** `results/exploratory/citation_network/citation_network_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 14 × 10
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `45faa13b2a8c317c836460b0d62b695bbf00bbe8c2f80a05eb6f08e029b675f4`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Test name (docs/citation_network.md). | manifest |
+| `role` | `str` | planned \| sensitivity \| post_hoc. | manifest |
+| `n` | `int64` | Arrows, ayahs or references. | manifest |
+| `observed` | `float64` | Observed share or mean. | manifest |
+| `expected` | `float64` | Null mean, 0.5, or the other group's share. | manifest |
+| `estimate` | `float64` | Difference (N1, N2, N5), odds ratio (N3) or ratio (N4). | manifest |
+| `ci_low` | `float64` | Surah-bootstrap 2.5 %. | manifest |
+| `ci_high` | `float64` | Surah-bootstrap 97.5 %. | manifest |
+| `p` | `float64` | Permutation or sign-flip p (N2, N4, N5 one-sided as predicted). | manifest |
+| `holm_p` | `float64` | Holm over the five planned tests. | manifest |
+
+### `citations.csv`
+
+- **Path:** `results/exploratory/citation_network/citations.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 5,644 × 11
+- **Primary key:** `passage_surah`, `passage_first_ayah`, `cited_surah`, `cited_ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `65558570adf1b8a420f35867fd29e268548af7af04b89e20130a6760578fab17`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `passage_surah` | `int64` | Surah explained. | manifest |
+| `passage_first_ayah` | `int64` | First ayah explained. | manifest |
+| `passage_last_ayah` | `int64` | Last ayah explained. | manifest |
+| `cited_surah` | `int64` | Cited surah. | manifest |
+| `cited_ayah` | `int64` | Cited ayah. | manifest |
+| `shared_content_roots` | `int64` | Shared roots found in at most 100 ayahs. | manifest |
+| `shared_roots` | `int64` | All shared roots. | manifest |
+| `mutual` | `bool` | The cited ayah's passage cites this passage back. | manifest |
+| `rank_roots` | `float64` | Rank of the cited ayah by roots similarity (other surahs). | manifest |
+| `rank_translations` | `float64` | Rank of the cited ayah by translations similarity (other surahs). | manifest |
+| `rank_latent_semantic` | `float64` | Rank of the cited ayah by latent_semantic similarity (other surahs). | manifest |
+
+### `cited_together.csv`
+
+- **Path:** `results/exploratory/citation_network/cited_together.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 97 × 6
+- **Primary key:** `surah_a`, `ayah_a`, `surah_b`, `ayah_b`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `577d826bd7517834d7f4fed8ad34eb542ebf62a7a950f6fcddbb7d41fa8ac29f`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah_a` | `int64` | First ayah. | manifest |
+| `ayah_a` | `int64` | First ayah. | manifest |
+| `surah_b` | `int64` | Second ayah. | manifest |
+| `ayah_b` | `int64` | Second ayah. | manifest |
+| `passages` | `int64` | Passages citing both (3 or more). | manifest |
+| `shared_roots` | `int64` | Roots the two share. | manifest |
+
+### `key_verses.csv`
+
+- **Path:** `results/exploratory/citation_network/key_verses.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 6,236 × 5
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `858ff59c2685821ad24ed07e67ea1e9d422199fa61fa760b5f4a395cff5b639e`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `ayah_word_count` | `int64` | Words. | manifest |
+| `nature` | `bool` | Strict nature mention. | manifest |
+| `times_cited` | `int64` | Passages citing this ayah. | manifest |
+
+### `link_recovery.csv`
+
+- **Path:** `results/exploratory/citation_network/link_recovery.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 4 × 8
+- **Primary key:** `method`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/citation_network.py`
+- **Builder code SHA-256:** `src/exploratory/citation_network.py`: `8b52fa81dc6f0011c79875602ea9dd40575e1b9fac69cb7017e9dc8321140c77`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Describes how commentators link ayahs, not what the text intends or where it came from. References only, no commentary text. No revelation period or order is read.
+- **SHA-256:** `7fa823c84be1e74e1e752a5bdf92c160eb02cef944004129e29af07c18413e9c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `method` | `str` | Similarity used. | manifest |
+| `arrows` | `int64` | Cross-surah arrows. | manifest |
+| `mean_percentile` | `float64` | Mean percentile among same-length ayahs. | manifest |
+| `median_rank` | `int64` | Median rank among all other-surah ayahs. | manifest |
+| `recall_at_1` | `float64` | Share ranked in the top 1. | manifest |
+| `recall_at_10` | `float64` | Share ranked in the top 10. | manifest |
+| `recall_at_100` | `float64` | Share ranked in the top 100. | manifest |
+| `recall_at_1000` | `float64` | Share ranked in the top 1000. | manifest |
 
 ### `closing_formula_recall_ai_judgement.csv`
 
@@ -6095,7 +6320,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `b59fa1db80bf118e4713ef1d30f19a2fa127f93aa4a77dcc7594b0133d0c6741`
@@ -6121,7 +6346,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `7dcb6f98f4676683f10e6e9bcc0d93a7ced7c134e722d848dca8db772bb1d900`
@@ -6152,7 +6377,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `cebcc93027155e8bede8ad905efcafa9f4d50b2a1f8aa6b663c003ec94bb1680`
@@ -6183,7 +6408,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `9366cb71e401989fb186b7c4fc8cb7d10a980b55a87243a4048dc4378075220d`
@@ -6206,7 +6431,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `d50eb482f96d7f7baf372c12804a3012a1bcd55f095ed0008ac5a66abe69bb52`
@@ -6248,7 +6473,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `973ae894d5e1d6c67fb9ac37a620e7aff734ecda213e5643ba992019a37b15fe`
@@ -6273,7 +6498,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D7 uses blind pair-level LLM coding of English glosses (two coders plus a Quranic-order guesser); no tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `33933ff987e64d1e8f6f1a1209942a8487bbc113a91925924d81f9be451c663c`
@@ -6310,7 +6535,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `00c33deadd6666667ff8e86fc7784c5499872579348c0c5d7d0e88cedd52e114`
@@ -6334,7 +6559,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, D6 uses the repo's automatic WordNet class per lemma and a blind lemma-level valence/vertical coding; no tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `7fde40ac77bcbf52bf05b1177fc23abd4a107b9321a0b0b8068abb86d314f0e1`
@@ -6367,7 +6592,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `31029b3bbbd8504cc3cf532e2df261f6770ae2e687126494cd0b14b7ea0376d7`
@@ -6400,7 +6625,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `14984c41de83e6f08b291c61d357f24794dacb2a3b3fb2a0ead8d3cf8d048a2a`
@@ -6439,7 +6664,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `efd63e82f48ea55437be58d0043cdbc49e365709c07600ee8ea988d50cdca64b`
@@ -6476,7 +6701,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `ef425bb35c42565854abdd09b1b2d921b26df931468a0a1b3008b4888338fff2`
@@ -6507,7 +6732,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `092eaaddd662ad83f117ac3abfd2085eaf70bdd15cd4a343644426cd1cd81428`
@@ -6531,7 +6756,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `467a6541cd6b19d7ca672e603c824c8cf4ed20520c7c2a16ad44b97f11e2cf18`
@@ -6558,7 +6783,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `283cc486cd502da2f6da6038ba949aa0072b85f78e35421f643efcd9334bee61`
@@ -6591,7 +6816,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `751883ab10d61cfb4d505446239170b91a48a65205a52ab7c6992fe0ecab9ad6`
@@ -6622,7 +6847,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `5c2b82b14f6060e13a1a659d08c03e0ff36ead3859b4ed2c0dbafeee980088e3`
@@ -6658,7 +6883,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `9d1f0f353e44cff8a35b18c9cfcd90bb59f4e5940b7b59c742e447264e7df2d6`
@@ -6682,7 +6907,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `8de5c9175cf1112390df6409e476839986562f3e39a3a381ca6494927f15ef7c`
@@ -6711,7 +6936,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `c4ee77da55147eec655a3b9672ed07dede891d0bcd09fa0f798e090422f7cf9d`
@@ -6747,7 +6972,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `7b9742c9618d2b1fc09a571a06ef2721d4ec032e3d6aea658608a12b1ac3e949`
@@ -6776,7 +7001,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `5e62b9d564e9f43b58211bb76fb9c955fb025b76b767cf88875d35405e7a21a9`
@@ -6809,7 +7034,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `7cfa77082b2bd5ef9df17030c2fcba8c1c6912e93cb6108369dfc25310782c8b`
@@ -6840,7 +7065,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `ad081d5685a0c66935fb688b3e4dda325d9926a726b83119be4b56fbb8b5a0a3`
@@ -6874,7 +7099,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `277634dd4fcd3d55406cacff34913b678f9a996634fd8776f8a32f25357f64d5`
@@ -6902,7 +7127,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `48d8bc0f07ab54a841186ad4cacadc63eecc42383332b3b9dd6840242bff6cbf`
@@ -6935,7 +7160,7 @@ this catalog is not a clean-release lockfile.
 - **Builder code SHA-256:** `src/exploratory/nature_discovery.py`: `64d8ede41f2b4c361216aa79b799d20cddd2242f791b82f8439499e30b6cefb0`
 - **Audit(s):** Not mapped
 - **Test coverage:** `tests/test_nature_discovery.py`
-- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Source datasets:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Provenance metadata:** `Not separate`
 - **Provenance / limitations:** Exploratory descriptive analysis of strict-lexicon nature words in QAC v0.4 morphology and the Tanzil Uthmani text. No revelation period or order, no access-limited data, no glosses or tafsir. Observations about the text, not evidence of origin. Not a finding.
 - **SHA-256:** `f3a8d9a442b36f7b125de775d4d798399ed6030baef00c97ba6080e868119f5c`
@@ -7412,6 +7637,136 @@ this catalog is not a clean-release lockfile.
 | `decided_by` | `str` | Who decided | manifest |
 | `decided_on` | `str` | Date (YYYY-MM-DD) | manifest |
 
+### `ayah_openness.csv`
+
+- **Path:** `results/exploratory/open_meaning/ayah_openness.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 6,236 × 8
+- **Primary key:** `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `b4bf234c36968773f899ca96e55cd0224727793e89d92f3134ccd8f3253723d1`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `ayah_word_count` | `int64` | Words. | manifest |
+| `nature` | `bool` | Strict nature mention. | manifest |
+| `rare_root` | `bool` | Has a root found in at most 5 ayahs. | manifest |
+| `alternative` | `bool` | Tanwir records an alternative reading. | manifest |
+| `alternatives` | `int64` | Number of alternative markers. | manifest |
+| `spread` | `float64` | 1 - mean pairwise cosine of five translations. | manifest |
+
+### `open_meaning_tests.csv`
+
+- **Path:** `results/exploratory/open_meaning/open_meaning_tests.csv`
+- **Layer / class:** `results` / `inferential`
+- **Rows × columns:** 33 × 12
+- **Primary key:** `test`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_open_meaning.py`
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `ebf9870f60ef6604a813e1264405f9caa4be468a952414dadacd05e8559d130a`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `test` | `str` | Test name (docs/open_meaning.md). | manifest |
+| `role` | `str` | planned \| corrected (post hoc, Amendment 1) \| replication \| sensitivity \| calibration \| reliability. | manifest |
+| `measure` | `str` | What estimate is. | manifest |
+| `estimate` | `float64` | Effect estimate. | manifest |
+| `ci_low` | `float64` | Surah-bootstrap 2.5 %. | manifest |
+| `ci_high` | `float64` | Surah-bootstrap 97.5 %. | manifest |
+| `p` | `float64` | Two-sided permutation or sign-flip p. | manifest |
+| `ayahs` | `int64` | Ayahs used. | manifest |
+| `group_mean` | `float64` | Raw mean or share: exposed group, or the parallel. | manifest |
+| `other_mean` | `float64` | Raw mean or share: other group, or the control. | manifest |
+| `holm_p` | `float64` | Holm-adjusted p over the three corrected tests. | manifest |
+| `bh_q` | `float64` | Benjamini-Hochberg q over the five planned tests. | manifest |
+
+### `parallel_supply.csv`
+
+- **Path:** `results/exploratory/open_meaning/parallel_supply.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 8,888 × 12
+- **Primary key:** `work`, `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `4e5ba65d83e71df39524f041d727c74ea82885285880aa485e1a7be15fedf56c`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | Commentary. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `parallel_surah` | `int64` | Parallel's surah. | manifest |
+| `parallel_ayah` | `int64` | Parallel's ayah. | manifest |
+| `cosine` | `float64` | IDF-weighted root cosine. | manifest |
+| `shared_roots` | `int64` | Roots in both. | manifest |
+| `alternative` | `bool` | Tanwir records an alternative. | manifest |
+| `added_strict` | `int64` | Added words after removing synonyms of shared roots. | manifest |
+| `strict_parallel` | `float64` | Weighted share found in the parallel. | manifest |
+| `strict_control` | `float64` | Same for the controls. | manifest |
+| `strict_gain` | `float64` | Parallel minus control. | manifest |
+
+### `parallel_supply_corrected.csv`
+
+- **Path:** `results/exploratory/open_meaning/parallel_supply_corrected.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 7,945 × 14
+- **Primary key:** `work`, `surah`, `ayah`
+- **Key declaration / uniqueness:** manifest / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/exploratory/open_meaning.py`
+- **Builder code SHA-256:** `src/exploratory/open_meaning.py`: `fa0ab2f962d9d8e5190545226ae34669f1d2af62496a40db04e94a123219ce4e`
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** Exploratory. Measures of how commentators and translators read the text, not of what it means or where it came from. No commentary text in tracked outputs. No revelation period or order is read.
+- **SHA-256:** `729aa7f98f2032f9a83ed6c141f1bb6e438569974ab52d4858c197adc0d4fe94`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | Commentary. | manifest |
+| `surah` | `int64` | Surah. | manifest |
+| `ayah` | `int64` | Ayah. | manifest |
+| `parallel_surah` | `int64` | Parallel's surah. | manifest |
+| `parallel_ayah` | `int64` | Parallel's ayah. | manifest |
+| `cosine` | `float64` | IDF-weighted root cosine. | manifest |
+| `alternative` | `bool` | Tanwir records an alternative. | manifest |
+| `hit_parallel` | `float64` | Weighted share of the parallel's novel words that the commentary added. | manifest |
+| `hit_control` | `float64` | Same, controls. | manifest |
+| `gain` | `float64` | Parallel minus control. | manifest |
+| `placebo_gain` | `float64` | Gain with other surahs' commentary. | manifest |
+| `neighbour_gain` | `float64` | Gain with neighbouring ayahs' commentary. | manifest |
+| `net_gain` | `float64` | gain - placebo_gain. | manifest |
+| `net_neighbour_gain` | `float64` | gain - neighbour_gain. | manifest |
+
 ### `noldeke_primary.csv`
 
 - **Path:** `results/exploratory/period_second_classification/noldeke_primary.csv`
@@ -7840,6 +8195,131 @@ this catalog is not a clean-release lockfile.
 | `adjusted_p_value` | `float64` | Statistical p-value column; test family and assumptions require review in its analysis metadata. | name-inferred |
 
 **Definition gaps:** `letter`, `cluster0_mean`, `cluster1_mean`, `difference`
+
+### `works.csv`
+
+- **Path:** `results/kg/S1/works.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 57 × 12
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/kg/studies/s1_displacement.py`
+- **Builder code SHA-256:** `src/kg/studies/s1_displacement.py`: `6fde83cab8c0d92377281c4b6b848b48d0e183e199efd1ca07f511a72bfa0627`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_world.py`
+- **Source datasets:** `results/kg/S1/result.json`, `results/kg/S2/result.json`, `results/kg/S3/result.json`, `results/kg/S4/result.json`, `results/kg/S5/result.json`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `eaee3d67e3a5e8688eb2d3d0bc86b53f4f0a8f7d080667cd1b8a30d1ab44bfc7`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work` | `str` | No curated definition is available for `work`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `death_ah` | `int64` | No curated definition is available for `death_ah`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `tradition` | `str` | No curated definition is available for `tradition`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `entries` | `int64` | No curated definition is available for `entries`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `words` | `int64` | No curated definition is available for `words`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `auth` | `int64` | No curated definition is available for `auth`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `science` | `int64` | No curated definition is available for `science`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `gap` | `float64` | No curated definition is available for `gap`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `modern` | `bool` | No curated definition is available for `modern`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `gap_short_entries` | `float64` | No curated definition is available for `gap_short_entries`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `auth_per_1000` | `float64` | No curated definition is available for `auth_per_1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `science_per_1000` | `float64` | No curated definition is available for `science_per_1000`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `work`, `death_ah`, `tradition`, `entries`, `words`, `auth`, `science`, `gap`, `modern`, `gap_short_entries`, `auth_per_1000`, `science_per_1000`
+
+### `pairs.csv`
+
+- **Path:** `results/kg/S4/pairs.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 2,211 × 5
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/kg/studies/s4_common_ground.py`
+- **Builder code SHA-256:** `src/kg/studies/s4_common_ground.py`: `3c2fc92c0701bb1648c7d1bd19f49e5364f8cb23549ef2a8135f531f901c9226`
+- **Audit(s):** Not mapped
+- **Test coverage:** `tests/test_feature_catalog.py`, `tests/test_nature_discovery.py`
+- **Source datasets:** `results/kg/S1/result.json`, `results/kg/S2/result.json`, `results/kg/S3/result.json`, `results/kg/S4/result.json`, `results/kg/S5/result.json`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `b279674a05512e025fa345328ff67baefa24bbb55a5202aafca0b484f1348c65`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `work_a` | `str` | No curated definition is available for `work_a`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `work_b` | `str` | No curated definition is available for `work_b`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `cross_school` | `bool` | No curated definition is available for `cross_school`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `nature_minus_other` | `float64` | No curated definition is available for `nature_minus_other`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `mean_distance` | `float64` | No curated definition is available for `mean_distance`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `work_a`, `work_b`, `cross_school`, `nature_minus_other`, `mean_distance`
+
+### `roots.csv`
+
+- **Path:** `results/kg/S5/roots.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 434 × 10
+- **Primary key:** `root`
+- **Key declaration / uniqueness:** inferred-unique-candidate / True
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** `src/kg/studies/s5_urdu_retention.py`
+- **Builder code SHA-256:** `src/kg/studies/s5_urdu_retention.py`: `12dbf090b9b9e3253bfc8ce5b867ad8c9b054158193bfa7d199e233b9abee7fe`
+- **Audit(s):** `src/audit_unified_morphology_quality.py`
+- **Test coverage:** Not mapped
+- **Source datasets:** `data/processed/kg/root_polysemy.csv`, `data/processed/kg/wujuh_counts.csv`, `data/processed/unified_morphology_word_dataset.csv`, `results/kg/S1/result.json`, `results/kg/S2/result.json`, `results/kg/S3/result.json`, `results/kg/S4/result.json`, `results/kg/S5/result.json`
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `1e93b943575d400f71b12929ceba67501c4eda67e04f81812870c11702c0dcad`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `root` | `str` | Root label parsed from the source ROOT feature when present. | curated |
+| `uses` | `int64` | No curated definition is available for `uses`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `noun` | `float64` | No curated definition is available for `noun`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `ar` | `str` | No curated definition is available for `ar`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `jawzi` | `float64` | No curated definition is available for `jawzi`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `askari` | `float64` | No curated definition is available for `askari`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `asl` | `float64` | No curated definition is available for `asl`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `excess` | `float64` | No curated definition is available for `excess`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `availability` | `float64` | No curated definition is available for `availability`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `excess_persian` | `float64` | No curated definition is available for `excess_persian`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `uses`, `noun`, `ar`, `jawzi`, `askari`, `asl`, `excess`, `availability`, `excess_persian`
+
+### `searches.csv`
+
+- **Path:** `results/kg/novelty/searches.csv`
+- **Layer / class:** `results` / `exploratory`
+- **Rows × columns:** 146 × 6
+- **Primary key:** Not declared
+- **Key declaration / uniqueness:** not-declared / False
+- **Blank CSV headers:** None
+- **Validation:** analysis-output; not a validated feature dataset
+- **Builder(s):** Not mapped
+- **Builder code SHA-256:** None mapped
+- **Audit(s):** Not mapped
+- **Test coverage:** Not mapped
+- **Source datasets:** Not discovered
+- **Provenance metadata:** `Not separate`
+- **Provenance / limitations:** No dataset-specific limitations statement was found in a manifest; inspect the builder and related documentation before use.
+- **SHA-256:** `59d2b5888765b01298ecf8699f4c0f49c3fd89089a2707e334c5578ed4fb3fc3`
+
+| Column | Dtype | Definition | Status |
+| --- | --- | --- | --- |
+| `study` | `str` | No curated definition is available for `study`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `query` | `str` | No curated definition is available for `query`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `source` | `str` | No curated definition is available for `source`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `year` | `float64` | No curated definition is available for `year`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `title` | `str` | No curated definition is available for `title`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+| `doi` | `str` | No curated definition is available for `doi`. The column name and builder script are recorded, but this field needs a family-level definition before validated research use. | undocumented |
+
+**Definition gaps:** `study`, `query`, `source`, `year`, `title`, `doi`
 
 ### `letter_frequencies.csv`
 

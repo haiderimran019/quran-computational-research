@@ -1203,10 +1203,12 @@ EXCLUDED_RAW = ROOT / "data" / "raw" / "github"
 # Git-ignored restricted data (uncleared text, blind keys, period-joinable scores) is
 # never catalogued, so it cannot appear as a dataset or as a script input.
 EXCLUDED_RESTRICTED = ROOT / "data" / "restricted"
+# Knowledge Graph downloads and tables with third-party text (git-ignored, see data/SOURCES.md).
+EXCLUDED_KG = [ROOT / "data" / "raw" / "kg", ROOT / "data" / "processed" / "kg" / "private"]
 
 
 def _excluded(path):
-    return EXCLUDED_RAW in path.parents or EXCLUDED_RESTRICTED in path.parents
+    return any(x in path.parents for x in [EXCLUDED_RAW, EXCLUDED_RESTRICTED, *EXCLUDED_KG])
 
 
 def build_catalog():

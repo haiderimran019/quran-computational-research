@@ -3,9 +3,9 @@
 Generated from `docs/feature_catalog.json` by `src/build_analysis_registry.py`.
 This registry inventories result CSVs and records reviewed methods; it does not endorse their inferential validity or assert findings.
 
-- Result datasets: 184
-- Producer families: 53
-- Datasets without a mapped producer: 5
+- Result datasets: 197
+- Producer families: 59
+- Datasets without a mapped producer: 6
 - Confirmatory preregistration: none recorded in the reviewed project documentation.
 
 ## Families
@@ -391,7 +391,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Producer(s):** `src/exploratory/atmosphere_pilot.py`
 - **Review:** catalog-only; method review needed
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
-- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/nature_word_matches.csv`
+- **Inputs:** `data/processed/morphology_word_dataset.csv`
 - **Outputs:**
   - `results/exploratory/atmosphere_pilot/ap1_calibration.csv`
   - `results/exploratory/atmosphere_pilot/ap1_passages.csv`
@@ -412,7 +412,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Producer(s):** `src/exploratory/atmosphere_pilot.py`, `src/exploratory/atmosphere_pilot_verify.py`
 - **Review:** catalog-only; method review needed
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
-- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `results/exploratory/atmosphere_pilot/ap1_passages.csv`
 - **Outputs:**
   - `results/exploratory/atmosphere_pilot/ap1_verification.csv`
 - **Question:** Not registered in the curated analysis metadata.
@@ -423,6 +423,27 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** Not reviewed.
 - **Multiplicity scope:** Not reviewed.
 - **Selection / normalization:** Not reviewed.
+
+### `src/exploratory/citation_network`
+
+- **Producer(s):** `src/exploratory/citation_network.py`
+- **Review:** exploratory (planned in writing before running, not pre-registered)
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** Not mapped
+- **Outputs:**
+  - `results/exploratory/citation_network/citation_network_tests.csv`
+  - `results/exploratory/citation_network/citations.csv`
+  - `results/exploratory/citation_network/cited_together.csv`
+  - `results/exploratory/citation_network/key_verses.csv`
+  - `results/exploratory/citation_network/link_recovery.csv`
+- **Question:** EXPLORATORY (D11): how does Ibn Kathir explain the Qur'an by the Qur'an? Verified citations between ayahs as a network.
+- **Tested variants:** {'planned': 'N1-N5 (docs/citation_network.md)', 'post_hoc': 'N3 split by whether the explained passage mentions nature', 'descriptive': 'link recovery by three similarity methods, most cited ayahs, ayahs cited together'}
+- **Null model:** Same-length ayahs (N1); length-rate redraw (N2); labels shuffled within surah x length (N3); targets shuffled across arrows (N4); citing ayahs shuffled within work (N5).
+- **Dependence assumptions:** Arrows cluster in passages and surahs: N1 flips whole surahs, N3 has a surah bootstrap; N2, N4 and N5 treat arrows or references as exchangeable.
+- **Effect estimates:** ['mean percentile', 'share difference', 'CMH odds ratio', 'ratio to null']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000) for N1 and N3.
+- **Multiplicity scope:** Holm over five planned tests; others not decisive.
+- **Selection / normalization:** Only citations whose quoted Arabic matches the cited ayah (94.7 %); own-passage citations dropped. Urdu edition with editor-added labels. No revelation period or order read.
 
 ### `src/exploratory/closing_formulas`
 
@@ -579,7 +600,7 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Producer(s):** `src/exploratory/nature_discovery.py`
 - **Review:** exploratory (not pre-registered); several tests post hoc; 3MS referent check pending
 - **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
-- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/processed/world/word_semantic_domains.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
+- **Inputs:** `data/processed/morphology_word_dataset.csv`, `data/raw/quran-uthmani.txt`, `data/reference/binomial_lemma_animacy_v1.csv`, `data/reference/binomial_lemma_semantics_v1.csv`, `data/reference/binomial_pair_relations_v1_coderA.csv`, `data/reference/binomial_pair_relations_v1_coderB.csv`, `data/reference/binomial_pair_relations_v1_guess.csv`, `data/reference/binomial_pair_relations_v1_input.csv`, `data/reference/binomial_pair_relations_v2_clean_input.csv`, `data/reference/binomial_pair_relations_v2_coderA.csv`, `data/reference/binomial_pair_relations_v2_coderB.csv`, `data/reference/binomial_pair_relations_v2_guess.csv`, `results/exploratory/closing_formulas/closing_formulas.csv`, `results/exploratory/verb_classes/verb_class_candidates.csv`
 - **Outputs:**
   - `results/exploratory/nature_discovery/above_below_pairs.csv`
   - `results/exploratory/nature_discovery/above_below_tests.csv`
@@ -659,6 +680,26 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** None, except Wilson intervals where stated.
 - **Multiplicity scope:** None; descriptive, no tests.
 - **Selection / normalization:** Reads QAC morphology and the strict nature lexicon only. Speaker attribution is heuristic. No revelation period or order read.
+
+### `src/exploratory/open_meaning`
+
+- **Producer(s):** `src/exploratory/open_meaning.py`
+- **Review:** exploratory; planned H19 and H20 withdrawn as biased; no supported result
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** Not mapped
+- **Outputs:**
+  - `results/exploratory/open_meaning/ayah_openness.csv`
+  - `results/exploratory/open_meaning/open_meaning_tests.csv`
+  - `results/exploratory/open_meaning/parallel_supply.csv`
+  - `results/exploratory/open_meaning/parallel_supply_corrected.csv`
+- **Question:** EXPLORATORY (D10): are some ayahs more open to several readings (recorded alternatives, translator spread), and does an ayah's closest root parallel contain the words commentators add to it?
+- **Tested variants:** {'planned': 'H16-H20 (docs/open_meaning.md)', 'corrected': 'H19c, H19n, H20c, post hoc after the placebo showed the planned score is biased', 'replication': 'al-Jalalayn', 'calibration': 'commentary swapped for that of other ayahs'}
+- **Null model:** Labels shuffled within surah x length decile (H16-H18, H20); whole-surah sign flips (H19); placebo commentary (corrected tests).
+- **Dependence assumptions:** Ayahs cluster in surahs; sign flips and bootstrap are by surah.
+- **Effect estimates:** ['stratified mean difference', 'CMH odds ratio', 'gain over control ayahs']
+- **Confidence intervals:** Surah bootstrap 95 % CI (2,000).
+- **Multiplicity scope:** Benjamini-Hochberg over five planned tests; Holm over three corrected tests; others not decisive.
+- **Selection / normalization:** English translations and tafsir; light stemming. No revelation period or order read. No commentary text in outputs.
 
 ### `src/exploratory/passage_segmentation`
 
@@ -767,6 +808,57 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Confidence intervals:** None computed or reported by the script.
 - **Multiplicity scope:** Regression p-values are emitted for a selected subset without multiplicity correction.
 - **Selection / normalization:** The script hard-codes letter and word surah sets described as repeatedly identified by prior Spearman and Kendall results, then analyzes their union. This is outcome-based selection, not an independent replication. Word-count denominator is inherited from the input.
+
+### `src/kg/studies/s1_displacement`
+
+- **Producer(s):** `src/kg/studies/s1_displacement.py`
+- **Review:** pre-registered (83de009), run once: not supported
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `results/kg/S1/result.json`, `results/kg/S2/result.json`, `results/kg/S3/result.json`, `results/kg/S4/result.json`, `results/kg/S5/result.json`
+- **Outputs:**
+  - `results/kg/S1/works.csv`
+- **Question:** PRE-REGISTERED (S1): do modern tafsirs name early authorities relatively less at nature verses?
+- **Tested variants:** {'planned': 'prereg/S1_displacement.md'}
+- **Null model:** Modern/older label shuffled across works.
+- **Dependence assumptions:** The tafsir work is the unit.
+- **Effect estimates:** ['difference in mean Poisson slope']
+- **Confidence intervals:** Bootstrap over works, 95 %.
+- **Multiplicity scope:** One main test per study; Holm over the five main tests S1-S5.
+- **Selection / normalization:** See the pre-registration. No revelation period or order read.
+
+### `src/kg/studies/s4_common_ground`
+
+- **Producer(s):** `src/kg/studies/s4_common_ground.py`
+- **Review:** pre-registered (83de009), run once: not supported
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `results/kg/S1/result.json`, `results/kg/S2/result.json`, `results/kg/S3/result.json`, `results/kg/S4/result.json`, `results/kg/S5/result.json`
+- **Outputs:**
+  - `results/kg/S4/pairs.csv`
+- **Question:** PRE-REGISTERED (S4): is the Sunni-Shii wording gap smaller at nature verses?
+- **Tested variants:** {'planned': 'prereg/S4_common_ground.md'}
+- **Null model:** School label shuffled across works.
+- **Dependence assumptions:** Pairs of works share works, so whole works are shuffled and redrawn.
+- **Effect estimates:** ['difference in cosine distance']
+- **Confidence intervals:** Bootstrap over works, 95 %.
+- **Multiplicity scope:** One main test per study; Holm over the five main tests S1-S5.
+- **Selection / normalization:** See the pre-registration. No revelation period or order read.
+
+### `src/kg/studies/s5_urdu_retention`
+
+- **Producer(s):** `src/kg/studies/s5_urdu_retention.py`
+- **Review:** pre-registered (83de009), run once: not supported
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** `data/processed/kg/root_polysemy.csv`, `data/processed/kg/wujuh_counts.csv`, `data/processed/unified_morphology_word_dataset.csv`, `results/kg/S1/result.json`, `results/kg/S2/result.json`, `results/kg/S3/result.json`, `results/kg/S4/result.json`, `results/kg/S5/result.json`
+- **Outputs:**
+  - `results/kg/S5/roots.csv`
+- **Question:** PRE-REGISTERED (S5): do Urdu translators keep the Arabic root more when it has more listed senses?
+- **Tested variants:** {'planned': 'prereg/S5_urdu_retention.md'}
+- **Null model:** Residual ranks shuffled across roots.
+- **Dependence assumptions:** The root is the unit.
+- **Effect estimates:** ['partial rank correlation']
+- **Confidence intervals:** Bootstrap over roots, 95 %.
+- **Multiplicity scope:** One main test per study; Holm over the five main tests S1-S5.
+- **Selection / normalization:** See the pre-registration. No revelation period or order read.
 
 ### `src/repeated_pattern_validation`
 
@@ -965,6 +1057,23 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Inputs:** Not mapped
 - **Outputs:**
   - `results/ayah_counts_by_surah.csv`
+- **Question:** Not registered in the curated analysis metadata.
+- **Tested variants:** Not reviewed; inspect the producer before use.
+- **Null model:** Not reviewed; not inferred from output column names.
+- **Dependence assumptions:** Not reviewed.
+- **Effect estimates:** Not reviewed.
+- **Confidence intervals:** Not reviewed.
+- **Multiplicity scope:** Not reviewed.
+- **Selection / normalization:** Not reviewed.
+
+### `unmapped::results/kg/novelty/searches.csv`
+
+- **Producer(s):** Unmapped
+- **Review:** catalog-only; method review needed
+- **Registration:** No prespecified confirmatory analysis registration is recorded; treat result files as exploratory.
+- **Inputs:** Not mapped
+- **Outputs:**
+  - `results/kg/novelty/searches.csv`
 - **Question:** Not registered in the curated analysis metadata.
 - **Tested variants:** Not reviewed; inspect the producer before use.
 - **Null model:** Not reviewed; not inferred from output column names.
@@ -1399,6 +1508,66 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Primary key candidate:** [] (unique: False)
 - **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
 - **Source SHA-256:** `b248bef96eaddaacf733858813f927a01f748c55d3b679221bb324b7b9463732`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/citation_network_tests.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 14 rows x 10 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `45faa13b2a8c317c836460b0d62b695bbf00bbe8c2f80a05eb6f08e029b675f4`
+- **p-value columns:** ['holm_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_low']
+
+### `results/exploratory/citation_network/citations.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 5644 rows x 11 columns
+- **Primary key candidate:** ['passage_surah', 'passage_first_ayah', 'cited_surah', 'cited_ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `65558570adf1b8a420f35867fd29e268548af7af04b89e20130a6760578fab17`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/cited_together.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 97 rows x 6 columns
+- **Primary key candidate:** ['surah_a', 'ayah_a', 'surah_b', 'ayah_b'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `577d826bd7517834d7f4fed8ad34eb542ebf62a7a950f6fcddbb7d41fa8ac29f`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/key_verses.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 6236 rows x 5 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `858ff59c2685821ad24ed07e67ea1e9d422199fa61fa760b5f4a395cff5b639e`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/citation_network/link_recovery.csv`
+
+- **Family:** `src/exploratory/citation_network`
+- **Shape:** 4 rows x 8 columns
+- **Primary key candidate:** ['method'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `7fa823c84be1e74e1e752a5bdf92c160eb02cef944004129e29af07c18413e9c`
 - **p-value columns:** None detected by name
 - **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
@@ -2232,6 +2401,54 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
 
+### `results/exploratory/open_meaning/ayah_openness.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 6236 rows x 8 columns
+- **Primary key candidate:** ['surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b4bf234c36968773f899ca96e55cd0224727793e89d92f3134ccd8f3253723d1`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/open_meaning/open_meaning_tests.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 33 rows x 12 columns
+- **Primary key candidate:** ['test'] (unique: True)
+- **Research class / validation:** inferential / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `ebf9870f60ef6604a813e1264405f9caa4be468a952414dadacd05e8559d130a`
+- **p-value columns:** ['holm_p']
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** ['ci_high', 'ci_low']
+
+### `results/exploratory/open_meaning/parallel_supply.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 8888 rows x 12 columns
+- **Primary key candidate:** ['work', 'surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `4e5ba65d83e71df39524f041d727c74ea82885285880aa485e1a7be15fedf56c`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/exploratory/open_meaning/parallel_supply_corrected.csv`
+
+- **Family:** `src/exploratory/open_meaning`
+- **Shape:** 7945 rows x 14 columns
+- **Primary key candidate:** ['work', 'surah', 'ayah'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `729aa7f98f2032f9a83ed6c141f1bb6e438569974ab52d4858c197adc0d4fe94`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
 ### `results/exploratory/period_second_classification/noldeke_primary.csv`
 
 - **Family:** `src/exploratory/period_second_classification`
@@ -2385,6 +2602,54 @@ This registry inventories result CSVs and records reviewed methods; it does not 
 - **Source SHA-256:** `9d9e74ad1a4fe50b63101d82e1d57b3776e7dba722eafc9f55dd11614166fef2`
 - **p-value columns:** ['adjusted_p_value', 'p_value']
 - **Adjustment columns:** ['adjusted_p_value']
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/kg/S1/works.csv`
+
+- **Family:** `src/kg/studies/s1_displacement`
+- **Shape:** 57 rows x 12 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `eaee3d67e3a5e8688eb2d3d0bc86b53f4f0a8f7d080667cd1b8a30d1ab44bfc7`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/kg/S4/pairs.csv`
+
+- **Family:** `src/kg/studies/s4_common_ground`
+- **Shape:** 2211 rows x 5 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `b279674a05512e025fa345328ff67baefa24bbb55a5202aafca0b484f1348c65`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/kg/S5/roots.csv`
+
+- **Family:** `src/kg/studies/s5_urdu_retention`
+- **Shape:** 434 rows x 10 columns
+- **Primary key candidate:** ['root'] (unique: True)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `1e93b943575d400f71b12929ceba67501c4eda67e04f81812870c11702c0dcad`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
+- **Possible effect-summary columns:** None detected by name
+- **Interval columns:** None detected by name
+
+### `results/kg/novelty/searches.csv`
+
+- **Family:** `unmapped::results/kg/novelty/searches.csv`
+- **Shape:** 146 rows x 6 columns
+- **Primary key candidate:** [] (unique: False)
+- **Research class / validation:** exploratory / analysis-output; not a validated feature dataset
+- **Source SHA-256:** `59d2b5888765b01298ecf8699f4c0f49c3fd89089a2707e334c5578ed4fb3fc3`
+- **p-value columns:** None detected by name
+- **Adjustment columns:** None detected by name
 - **Possible effect-summary columns:** None detected by name
 - **Interval columns:** None detected by name
 

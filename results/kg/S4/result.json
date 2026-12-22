@@ -1,0 +1,70 @@
+{
+  "main": {
+    "T": -0.00041,
+    "ci95": [
+      -0.00148,
+      0.00069
+    ],
+    "cross_school_pairs": 472,
+    "mean_c_cross": -3e-05,
+    "mean_c_same": 0.00038,
+    "p": 0.45285,
+    "same_school_pairs": 1739
+  },
+  "overall_distance": {
+    "cross_school": 0.9243,
+    "same_school": 0.9169
+  },
+  "rulings_instead_of_nature": {
+    "T": 0.0007,
+    "ci95": [
+      -0.00152,
+      0.00283
+    ],
+    "cross_school_pairs": 472,
+    "mean_c_cross": 0.00108,
+    "mean_c_same": 0.00038,
+    "p": 0.46565,
+    "same_school_pairs": 1739
+  },
+  "same_method_pairs": {
+    "T": -0.00053,
+    "ci95": [
+      -0.00201,
+      0.00091
+    ],
+    "cross_school_pairs": 126,
+    "mean_c_cross": 0.00018,
+    "mean_c_same": 0.00071,
+    "p": 0.46255,
+    "same_school_pairs": 377
+  },
+  "within_300_years": {
+    "T": -0.00036,
+    "ci95": [
+      -0.00171,
+      0.0011
+    ],
+    "cross_school_pairs": 172,
+    "mean_c_cross": -0.00024,
+    "mean_c_same": 0.00012,
+    "p": 0.55684,
+    "same_school_pairs": 692
+  },
+  "without_imam_names": {
+    "T": -0.0004,
+    "ci95": [
+      -0.00142,
+      0.00073
+    ],
+    "cross_school_pairs": 472,
+    "mean_c_cross": -1e-05,
+    "mean_c_same": 0.00038,
+    "p": 0.46205,
+    "same_school_pairs": 1739
+  },
+  "works": {
+    "shii": 8,
+    "sunni": 59
+  }
+}
