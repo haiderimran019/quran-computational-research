@@ -37,7 +37,8 @@ def quran() -> list[list[str]]:
              and not x.startswith("#")][:6236]
     text = [x.split("|")[-1] for x in lines]
     assert len(text) == len(m) == 6236
-    return [" ".join(g).split() for _, g in m.assign(t=text).groupby("surah").t]
+    # pause marks stand alone between spaces here; they are not words
+    return [[w for w in " ".join(g).split() if re.search("[\u0621-\u064a]", w)] for _, g in m.assign(t=text).groupby("surah").t]
 
 
 def poetry() -> list[list[str]]:
@@ -46,8 +47,8 @@ def poetry() -> list[list[str]]:
     for p in sorted((RAW / "openiti").glob("*.Diwan.*")):
         t = p.read_text(encoding="utf-8").split("#META#Header#End#", 1)[-1]
         t = re.sub(r"PageV\d+P\d+|ms\d+", " ", re.sub(r"\n~~", " ", t))
-        for poem in re.split(r"(?m)^# البحر.*$", t):
-            verses = " ".join(x for x in poem.split("\n") if x.startswith("# %"))
+        for poem in re.split(r"البحر\s*:[^%\n]*", t):     # heading "metre: ..." (the same word also means "sea")
+            verses = " ".join(x for x in poem.split("\n") if "%" in x)
             words = re.findall("[\u0621-\u0652]+", verses)
             if words:
                 out.append(words)
@@ -147,10 +148,10 @@ def share_any(H, sets, T) -> dict:
 
 
 def ayn() -> dict[str, str]:
-    """al-Khalil's dictionary, cut at lines that begin 'root :'."""
+    """al-Khalil's dictionary, cut at lines that hold nothing but a root."""
     t = next((RAW / "openiti").glob("*Cayn*")).read_text(encoding="utf-8").split("#META#Header#End#", 1)[-1]
     t = re.sub(r"PageV\d+P\d+|ms\d+", " ", re.sub(r"\n~~", " ", t))
-    parts = re.split(r"(?m)^#\s*\(?\s*([\u0621-\u064a]{3,4})\s*\)?\s*:", t)
+    parts = re.split(r"(?m)^#\s*([\u0621-\u064a]{2,4})\s*$", t)
     out = {}
     for r, b in zip(parts[1::2], parts[2::2]):
         out[root_key(r)] = (out.get(root_key(r), "") + " " + norm(b)).strip()
