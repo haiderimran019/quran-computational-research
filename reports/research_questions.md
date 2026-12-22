@@ -35,7 +35,8 @@ Q6 ties with S3 on points. S3 was kept because it speaks directly to this projec
 
 - **S1.** The history of scientific tafsir is much discussed, by reading rather than counting:
   [Hamdeh 2026](https://consensus.app/papers/details/w:292abf4d-9663-41ea-a7b7-9afc9487be6d/?utm_source=claude_code) describes four phases,
-  including a medieval decline, which our data can check. [Munawar 2025](https://consensus.app/papers/details/w:76dabe10-0175-4840-b0bd-ecc5b5a30cca/?utm_source=claude_code) reviews the debate.
+  including a medieval decline, which our data can check. *Added in Phase 7:* we missed Robert Morrison, who already
+  showed by close reading that medieval tafsir engaged with science ([2013](https://www.bowdoin.edu/faculty/r/rgmorris/pdf/natural-theology-2013.pdf)), so S1's idea is not new, only its measurement. [Munawar 2025](https://consensus.app/papers/details/w:76dabe10-0175-4840-b0bd-ecc5b5a30cca/?utm_source=claude_code) reviews the debate.
 - **S2.** Zipf's law of meanings was tested in eight languages, not Arabic, by [Bond et al. 2019](https://consensus.app/papers/details/w:507b8cb2-ecf0-4f48-8744-09200d182c90/?utm_source=claude_code).
 - **S3.** [Abdur Rahim et al. 2026](https://consensus.app/papers/details/w:80adf7b9-d84b-4c56-b31a-243ed88fcb8c/?utm_source=claude_code) argue that such readings often break classical
   dictionary meanings, without a count. [QurSci-Onto 2026](https://aclanthology.org/2026.abjadnlp-1.22.pdf) lists scientific tafsir but does not test it.

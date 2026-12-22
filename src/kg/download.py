@@ -6,6 +6,10 @@ Run:  .venv-embed/bin/python -m src.kg.download            # fetch what is missi
 Each source is pinned to a version where the publisher allows it. After the download the SHA-256
 of every file is compared with data/raw_kg.lock.json, so silent changes upstream are noticed.
 Licences and credits: data/SOURCES.md.
+
+Lane's Lexicon is a git repository, so fetch it once by hand:
+      git clone https://github.com/eliyahu-freedman/arabic-lexicon data/raw/kg/lexicon/arabic-lexicon
+      git -C data/raw/kg/lexicon/arabic-lexicon checkout cc7ee70
 """
 from __future__ import annotations
 

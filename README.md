@@ -32,6 +32,8 @@ Arabic text, **(b)** what scholars said it means, **(c)** what science says now,
 hypotheses.
 
 * Reports, phase by phase: [reports/](reports/)
+* **Where it stands:** all phases are done. Start with [what is new and what is not](reports/phase7.md) and the
+  [five study results](reports/phase6.md). No scholar has checked the Arabic readings yet.
 * Pre-registrations, each committed before its test was run: [prereg/](prereg/)
 * Sources and licences: [data/SOURCES.md](data/SOURCES.md)
 * Code: `src/kg/`. Setup: `uv venv --python 3.12 .venv-embed`, then
