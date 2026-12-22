@@ -1,0 +1,9 @@
+test,p,effect,big_enough,p_holm,registered_verdict
+H1a,0.0095,rate ratio 1.769,True,0.03798,yes
+H1b,0.07969,ratio of ratios 1.564,True,0.23908,no
+H2a,0.0001,rho 0.416,True,0.0008,yes
+H2b,0.84262,difference -0.016 meanings,False,1.0,no
+H3a,0.0001,94% vs 6% by chance,True,0.0008,yes
+H3b,0.0002,86% vs 39% by chance,True,0.0012,yes
+H4,0.0005,gap +3.1 points (nature easier),True,0.0025,yes
+H5,0.80662,difference +0.5 points,False,1.0,no
